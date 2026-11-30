@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.membership-start",
+  "kind": "derivation",
+  "label": "权益在服务商确认开通时生效",
+  "description": "权益在服务商确认开通时生效",
+  "contextRef": "context.membership-service",
+  "bindings": {
+    "activation": {
+      "ref": "confirmation.activation"
+    }
+  },
+  "expression": "activation.confirmed_at",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "confirmation.activation",
+    "attribute": "active_from"
+  }
+}

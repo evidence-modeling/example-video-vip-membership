@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.renewal-deadline",
+  "kind": "derivation",
+  "label": "会员续费申请自发起起 24 小时有效",
+  "description": "会员续费申请自发起起 24 小时有效",
+  "contextRef": "context.membership-service",
+  "bindings": {
+    "self": {
+      "ref": "request.renewal"
+    }
+  },
+  "expression": "self.started_at + duration(\"24h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "request.renewal",
+    "attribute": "expired_at"
+  }
+}

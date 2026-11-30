@@ -1,0 +1,22 @@
+{
+  "type": "rule",
+  "id": "rule.refund-amount",
+  "kind": "derivation",
+  "label": "按申请金额原路退款，金额以实收会员费为上限",
+  "description": "按申请金额原路退款，金额以实收会员费为上限",
+  "contextRef": "context.membership-service",
+  "bindings": {
+    "request": {
+      "ref": "request.refund"
+    },
+    "payment": {
+      "ref": "confirmation.membership-fee"
+    }
+  },
+  "expression": "request.requested_minor <= payment.paid_minor ? request.requested_minor : payment.paid_minor",
+  "resultType": "int",
+  "target": {
+    "entityRef": "confirmation.refund",
+    "attribute": "refunded_minor"
+  }
+}

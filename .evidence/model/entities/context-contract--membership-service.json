@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "context.membership-service",
+  "category": "context",
+  "kind": "contract",
+  "label": "会员服务协议（Membership Service）",
+  "rootRefs": [
+    "contract.membership"
+  ]
+}

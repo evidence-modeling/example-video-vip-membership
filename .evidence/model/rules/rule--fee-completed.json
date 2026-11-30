@@ -1,0 +1,21 @@
+{
+  "type": "rule",
+  "id": "rule.fee-completed",
+  "kind": "completion",
+  "label": "通道在扣款窗口内确认的实付金额与每期会员费相等",
+  "description": "通道在扣款窗口内确认的实付金额与每期会员费相等",
+  "contextRef": "context.membership-service",
+  "bindings": {
+    "payment": {
+      "ref": "confirmation.membership-fee"
+    },
+    "bill": {
+      "ref": "request.membership-fee"
+    },
+    "agreement": {
+      "ref": "contract.membership"
+    }
+  },
+  "expression": "payment.paid_minor == agreement.fee_minor && payment.confirmed_at >= bill.started_at && payment.confirmed_at <= bill.expired_at",
+  "resultType": "bool"
+}

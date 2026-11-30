@@ -1,0 +1,12 @@
+{
+  "type": "fm_model",
+  "schemaVersion": "7.0",
+  "id": "video-vip-membership",
+  "name": "在线视频会员订阅服务",
+  "description": "会员费、观看权益与续费分别留痕，冷静期退订按原支付凭证退款。",
+  "version": "1.0.0",
+  "ruleLanguage": "CEL",
+  "entryContextRefs": [
+    "context.membership-service"
+  ]
+}

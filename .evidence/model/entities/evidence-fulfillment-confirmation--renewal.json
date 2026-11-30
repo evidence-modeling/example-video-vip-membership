@@ -1,0 +1,49 @@
+{
+  "type": "entity",
+  "id": "confirmation.renewal",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "label": "会员续期回执（Membership Renewal）",
+  "contextRef": "context.membership-service",
+  "responsibleRoleRef": "role.provider",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "transaction_id",
+      "label": "续费支付流水号",
+      "meaning": "续费支付流水号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "paid_minor",
+      "label": "续费实收金额",
+      "meaning": "续费实收金额，单位为人民币分",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "active_until",
+      "label": "续期后的截止时间",
+      "meaning": "续期后的截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "derivedByRuleRef": "rule.renewed-until"
+    }
+  ]
+}

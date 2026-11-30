@@ -1,0 +1,7 @@
+{
+  "type": "entity",
+  "id": "party.video-service",
+  "category": "participant",
+  "kind": "party",
+  "label": "视频服务商（Video Service）"
+}

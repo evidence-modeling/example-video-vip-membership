@@ -1,0 +1,24 @@
+{
+  "type": "rule",
+  "id": "rule.renewal-completed",
+  "kind": "completion",
+  "label": "本次续费须足额支付并延长原有权益",
+  "description": "本次续费须足额支付并延长原有权益",
+  "contextRef": "context.membership-service",
+  "bindings": {
+    "payment": {
+      "ref": "confirmation.renewal"
+    },
+    "request": {
+      "ref": "request.renewal"
+    },
+    "plan": {
+      "ref": "contract.membership"
+    },
+    "activation": {
+      "ref": "confirmation.activation"
+    }
+  },
+  "expression": "payment.confirmed_at <= request.expired_at && payment.paid_minor == plan.fee_minor && payment.active_until > activation.active_until",
+  "resultType": "bool"
+}

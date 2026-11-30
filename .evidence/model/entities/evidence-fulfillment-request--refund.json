@@ -1,0 +1,45 @@
+{
+  "type": "entity",
+  "id": "request.refund",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "label": "会员退订退款申请（Membership Refund Request）",
+  "contextRef": "context.membership-service",
+  "responsibleRoleRef": "role.member",
+  "fulfillmentAction": "在冷静期内退回本期会员费",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.cooling-deadline"
+    },
+    {
+      "name": "requested_minor",
+      "label": "申请退款金额",
+      "meaning": "申请退款金额，单位为人民币分",
+      "valueType": "int",
+      "required": true
+    }
+  ]
+}

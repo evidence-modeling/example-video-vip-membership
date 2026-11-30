@@ -1,0 +1,25 @@
+{
+  "type": "rule",
+  "id": "rule.renewed-until",
+  "kind": "derivation",
+  "label": "按首期生效时间、续订期次及每期天数计算新的到期时间",
+  "description": "按首期生效时间、续订期次及每期天数计算新的到期时间",
+  "contextRef": "context.membership-service",
+  "bindings": {
+    "activation": {
+      "ref": "confirmation.activation"
+    },
+    "plan": {
+      "ref": "contract.membership"
+    },
+    "renewal": {
+      "ref": "request.renewal"
+    }
+  },
+  "expression": "activation.active_from + duration(string(renewal.period_number * plan.plan_days * 24) + \"h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "confirmation.renewal",
+    "attribute": "active_until"
+  }
+}

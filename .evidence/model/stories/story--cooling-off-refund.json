@@ -1,0 +1,75 @@
+{
+  "type": "story",
+  "id": "cooling-off-refund",
+  "title": "冷静期内申请退款",
+  "kind": "breach_branch",
+  "forkedFrom": {
+    "storyId": "purchase-and-activate",
+    "stepId": "activated",
+    "reason": "会员在支付后七天内选择退订"
+  },
+  "steps": [
+    {
+      "id": "excess-refund",
+      "sequence": 1,
+      "actorRef": "role.member",
+      "activity": "尝试申请超过实付的退款",
+      "workObjectRef": "request.refund",
+      "targetActorRef": "role.provider",
+      "asOf": "2026-06-03T09:00:00Z",
+      "basedOn": [
+        "purchase-and-activate#activated"
+      ],
+      "values": {
+        "id": "cooling-off-refund-excess-refund",
+        "requested_minor": 3500,
+        "started_at": "2026-06-03T09:00:00Z",
+        "expired_at": "2026-06-08T09:00:00Z"
+      },
+      "expectedStatus": 422,
+      "inputs": {
+        "id": "cooling-off-refund-excess-refund",
+        "requested_minor": 3500
+      },
+      "expect": {
+        "$.error": "REFUND_EXCEEDS_PAYMENT"
+      }
+    },
+    {
+      "id": "cancel",
+      "sequence": 2,
+      "actorRef": "role.member",
+      "activity": "申请退订并退回首期会员费",
+      "workObjectRef": "request.refund",
+      "targetActorRef": "role.provider",
+      "asOf": "2026-06-03T09:00:00Z",
+      "basedOn": [
+        "purchase-and-activate#activated"
+      ],
+      "values": {
+        "id": "cooling-off-refund-cancel",
+        "requested_minor": 3000,
+        "started_at": "2026-06-03T09:00:00Z",
+        "expired_at": "2026-06-08T09:00:00Z"
+      }
+    },
+    {
+      "id": "refund",
+      "sequence": 3,
+      "actorRef": "role.provider",
+      "activity": "按原流水退回会员费",
+      "workObjectRef": "confirmation.refund",
+      "targetActorRef": "role.member",
+      "asOf": "2026-06-03T10:00:00Z",
+      "basedOn": [
+        "cancel"
+      ],
+      "values": {
+        "id": "cooling-off-refund-refund",
+        "original_transaction_id": "txn-first-period",
+        "refunded_minor": 3000,
+        "confirmed_at": "2026-06-03T10:00:00Z"
+      }
+    }
+  ]
+}

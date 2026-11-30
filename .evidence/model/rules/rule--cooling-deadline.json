@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.cooling-deadline",
+  "kind": "derivation",
+  "label": "冷静期自原支付成功起七天",
+  "description": "冷静期自原支付成功起七天",
+  "contextRef": "context.membership-service",
+  "bindings": {
+    "payment": {
+      "ref": "confirmation.membership-fee"
+    }
+  },
+  "expression": "payment.confirmed_at + duration(\"168h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "request.refund",
+    "attribute": "expired_at"
+  }
+}

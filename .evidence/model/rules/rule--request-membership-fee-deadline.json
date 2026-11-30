@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.membership-fee-deadline",
+  "kind": "derivation",
+  "label": "会员费支付申请自发起起 24 小时有效",
+  "description": "会员费支付申请自发起起 24 小时有效",
+  "contextRef": "context.membership-service",
+  "bindings": {
+    "self": {
+      "ref": "request.membership-fee"
+    }
+  },
+  "expression": "self.started_at + duration(\"24h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "request.membership-fee",
+    "attribute": "expired_at"
+  }
+}

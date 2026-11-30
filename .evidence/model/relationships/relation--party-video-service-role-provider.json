@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.video-service-role.provider",
+  "kind": "plays_role",
+  "sourceRef": "party.video-service",
+  "targetRef": "role.provider",
+  "label": "担任会员服务商"
+}

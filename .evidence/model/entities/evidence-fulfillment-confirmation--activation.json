@@ -1,0 +1,43 @@
+{
+  "type": "entity",
+  "id": "confirmation.activation",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "label": "会员权益开通回执（Membership Activation）",
+  "contextRef": "context.membership-service",
+  "responsibleRoleRef": "role.provider",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "active_from",
+      "label": "权益起始时间",
+      "meaning": "权益起始时间",
+      "valueType": "timestamp",
+      "required": true,
+      "derivedByRuleRef": "rule.membership-start"
+    },
+    {
+      "name": "active_until",
+      "label": "权益截止时间",
+      "meaning": "权益截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "derivedByRuleRef": "rule.membership-end"
+    }
+  ]
+}

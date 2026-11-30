@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.viewer-role.member",
+  "kind": "plays_role",
+  "sourceRef": "party.viewer",
+  "targetRef": "role.member",
+  "label": "担任个人会员"
+}

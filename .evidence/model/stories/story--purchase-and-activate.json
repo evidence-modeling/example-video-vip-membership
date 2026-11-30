@@ -1,0 +1,131 @@
+{
+  "type": "story",
+  "id": "purchase-and-activate",
+  "title": "购买并开通会员",
+  "kind": "primary",
+  "steps": [
+    {
+      "id": "join",
+      "sequence": 1,
+      "actorRef": "role.member",
+      "activity": "签订三十天会员服务协议",
+      "workObjectRef": "contract.membership",
+      "targetActorRef": "role.provider",
+      "asOf": "2026-06-01T09:00:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "purchase-and-activate-join",
+        "plan_days": 30,
+        "fee_minor": 3000,
+        "signed_at": "2026-06-01T09:00:00Z"
+      }
+    },
+    {
+      "id": "charge",
+      "sequence": 2,
+      "actorRef": "role.provider",
+      "activity": "申请收取本期会员费",
+      "workObjectRef": "request.membership-fee",
+      "targetActorRef": "role.member",
+      "asOf": "2026-06-01T09:00:00Z",
+      "basedOn": [
+        "join"
+      ],
+      "values": {
+        "id": "purchase-and-activate-charge",
+        "started_at": "2026-06-01T09:00:00Z",
+        "expired_at": "2026-06-02T09:00:00Z"
+      }
+    },
+    {
+      "id": "paid",
+      "sequence": 3,
+      "actorRef": "role.payment-channel",
+      "activity": "回调确认会员费已收妥",
+      "workObjectRef": "confirmation.membership-fee",
+      "targetActorRef": "role.provider",
+      "asOf": "2026-06-01T09:00:00Z",
+      "basedOn": [
+        "charge"
+      ],
+      "values": {
+        "id": "purchase-and-activate-paid",
+        "transaction_id": "txn-first-period",
+        "paid_minor": 3000,
+        "confirmed_at": "2026-06-01T09:00:00Z"
+      }
+    },
+    {
+      "id": "activate",
+      "sequence": 4,
+      "actorRef": "role.member",
+      "activity": "申请开通观看权益",
+      "workObjectRef": "request.activation",
+      "targetActorRef": "role.provider",
+      "asOf": "2026-06-01T10:00:00Z",
+      "basedOn": [
+        "paid"
+      ],
+      "values": {
+        "id": "purchase-and-activate-activate",
+        "started_at": "2026-06-01T10:00:00Z",
+        "expired_at": "2026-06-02T10:00:00Z"
+      }
+    },
+    {
+      "id": "activated",
+      "sequence": 5,
+      "actorRef": "role.provider",
+      "activity": "开通首期权益并登记起止日期",
+      "workObjectRef": "confirmation.activation",
+      "targetActorRef": "role.member",
+      "asOf": "2026-06-01T10:00:00Z",
+      "basedOn": [
+        "activate"
+      ],
+      "values": {
+        "id": "purchase-and-activate-activated",
+        "active_from": "2026-06-01T10:00:00Z",
+        "active_until": "2026-07-01T10:00:00Z",
+        "confirmed_at": "2026-06-01T10:00:00Z"
+      }
+    },
+    {
+      "id": "renew",
+      "sequence": 6,
+      "actorRef": "role.member",
+      "activity": "在本期到期前续费",
+      "workObjectRef": "request.renewal",
+      "targetActorRef": "role.provider",
+      "asOf": "2026-06-30T10:00:00Z",
+      "basedOn": [
+        "activated"
+      ],
+      "values": {
+        "id": "purchase-and-activate-renew",
+        "period_number": 2,
+        "started_at": "2026-06-30T10:00:00Z",
+        "expired_at": "2026-07-01T10:00:00Z"
+      }
+    },
+    {
+      "id": "renewed",
+      "sequence": 7,
+      "actorRef": "role.provider",
+      "activity": "登记续费流水并顺延下一周期",
+      "workObjectRef": "confirmation.renewal",
+      "targetActorRef": "role.member",
+      "asOf": "2026-06-30T10:00:00Z",
+      "basedOn": [
+        "renew"
+      ],
+      "values": {
+        "id": "purchase-and-activate-renewed",
+        "transaction_id": "txn-next-period",
+        "paid_minor": 3000,
+        "active_until": "2026-07-31T10:00:00Z",
+        "confirmed_at": "2026-06-30T10:00:00Z"
+      }
+    }
+  ]
+}

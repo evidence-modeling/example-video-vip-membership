@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.activation-deadline",
+  "kind": "derivation",
+  "label": "会员权益开通申请自发起起 24 小时有效",
+  "description": "会员权益开通申请自发起起 24 小时有效",
+  "contextRef": "context.membership-service",
+  "bindings": {
+    "self": {
+      "ref": "request.activation"
+    }
+  },
+  "expression": "self.started_at + duration(\"24h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "request.activation",
+    "attribute": "expired_at"
+  }
+}

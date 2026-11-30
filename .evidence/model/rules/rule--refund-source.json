@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.refund-source",
+  "kind": "derivation",
+  "label": "退款沿用原支付流水号",
+  "description": "退款沿用原支付流水号",
+  "contextRef": "context.membership-service",
+  "bindings": {
+    "payment": {
+      "ref": "confirmation.membership-fee"
+    }
+  },
+  "expression": "payment.transaction_id",
+  "resultType": "id",
+  "target": {
+    "entityRef": "confirmation.refund",
+    "attribute": "original_transaction_id"
+  }
+}

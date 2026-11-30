@@ -1,0 +1,8 @@
+{
+  "type": "entity",
+  "id": "role.member",
+  "category": "role",
+  "kind": "party",
+  "label": "个人会员（Member）",
+  "contextRef": "context.membership-service"
+}

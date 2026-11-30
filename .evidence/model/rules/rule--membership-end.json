@@ -1,0 +1,22 @@
+{
+  "type": "rule",
+  "id": "rule.membership-end",
+  "kind": "derivation",
+  "label": "从权益起始时间起按套餐天数计算本期截止时间",
+  "description": "从权益起始时间起按套餐天数计算本期截止时间",
+  "contextRef": "context.membership-service",
+  "bindings": {
+    "activation": {
+      "ref": "confirmation.activation"
+    },
+    "plan": {
+      "ref": "contract.membership"
+    }
+  },
+  "expression": "activation.active_from + duration(string(plan.plan_days * 24) + \"h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "confirmation.activation",
+    "attribute": "active_until"
+  }
+}

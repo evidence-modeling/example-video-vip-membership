@@ -1,0 +1,3647 @@
+{
+  "components": {
+    "examples": {
+      "route_read_confirmation_activation_purchase-and-activate_activated_1": {
+        "summary": "purchase-and-activate#activated",
+        "value": {
+          "_links": {
+            "self": {
+              "href": "/activations/{activationId}"
+            }
+          },
+          "active_from": "2026-06-01T10:00:00Z",
+          "active_until": "2026-07-01T10:00:00Z",
+          "confirmed_at": "2026-06-01T10:00:00Z",
+          "id": "purchase-and-activate-activated"
+        }
+      },
+      "route_read_confirmation_membership-fee_purchase-and-activate_paid_1": {
+        "summary": "purchase-and-activate#paid",
+        "value": {
+          "_links": {
+            "self": {
+              "href": "/membership-fees/{membershipFeeId}"
+            }
+          },
+          "confirmed_at": "2026-06-01T09:00:00Z",
+          "id": "purchase-and-activate-paid",
+          "paid_minor": 3000,
+          "transaction_id": "txn-first-period"
+        }
+      },
+      "route_read_confirmation_refund_cooling-off-refund_refund_1": {
+        "summary": "cooling-off-refund#refund",
+        "value": {
+          "_links": {
+            "self": {
+              "href": "/refunds/{refundId}"
+            }
+          },
+          "confirmed_at": "2026-06-03T10:00:00Z",
+          "id": "cooling-off-refund-refund",
+          "original_transaction_id": "txn-first-period",
+          "refunded_minor": 3000
+        }
+      },
+      "route_read_confirmation_renewal_purchase-and-activate_renewed_1": {
+        "summary": "purchase-and-activate#renewed",
+        "value": {
+          "_links": {
+            "self": {
+              "href": "/renewals/{renewalId}"
+            }
+          },
+          "active_until": "2026-07-31T10:00:00Z",
+          "confirmed_at": "2026-06-30T10:00:00Z",
+          "id": "purchase-and-activate-renewed",
+          "paid_minor": 3000,
+          "transaction_id": "txn-next-period"
+        }
+      },
+      "route_read_contract_membership_purchase-and-activate_join_1": {
+        "summary": "purchase-and-activate#join",
+        "value": {
+          "_links": {
+            "self": {
+              "href": "/memberships/{contractId}"
+            }
+          },
+          "fee_minor": 3000,
+          "id": "purchase-and-activate-join",
+          "plan_days": 30,
+          "signed_at": "2026-06-01T09:00:00Z"
+        }
+      },
+      "route_read_request_activation_purchase-and-activate_activate_1": {
+        "summary": "purchase-and-activate#activate",
+        "value": {
+          "_links": {
+            "self": {
+              "href": "/memberships/{contractId}/activation"
+            }
+          },
+          "expired_at": "2026-06-02T10:00:00Z",
+          "id": "purchase-and-activate-activate",
+          "started_at": "2026-06-01T10:00:00Z"
+        }
+      },
+      "route_read_request_membership-fee_purchase-and-activate_charge_1": {
+        "summary": "purchase-and-activate#charge",
+        "value": {
+          "_links": {
+            "self": {
+              "href": "/memberships/{contractId}/membership-fee"
+            }
+          },
+          "expired_at": "2026-06-02T09:00:00Z",
+          "id": "purchase-and-activate-charge",
+          "started_at": "2026-06-01T09:00:00Z"
+        }
+      },
+      "route_read_request_refund_cooling-off-refund_cancel_1": {
+        "summary": "cooling-off-refund#cancel",
+        "value": {
+          "_links": {
+            "self": {
+              "href": "/memberships/{contractId}/refund"
+            }
+          },
+          "expired_at": "2026-06-08T09:00:00Z",
+          "id": "cooling-off-refund-cancel",
+          "requested_minor": 3000,
+          "started_at": "2026-06-03T09:00:00Z"
+        }
+      },
+      "route_read_request_renewal_purchase-and-activate_renew_1": {
+        "summary": "purchase-and-activate#renew",
+        "value": {
+          "_links": {
+            "self": {
+              "href": "/memberships/{contractId}/renewals/{renewalId}"
+            }
+          },
+          "expired_at": "2026-07-01T10:00:00Z",
+          "id": "purchase-and-activate-renew",
+          "period_number": 2,
+          "started_at": "2026-06-30T10:00:00Z"
+        }
+      }
+    },
+    "schemas": {
+      "confirmation_activation": {
+        "additionalProperties": false,
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "self": {
+                "href": "/activations/{activationId}"
+              }
+            },
+            "active_from": "2026-06-01T10:00:00Z",
+            "active_until": "2026-07-01T10:00:00Z",
+            "confirmed_at": "2026-06-01T10:00:00Z",
+            "id": "purchase-and-activate-activated"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "additionalProperties": {
+              "properties": {
+                "href": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "required": [
+              "self"
+            ],
+            "type": "object"
+          },
+          "active_from": {
+            "description": "权益起始时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-derived-by-rule": "rule.membership-start",
+            "x-evidence-origin": "derived",
+            "x-evidence-rule": "rule.membership-start"
+          },
+          "active_until": {
+            "description": "权益截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-derived-by-rule": "rule.membership-end",
+            "x-evidence-origin": "derived",
+            "x-evidence-rule": "rule.membership-end"
+          },
+          "confirmed_at": {
+            "description": "确认时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-origin": "service-time"
+          },
+          "id": {
+            "description": "凭证编号",
+            "type": "string",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          }
+        },
+        "required": [
+          "id",
+          "confirmed_at",
+          "active_from",
+          "active_until",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "confirmation_membership-fee": {
+        "additionalProperties": false,
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "self": {
+                "href": "/membership-fees/{membershipFeeId}"
+              }
+            },
+            "confirmed_at": "2026-06-01T09:00:00Z",
+            "id": "purchase-and-activate-paid",
+            "paid_minor": 3000,
+            "transaction_id": "txn-first-period"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "additionalProperties": {
+              "properties": {
+                "href": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "required": [
+              "self"
+            ],
+            "type": "object"
+          },
+          "confirmed_at": {
+            "description": "确认时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-origin": "service-time"
+          },
+          "id": {
+            "description": "凭证编号",
+            "type": "string",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "paid_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "实收会员费，单位为人民币分",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "transaction_id": {
+            "description": "支付通道流水号",
+            "type": "string",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          }
+        },
+        "required": [
+          "id",
+          "confirmed_at",
+          "transaction_id",
+          "paid_minor",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "confirmation_refund": {
+        "additionalProperties": false,
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "self": {
+                "href": "/refunds/{refundId}"
+              }
+            },
+            "confirmed_at": "2026-06-03T10:00:00Z",
+            "id": "cooling-off-refund-refund",
+            "original_transaction_id": "txn-first-period",
+            "refunded_minor": 3000
+          }
+        ],
+        "properties": {
+          "_links": {
+            "additionalProperties": {
+              "properties": {
+                "href": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "required": [
+              "self"
+            ],
+            "type": "object"
+          },
+          "confirmed_at": {
+            "description": "确认时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-origin": "service-time"
+          },
+          "id": {
+            "description": "凭证编号",
+            "type": "string",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "original_transaction_id": {
+            "description": "原支付流水号",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-derived-by-rule": "rule.refund-source",
+            "x-evidence-origin": "derived",
+            "x-evidence-rule": "rule.refund-source"
+          },
+          "refunded_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "实际退款金额，单位为人民币分",
+            "readOnly": true,
+            "x-evidence-caller-input": false,
+            "x-evidence-derived-by-rule": "rule.refund-amount",
+            "x-evidence-origin": "derived",
+            "x-evidence-rule": "rule.refund-amount"
+          }
+        },
+        "required": [
+          "id",
+          "confirmed_at",
+          "original_transaction_id",
+          "refunded_minor",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "confirmation_renewal": {
+        "additionalProperties": false,
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "self": {
+                "href": "/renewals/{renewalId}"
+              }
+            },
+            "active_until": "2026-07-31T10:00:00Z",
+            "confirmed_at": "2026-06-30T10:00:00Z",
+            "id": "purchase-and-activate-renewed",
+            "paid_minor": 3000,
+            "transaction_id": "txn-next-period"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "additionalProperties": {
+              "properties": {
+                "href": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "required": [
+              "self"
+            ],
+            "type": "object"
+          },
+          "active_until": {
+            "description": "续期后的截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-derived-by-rule": "rule.renewed-until",
+            "x-evidence-origin": "derived",
+            "x-evidence-rule": "rule.renewed-until"
+          },
+          "confirmed_at": {
+            "description": "确认时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-origin": "service-time"
+          },
+          "id": {
+            "description": "凭证编号",
+            "type": "string",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "paid_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "续费实收金额，单位为人民币分",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "transaction_id": {
+            "description": "续费支付流水号",
+            "type": "string",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          }
+        },
+        "required": [
+          "id",
+          "confirmed_at",
+          "transaction_id",
+          "paid_minor",
+          "active_until",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "contract_membership": {
+        "additionalProperties": false,
+        "description": "签署视频会员订阅协议（Video Membership Agreement），双方权责自此成立",
+        "examples": [
+          {
+            "_links": {
+              "self": {
+                "href": "/memberships/{contractId}"
+              }
+            },
+            "fee_minor": 3000,
+            "id": "purchase-and-activate-join",
+            "plan_days": 30,
+            "signed_at": "2026-06-01T09:00:00Z"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "additionalProperties": {
+              "properties": {
+                "href": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "required": [
+              "self"
+            ],
+            "type": "object"
+          },
+          "fee_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "每期会员费，单位为人民币分",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "id": {
+            "description": "凭证编号",
+            "type": "string",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "plan_days": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "套餐天数",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "signed_at": {
+            "description": "签订时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-origin": "service-time"
+          }
+        },
+        "required": [
+          "id",
+          "signed_at",
+          "plan_days",
+          "fee_minor",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "contract_membershipCollection": {
+        "additionalProperties": false,
+        "properties": {
+          "_embedded": {
+            "additionalProperties": false,
+            "properties": {
+              "memberships": {
+                "items": {
+                  "$ref": "#/components/schemas/contract_membershipSummary"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "memberships"
+            ],
+            "type": "object"
+          },
+          "_links": {
+            "additionalProperties": {
+              "properties": {
+                "href": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "required": [
+              "self"
+            ],
+            "type": "object"
+          },
+          "total": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "_links",
+          "_embedded",
+          "total"
+        ],
+        "type": "object"
+      },
+      "contract_membershipSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "_links": {
+            "additionalProperties": {
+              "properties": {
+                "href": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "required": [
+              "self"
+            ],
+            "type": "object"
+          },
+          "fee_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "每期会员费，单位为人民币分",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "id": {
+            "description": "凭证编号",
+            "type": "string",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "plan_days": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "套餐天数",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "signed_at": {
+            "description": "签订时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-origin": "service-time"
+          }
+        },
+        "required": [
+          "_links",
+          "id"
+        ],
+        "type": "object"
+      },
+      "request_activation": {
+        "additionalProperties": false,
+        "description": "发起会员权益开通申请（Membership Activation Request），开启一个有截止时间的履约窗口",
+        "examples": [
+          {
+            "_links": {
+              "self": {
+                "href": "/memberships/{contractId}/activation"
+              }
+            },
+            "expired_at": "2026-06-02T10:00:00Z",
+            "id": "purchase-and-activate-activate",
+            "started_at": "2026-06-01T10:00:00Z"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "additionalProperties": {
+              "properties": {
+                "href": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "required": [
+              "self"
+            ],
+            "type": "object"
+          },
+          "expired_at": {
+            "description": "截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-derived-by-rule": "rule.request.activation-deadline",
+            "x-evidence-origin": "derived",
+            "x-evidence-rule": "rule.request.activation-deadline"
+          },
+          "id": {
+            "description": "凭证编号",
+            "type": "string",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-origin": "service-time"
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "expired_at",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "request_membership-fee": {
+        "additionalProperties": false,
+        "description": "发起会员费支付申请（Membership Fee Request），开启一个有截止时间的履约窗口",
+        "examples": [
+          {
+            "_links": {
+              "self": {
+                "href": "/memberships/{contractId}/membership-fee"
+              }
+            },
+            "expired_at": "2026-06-02T09:00:00Z",
+            "id": "purchase-and-activate-charge",
+            "started_at": "2026-06-01T09:00:00Z"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "additionalProperties": {
+              "properties": {
+                "href": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "required": [
+              "self"
+            ],
+            "type": "object"
+          },
+          "expired_at": {
+            "description": "截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-derived-by-rule": "rule.request.membership-fee-deadline",
+            "x-evidence-origin": "derived",
+            "x-evidence-rule": "rule.request.membership-fee-deadline"
+          },
+          "id": {
+            "description": "凭证编号",
+            "type": "string",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-origin": "service-time"
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "expired_at",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "request_refund": {
+        "additionalProperties": false,
+        "description": "发起会员退订退款申请（Membership Refund Request），开启一个有截止时间的履约窗口",
+        "examples": [
+          {
+            "_links": {
+              "self": {
+                "href": "/memberships/{contractId}/refund"
+              }
+            },
+            "expired_at": "2026-06-08T09:00:00Z",
+            "id": "cooling-off-refund-cancel",
+            "requested_minor": 3000,
+            "started_at": "2026-06-03T09:00:00Z"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "additionalProperties": {
+              "properties": {
+                "href": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "required": [
+              "self"
+            ],
+            "type": "object"
+          },
+          "expired_at": {
+            "description": "截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-derived-by-rule": "rule.cooling-deadline",
+            "x-evidence-origin": "derived",
+            "x-evidence-rule": "rule.cooling-deadline"
+          },
+          "id": {
+            "description": "凭证编号",
+            "type": "string",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "requested_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "申请退款金额，单位为人民币分",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-origin": "service-time"
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "expired_at",
+          "requested_minor",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "request_renewal": {
+        "additionalProperties": false,
+        "description": "发起会员续费申请（Membership Renewal Request），开启一个有截止时间的履约窗口",
+        "examples": [
+          {
+            "_links": {
+              "self": {
+                "href": "/memberships/{contractId}/renewals/{renewalId}"
+              }
+            },
+            "expired_at": "2026-07-01T10:00:00Z",
+            "id": "purchase-and-activate-renew",
+            "period_number": 2,
+            "started_at": "2026-06-30T10:00:00Z"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "additionalProperties": {
+              "properties": {
+                "href": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "required": [
+              "self"
+            ],
+            "type": "object"
+          },
+          "expired_at": {
+            "description": "截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-derived-by-rule": "rule.request.renewal-deadline",
+            "x-evidence-origin": "derived",
+            "x-evidence-rule": "rule.request.renewal-deadline"
+          },
+          "id": {
+            "description": "凭证编号",
+            "type": "string",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "period_number": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "续订期次",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-origin": "service-time"
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "expired_at",
+          "period_number",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "request_renewalCollection": {
+        "additionalProperties": false,
+        "properties": {
+          "_embedded": {
+            "additionalProperties": false,
+            "properties": {
+              "renewals": {
+                "items": {
+                  "$ref": "#/components/schemas/request_renewalSummary"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "renewals"
+            ],
+            "type": "object"
+          },
+          "_links": {
+            "additionalProperties": {
+              "properties": {
+                "href": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "required": [
+              "self"
+            ],
+            "type": "object"
+          },
+          "total": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "_links",
+          "_embedded",
+          "total"
+        ],
+        "type": "object"
+      },
+      "request_renewalSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "_links": {
+            "additionalProperties": {
+              "properties": {
+                "href": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "required": [
+              "self"
+            ],
+            "type": "object"
+          },
+          "expired_at": {
+            "description": "截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-derived-by-rule": "rule.request.renewal-deadline",
+            "x-evidence-origin": "derived",
+            "x-evidence-rule": "rule.request.renewal-deadline"
+          },
+          "id": {
+            "description": "凭证编号",
+            "type": "string",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "period_number": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "续订期次",
+            "x-evidence-caller-input": true,
+            "x-evidence-origin": "caller"
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string",
+            "x-evidence-caller-input": false,
+            "x-evidence-origin": "service-time"
+          }
+        },
+        "required": [
+          "_links",
+          "id"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "由履约模型直接投影的契约：每个路径对应一个业务凭证时刻。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
+    "title": "在线视频会员订阅服务",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/activations/{activationId}": {
+      "get": {
+        "operationId": "readConfirmationActivation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "activationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_confirmation_activation_purchase-and-activate_activated_1": {
+                    "summary": "purchase-and-activate#activated",
+                    "value": {
+                      "_links": {
+                        "next:request.refund": {
+                          "href": "/memberships/{contractId}/refund",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "next:request.renewal": {
+                          "href": "/memberships/{contractId}/renewals",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "request:request.activation": {
+                          "href": "/memberships/{contractId}/activation",
+                          "method": "GET",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/activations/{activationId}",
+                          "templated": true
+                        }
+                      },
+                      "active_from": "2026-06-01T10:00:00Z",
+                      "active_until": "2026-07-01T10:00:00Z",
+                      "confirmed_at": "2026-06-01T10:00:00Z",
+                      "id": "purchase-and-activate-activated"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_activation"
+                },
+                "x-evidence-link-templates": {
+                  "next:request.refund": {
+                    "href": "/memberships/{contractId}/refund",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "next:request.renewal": {
+                    "href": "/memberships/{contractId}/renewals",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "request:request.activation": {
+                    "href": "/memberships/{contractId}/activation",
+                    "method": "GET",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/activations/{activationId}",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.provider"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [
+          {
+            "name": "active_from",
+            "ruleRef": "rule.membership-start"
+          },
+          {
+            "name": "active_until",
+            "ruleRef": "rule.membership-end"
+          }
+        ],
+        "x-evidence-entity": "confirmation.activation",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-confirmation": "confirmation.activation",
+        "x-evidence-fulfillment-request": "request.activation",
+        "x-evidence-purpose": "read",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "confirmed_at"
+        ]
+      }
+    },
+    "/membership-fees/{membershipFeeId}": {
+      "get": {
+        "operationId": "readConfirmationMembershipFee",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "membershipFeeId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_confirmation_membership-fee_purchase-and-activate_paid_1": {
+                    "summary": "purchase-and-activate#paid",
+                    "value": {
+                      "_links": {
+                        "next:request.activation": {
+                          "href": "/memberships/{contractId}/activation",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "next:request.refund": {
+                          "href": "/memberships/{contractId}/refund",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "request:request.membership-fee": {
+                          "href": "/memberships/{contractId}/membership-fee",
+                          "method": "GET",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/membership-fees/{membershipFeeId}",
+                          "templated": true
+                        }
+                      },
+                      "confirmed_at": "2026-06-01T09:00:00Z",
+                      "id": "purchase-and-activate-paid",
+                      "paid_minor": 3000,
+                      "transaction_id": "txn-first-period"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_membership-fee"
+                },
+                "x-evidence-link-templates": {
+                  "next:request.activation": {
+                    "href": "/memberships/{contractId}/activation",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "next:request.refund": {
+                    "href": "/memberships/{contractId}/refund",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "request:request.membership-fee": {
+                    "href": "/memberships/{contractId}/membership-fee",
+                    "method": "GET",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/membership-fees/{membershipFeeId}",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.member"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [],
+        "x-evidence-entity": "confirmation.membership-fee",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-confirmation": "confirmation.membership-fee",
+        "x-evidence-fulfillment-request": "request.membership-fee",
+        "x-evidence-purpose": "read",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "confirmed_at"
+        ]
+      }
+    },
+    "/memberships": {
+      "get": {
+        "operationId": "listContractMembership",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_list_contract_membership_purchase-and-activate_join_1": {
+                    "summary": "purchase-and-activate#join",
+                    "value": {
+                      "_embedded": {
+                        "memberships": [
+                          {
+                            "_links": {
+                              "self": {
+                                "href": "/memberships/{contractId}",
+                                "templated": true
+                              }
+                            },
+                            "fee_minor": 3000,
+                            "id": "purchase-and-activate-join",
+                            "plan_days": 30,
+                            "signed_at": "2026-06-01T09:00:00Z"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "next:request.activation": {
+                          "href": "/memberships/{contractId}/activation",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "next:request.membership-fee": {
+                          "href": "/memberships/{contractId}/membership-fee",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "next:request.refund": {
+                          "href": "/memberships/{contractId}/refund",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "next:request.renewal": {
+                          "href": "/memberships/{contractId}/renewals",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/memberships",
+                          "templated": false
+                        }
+                      },
+                      "total": 1
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/contract_membershipCollection"
+                },
+                "x-evidence-link-templates": {
+                  "next:request.activation": {
+                    "href": "/memberships/{contractId}/activation",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "next:request.membership-fee": {
+                    "href": "/memberships/{contractId}/membership-fee",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "next:request.refund": {
+                    "href": "/memberships/{contractId}/refund",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "next:request.renewal": {
+                    "href": "/memberships/{contractId}/renewals",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/memberships",
+                    "templated": false
+                  }
+                }
+              }
+            },
+            "description": "读取资源集合"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源集合",
+        "tags": [
+          "flow:queries"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.member",
+          "role.provider"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [],
+        "x-evidence-entity": "contract.membership",
+        "x-evidence-exposure": "external",
+        "x-evidence-purpose": "read",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "signed_at"
+        ]
+      },
+      "post": {
+        "operationId": "signContractMembership",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_sign_contract_membership_purchase-and-activate_join_1": {
+                  "summary": "purchase-and-activate#join",
+                  "value": {
+                    "fee_minor": 3000,
+                    "id": "purchase-and-activate-join",
+                    "plan_days": 30
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "fee_minor": {
+                    "anyOf": [
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                        "type": "string"
+                      }
+                    ],
+                    "description": "每期会员费，单位为人民币分",
+                    "x-evidence-caller-input": true
+                  },
+                  "id": {
+                    "description": "凭证编号",
+                    "type": "string",
+                    "x-evidence-caller-input": true
+                  },
+                  "plan_days": {
+                    "anyOf": [
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                        "type": "string"
+                      }
+                    ],
+                    "description": "套餐天数",
+                    "x-evidence-caller-input": true
+                  }
+                },
+                "required": [
+                  "id",
+                  "plan_days",
+                  "fee_minor"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_sign_contract_membership_purchase-and-activate_join_1": {
+                    "summary": "purchase-and-activate#join",
+                    "value": {
+                      "_links": {
+                        "next:request.activation": {
+                          "href": "/memberships/{contractId}/activation",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "next:request.membership-fee": {
+                          "href": "/memberships/{contractId}/membership-fee",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "next:request.refund": {
+                          "href": "/memberships/{contractId}/refund",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "next:request.renewal": {
+                          "href": "/memberships/{contractId}/renewals",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/memberships/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "fee_minor": 3000,
+                      "id": "purchase-and-activate-join",
+                      "plan_days": 30,
+                      "signed_at": "2026-06-01T09:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/contract_membership"
+                },
+                "x-evidence-link-templates": {
+                  "next:request.activation": {
+                    "href": "/memberships/{contractId}/activation",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "next:request.membership-fee": {
+                    "href": "/memberships/{contractId}/membership-fee",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "next:request.refund": {
+                    "href": "/memberships/{contractId}/refund",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "next:request.renewal": {
+                    "href": "/memberships/{contractId}/renewals",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/memberships/{contractId}",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "签署视频会员订阅协议（Video Membership Agreement），双方权责自此成立",
+            "headers": {
+              "Location": {
+                "description": "新凭证地址",
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                },
+                "x-evidence-uri-template": "/memberships/{contractId}"
+              }
+            }
+          },
+          "409": {
+            "description": "业务窗口已关闭或资源状态冲突"
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
+          }
+        },
+        "summary": "签署视频会员订阅协议（Video Membership Agreement），双方权责自此成立",
+        "tags": [
+          "flow:signing"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.member",
+          "role.provider"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [],
+        "x-evidence-entity": "contract.membership",
+        "x-evidence-exposure": "external",
+        "x-evidence-purpose": "sign",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "signed_at"
+        ]
+      }
+    },
+    "/memberships/{contractId}": {
+      "get": {
+        "operationId": "readContractMembership",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_contract_membership_purchase-and-activate_join_1": {
+                    "summary": "purchase-and-activate#join",
+                    "value": {
+                      "_links": {
+                        "next:request.activation": {
+                          "href": "/memberships/{contractId}/activation",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "next:request.membership-fee": {
+                          "href": "/memberships/{contractId}/membership-fee",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "next:request.refund": {
+                          "href": "/memberships/{contractId}/refund",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "next:request.renewal": {
+                          "href": "/memberships/{contractId}/renewals",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/memberships/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "fee_minor": 3000,
+                      "id": "purchase-and-activate-join",
+                      "plan_days": 30,
+                      "signed_at": "2026-06-01T09:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/contract_membership"
+                },
+                "x-evidence-link-templates": {
+                  "next:request.activation": {
+                    "href": "/memberships/{contractId}/activation",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "next:request.membership-fee": {
+                    "href": "/memberships/{contractId}/membership-fee",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "next:request.refund": {
+                    "href": "/memberships/{contractId}/refund",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "next:request.renewal": {
+                    "href": "/memberships/{contractId}/renewals",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/memberships/{contractId}",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.member",
+          "role.provider"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [],
+        "x-evidence-entity": "contract.membership",
+        "x-evidence-exposure": "external",
+        "x-evidence-purpose": "read",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "signed_at"
+        ]
+      }
+    },
+    "/memberships/{contractId}/activation": {
+      "get": {
+        "operationId": "readRequestActivation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_request_activation_purchase-and-activate_activate_1": {
+                    "summary": "purchase-and-activate#activate",
+                    "value": {
+                      "_links": {
+                        "next:confirmation.activation": {
+                          "href": "/memberships/{contractId}/activation/confirmation",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/memberships/{contractId}/activation",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-06-02T10:00:00Z",
+                      "id": "purchase-and-activate-activate",
+                      "started_at": "2026-06-01T10:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_activation"
+                },
+                "x-evidence-link-templates": {
+                  "next:confirmation.activation": {
+                    "href": "/memberships/{contractId}/activation/confirmation",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/memberships/{contractId}/activation",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.member"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [
+          {
+            "name": "expired_at",
+            "ruleRef": "rule.request.activation-deadline"
+          }
+        ],
+        "x-evidence-entity": "request.activation",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-request": "request.activation",
+        "x-evidence-purpose": "read",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "started_at"
+        ]
+      },
+      "post": {
+        "operationId": "requestRequestActivation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_request_request_activation_purchase-and-activate_activate_1": {
+                  "summary": "purchase-and-activate#activate",
+                  "value": {
+                    "id": "purchase-and-activate-activate"
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "description": "凭证编号",
+                    "type": "string",
+                    "x-evidence-caller-input": true
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_request_request_activation_purchase-and-activate_activate_1": {
+                    "summary": "purchase-and-activate#activate",
+                    "value": {
+                      "_links": {
+                        "next:confirmation.activation": {
+                          "href": "/memberships/{contractId}/activation/confirmation",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/memberships/{contractId}/activation",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-06-02T10:00:00Z",
+                      "id": "purchase-and-activate-activate",
+                      "started_at": "2026-06-01T10:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_activation"
+                },
+                "x-evidence-link-templates": {
+                  "next:confirmation.activation": {
+                    "href": "/memberships/{contractId}/activation/confirmation",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/memberships/{contractId}/activation",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "发起会员权益开通申请（Membership Activation Request），开启一个有截止时间的履约窗口",
+            "headers": {
+              "Location": {
+                "description": "新凭证地址",
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                },
+                "x-evidence-uri-template": "/memberships/{contractId}/activation"
+              }
+            }
+          },
+          "409": {
+            "description": "业务窗口已关闭或资源状态冲突"
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
+          }
+        },
+        "summary": "发起会员权益开通申请（Membership Activation Request），开启一个有截止时间的履约窗口",
+        "tags": [
+          "flow:fulfillment"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.member"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [
+          {
+            "name": "expired_at",
+            "ruleRef": "rule.request.activation-deadline"
+          }
+        ],
+        "x-evidence-entity": "request.activation",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-request": "request.activation",
+        "x-evidence-purpose": "request",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "started_at"
+        ]
+      }
+    },
+    "/memberships/{contractId}/activation/confirmation": {
+      "post": {
+        "operationId": "confirmConfirmationActivation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_confirm_confirmation_activation_purchase-and-activate_activated_1": {
+                  "summary": "purchase-and-activate#activated",
+                  "value": {
+                    "id": "purchase-and-activate-activated"
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "description": "凭证编号",
+                    "type": "string",
+                    "x-evidence-caller-input": true
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_confirm_confirmation_activation_purchase-and-activate_activated_1": {
+                    "summary": "purchase-and-activate#activated",
+                    "value": {
+                      "_links": {
+                        "next:request.refund": {
+                          "href": "/memberships/{contractId}/refund",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "next:request.renewal": {
+                          "href": "/memberships/{contractId}/renewals",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "request:request.activation": {
+                          "href": "/memberships/{contractId}/activation",
+                          "method": "GET",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/activations/{activationId}",
+                          "templated": true
+                        }
+                      },
+                      "active_from": "2026-06-01T10:00:00Z",
+                      "active_until": "2026-07-01T10:00:00Z",
+                      "confirmed_at": "2026-06-01T10:00:00Z",
+                      "id": "purchase-and-activate-activated"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_activation"
+                },
+                "x-evidence-link-templates": {
+                  "next:request.refund": {
+                    "href": "/memberships/{contractId}/refund",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "next:request.renewal": {
+                    "href": "/memberships/{contractId}/renewals",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "request:request.activation": {
+                    "href": "/memberships/{contractId}/activation",
+                    "method": "GET",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/activations/{activationId}",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "登记会员权益开通回执（Membership Activation）",
+            "headers": {
+              "Location": {
+                "description": "新凭证地址",
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                },
+                "x-evidence-uri-template": "/activations/{activationId}"
+              }
+            }
+          },
+          "409": {
+            "description": "业务窗口已关闭或资源状态冲突"
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
+          }
+        },
+        "summary": "登记会员权益开通回执（Membership Activation）",
+        "tags": [
+          "flow:fulfillment"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.provider"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [
+          {
+            "name": "active_from",
+            "ruleRef": "rule.membership-start"
+          },
+          {
+            "name": "active_until",
+            "ruleRef": "rule.membership-end"
+          }
+        ],
+        "x-evidence-entity": "confirmation.activation",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-confirmation": "confirmation.activation",
+        "x-evidence-fulfillment-request": "request.activation",
+        "x-evidence-purpose": "confirm",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "confirmed_at"
+        ]
+      }
+    },
+    "/memberships/{contractId}/membership-fee": {
+      "get": {
+        "operationId": "readRequestMembershipFee",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_request_membership-fee_purchase-and-activate_charge_1": {
+                    "summary": "purchase-and-activate#charge",
+                    "value": {
+                      "_links": {
+                        "next:confirmation.membership-fee": {
+                          "href": "/memberships/{contractId}/membership-fee/confirmation",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/memberships/{contractId}/membership-fee",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-06-02T09:00:00Z",
+                      "id": "purchase-and-activate-charge",
+                      "started_at": "2026-06-01T09:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_membership-fee"
+                },
+                "x-evidence-link-templates": {
+                  "next:confirmation.membership-fee": {
+                    "href": "/memberships/{contractId}/membership-fee/confirmation",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/memberships/{contractId}/membership-fee",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.provider"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [
+          {
+            "name": "expired_at",
+            "ruleRef": "rule.request.membership-fee-deadline"
+          }
+        ],
+        "x-evidence-entity": "request.membership-fee",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-request": "request.membership-fee",
+        "x-evidence-purpose": "read",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "started_at"
+        ]
+      },
+      "post": {
+        "operationId": "requestRequestMembershipFee",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_request_request_membership-fee_purchase-and-activate_charge_1": {
+                  "summary": "purchase-and-activate#charge",
+                  "value": {
+                    "id": "purchase-and-activate-charge"
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "description": "凭证编号",
+                    "type": "string",
+                    "x-evidence-caller-input": true
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_request_request_membership-fee_purchase-and-activate_charge_1": {
+                    "summary": "purchase-and-activate#charge",
+                    "value": {
+                      "_links": {
+                        "next:confirmation.membership-fee": {
+                          "href": "/memberships/{contractId}/membership-fee/confirmation",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/memberships/{contractId}/membership-fee",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-06-02T09:00:00Z",
+                      "id": "purchase-and-activate-charge",
+                      "started_at": "2026-06-01T09:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_membership-fee"
+                },
+                "x-evidence-link-templates": {
+                  "next:confirmation.membership-fee": {
+                    "href": "/memberships/{contractId}/membership-fee/confirmation",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/memberships/{contractId}/membership-fee",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "发起会员费支付申请（Membership Fee Request），开启一个有截止时间的履约窗口",
+            "headers": {
+              "Location": {
+                "description": "新凭证地址",
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                },
+                "x-evidence-uri-template": "/memberships/{contractId}/membership-fee"
+              }
+            }
+          },
+          "409": {
+            "description": "业务窗口已关闭或资源状态冲突"
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
+          }
+        },
+        "summary": "发起会员费支付申请（Membership Fee Request），开启一个有截止时间的履约窗口",
+        "tags": [
+          "flow:fulfillment"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.provider"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [
+          {
+            "name": "expired_at",
+            "ruleRef": "rule.request.membership-fee-deadline"
+          }
+        ],
+        "x-evidence-entity": "request.membership-fee",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-request": "request.membership-fee",
+        "x-evidence-purpose": "request",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "started_at"
+        ]
+      }
+    },
+    "/memberships/{contractId}/membership-fee/confirmation": {
+      "post": {
+        "operationId": "confirmConfirmationMembershipFee",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_confirm_confirmation_membership-fee_purchase-and-activate_paid_1": {
+                  "summary": "purchase-and-activate#paid",
+                  "value": {
+                    "id": "purchase-and-activate-paid",
+                    "paid_minor": 3000,
+                    "transaction_id": "txn-first-period"
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "description": "凭证编号",
+                    "type": "string",
+                    "x-evidence-caller-input": true
+                  },
+                  "paid_minor": {
+                    "anyOf": [
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                        "type": "string"
+                      }
+                    ],
+                    "description": "实收会员费，单位为人民币分",
+                    "x-evidence-caller-input": true
+                  },
+                  "transaction_id": {
+                    "description": "支付通道流水号",
+                    "type": "string",
+                    "x-evidence-caller-input": true
+                  }
+                },
+                "required": [
+                  "id",
+                  "transaction_id",
+                  "paid_minor"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_confirm_confirmation_membership-fee_purchase-and-activate_paid_1": {
+                    "summary": "purchase-and-activate#paid",
+                    "value": {
+                      "_links": {
+                        "next:request.activation": {
+                          "href": "/memberships/{contractId}/activation",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "next:request.refund": {
+                          "href": "/memberships/{contractId}/refund",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "request:request.membership-fee": {
+                          "href": "/memberships/{contractId}/membership-fee",
+                          "method": "GET",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/membership-fees/{membershipFeeId}",
+                          "templated": true
+                        }
+                      },
+                      "confirmed_at": "2026-06-01T09:00:00Z",
+                      "id": "purchase-and-activate-paid",
+                      "paid_minor": 3000,
+                      "transaction_id": "txn-first-period"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_membership-fee"
+                },
+                "x-evidence-link-templates": {
+                  "next:request.activation": {
+                    "href": "/memberships/{contractId}/activation",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "next:request.refund": {
+                    "href": "/memberships/{contractId}/refund",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "request:request.membership-fee": {
+                    "href": "/memberships/{contractId}/membership-fee",
+                    "method": "GET",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/membership-fees/{membershipFeeId}",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "登记会员费支付凭证（Membership Fee Receipt）",
+            "headers": {
+              "Location": {
+                "description": "新凭证地址",
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                },
+                "x-evidence-uri-template": "/membership-fees/{membershipFeeId}"
+              }
+            }
+          },
+          "409": {
+            "description": "业务窗口已关闭或资源状态冲突"
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
+          }
+        },
+        "summary": "登记会员费支付凭证（Membership Fee Receipt）",
+        "tags": [
+          "flow:fulfillment"
+        ],
+        "x-evidence-allowed-callback-roles": [
+          "role.payment-channel"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.member"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [],
+        "x-evidence-entity": "confirmation.membership-fee",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-confirmation": "confirmation.membership-fee",
+        "x-evidence-fulfillment-request": "request.membership-fee",
+        "x-evidence-purpose": "confirm",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "confirmed_at"
+        ]
+      }
+    },
+    "/memberships/{contractId}/refund": {
+      "get": {
+        "operationId": "readRequestRefund",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_request_refund_cooling-off-refund_cancel_1": {
+                    "summary": "cooling-off-refund#cancel",
+                    "value": {
+                      "_links": {
+                        "next:confirmation.refund": {
+                          "href": "/memberships/{contractId}/refund/confirmation",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/memberships/{contractId}/refund",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-06-08T09:00:00Z",
+                      "id": "cooling-off-refund-cancel",
+                      "requested_minor": 3000,
+                      "started_at": "2026-06-03T09:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_refund"
+                },
+                "x-evidence-link-templates": {
+                  "next:confirmation.refund": {
+                    "href": "/memberships/{contractId}/refund/confirmation",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/memberships/{contractId}/refund",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.member"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [
+          {
+            "name": "expired_at",
+            "ruleRef": "rule.cooling-deadline"
+          }
+        ],
+        "x-evidence-entity": "request.refund",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-request": "request.refund",
+        "x-evidence-purpose": "read",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "started_at"
+        ]
+      },
+      "post": {
+        "operationId": "requestRequestRefund",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_request_request_refund_cooling-off-refund_cancel_1": {
+                  "summary": "cooling-off-refund#cancel",
+                  "value": {
+                    "id": "cooling-off-refund-cancel",
+                    "requested_minor": 3000
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "description": "凭证编号",
+                    "type": "string",
+                    "x-evidence-caller-input": true
+                  },
+                  "requested_minor": {
+                    "anyOf": [
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                        "type": "string"
+                      }
+                    ],
+                    "description": "申请退款金额，单位为人民币分",
+                    "x-evidence-caller-input": true
+                  }
+                },
+                "required": [
+                  "id",
+                  "requested_minor"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_request_request_refund_cooling-off-refund_cancel_1": {
+                    "summary": "cooling-off-refund#cancel",
+                    "value": {
+                      "_links": {
+                        "next:confirmation.refund": {
+                          "href": "/memberships/{contractId}/refund/confirmation",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/memberships/{contractId}/refund",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-06-08T09:00:00Z",
+                      "id": "cooling-off-refund-cancel",
+                      "requested_minor": 3000,
+                      "started_at": "2026-06-03T09:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_refund"
+                },
+                "x-evidence-link-templates": {
+                  "next:confirmation.refund": {
+                    "href": "/memberships/{contractId}/refund/confirmation",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/memberships/{contractId}/refund",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "发起会员退订退款申请（Membership Refund Request），开启一个有截止时间的履约窗口",
+            "headers": {
+              "Location": {
+                "description": "新凭证地址",
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                },
+                "x-evidence-uri-template": "/memberships/{contractId}/refund"
+              }
+            }
+          },
+          "409": {
+            "description": "业务窗口已关闭或资源状态冲突"
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
+          }
+        },
+        "summary": "发起会员退订退款申请（Membership Refund Request），开启一个有截止时间的履约窗口",
+        "tags": [
+          "flow:fulfillment"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.member"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [
+          {
+            "name": "expired_at",
+            "ruleRef": "rule.cooling-deadline"
+          }
+        ],
+        "x-evidence-entity": "request.refund",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-request": "request.refund",
+        "x-evidence-purpose": "request",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "started_at"
+        ]
+      }
+    },
+    "/memberships/{contractId}/refund/confirmation": {
+      "post": {
+        "operationId": "confirmConfirmationRefund",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_confirm_confirmation_refund_cooling-off-refund_refund_1": {
+                  "summary": "cooling-off-refund#refund",
+                  "value": {
+                    "id": "cooling-off-refund-refund"
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "description": "凭证编号",
+                    "type": "string",
+                    "x-evidence-caller-input": true
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_confirm_confirmation_refund_cooling-off-refund_refund_1": {
+                    "summary": "cooling-off-refund#refund",
+                    "value": {
+                      "_links": {
+                        "request:request.refund": {
+                          "href": "/memberships/{contractId}/refund",
+                          "method": "GET",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/refunds/{refundId}",
+                          "templated": true
+                        }
+                      },
+                      "confirmed_at": "2026-06-03T10:00:00Z",
+                      "id": "cooling-off-refund-refund",
+                      "original_transaction_id": "txn-first-period",
+                      "refunded_minor": 3000
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_refund"
+                },
+                "x-evidence-link-templates": {
+                  "request:request.refund": {
+                    "href": "/memberships/{contractId}/refund",
+                    "method": "GET",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/refunds/{refundId}",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "登记原路退款回执（Membership Refund Receipt）",
+            "headers": {
+              "Location": {
+                "description": "新凭证地址",
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                },
+                "x-evidence-uri-template": "/refunds/{refundId}"
+              }
+            }
+          },
+          "409": {
+            "description": "业务窗口已关闭或资源状态冲突"
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
+          }
+        },
+        "summary": "登记原路退款回执（Membership Refund Receipt）",
+        "tags": [
+          "flow:fulfillment"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.provider"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [
+          {
+            "name": "original_transaction_id",
+            "ruleRef": "rule.refund-source"
+          },
+          {
+            "name": "refunded_minor",
+            "ruleRef": "rule.refund-amount"
+          }
+        ],
+        "x-evidence-entity": "confirmation.refund",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-confirmation": "confirmation.refund",
+        "x-evidence-fulfillment-request": "request.refund",
+        "x-evidence-purpose": "confirm",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "confirmed_at"
+        ]
+      }
+    },
+    "/memberships/{contractId}/renewals": {
+      "get": {
+        "operationId": "ledgerRequestRenewal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_ledger_request_renewal_purchase-and-activate_renew_1": {
+                    "summary": "purchase-and-activate#renew",
+                    "value": {
+                      "_embedded": {
+                        "renewals": [
+                          {
+                            "_links": {
+                              "self": {
+                                "href": "/memberships/{contractId}/renewals/{renewalId}",
+                                "templated": true
+                              }
+                            },
+                            "expired_at": "2026-07-01T10:00:00Z",
+                            "id": "purchase-and-activate-renew",
+                            "period_number": 2,
+                            "started_at": "2026-06-30T10:00:00Z"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "next:confirmation.renewal": {
+                          "href": "/memberships/{contractId}/renewals/{renewalId}/confirmation",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/memberships/{contractId}/renewals",
+                          "templated": true
+                        }
+                      },
+                      "total": 1
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_renewalCollection"
+                },
+                "x-evidence-link-templates": {
+                  "next:confirmation.renewal": {
+                    "href": "/memberships/{contractId}/renewals/{renewalId}/confirmation",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/memberships/{contractId}/renewals",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "读取资源集合"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源集合",
+        "tags": [
+          "flow:queries"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.member"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [
+          {
+            "name": "expired_at",
+            "ruleRef": "rule.request.renewal-deadline"
+          }
+        ],
+        "x-evidence-entity": "request.renewal",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-request": "request.renewal",
+        "x-evidence-purpose": "read",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "started_at"
+        ]
+      },
+      "post": {
+        "operationId": "requestRequestRenewal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_request_request_renewal_purchase-and-activate_renew_1": {
+                  "summary": "purchase-and-activate#renew",
+                  "value": {
+                    "id": "purchase-and-activate-renew",
+                    "period_number": 2
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "description": "凭证编号",
+                    "type": "string",
+                    "x-evidence-caller-input": true
+                  },
+                  "period_number": {
+                    "anyOf": [
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                        "type": "string"
+                      }
+                    ],
+                    "description": "续订期次",
+                    "x-evidence-caller-input": true
+                  }
+                },
+                "required": [
+                  "id",
+                  "period_number"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_request_request_renewal_purchase-and-activate_renew_1": {
+                    "summary": "purchase-and-activate#renew",
+                    "value": {
+                      "_links": {
+                        "next:confirmation.renewal": {
+                          "href": "/memberships/{contractId}/renewals/{renewalId}/confirmation",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/memberships/{contractId}/renewals/{renewalId}",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-07-01T10:00:00Z",
+                      "id": "purchase-and-activate-renew",
+                      "period_number": 2,
+                      "started_at": "2026-06-30T10:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_renewal"
+                },
+                "x-evidence-link-templates": {
+                  "next:confirmation.renewal": {
+                    "href": "/memberships/{contractId}/renewals/{renewalId}/confirmation",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/memberships/{contractId}/renewals/{renewalId}",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "发起会员续费申请（Membership Renewal Request），开启一个有截止时间的履约窗口",
+            "headers": {
+              "Location": {
+                "description": "新凭证地址",
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                },
+                "x-evidence-uri-template": "/memberships/{contractId}/renewals/{renewalId}"
+              }
+            }
+          },
+          "409": {
+            "description": "业务窗口已关闭或资源状态冲突"
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
+          }
+        },
+        "summary": "发起会员续费申请（Membership Renewal Request），开启一个有截止时间的履约窗口",
+        "tags": [
+          "flow:fulfillment"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.member"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [
+          {
+            "name": "expired_at",
+            "ruleRef": "rule.request.renewal-deadline"
+          }
+        ],
+        "x-evidence-entity": "request.renewal",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-request": "request.renewal",
+        "x-evidence-purpose": "request",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "started_at"
+        ]
+      }
+    },
+    "/memberships/{contractId}/renewals/{renewalId}": {
+      "get": {
+        "operationId": "readRequestRenewal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "renewalId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_request_renewal_purchase-and-activate_renew_1": {
+                    "summary": "purchase-and-activate#renew",
+                    "value": {
+                      "_links": {
+                        "next:confirmation.renewal": {
+                          "href": "/memberships/{contractId}/renewals/{renewalId}/confirmation",
+                          "method": "POST",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/memberships/{contractId}/renewals/{renewalId}",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-07-01T10:00:00Z",
+                      "id": "purchase-and-activate-renew",
+                      "period_number": 2,
+                      "started_at": "2026-06-30T10:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_renewal"
+                },
+                "x-evidence-link-templates": {
+                  "next:confirmation.renewal": {
+                    "href": "/memberships/{contractId}/renewals/{renewalId}/confirmation",
+                    "method": "POST",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/memberships/{contractId}/renewals/{renewalId}",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.member"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [
+          {
+            "name": "expired_at",
+            "ruleRef": "rule.request.renewal-deadline"
+          }
+        ],
+        "x-evidence-entity": "request.renewal",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-request": "request.renewal",
+        "x-evidence-purpose": "read",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "started_at"
+        ]
+      }
+    },
+    "/memberships/{contractId}/renewals/{renewalId}/confirmation": {
+      "post": {
+        "operationId": "confirmConfirmationRenewal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "renewalId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_confirm_confirmation_renewal_purchase-and-activate_renewed_1": {
+                  "summary": "purchase-and-activate#renewed",
+                  "value": {
+                    "id": "purchase-and-activate-renewed",
+                    "paid_minor": 3000,
+                    "transaction_id": "txn-next-period"
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "description": "凭证编号",
+                    "type": "string",
+                    "x-evidence-caller-input": true
+                  },
+                  "paid_minor": {
+                    "anyOf": [
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                        "type": "string"
+                      }
+                    ],
+                    "description": "续费实收金额，单位为人民币分",
+                    "x-evidence-caller-input": true
+                  },
+                  "transaction_id": {
+                    "description": "续费支付流水号",
+                    "type": "string",
+                    "x-evidence-caller-input": true
+                  }
+                },
+                "required": [
+                  "id",
+                  "transaction_id",
+                  "paid_minor"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_confirm_confirmation_renewal_purchase-and-activate_renewed_1": {
+                    "summary": "purchase-and-activate#renewed",
+                    "value": {
+                      "_links": {
+                        "request:request.renewal": {
+                          "href": "/memberships/{contractId}/renewals/{renewalId}",
+                          "method": "GET",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/renewals/{renewalId}",
+                          "templated": true
+                        }
+                      },
+                      "active_until": "2026-07-31T10:00:00Z",
+                      "confirmed_at": "2026-06-30T10:00:00Z",
+                      "id": "purchase-and-activate-renewed",
+                      "paid_minor": 3000,
+                      "transaction_id": "txn-next-period"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_renewal"
+                },
+                "x-evidence-link-templates": {
+                  "request:request.renewal": {
+                    "href": "/memberships/{contractId}/renewals/{renewalId}",
+                    "method": "GET",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/renewals/{renewalId}",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "登记会员续期回执（Membership Renewal）",
+            "headers": {
+              "Location": {
+                "description": "新凭证地址",
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                },
+                "x-evidence-uri-template": "/renewals/{renewalId}"
+              }
+            }
+          },
+          "409": {
+            "description": "业务窗口已关闭或资源状态冲突"
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
+          }
+        },
+        "summary": "登记会员续期回执（Membership Renewal）",
+        "tags": [
+          "flow:fulfillment"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.provider"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [
+          {
+            "name": "active_until",
+            "ruleRef": "rule.renewed-until"
+          }
+        ],
+        "x-evidence-entity": "confirmation.renewal",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-confirmation": "confirmation.renewal",
+        "x-evidence-fulfillment-request": "request.renewal",
+        "x-evidence-purpose": "confirm",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "confirmed_at"
+        ]
+      }
+    },
+    "/refunds/{refundId}": {
+      "get": {
+        "operationId": "readConfirmationRefund",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "refundId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_confirmation_refund_cooling-off-refund_refund_1": {
+                    "summary": "cooling-off-refund#refund",
+                    "value": {
+                      "_links": {
+                        "request:request.refund": {
+                          "href": "/memberships/{contractId}/refund",
+                          "method": "GET",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/refunds/{refundId}",
+                          "templated": true
+                        }
+                      },
+                      "confirmed_at": "2026-06-03T10:00:00Z",
+                      "id": "cooling-off-refund-refund",
+                      "original_transaction_id": "txn-first-period",
+                      "refunded_minor": 3000
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_refund"
+                },
+                "x-evidence-link-templates": {
+                  "request:request.refund": {
+                    "href": "/memberships/{contractId}/refund",
+                    "method": "GET",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/refunds/{refundId}",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.provider"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [
+          {
+            "name": "original_transaction_id",
+            "ruleRef": "rule.refund-source"
+          },
+          {
+            "name": "refunded_minor",
+            "ruleRef": "rule.refund-amount"
+          }
+        ],
+        "x-evidence-entity": "confirmation.refund",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-confirmation": "confirmation.refund",
+        "x-evidence-fulfillment-request": "request.refund",
+        "x-evidence-purpose": "read",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "confirmed_at"
+        ]
+      }
+    },
+    "/renewals/{renewalId}": {
+      "get": {
+        "operationId": "readConfirmationRenewal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "renewalId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_confirmation_renewal_purchase-and-activate_renewed_1": {
+                    "summary": "purchase-and-activate#renewed",
+                    "value": {
+                      "_links": {
+                        "request:request.renewal": {
+                          "href": "/memberships/{contractId}/renewals/{renewalId}",
+                          "method": "GET",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/renewals/{renewalId}",
+                          "templated": true
+                        }
+                      },
+                      "active_until": "2026-07-31T10:00:00Z",
+                      "confirmed_at": "2026-06-30T10:00:00Z",
+                      "id": "purchase-and-activate-renewed",
+                      "paid_minor": 3000,
+                      "transaction_id": "txn-next-period"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_renewal"
+                },
+                "x-evidence-link-templates": {
+                  "request:request.renewal": {
+                    "href": "/memberships/{contractId}/renewals/{renewalId}",
+                    "method": "GET",
+                    "templated": true
+                  },
+                  "self": {
+                    "href": "/renewals/{renewalId}",
+                    "templated": true
+                  }
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ],
+        "x-evidence-allowed-party-roles": [
+          "role.provider"
+        ],
+        "x-evidence-context": "context.membership-service",
+        "x-evidence-contract": "contract.membership",
+        "x-evidence-derived": [
+          {
+            "name": "active_until",
+            "ruleRef": "rule.renewed-until"
+          }
+        ],
+        "x-evidence-entity": "confirmation.renewal",
+        "x-evidence-exposure": "external",
+        "x-evidence-fulfillment-confirmation": "confirmation.renewal",
+        "x-evidence-fulfillment-request": "request.renewal",
+        "x-evidence-purpose": "read",
+        "x-evidence-service": "service.membership-service",
+        "x-evidence-stamped": [
+          "confirmed_at"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "description": "签署契约，确立双方权责。",
+      "name": "flow:signing",
+      "x-displayName": "契约签署"
+    },
+    {
+      "description": "发起履约请求与登记确认凭证。",
+      "name": "flow:fulfillment",
+      "x-displayName": "正常履约"
+    },
+    {
+      "description": "读取凭证详情、集合与关联台账。",
+      "name": "flow:queries",
+      "x-displayName": "台账与详情查询"
+    }
+  ],
+  "x-evidence-model": "video-vip-membership",
+  "x-evidence-model-version": "1.0.0",
+  "x-evidence-services": [
+    {
+      "contextRef": "context.membership-service",
+      "id": "service.membership-service",
+      "kind": "fulfillment",
+      "routePrefixes": [
+        "/activations",
+        "/membership-fees",
+        "/memberships",
+        "/refunds",
+        "/renewals"
+      ],
+      "routes": [
+        "route.confirm.confirmation.activation",
+        "route.confirm.confirmation.membership-fee",
+        "route.confirm.confirmation.refund",
+        "route.confirm.confirmation.renewal",
+        "route.ledger.request.renewal",
+        "route.list.contract.membership",
+        "route.read.confirmation.activation",
+        "route.read.confirmation.membership-fee",
+        "route.read.confirmation.refund",
+        "route.read.confirmation.renewal",
+        "route.read.contract.membership",
+        "route.read.request.activation",
+        "route.read.request.membership-fee",
+        "route.read.request.refund",
+        "route.read.request.renewal",
+        "route.request.request.activation",
+        "route.request.request.membership-fee",
+        "route.request.request.refund",
+        "route.request.request.renewal",
+        "route.sign.contract.membership"
+      ]
+    }
+  ],
+  "x-tagGroups": [
+    {
+      "name": "正常业务流（Primary Flow）",
+      "tags": [
+        "flow:signing",
+        "flow:fulfillment"
+      ]
+    },
+    {
+      "name": "查询与台账（Queries）",
+      "tags": [
+        "flow:queries"
+      ]
+    }
+  ]
+}
