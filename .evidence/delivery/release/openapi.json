@@ -1676,6 +1676,18 @@
         "x-evidence-service": "service.membership-service",
         "x-evidence-stamped": [
           "signed_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "purchase-and-activate"
+          },
+          {
+            "kind": "breach_branch",
+            "role": "shared",
+            "storyId": "cooling-off-refund"
+          }
         ]
       }
     },
@@ -1997,6 +2009,18 @@
         "x-evidence-service": "service.membership-service",
         "x-evidence-stamped": [
           "started_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "purchase-and-activate"
+          },
+          {
+            "kind": "breach_branch",
+            "role": "shared",
+            "storyId": "cooling-off-refund"
+          }
         ]
       }
     },
@@ -2150,6 +2174,18 @@
         "x-evidence-service": "service.membership-service",
         "x-evidence-stamped": [
           "confirmed_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "purchase-and-activate"
+          },
+          {
+            "kind": "breach_branch",
+            "role": "shared",
+            "storyId": "cooling-off-refund"
+          }
         ]
       }
     },
@@ -2360,6 +2396,18 @@
         "x-evidence-service": "service.membership-service",
         "x-evidence-stamped": [
           "started_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "purchase-and-activate"
+          },
+          {
+            "kind": "breach_branch",
+            "role": "shared",
+            "storyId": "cooling-off-refund"
+          }
         ]
       }
     },
@@ -2531,6 +2579,18 @@
         "x-evidence-service": "service.membership-service",
         "x-evidence-stamped": [
           "confirmed_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "purchase-and-activate"
+          },
+          {
+            "kind": "breach_branch",
+            "role": "shared",
+            "storyId": "cooling-off-refund"
+          }
         ]
       }
     },
@@ -2635,11 +2695,18 @@
           "content": {
             "application/json": {
               "examples": {
-                "route_request_request_refund_cooling-off-refund_cancel_1": {
+                "route_request_request_refund_cooling-off-refund_cancel_2": {
                   "summary": "cooling-off-refund#cancel",
                   "value": {
                     "id": "cooling-off-refund-cancel",
                     "requested_minor": 3000
+                  }
+                },
+                "route_request_request_refund_cooling-off-refund_excess-refund_1": {
+                  "summary": "cooling-off-refund#excess-refund",
+                  "value": {
+                    "id": "cooling-off-refund-excess-refund",
+                    "requested_minor": 3500
                   }
                 }
               },
@@ -2682,7 +2749,7 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_request_request_refund_cooling-off-refund_cancel_1": {
+                  "route_request_request_refund_cooling-off-refund_cancel_2": {
                     "summary": "cooling-off-refund#cancel",
                     "value": {
                       "_links": {
@@ -2735,6 +2802,19 @@
             "description": "业务窗口已关闭或资源状态冲突"
           },
           "422": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "route_request_request_refund_cooling-off-refund_excess-refund_1": {
+                    "summary": "cooling-off-refund#excess-refund",
+                    "value": {
+                      "error": "REFUND_EXCEEDS_PAYMENT"
+                    }
+                  }
+                },
+                "schema": {}
+              }
+            },
             "description": "输入内容或业务角色不成立"
           }
         },
@@ -2760,6 +2840,18 @@
         "x-evidence-service": "service.membership-service",
         "x-evidence-stamped": [
           "started_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "breach_branch",
+            "role": "negative",
+            "storyId": "cooling-off-refund"
+          },
+          {
+            "kind": "breach_branch",
+            "role": "breach",
+            "storyId": "cooling-off-refund"
+          }
         ]
       }
     },
@@ -2893,6 +2985,13 @@
         "x-evidence-service": "service.membership-service",
         "x-evidence-stamped": [
           "confirmed_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "breach_branch",
+            "role": "breach",
+            "storyId": "cooling-off-refund"
+          }
         ]
       }
     },
@@ -3135,6 +3234,13 @@
         "x-evidence-service": "service.membership-service",
         "x-evidence-stamped": [
           "started_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "purchase-and-activate"
+          }
         ]
       }
     },
@@ -3391,6 +3497,13 @@
         "x-evidence-service": "service.membership-service",
         "x-evidence-stamped": [
           "confirmed_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "purchase-and-activate"
+          }
         ]
       }
     },
