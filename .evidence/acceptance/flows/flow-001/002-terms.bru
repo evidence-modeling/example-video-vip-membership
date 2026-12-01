@@ -11,6 +11,7 @@ post {
 }
 
 headers {
+  Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: role.renewing-member
   x-evidence-asof: {{asOf_2}}
@@ -26,6 +27,13 @@ body:json {
 
 vars:post-response {
   capture_1_2_1: res.body?.id
+  address_1_2: req.getUrl()
+  address_1_2_1: res.body?._links?.["self"]
+  address_1_2_2: res.body?._links?.["next:request.auto-debit"]
+  address_1_2_3: res.body?._links?.["next:request.auto-enroll"]
+  address_1_2_4: res.body?._links?.["next:request.stop-renewal"]
+  address_1_2_5: res.body?._links?.["subject:thing.membership-plan"]
+  address_1_2_6: res.getHeader("location")
 }
 
 assert {
@@ -34,6 +42,27 @@ assert {
   res.body?.membership_id: eq "purchase-and-activate-join"
   res.body?.plan_code: eq "video-monthly"
   res.body?.signed_at: eq "2026-06-01T08:05:00Z"
+}
+
+tests {
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link self", function () {
+    expect(res.body?._links?.["self"]?.href).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link next:request.auto-debit", function () {
+    expect(res.body?._links?.["next:request.auto-debit"]?.href).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link next:request.auto-enroll", function () {
+    expect(res.body?._links?.["next:request.auto-enroll"]?.href).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link next:request.stop-renewal", function () {
+    expect(res.body?._links?.["next:request.stop-renewal"]?.href).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link subject:thing.membership-plan", function () {
+    expect(res.body?._links?.["subject:thing.membership-plan"]?.href).to.be.a("string").and.match(/\S/);
+  });
 }
 
 settings {

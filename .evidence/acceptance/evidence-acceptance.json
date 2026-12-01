@@ -15,16 +15,31 @@
               "$[\"signed_at\"]": "2026-06-01T08:00:00Z"
             },
             "captures": {
-              "capture_4_0": "$.id"
+              "capture_1_0": "$.id"
             },
+            "contextRef": "context.membership-service",
+            "dependencies": [],
             "inputs": {
               "fee_minor": 3000,
               "id": "purchase-and-activate-join",
               "plan_code": "video-monthly",
               "plan_days": 30
             },
+            "navigation": {
+              "kind": "entry",
+              "path": "/memberships"
+            },
             "parameters": {},
             "ref": "purchase-and-activate#join",
+            "requiredLinkRels": [
+              "self",
+              "next:request.activation",
+              "next:request.recharge",
+              "next:request.refund",
+              "next:request.renewal",
+              "subject:thing.membership-plan"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -133,6 +148,7 @@
               "method": "POST",
               "path": "/memberships"
             },
+            "serviceId": "service.membership-service",
             "status": 201
           },
           {
@@ -147,13 +163,29 @@
             "captures": {
               "capture_2_0": "$.id"
             },
+            "contextRef": "context.auto-renewal",
+            "dependencies": [
+              "purchase-and-activate#join"
+            ],
             "inputs": {
               "id": "purchase-and-activate-terms",
               "membership_id": "purchase-and-activate-join",
               "plan_code": "video-monthly"
             },
+            "navigation": {
+              "kind": "entry",
+              "path": "/auto-renewals"
+            },
             "parameters": {},
             "ref": "purchase-and-activate#terms",
+            "requiredLinkRels": [
+              "self",
+              "next:request.auto-debit",
+              "next:request.auto-enroll",
+              "next:request.stop-renewal",
+              "subject:thing.membership-plan"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -234,6 +266,7 @@
               "method": "POST",
               "path": "/auto-renewals"
             },
+            "serviceId": "service.auto-renewal",
             "status": 201
           },
           {
@@ -245,13 +278,27 @@
               "$[\"started_at\"]": "2026-06-01T08:10:00Z"
             },
             "captures": {},
+            "contextRef": "context.auto-renewal",
+            "dependencies": [
+              "purchase-and-activate#terms"
+            ],
             "inputs": {
               "id": "purchase-and-activate-enroll"
+            },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#terms",
+              "kind": "follow-hal",
+              "rel": "next:request.auto-enroll"
             },
             "parameters": {
               "contractId": "capture_2_0"
             },
             "ref": "purchase-and-activate#enroll",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.auto-enroll"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -328,6 +375,7 @@
               "method": "POST",
               "path": "/auto-renewals/{contractId}/auto-enroll"
             },
+            "serviceId": "service.auto-renewal",
             "status": 201
           },
           {
@@ -338,13 +386,28 @@
               "$[\"id\"]": "purchase-and-activate-enabled"
             },
             "captures": {},
+            "contextRef": "context.auto-renewal",
+            "dependencies": [
+              "purchase-and-activate#enroll"
+            ],
             "inputs": {
               "id": "purchase-and-activate-enabled"
+            },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#enroll",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.auto-enroll"
             },
             "parameters": {
               "contractId": "capture_2_0"
             },
             "ref": "purchase-and-activate#enabled",
+            "requiredLinkRels": [
+              "self",
+              "next:request.auto-debit",
+              "next:request.stop-renewal"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -409,6 +472,7 @@
               "method": "POST",
               "path": "/auto-renewals/{contractId}/auto-enroll/confirmation"
             },
+            "serviceId": "service.auto-renewal",
             "status": 201
           },
           {
@@ -420,13 +484,29 @@
               "$[\"started_at\"]": "2026-06-01T08:45:00Z"
             },
             "captures": {},
+            "contextRef": "context.membership-service",
+            "dependencies": [
+              "purchase-and-activate#join"
+            ],
             "inputs": {
               "id": "purchase-and-activate-charge"
             },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#join",
+              "kind": "follow-hal",
+              "rel": "next:request.recharge"
+            },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_1_0"
             },
             "ref": "purchase-and-activate#charge",
+            "requiredLinkRels": [
+              "self",
+              "next:request.activation",
+              "next:request.refund",
+              "next:request.renewal"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -513,6 +593,7 @@
               "method": "POST",
               "path": "/memberships/{contractId}/recharges"
             },
+            "serviceId": "service.membership-service",
             "status": 201
           },
           {
@@ -528,14 +609,29 @@
             "captures": {
               "capture_6_0": "$.id"
             },
+            "contextRef": "context.auto-renewal",
+            "dependencies": [
+              "purchase-and-activate#enabled",
+              "purchase-and-activate#charge"
+            ],
             "inputs": {
               "id": "purchase-and-activate-debit",
               "recharge_id": "purchase-and-activate-charge"
+            },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#enabled",
+              "kind": "follow-hal",
+              "rel": "next:request.auto-debit"
             },
             "parameters": {
               "contractId": "capture_2_0"
             },
             "ref": "purchase-and-activate#debit",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.auto-debit"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -643,6 +739,7 @@
               "method": "POST",
               "path": "/auto-renewals/{contractId}/auto-debits"
             },
+            "serviceId": "service.auto-renewal",
             "status": 201
           },
           {
@@ -656,16 +753,29 @@
               "$[\"transaction_id\"]": "txn-first-period"
             },
             "captures": {},
+            "contextRef": "context.auto-renewal",
+            "dependencies": [
+              "purchase-and-activate#debit"
+            ],
             "inputs": {
               "id": "purchase-and-activate-paid",
               "paid_minor": 3000,
               "transaction_id": "txn-first-period"
+            },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#debit",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.auto-debit"
             },
             "parameters": {
               "contractId": "capture_2_0",
               "debitId": "capture_6_0"
             },
             "ref": "purchase-and-activate#paid",
+            "requiredLinkRels": [
+              "self"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -779,6 +889,7 @@
               "method": "POST",
               "path": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation"
             },
+            "serviceId": "service.auto-renewal",
             "status": 201
           },
           {
@@ -790,13 +901,27 @@
               "$[\"started_at\"]": "2026-06-01T10:00:00Z"
             },
             "captures": {},
+            "contextRef": "context.membership-service",
+            "dependencies": [
+              "purchase-and-activate#paid"
+            ],
             "inputs": {
               "id": "purchase-and-activate-activate"
             },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#join",
+              "kind": "follow-hal",
+              "rel": "next:request.activation"
+            },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_1_0"
             },
             "ref": "purchase-and-activate#activate",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.activation"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -873,6 +998,7 @@
               "method": "POST",
               "path": "/memberships/{contractId}/activation"
             },
+            "serviceId": "service.membership-service",
             "status": 201
           },
           {
@@ -885,13 +1011,28 @@
               "$[\"id\"]": "purchase-and-activate-activated"
             },
             "captures": {},
+            "contextRef": "context.membership-service",
+            "dependencies": [
+              "purchase-and-activate#activate"
+            ],
             "inputs": {
               "id": "purchase-and-activate-activated"
             },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#activate",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.activation"
+            },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_1_0"
             },
             "ref": "purchase-and-activate#activated",
+            "requiredLinkRels": [
+              "self",
+              "next:request.refund",
+              "next:request.renewal"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -980,6 +1121,7 @@
               "method": "POST",
               "path": "/memberships/{contractId}/activation/confirmation"
             },
+            "serviceId": "service.membership-service",
             "status": 201
           },
           {
@@ -991,13 +1133,27 @@
               "$[\"started_at\"]": "2026-06-03T08:00:00Z"
             },
             "captures": {},
+            "contextRef": "context.auto-renewal",
+            "dependencies": [
+              "purchase-and-activate#enabled"
+            ],
             "inputs": {
               "id": "cooling-off-refund-stop"
+            },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#enabled",
+              "kind": "follow-hal",
+              "rel": "next:request.stop-renewal"
             },
             "parameters": {
               "contractId": "capture_2_0"
             },
             "ref": "cooling-off-refund#stop",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.stop-renewal"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1074,6 +1230,7 @@
               "method": "POST",
               "path": "/auto-renewals/{contractId}/stop-renewal"
             },
+            "serviceId": "service.auto-renewal",
             "status": 201
           },
           {
@@ -1085,13 +1242,26 @@
               "$[\"id\"]": "cooling-off-refund-stopped"
             },
             "captures": {},
+            "contextRef": "context.auto-renewal",
+            "dependencies": [
+              "cooling-off-refund#stop"
+            ],
             "inputs": {
               "id": "cooling-off-refund-stopped"
+            },
+            "navigation": {
+              "fromStepRef": "cooling-off-refund#stop",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.stop-renewal"
             },
             "parameters": {
               "contractId": "capture_2_0"
             },
             "ref": "cooling-off-refund#stopped",
+            "requiredLinkRels": [
+              "self"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1167,6 +1337,7 @@
               "method": "POST",
               "path": "/auto-renewals/{contractId}/stop-renewal/confirmation"
             },
+            "serviceId": "service.auto-renewal",
             "status": 201
           },
           {
@@ -1176,19 +1347,31 @@
               "$.error": "REFUND_EXCEEDS_PAYMENT"
             },
             "captures": {},
+            "contextRef": "context.membership-service",
+            "dependencies": [
+              "purchase-and-activate#activated",
+              "cooling-off-refund#stopped"
+            ],
             "inputs": {
               "id": "cooling-off-refund-excess-refund",
               "recharge_id": "purchase-and-activate-charge",
               "requested_minor": 3500
             },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#activated",
+              "kind": "follow-hal",
+              "rel": "next:request.refund"
+            },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_1_0"
             },
             "ref": "cooling-off-refund#excess-refund",
+            "requiredLinkRels": [],
             "route": {
               "method": "POST",
               "path": "/memberships/{contractId}/refund"
             },
+            "serviceId": "service.membership-service",
             "status": 422
           },
           {
@@ -1202,15 +1385,30 @@
               "$[\"started_at\"]": "2026-06-03T09:00:00Z"
             },
             "captures": {},
+            "contextRef": "context.membership-service",
+            "dependencies": [
+              "purchase-and-activate#activated",
+              "cooling-off-refund#stopped"
+            ],
             "inputs": {
               "id": "cooling-off-refund-cancel",
               "recharge_id": "purchase-and-activate-charge",
               "requested_minor": 3000
             },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#activated",
+              "kind": "follow-hal",
+              "rel": "next:request.refund"
+            },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_1_0"
             },
             "ref": "cooling-off-refund#cancel",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.refund"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1313,6 +1511,7 @@
               "method": "POST",
               "path": "/memberships/{contractId}/refund"
             },
+            "serviceId": "service.membership-service",
             "status": 201
           },
           {
@@ -1325,13 +1524,26 @@
               "$[\"refunded_minor\"]": 3000
             },
             "captures": {},
+            "contextRef": "context.membership-service",
+            "dependencies": [
+              "cooling-off-refund#cancel"
+            ],
             "inputs": {
               "id": "cooling-off-refund-refund"
             },
+            "navigation": {
+              "fromStepRef": "cooling-off-refund#cancel",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.refund"
+            },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_1_0"
             },
             "ref": "cooling-off-refund#refund",
+            "requiredLinkRels": [
+              "self"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1428,6 +1640,7 @@
               "method": "POST",
               "path": "/memberships/{contractId}/refund/confirmation"
             },
+            "serviceId": "service.membership-service",
             "status": 201
           }
         ]
@@ -1446,16 +1659,31 @@
               "$[\"signed_at\"]": "2026-06-01T08:00:00Z"
             },
             "captures": {
-              "capture_4_0": "$.id"
+              "capture_1_0": "$.id"
             },
+            "contextRef": "context.membership-service",
+            "dependencies": [],
             "inputs": {
               "fee_minor": 3000,
               "id": "purchase-and-activate-join",
               "plan_code": "video-monthly",
               "plan_days": 30
             },
+            "navigation": {
+              "kind": "entry",
+              "path": "/memberships"
+            },
             "parameters": {},
             "ref": "purchase-and-activate#join",
+            "requiredLinkRels": [
+              "self",
+              "next:request.activation",
+              "next:request.recharge",
+              "next:request.refund",
+              "next:request.renewal",
+              "subject:thing.membership-plan"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1564,6 +1792,7 @@
               "method": "POST",
               "path": "/memberships"
             },
+            "serviceId": "service.membership-service",
             "status": 201
           },
           {
@@ -1578,13 +1807,29 @@
             "captures": {
               "capture_2_0": "$.id"
             },
+            "contextRef": "context.auto-renewal",
+            "dependencies": [
+              "purchase-and-activate#join"
+            ],
             "inputs": {
               "id": "purchase-and-activate-terms",
               "membership_id": "purchase-and-activate-join",
               "plan_code": "video-monthly"
             },
+            "navigation": {
+              "kind": "entry",
+              "path": "/auto-renewals"
+            },
             "parameters": {},
             "ref": "purchase-and-activate#terms",
+            "requiredLinkRels": [
+              "self",
+              "next:request.auto-debit",
+              "next:request.auto-enroll",
+              "next:request.stop-renewal",
+              "subject:thing.membership-plan"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1665,6 +1910,7 @@
               "method": "POST",
               "path": "/auto-renewals"
             },
+            "serviceId": "service.auto-renewal",
             "status": 201
           },
           {
@@ -1676,13 +1922,27 @@
               "$[\"started_at\"]": "2026-06-01T08:10:00Z"
             },
             "captures": {},
+            "contextRef": "context.auto-renewal",
+            "dependencies": [
+              "purchase-and-activate#terms"
+            ],
             "inputs": {
               "id": "purchase-and-activate-enroll"
+            },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#terms",
+              "kind": "follow-hal",
+              "rel": "next:request.auto-enroll"
             },
             "parameters": {
               "contractId": "capture_2_0"
             },
             "ref": "purchase-and-activate#enroll",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.auto-enroll"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1759,6 +2019,7 @@
               "method": "POST",
               "path": "/auto-renewals/{contractId}/auto-enroll"
             },
+            "serviceId": "service.auto-renewal",
             "status": 201
           },
           {
@@ -1769,13 +2030,28 @@
               "$[\"id\"]": "purchase-and-activate-enabled"
             },
             "captures": {},
+            "contextRef": "context.auto-renewal",
+            "dependencies": [
+              "purchase-and-activate#enroll"
+            ],
             "inputs": {
               "id": "purchase-and-activate-enabled"
+            },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#enroll",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.auto-enroll"
             },
             "parameters": {
               "contractId": "capture_2_0"
             },
             "ref": "purchase-and-activate#enabled",
+            "requiredLinkRels": [
+              "self",
+              "next:request.auto-debit",
+              "next:request.stop-renewal"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1840,6 +2116,7 @@
               "method": "POST",
               "path": "/auto-renewals/{contractId}/auto-enroll/confirmation"
             },
+            "serviceId": "service.auto-renewal",
             "status": 201
           },
           {
@@ -1851,13 +2128,29 @@
               "$[\"started_at\"]": "2026-06-01T08:45:00Z"
             },
             "captures": {},
+            "contextRef": "context.membership-service",
+            "dependencies": [
+              "purchase-and-activate#join"
+            ],
             "inputs": {
               "id": "purchase-and-activate-charge"
             },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#join",
+              "kind": "follow-hal",
+              "rel": "next:request.recharge"
+            },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_1_0"
             },
             "ref": "purchase-and-activate#charge",
+            "requiredLinkRels": [
+              "self",
+              "next:request.activation",
+              "next:request.refund",
+              "next:request.renewal"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1944,6 +2237,7 @@
               "method": "POST",
               "path": "/memberships/{contractId}/recharges"
             },
+            "serviceId": "service.membership-service",
             "status": 201
           },
           {
@@ -1959,14 +2253,29 @@
             "captures": {
               "capture_6_0": "$.id"
             },
+            "contextRef": "context.auto-renewal",
+            "dependencies": [
+              "purchase-and-activate#enabled",
+              "purchase-and-activate#charge"
+            ],
             "inputs": {
               "id": "purchase-and-activate-debit",
               "recharge_id": "purchase-and-activate-charge"
+            },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#enabled",
+              "kind": "follow-hal",
+              "rel": "next:request.auto-debit"
             },
             "parameters": {
               "contractId": "capture_2_0"
             },
             "ref": "purchase-and-activate#debit",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.auto-debit"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -2074,6 +2383,7 @@
               "method": "POST",
               "path": "/auto-renewals/{contractId}/auto-debits"
             },
+            "serviceId": "service.auto-renewal",
             "status": 201
           },
           {
@@ -2087,16 +2397,29 @@
               "$[\"transaction_id\"]": "txn-first-period"
             },
             "captures": {},
+            "contextRef": "context.auto-renewal",
+            "dependencies": [
+              "purchase-and-activate#debit"
+            ],
             "inputs": {
               "id": "purchase-and-activate-paid",
               "paid_minor": 3000,
               "transaction_id": "txn-first-period"
+            },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#debit",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.auto-debit"
             },
             "parameters": {
               "contractId": "capture_2_0",
               "debitId": "capture_6_0"
             },
             "ref": "purchase-and-activate#paid",
+            "requiredLinkRels": [
+              "self"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -2210,6 +2533,7 @@
               "method": "POST",
               "path": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation"
             },
+            "serviceId": "service.auto-renewal",
             "status": 201
           },
           {
@@ -2221,13 +2545,27 @@
               "$[\"started_at\"]": "2026-06-01T10:00:00Z"
             },
             "captures": {},
+            "contextRef": "context.membership-service",
+            "dependencies": [
+              "purchase-and-activate#paid"
+            ],
             "inputs": {
               "id": "purchase-and-activate-activate"
             },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#join",
+              "kind": "follow-hal",
+              "rel": "next:request.activation"
+            },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_1_0"
             },
             "ref": "purchase-and-activate#activate",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.activation"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -2304,6 +2642,7 @@
               "method": "POST",
               "path": "/memberships/{contractId}/activation"
             },
+            "serviceId": "service.membership-service",
             "status": 201
           },
           {
@@ -2316,13 +2655,28 @@
               "$[\"id\"]": "purchase-and-activate-activated"
             },
             "captures": {},
+            "contextRef": "context.membership-service",
+            "dependencies": [
+              "purchase-and-activate#activate"
+            ],
             "inputs": {
               "id": "purchase-and-activate-activated"
             },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#activate",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.activation"
+            },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_1_0"
             },
             "ref": "purchase-and-activate#activated",
+            "requiredLinkRels": [
+              "self",
+              "next:request.refund",
+              "next:request.renewal"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -2411,6 +2765,7 @@
               "method": "POST",
               "path": "/memberships/{contractId}/activation/confirmation"
             },
+            "serviceId": "service.membership-service",
             "status": 201
           },
           {
@@ -2422,13 +2777,29 @@
               "$[\"started_at\"]": "2026-06-30T08:45:00Z"
             },
             "captures": {},
+            "contextRef": "context.membership-service",
+            "dependencies": [
+              "purchase-and-activate#join"
+            ],
             "inputs": {
               "id": "purchase-and-activate-next-charge"
             },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#join",
+              "kind": "follow-hal",
+              "rel": "next:request.recharge"
+            },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_1_0"
             },
             "ref": "purchase-and-activate#next-charge",
+            "requiredLinkRels": [
+              "self",
+              "next:request.activation",
+              "next:request.refund",
+              "next:request.renewal"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -2515,6 +2886,7 @@
               "method": "POST",
               "path": "/memberships/{contractId}/recharges"
             },
+            "serviceId": "service.membership-service",
             "status": 201
           },
           {
@@ -2530,14 +2902,29 @@
             "captures": {
               "capture_11_0": "$.id"
             },
+            "contextRef": "context.auto-renewal",
+            "dependencies": [
+              "purchase-and-activate#enabled",
+              "purchase-and-activate#next-charge"
+            ],
             "inputs": {
               "id": "purchase-and-activate-next-debit",
               "recharge_id": "purchase-and-activate-next-charge"
+            },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#enabled",
+              "kind": "follow-hal",
+              "rel": "next:request.auto-debit"
             },
             "parameters": {
               "contractId": "capture_2_0"
             },
             "ref": "purchase-and-activate#next-debit",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.auto-debit"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -2645,6 +3032,7 @@
               "method": "POST",
               "path": "/auto-renewals/{contractId}/auto-debits"
             },
+            "serviceId": "service.auto-renewal",
             "status": 201
           },
           {
@@ -2658,16 +3046,29 @@
               "$[\"transaction_id\"]": "txn-next-period"
             },
             "captures": {},
+            "contextRef": "context.auto-renewal",
+            "dependencies": [
+              "purchase-and-activate#next-debit"
+            ],
             "inputs": {
               "id": "purchase-and-activate-next-paid",
               "paid_minor": 3000,
               "transaction_id": "txn-next-period"
+            },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#next-debit",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.auto-debit"
             },
             "parameters": {
               "contractId": "capture_2_0",
               "debitId": "capture_11_0"
             },
             "ref": "purchase-and-activate#next-paid",
+            "requiredLinkRels": [
+              "self"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -2781,6 +3182,7 @@
               "method": "POST",
               "path": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation"
             },
+            "serviceId": "service.auto-renewal",
             "status": 201
           },
           {
@@ -2796,15 +3198,30 @@
             "captures": {
               "capture_13_0": "$.id"
             },
+            "contextRef": "context.membership-service",
+            "dependencies": [
+              "purchase-and-activate#activated",
+              "purchase-and-activate#next-paid"
+            ],
             "inputs": {
               "id": "purchase-and-activate-renew",
               "period_number": 2,
               "recharge_id": "purchase-and-activate-next-charge"
             },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#activated",
+              "kind": "follow-hal",
+              "rel": "next:request.renewal"
+            },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_1_0"
             },
             "ref": "purchase-and-activate#renew",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.renewal"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -2907,6 +3324,7 @@
               "method": "POST",
               "path": "/memberships/{contractId}/renewals"
             },
+            "serviceId": "service.membership-service",
             "status": 201
           },
           {
@@ -2920,14 +3338,27 @@
               "$[\"transaction_id\"]": "txn-next-period"
             },
             "captures": {},
+            "contextRef": "context.membership-service",
+            "dependencies": [
+              "purchase-and-activate#renew"
+            ],
             "inputs": {
               "id": "purchase-and-activate-renewed"
             },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#renew",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.renewal"
+            },
             "parameters": {
-              "contractId": "capture_4_0",
+              "contractId": "capture_1_0",
               "renewalId": "capture_13_0"
             },
             "ref": "purchase-and-activate#renewed",
+            "requiredLinkRels": [
+              "self"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -3036,6 +3467,7 @@
               "method": "POST",
               "path": "/memberships/{contractId}/renewals/{renewalId}/confirmation"
             },
+            "serviceId": "service.membership-service",
             "status": 201
           }
         ]
@@ -3043,5 +3475,5 @@
     ],
     "modelId": "video-vip-membership"
   },
-  "version": 1
+  "version": 9
 }

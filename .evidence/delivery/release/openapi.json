@@ -2575,6 +2575,7 @@
             "headers": {
               "Location": {
                 "description": "新凭证地址",
+                "required": true,
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
@@ -2993,6 +2994,7 @@
             "headers": {
               "Location": {
                 "description": "新凭证地址",
+                "required": true,
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
@@ -3319,6 +3321,7 @@
             "headers": {
               "Location": {
                 "description": "新凭证地址",
+                "required": true,
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
@@ -3545,6 +3548,7 @@
             "headers": {
               "Location": {
                 "description": "新凭证地址",
+                "required": true,
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
@@ -3703,6 +3707,7 @@
             "headers": {
               "Location": {
                 "description": "新凭证地址",
+                "required": true,
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
@@ -4240,6 +4245,7 @@
             "headers": {
               "Location": {
                 "description": "新凭证地址",
+                "required": true,
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
@@ -4374,6 +4380,7 @@
             "headers": {
               "Location": {
                 "description": "新凭证地址",
+                "required": true,
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
@@ -4784,6 +4791,7 @@
             "headers": {
               "Location": {
                 "description": "新凭证地址",
+                "required": true,
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
@@ -5123,6 +5131,7 @@
             "headers": {
               "Location": {
                 "description": "新凭证地址",
+                "required": true,
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
@@ -5283,6 +5292,7 @@
             "headers": {
               "Location": {
                 "description": "新凭证地址",
+                "required": true,
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
@@ -5977,6 +5987,7 @@
             "headers": {
               "Location": {
                 "description": "新凭证地址",
+                "required": true,
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
@@ -6392,6 +6403,7 @@
             "headers": {
               "Location": {
                 "description": "新凭证地址",
+                "required": true,
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
@@ -6545,6 +6557,7 @@
             "headers": {
               "Location": {
                 "description": "新凭证地址",
+                "required": true,
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
@@ -6808,6 +6821,7 @@
             "headers": {
               "Location": {
                 "description": "新凭证地址",
+                "required": true,
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
@@ -7047,6 +7061,7 @@
             "headers": {
               "Location": {
                 "description": "新凭证地址",
+                "required": true,
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
