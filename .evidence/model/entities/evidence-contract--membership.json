@@ -39,6 +39,13 @@
       "meaning": "每期会员费，单位为人民币分",
       "valueType": "int",
       "required": true
+    },
+    {
+      "name": "plan_code",
+      "label": "所选套餐编号",
+      "meaning": "所选套餐编号",
+      "valueType": "id",
+      "required": true
     }
   ]
 }

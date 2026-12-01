@@ -10,7 +10,7 @@
       "ref": "request.refund"
     },
     "payment": {
-      "ref": "confirmation.membership-fee"
+      "ref": "confirmation.auto-debit"
     }
   },
   "expression": "request.requested_minor <= payment.paid_minor ? request.requested_minor : payment.paid_minor",

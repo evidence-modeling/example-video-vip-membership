@@ -1,0 +1,8 @@
+{
+  "type": "entity",
+  "id": "role.entitlement-calculator",
+  "category": "role",
+  "kind": "domain",
+  "label": "会员权益计算器（Membership Benefits Calculator）",
+  "contextRef": "context.membership-service"
+}

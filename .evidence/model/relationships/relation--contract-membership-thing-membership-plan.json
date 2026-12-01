@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.contract.membership-thing.membership-plan",
+  "kind": "references",
+  "sourceRef": "contract.membership",
+  "targetRef": "thing.membership-plan",
+  "label": "指定开通的会员套餐"
+}

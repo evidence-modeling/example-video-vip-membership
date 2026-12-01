@@ -4,5 +4,5 @@
   "category": "role",
   "kind": "third_party",
   "label": "支付通道（Payment Channel）",
-  "contextRef": "context.membership-service"
+  "contextRef": "context.auto-renewal"
 }

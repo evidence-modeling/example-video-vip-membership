@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.auto-enroll-request.auto-enroll",
+  "kind": "references",
+  "sourceRef": "confirmation.auto-enroll",
+  "targetRef": "request.auto-enroll",
+  "label": "对本次申请签发回执",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

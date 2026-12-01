@@ -1,0 +1,8 @@
+{
+  "type": "entity",
+  "id": "role.renewing-member",
+  "category": "role",
+  "kind": "party",
+  "label": "续费订户（Renewing Subscriber）",
+  "contextRef": "context.auto-renewal"
+}

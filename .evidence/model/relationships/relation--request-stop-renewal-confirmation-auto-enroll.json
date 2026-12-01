@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.request.stop-renewal-confirmation.auto-enroll",
+  "kind": "references",
+  "sourceRef": "request.stop-renewal",
+  "targetRef": "confirmation.auto-enroll",
+  "label": "退订时指定已开通的授权"
+}

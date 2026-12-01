@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.request.renewal-request.recharge",
+  "kind": "references",
+  "sourceRef": "request.renewal",
+  "targetRef": "request.recharge",
+  "label": "指定下一期的充值申请"
+}

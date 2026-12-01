@@ -1,0 +1,22 @@
+{
+  "type": "rule",
+  "id": "rule.debit-authorized",
+  "kind": "precondition",
+  "label": "扣款时授权已经开通且仍然有效",
+  "description": "扣款时授权已经开通且仍然有效",
+  "contextRef": "context.auto-renewal",
+  "bindings": {
+    "debit": {
+      "ref": "request.auto-debit"
+    },
+    "authorization": {
+      "ref": "confirmation.auto-enroll"
+    },
+    "closures": {
+      "ref": "confirmation.stop-renewal",
+      "cardinality": "many"
+    }
+  },
+  "expression": "debit.authorization_id == authorization.id && debit.started_at >= authorization.confirmed_at && !closures.exists(c, c.authorization_id == authorization.id && c.confirmed_at <= debit.started_at)",
+  "resultType": "bool"
+}

@@ -1,0 +1,53 @@
+{
+  "type": "entity",
+  "id": "request.auto-debit",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "label": "自动代扣申请（Automatic Debit Request）",
+  "contextRef": "context.auto-renewal",
+  "responsibleRoleRef": "role.billing-provider",
+  "fulfillmentAction": "按续费授权支付本期会员费",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.auto-debit-deadline"
+    },
+    {
+      "name": "recharge_id",
+      "label": "本次扣款对应的充值申请编号",
+      "meaning": "本次扣款对应的充值申请编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "authorization_id",
+      "label": "已开通的续费授权编号",
+      "meaning": "已开通的续费授权编号",
+      "valueType": "id",
+      "required": true,
+      "derivedByRuleRef": "rule.debit-authorization"
+    }
+  ]
+}

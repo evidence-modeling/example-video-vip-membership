@@ -1,0 +1,52 @@
+{
+  "type": "entity",
+  "id": "confirmation.auto-debit",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "label": "自动代扣确认（Automatic Debit Confirmation）",
+  "contextRef": "context.auto-renewal",
+  "responsibleRoleRef": "role.renewing-member",
+  "callbackRoleRefs": [
+    "role.payment-channel"
+  ],
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "recharge_id",
+      "label": "已支付的充值申请编号",
+      "meaning": "已支付的充值申请编号",
+      "valueType": "id",
+      "required": true,
+      "derivedByRuleRef": "rule.debit-recharge"
+    },
+    {
+      "name": "transaction_id",
+      "label": "支付通道流水号",
+      "meaning": "支付通道流水号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "paid_minor",
+      "label": "实际扣款金额（分）",
+      "meaning": "实际扣款金额（分）",
+      "valueType": "int",
+      "required": true
+    }
+  ]
+}

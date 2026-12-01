@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.debit-authorization",
+  "kind": "derivation",
+  "label": "记录本次操作对应的续费授权编号",
+  "description": "记录本次操作对应的续费授权编号",
+  "contextRef": "context.auto-renewal",
+  "bindings": {
+    "authorization": {
+      "ref": "confirmation.auto-enroll"
+    }
+  },
+  "expression": "authorization.id",
+  "resultType": "id",
+  "target": {
+    "entityRef": "request.auto-debit",
+    "attribute": "authorization_id"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.viewer-role.renewing-member",
+  "kind": "plays_role",
+  "sourceRef": "party.viewer",
+  "targetRef": "role.renewing-member",
+  "label": "订户自行授权或关闭续费"
+}

@@ -1,0 +1,8 @@
+{
+  "type": "entity",
+  "id": "role.billing-provider",
+  "category": "role",
+  "kind": "party",
+  "label": "续费服务商（Recurring Billing Provider）",
+  "contextRef": "context.auto-renewal"
+}

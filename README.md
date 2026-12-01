@@ -1,21 +1,20 @@
-# 在线视频会员订阅服务
+# 在线视频会员订阅与自动续费
 
-同一份协议下，支付成功、权益开通和下一期续订分别产生凭证。退订时，服务商需要找到原支付流水，核对实付金额与冷静期。
+会员服务协议管理充值、观看权益和退款，自动续费服务规则记录会员授权、逐期扣款和关闭授权。两份协议都指向同一视频会员套餐。首期和次期各有独立的充值申请，可按申请编号查到对应的支付流水。
 
-| 会员服务协议中的参与方 | 权责与凭证 |
+| 协议 | 权责与凭证 |
 | --- | --- |
-| 个人会员 | 签订套餐，支付会员费，申请开通、续费或退订。 |
-| 视频服务商 | 收取会员费，签发权益回执，按原支付流水办理退款。 |
-| 支付通道 | 用 `role.payment-channel` 回调确认支付，记录支付流水号和实收金额。 |
+| 会员服务 | 视频服务商发起 `request.recharge`，由本协议的 `role.recharge-confirmation` 收取到账依据。会员申请开通时引用权益计算器，按套餐天数确定到期时间。 |
+| 自动续费 | 续费订户授权后，服务商逐期申请扣款。支付通道以 `role.payment-channel` 回调 `confirmation.auto-debit`，这张回执同时扮演主协议的充值确认。关闭授权后不能再代扣。 |
 
 ## 故事演练
 
-- `purchase-and-activate` 中，首期实付 3,000 分。6 月 1 日 10 时（UTC）开通 30 天套餐，首期到 7 月 1 日 10 时届满。会员在到期前支付第二期费用，权益延长至 7 月 31 日 10 时。
-- `cooling-off-refund` 从首期开通回执 `activated` 分叉。会员在支付后第 48 小时退订，仍在七天冷静期内。申请 3,500 分会返回 HTTP 422，按实付 3,000 分申请后取得原路退款回执，流水号为 `txn-first-period`。
+- `purchase-and-activate` 中，会员选用自动续费，首期扣款 3,000 分。6 月 1 日 10 时（UTC）开通 30 天套餐。6 月 30 日第二期自动扣款后，服务端根据第二笔流水 `txn-next-period` 签发续期回执，有效期从 7 月 1 日顺延至 7 月 31 日 10 时。
+- `cooling-off-refund` 从首期开通回执 `activated` 分叉。会员先关闭自动续费，再在支付后第 48 小时申请退款。超额申请 3,500 分预期返回 HTTP 422，按实付 3,000 分申请则取得原路退款回执，流水号为 `txn-first-period`。
 
 ```sh
 pnpm nx build cli
-pnpm evidence check --workspace examples/video-vip-membership --scope context.membership-service
+pnpm evidence check --workspace examples/video-vip-membership --scope context.membership-service --scope context.auto-renewal
 pnpm evidence story --workspace examples/video-vip-membership --flow cooling-off-refund --no-ai
 pnpm evidence export --workspace examples/video-vip-membership --verify
 ```

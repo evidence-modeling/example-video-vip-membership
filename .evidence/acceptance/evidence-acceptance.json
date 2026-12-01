@@ -6,19 +6,21 @@
         "steps": [
           {
             "actingRoleRef": "role.member",
-            "asOf": "2026-06-01T09:00:00Z",
+            "asOf": "2026-06-01T08:00:00Z",
             "assertions": {
               "$[\"fee_minor\"]": 3000,
               "$[\"id\"]": "purchase-and-activate-join",
+              "$[\"plan_code\"]": "video-monthly",
               "$[\"plan_days\"]": 30,
-              "$[\"signed_at\"]": "2026-06-01T09:00:00Z"
+              "$[\"signed_at\"]": "2026-06-01T08:00:00Z"
             },
             "captures": {
-              "capture_1_0": "$.id"
+              "capture_4_0": "$.id"
             },
             "inputs": {
               "fee_minor": 3000,
               "id": "purchase-and-activate-join",
+              "plan_code": "video-monthly",
               "plan_days": 30
             },
             "parameters": {},
@@ -35,8 +37,9 @@
                   },
                   "fee_minor": 3000,
                   "id": "purchase-and-activate-join",
+                  "plan_code": "video-monthly",
                   "plan_days": 30,
-                  "signed_at": "2026-06-01T09:00:00Z"
+                  "signed_at": "2026-06-01T08:00:00Z"
                 }
               ],
               "properties": {
@@ -85,6 +88,12 @@
                   "x-evidence-caller-input": true,
                   "x-evidence-origin": "caller"
                 },
+                "plan_code": {
+                  "description": "所选套餐编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
                 "plan_days": {
                   "anyOf": [
                     {
@@ -115,6 +124,7 @@
                 "signed_at",
                 "plan_days",
                 "fee_minor",
+                "plan_code",
                 "_links"
               ],
               "type": "object"
@@ -126,34 +136,135 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.provider",
-            "asOf": "2026-06-01T09:00:00Z",
+            "actingRoleRef": "role.renewing-member",
+            "asOf": "2026-06-01T08:05:00Z",
             "assertions": {
-              "$[\"expired_at\"]": "2026-06-02T09:00:00Z",
-              "$[\"id\"]": "purchase-and-activate-charge",
-              "$[\"started_at\"]": "2026-06-01T09:00:00Z"
+              "$[\"id\"]": "purchase-and-activate-terms",
+              "$[\"membership_id\"]": "purchase-and-activate-join",
+              "$[\"plan_code\"]": "video-monthly",
+              "$[\"signed_at\"]": "2026-06-01T08:05:00Z"
             },
-            "captures": {},
+            "captures": {
+              "capture_2_0": "$.id"
+            },
             "inputs": {
-              "id": "purchase-and-activate-charge"
+              "id": "purchase-and-activate-terms",
+              "membership_id": "purchase-and-activate-join",
+              "plan_code": "video-monthly"
             },
-            "parameters": {
-              "contractId": "capture_1_0"
-            },
-            "ref": "purchase-and-activate#charge",
+            "parameters": {},
+            "ref": "purchase-and-activate#terms",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起会员费支付申请（Membership Fee Request），开启一个有截止时间的履约窗口",
+              "description": "签署自动续费服务规则（Auto Renewal Agreement），双方权责自此成立",
               "examples": [
                 {
                   "_links": {
                     "self": {
-                      "href": "/memberships/{contractId}/membership-fee"
+                      "href": "/auto-renewals/{contractId}"
                     }
                   },
-                  "expired_at": "2026-06-02T09:00:00Z",
-                  "id": "purchase-and-activate-charge",
-                  "started_at": "2026-06-01T09:00:00Z"
+                  "id": "purchase-and-activate-terms",
+                  "membership_id": "purchase-and-activate-join",
+                  "plan_code": "video-monthly",
+                  "signed_at": "2026-06-01T08:05:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "membership_id": {
+                  "description": "授权续费的会员协议编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "plan_code": {
+                  "description": "授权续费的套餐编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "signed_at": {
+                  "description": "签订时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "signed_at",
+                "membership_id",
+                "plan_code",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/auto-renewals"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.renewing-member",
+            "asOf": "2026-06-01T08:10:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-06-02T08:10:00Z",
+              "$[\"id\"]": "purchase-and-activate-enroll",
+              "$[\"started_at\"]": "2026-06-01T08:10:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "purchase-and-activate-enroll"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "purchase-and-activate#enroll",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起自动续费开通申请（Auto Renewal Enrollment Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/auto-renewals/{contractId}/auto-enroll"
+                    }
+                  },
+                  "expired_at": "2026-06-02T08:10:00Z",
+                  "id": "purchase-and-activate-enroll",
+                  "started_at": "2026-06-01T08:10:00Z"
                 }
               ],
               "properties": {
@@ -186,9 +297,9 @@
                   "readOnly": true,
                   "type": "string",
                   "x-evidence-caller-input": false,
-                  "x-evidence-derived-by-rule": "rule.request.membership-fee-deadline",
+                  "x-evidence-derived-by-rule": "rule.request.auto-enroll-deadline",
                   "x-evidence-origin": "derived",
-                  "x-evidence-rule": "rule.request.membership-fee-deadline"
+                  "x-evidence-rule": "rule.request.auto-enroll-deadline"
                 },
                 "id": {
                   "description": "凭证编号",
@@ -215,7 +326,322 @@
             },
             "route": {
               "method": "POST",
-              "path": "/memberships/{contractId}/membership-fee"
+              "path": "/auto-renewals/{contractId}/auto-enroll"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.billing-provider",
+            "asOf": "2026-06-01T08:15:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-06-01T08:15:00Z",
+              "$[\"id\"]": "purchase-and-activate-enabled"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "purchase-and-activate-enabled"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "purchase-and-activate#enabled",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/auto-enrolls/{autoEnrollId}"
+                    }
+                  },
+                  "confirmed_at": "2026-06-01T08:15:00Z",
+                  "id": "purchase-and-activate-enabled"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/auto-renewals/{contractId}/auto-enroll/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.provider",
+            "asOf": "2026-06-01T08:45:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-06-02T08:45:00Z",
+              "$[\"id\"]": "purchase-and-activate-charge",
+              "$[\"started_at\"]": "2026-06-01T08:45:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "purchase-and-activate-charge"
+            },
+            "parameters": {
+              "contractId": "capture_4_0"
+            },
+            "ref": "purchase-and-activate#charge",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起充值申请（Recharge Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/memberships/{contractId}/recharges/{rechargeId}"
+                    }
+                  },
+                  "expired_at": "2026-06-02T08:45:00Z",
+                  "id": "purchase-and-activate-charge",
+                  "started_at": "2026-06-01T08:45:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/memberships/{contractId}/recharges/{rechargeId}"
+                    }
+                  },
+                  "expired_at": "2026-07-01T08:45:00Z",
+                  "id": "purchase-and-activate-next-charge",
+                  "started_at": "2026-06-30T08:45:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.recharge-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.recharge-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/memberships/{contractId}/recharges"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.billing-provider",
+            "asOf": "2026-06-01T08:50:00Z",
+            "assertions": {
+              "$[\"authorization_id\"]": "purchase-and-activate-enabled",
+              "$[\"expired_at\"]": "2026-06-02T08:50:00Z",
+              "$[\"id\"]": "purchase-and-activate-debit",
+              "$[\"recharge_id\"]": "purchase-and-activate-charge",
+              "$[\"started_at\"]": "2026-06-01T08:50:00Z"
+            },
+            "captures": {
+              "capture_6_0": "$.id"
+            },
+            "inputs": {
+              "id": "purchase-and-activate-debit",
+              "recharge_id": "purchase-and-activate-charge"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "purchase-and-activate#debit",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起自动代扣申请（Automatic Debit Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}"
+                    }
+                  },
+                  "authorization_id": "purchase-and-activate-enabled",
+                  "expired_at": "2026-06-02T08:50:00Z",
+                  "id": "purchase-and-activate-debit",
+                  "recharge_id": "purchase-and-activate-charge",
+                  "started_at": "2026-06-01T08:50:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}"
+                    }
+                  },
+                  "authorization_id": "purchase-and-activate-enabled",
+                  "expired_at": "2026-07-01T08:50:00Z",
+                  "id": "purchase-and-activate-next-debit",
+                  "recharge_id": "purchase-and-activate-next-charge",
+                  "started_at": "2026-06-30T08:50:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "authorization_id": {
+                  "description": "已开通的续费授权编号",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.debit-authorization",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.debit-authorization"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.auto-debit-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.auto-debit-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "recharge_id": {
+                  "description": "本次扣款对应的充值申请编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "recharge_id",
+                "authorization_id",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/auto-renewals/{contractId}/auto-debits"
             },
             "status": 201
           },
@@ -226,6 +652,7 @@
               "$[\"confirmed_at\"]": "2026-06-01T09:00:00Z",
               "$[\"id\"]": "purchase-and-activate-paid",
               "$[\"paid_minor\"]": 3000,
+              "$[\"recharge_id\"]": "purchase-and-activate-charge",
               "$[\"transaction_id\"]": "txn-first-period"
             },
             "captures": {},
@@ -235,7 +662,8 @@
               "transaction_id": "txn-first-period"
             },
             "parameters": {
-              "contractId": "capture_1_0"
+              "contractId": "capture_2_0",
+              "debitId": "capture_6_0"
             },
             "ref": "purchase-and-activate#paid",
             "responseSchema": {
@@ -245,13 +673,26 @@
                 {
                   "_links": {
                     "self": {
-                      "href": "/membership-fees/{membershipFeeId}"
+                      "href": "/auto-debits/{autoDebitId}"
                     }
                   },
                   "confirmed_at": "2026-06-01T09:00:00Z",
                   "id": "purchase-and-activate-paid",
                   "paid_minor": 3000,
+                  "recharge_id": "purchase-and-activate-charge",
                   "transaction_id": "txn-first-period"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/auto-debits/{autoDebitId}"
+                    }
+                  },
+                  "confirmed_at": "2026-06-30T09:00:00Z",
+                  "id": "purchase-and-activate-next-paid",
+                  "paid_minor": 3000,
+                  "recharge_id": "purchase-and-activate-next-charge",
+                  "transaction_id": "txn-next-period"
                 }
               ],
               "properties": {
@@ -304,9 +745,18 @@
                       "type": "string"
                     }
                   ],
-                  "description": "实收会员费，单位为人民币分",
+                  "description": "实际扣款金额（分）",
                   "x-evidence-caller-input": true,
                   "x-evidence-origin": "caller"
+                },
+                "recharge_id": {
+                  "description": "已支付的充值申请编号",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.debit-recharge",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.debit-recharge"
                 },
                 "transaction_id": {
                   "description": "支付通道流水号",
@@ -318,6 +768,7 @@
               "required": [
                 "id",
                 "confirmed_at",
+                "recharge_id",
                 "transaction_id",
                 "paid_minor",
                 "_links"
@@ -326,7 +777,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/memberships/{contractId}/membership-fee/confirmation"
+              "path": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation"
             },
             "status": 201
           },
@@ -343,7 +794,7 @@
               "id": "purchase-and-activate-activate"
             },
             "parameters": {
-              "contractId": "capture_1_0"
+              "contractId": "capture_4_0"
             },
             "ref": "purchase-and-activate#activate",
             "responseSchema": {
@@ -438,7 +889,7 @@
               "id": "purchase-and-activate-activated"
             },
             "parameters": {
-              "contractId": "capture_1_0"
+              "contractId": "capture_4_0"
             },
             "ref": "purchase-and-activate#activated",
             "responseSchema": {
@@ -532,6 +983,193 @@
             "status": 201
           },
           {
+            "actingRoleRef": "role.renewing-member",
+            "asOf": "2026-06-03T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-06-04T08:00:00Z",
+              "$[\"id\"]": "cooling-off-refund-stop",
+              "$[\"started_at\"]": "2026-06-03T08:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "cooling-off-refund-stop"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "cooling-off-refund#stop",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起自动续费退订申请（Auto Renewal Cancellation Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/auto-renewals/{contractId}/stop-renewal"
+                    }
+                  },
+                  "expired_at": "2026-06-04T08:00:00Z",
+                  "id": "cooling-off-refund-stop",
+                  "started_at": "2026-06-03T08:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.stop-renewal-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.stop-renewal-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/auto-renewals/{contractId}/stop-renewal"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.billing-provider",
+            "asOf": "2026-06-03T08:05:00Z",
+            "assertions": {
+              "$[\"authorization_id\"]": "purchase-and-activate-enabled",
+              "$[\"confirmed_at\"]": "2026-06-03T08:05:00Z",
+              "$[\"id\"]": "cooling-off-refund-stopped"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "cooling-off-refund-stopped"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "cooling-off-refund#stopped",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/stop-renewals/{stopRenewalId}"
+                    }
+                  },
+                  "authorization_id": "purchase-and-activate-enabled",
+                  "confirmed_at": "2026-06-03T08:05:00Z",
+                  "id": "cooling-off-refund-stopped"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "authorization_id": {
+                  "description": "已关闭的续费授权编号",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.closed-authorization",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.closed-authorization"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "authorization_id",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/auto-renewals/{contractId}/stop-renewal/confirmation"
+            },
+            "status": 201
+          },
+          {
             "actingRoleRef": "role.member",
             "asOf": "2026-06-03T09:00:00Z",
             "assertions": {
@@ -540,10 +1178,11 @@
             "captures": {},
             "inputs": {
               "id": "cooling-off-refund-excess-refund",
+              "recharge_id": "purchase-and-activate-charge",
               "requested_minor": 3500
             },
             "parameters": {
-              "contractId": "capture_1_0"
+              "contractId": "capture_4_0"
             },
             "ref": "cooling-off-refund#excess-refund",
             "route": {
@@ -558,16 +1197,18 @@
             "assertions": {
               "$[\"expired_at\"]": "2026-06-08T09:00:00Z",
               "$[\"id\"]": "cooling-off-refund-cancel",
+              "$[\"recharge_id\"]": "purchase-and-activate-charge",
               "$[\"requested_minor\"]": 3000,
               "$[\"started_at\"]": "2026-06-03T09:00:00Z"
             },
             "captures": {},
             "inputs": {
               "id": "cooling-off-refund-cancel",
+              "recharge_id": "purchase-and-activate-charge",
               "requested_minor": 3000
             },
             "parameters": {
-              "contractId": "capture_1_0"
+              "contractId": "capture_4_0"
             },
             "ref": "cooling-off-refund#cancel",
             "responseSchema": {
@@ -582,6 +1223,7 @@
                   },
                   "expired_at": "2026-06-08T09:00:00Z",
                   "id": "cooling-off-refund-cancel",
+                  "recharge_id": "purchase-and-activate-charge",
                   "requested_minor": 3000,
                   "started_at": "2026-06-03T09:00:00Z"
                 }
@@ -626,6 +1268,12 @@
                   "x-evidence-caller-input": true,
                   "x-evidence-origin": "caller"
                 },
+                "recharge_id": {
+                  "description": "原充值申请编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
                 "requested_minor": {
                   "anyOf": [
                     {
@@ -656,6 +1304,7 @@
                 "started_at",
                 "expired_at",
                 "requested_minor",
+                "recharge_id",
                 "_links"
               ],
               "type": "object"
@@ -680,7 +1329,7 @@
               "id": "cooling-off-refund-refund"
             },
             "parameters": {
-              "contractId": "capture_1_0"
+              "contractId": "capture_4_0"
             },
             "ref": "cooling-off-refund#refund",
             "responseSchema": {
@@ -788,19 +1437,21 @@
         "steps": [
           {
             "actingRoleRef": "role.member",
-            "asOf": "2026-06-01T09:00:00Z",
+            "asOf": "2026-06-01T08:00:00Z",
             "assertions": {
               "$[\"fee_minor\"]": 3000,
               "$[\"id\"]": "purchase-and-activate-join",
+              "$[\"plan_code\"]": "video-monthly",
               "$[\"plan_days\"]": 30,
-              "$[\"signed_at\"]": "2026-06-01T09:00:00Z"
+              "$[\"signed_at\"]": "2026-06-01T08:00:00Z"
             },
             "captures": {
-              "capture_1_0": "$.id"
+              "capture_4_0": "$.id"
             },
             "inputs": {
               "fee_minor": 3000,
               "id": "purchase-and-activate-join",
+              "plan_code": "video-monthly",
               "plan_days": 30
             },
             "parameters": {},
@@ -817,8 +1468,9 @@
                   },
                   "fee_minor": 3000,
                   "id": "purchase-and-activate-join",
+                  "plan_code": "video-monthly",
                   "plan_days": 30,
-                  "signed_at": "2026-06-01T09:00:00Z"
+                  "signed_at": "2026-06-01T08:00:00Z"
                 }
               ],
               "properties": {
@@ -867,6 +1519,12 @@
                   "x-evidence-caller-input": true,
                   "x-evidence-origin": "caller"
                 },
+                "plan_code": {
+                  "description": "所选套餐编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
                 "plan_days": {
                   "anyOf": [
                     {
@@ -897,6 +1555,7 @@
                 "signed_at",
                 "plan_days",
                 "fee_minor",
+                "plan_code",
                 "_links"
               ],
               "type": "object"
@@ -908,34 +1567,135 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.provider",
-            "asOf": "2026-06-01T09:00:00Z",
+            "actingRoleRef": "role.renewing-member",
+            "asOf": "2026-06-01T08:05:00Z",
             "assertions": {
-              "$[\"expired_at\"]": "2026-06-02T09:00:00Z",
-              "$[\"id\"]": "purchase-and-activate-charge",
-              "$[\"started_at\"]": "2026-06-01T09:00:00Z"
+              "$[\"id\"]": "purchase-and-activate-terms",
+              "$[\"membership_id\"]": "purchase-and-activate-join",
+              "$[\"plan_code\"]": "video-monthly",
+              "$[\"signed_at\"]": "2026-06-01T08:05:00Z"
             },
-            "captures": {},
+            "captures": {
+              "capture_2_0": "$.id"
+            },
             "inputs": {
-              "id": "purchase-and-activate-charge"
+              "id": "purchase-and-activate-terms",
+              "membership_id": "purchase-and-activate-join",
+              "plan_code": "video-monthly"
             },
-            "parameters": {
-              "contractId": "capture_1_0"
-            },
-            "ref": "purchase-and-activate#charge",
+            "parameters": {},
+            "ref": "purchase-and-activate#terms",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起会员费支付申请（Membership Fee Request），开启一个有截止时间的履约窗口",
+              "description": "签署自动续费服务规则（Auto Renewal Agreement），双方权责自此成立",
               "examples": [
                 {
                   "_links": {
                     "self": {
-                      "href": "/memberships/{contractId}/membership-fee"
+                      "href": "/auto-renewals/{contractId}"
                     }
                   },
-                  "expired_at": "2026-06-02T09:00:00Z",
-                  "id": "purchase-and-activate-charge",
-                  "started_at": "2026-06-01T09:00:00Z"
+                  "id": "purchase-and-activate-terms",
+                  "membership_id": "purchase-and-activate-join",
+                  "plan_code": "video-monthly",
+                  "signed_at": "2026-06-01T08:05:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "membership_id": {
+                  "description": "授权续费的会员协议编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "plan_code": {
+                  "description": "授权续费的套餐编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "signed_at": {
+                  "description": "签订时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "signed_at",
+                "membership_id",
+                "plan_code",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/auto-renewals"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.renewing-member",
+            "asOf": "2026-06-01T08:10:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-06-02T08:10:00Z",
+              "$[\"id\"]": "purchase-and-activate-enroll",
+              "$[\"started_at\"]": "2026-06-01T08:10:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "purchase-and-activate-enroll"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "purchase-and-activate#enroll",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起自动续费开通申请（Auto Renewal Enrollment Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/auto-renewals/{contractId}/auto-enroll"
+                    }
+                  },
+                  "expired_at": "2026-06-02T08:10:00Z",
+                  "id": "purchase-and-activate-enroll",
+                  "started_at": "2026-06-01T08:10:00Z"
                 }
               ],
               "properties": {
@@ -968,9 +1728,9 @@
                   "readOnly": true,
                   "type": "string",
                   "x-evidence-caller-input": false,
-                  "x-evidence-derived-by-rule": "rule.request.membership-fee-deadline",
+                  "x-evidence-derived-by-rule": "rule.request.auto-enroll-deadline",
                   "x-evidence-origin": "derived",
-                  "x-evidence-rule": "rule.request.membership-fee-deadline"
+                  "x-evidence-rule": "rule.request.auto-enroll-deadline"
                 },
                 "id": {
                   "description": "凭证编号",
@@ -997,7 +1757,322 @@
             },
             "route": {
               "method": "POST",
-              "path": "/memberships/{contractId}/membership-fee"
+              "path": "/auto-renewals/{contractId}/auto-enroll"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.billing-provider",
+            "asOf": "2026-06-01T08:15:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-06-01T08:15:00Z",
+              "$[\"id\"]": "purchase-and-activate-enabled"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "purchase-and-activate-enabled"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "purchase-and-activate#enabled",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/auto-enrolls/{autoEnrollId}"
+                    }
+                  },
+                  "confirmed_at": "2026-06-01T08:15:00Z",
+                  "id": "purchase-and-activate-enabled"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/auto-renewals/{contractId}/auto-enroll/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.provider",
+            "asOf": "2026-06-01T08:45:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-06-02T08:45:00Z",
+              "$[\"id\"]": "purchase-and-activate-charge",
+              "$[\"started_at\"]": "2026-06-01T08:45:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "purchase-and-activate-charge"
+            },
+            "parameters": {
+              "contractId": "capture_4_0"
+            },
+            "ref": "purchase-and-activate#charge",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起充值申请（Recharge Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/memberships/{contractId}/recharges/{rechargeId}"
+                    }
+                  },
+                  "expired_at": "2026-06-02T08:45:00Z",
+                  "id": "purchase-and-activate-charge",
+                  "started_at": "2026-06-01T08:45:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/memberships/{contractId}/recharges/{rechargeId}"
+                    }
+                  },
+                  "expired_at": "2026-07-01T08:45:00Z",
+                  "id": "purchase-and-activate-next-charge",
+                  "started_at": "2026-06-30T08:45:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.recharge-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.recharge-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/memberships/{contractId}/recharges"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.billing-provider",
+            "asOf": "2026-06-01T08:50:00Z",
+            "assertions": {
+              "$[\"authorization_id\"]": "purchase-and-activate-enabled",
+              "$[\"expired_at\"]": "2026-06-02T08:50:00Z",
+              "$[\"id\"]": "purchase-and-activate-debit",
+              "$[\"recharge_id\"]": "purchase-and-activate-charge",
+              "$[\"started_at\"]": "2026-06-01T08:50:00Z"
+            },
+            "captures": {
+              "capture_6_0": "$.id"
+            },
+            "inputs": {
+              "id": "purchase-and-activate-debit",
+              "recharge_id": "purchase-and-activate-charge"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "purchase-and-activate#debit",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起自动代扣申请（Automatic Debit Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}"
+                    }
+                  },
+                  "authorization_id": "purchase-and-activate-enabled",
+                  "expired_at": "2026-06-02T08:50:00Z",
+                  "id": "purchase-and-activate-debit",
+                  "recharge_id": "purchase-and-activate-charge",
+                  "started_at": "2026-06-01T08:50:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}"
+                    }
+                  },
+                  "authorization_id": "purchase-and-activate-enabled",
+                  "expired_at": "2026-07-01T08:50:00Z",
+                  "id": "purchase-and-activate-next-debit",
+                  "recharge_id": "purchase-and-activate-next-charge",
+                  "started_at": "2026-06-30T08:50:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "authorization_id": {
+                  "description": "已开通的续费授权编号",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.debit-authorization",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.debit-authorization"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.auto-debit-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.auto-debit-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "recharge_id": {
+                  "description": "本次扣款对应的充值申请编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "recharge_id",
+                "authorization_id",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/auto-renewals/{contractId}/auto-debits"
             },
             "status": 201
           },
@@ -1008,6 +2083,7 @@
               "$[\"confirmed_at\"]": "2026-06-01T09:00:00Z",
               "$[\"id\"]": "purchase-and-activate-paid",
               "$[\"paid_minor\"]": 3000,
+              "$[\"recharge_id\"]": "purchase-and-activate-charge",
               "$[\"transaction_id\"]": "txn-first-period"
             },
             "captures": {},
@@ -1017,7 +2093,8 @@
               "transaction_id": "txn-first-period"
             },
             "parameters": {
-              "contractId": "capture_1_0"
+              "contractId": "capture_2_0",
+              "debitId": "capture_6_0"
             },
             "ref": "purchase-and-activate#paid",
             "responseSchema": {
@@ -1027,13 +2104,26 @@
                 {
                   "_links": {
                     "self": {
-                      "href": "/membership-fees/{membershipFeeId}"
+                      "href": "/auto-debits/{autoDebitId}"
                     }
                   },
                   "confirmed_at": "2026-06-01T09:00:00Z",
                   "id": "purchase-and-activate-paid",
                   "paid_minor": 3000,
+                  "recharge_id": "purchase-and-activate-charge",
                   "transaction_id": "txn-first-period"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/auto-debits/{autoDebitId}"
+                    }
+                  },
+                  "confirmed_at": "2026-06-30T09:00:00Z",
+                  "id": "purchase-and-activate-next-paid",
+                  "paid_minor": 3000,
+                  "recharge_id": "purchase-and-activate-next-charge",
+                  "transaction_id": "txn-next-period"
                 }
               ],
               "properties": {
@@ -1086,9 +2176,18 @@
                       "type": "string"
                     }
                   ],
-                  "description": "实收会员费，单位为人民币分",
+                  "description": "实际扣款金额（分）",
                   "x-evidence-caller-input": true,
                   "x-evidence-origin": "caller"
+                },
+                "recharge_id": {
+                  "description": "已支付的充值申请编号",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.debit-recharge",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.debit-recharge"
                 },
                 "transaction_id": {
                   "description": "支付通道流水号",
@@ -1100,6 +2199,7 @@
               "required": [
                 "id",
                 "confirmed_at",
+                "recharge_id",
                 "transaction_id",
                 "paid_minor",
                 "_links"
@@ -1108,7 +2208,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/memberships/{contractId}/membership-fee/confirmation"
+              "path": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation"
             },
             "status": 201
           },
@@ -1125,7 +2225,7 @@
               "id": "purchase-and-activate-activate"
             },
             "parameters": {
-              "contractId": "capture_1_0"
+              "contractId": "capture_4_0"
             },
             "ref": "purchase-and-activate#activate",
             "responseSchema": {
@@ -1220,7 +2320,7 @@
               "id": "purchase-and-activate-activated"
             },
             "parameters": {
-              "contractId": "capture_1_0"
+              "contractId": "capture_4_0"
             },
             "ref": "purchase-and-activate#activated",
             "responseSchema": {
@@ -1314,23 +2414,395 @@
             "status": 201
           },
           {
+            "actingRoleRef": "role.provider",
+            "asOf": "2026-06-30T08:45:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-01T08:45:00Z",
+              "$[\"id\"]": "purchase-and-activate-next-charge",
+              "$[\"started_at\"]": "2026-06-30T08:45:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "purchase-and-activate-next-charge"
+            },
+            "parameters": {
+              "contractId": "capture_4_0"
+            },
+            "ref": "purchase-and-activate#next-charge",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起充值申请（Recharge Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/memberships/{contractId}/recharges/{rechargeId}"
+                    }
+                  },
+                  "expired_at": "2026-06-02T08:45:00Z",
+                  "id": "purchase-and-activate-charge",
+                  "started_at": "2026-06-01T08:45:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/memberships/{contractId}/recharges/{rechargeId}"
+                    }
+                  },
+                  "expired_at": "2026-07-01T08:45:00Z",
+                  "id": "purchase-and-activate-next-charge",
+                  "started_at": "2026-06-30T08:45:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.recharge-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.recharge-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/memberships/{contractId}/recharges"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.billing-provider",
+            "asOf": "2026-06-30T08:50:00Z",
+            "assertions": {
+              "$[\"authorization_id\"]": "purchase-and-activate-enabled",
+              "$[\"expired_at\"]": "2026-07-01T08:50:00Z",
+              "$[\"id\"]": "purchase-and-activate-next-debit",
+              "$[\"recharge_id\"]": "purchase-and-activate-next-charge",
+              "$[\"started_at\"]": "2026-06-30T08:50:00Z"
+            },
+            "captures": {
+              "capture_11_0": "$.id"
+            },
+            "inputs": {
+              "id": "purchase-and-activate-next-debit",
+              "recharge_id": "purchase-and-activate-next-charge"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "purchase-and-activate#next-debit",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起自动代扣申请（Automatic Debit Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}"
+                    }
+                  },
+                  "authorization_id": "purchase-and-activate-enabled",
+                  "expired_at": "2026-06-02T08:50:00Z",
+                  "id": "purchase-and-activate-debit",
+                  "recharge_id": "purchase-and-activate-charge",
+                  "started_at": "2026-06-01T08:50:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}"
+                    }
+                  },
+                  "authorization_id": "purchase-and-activate-enabled",
+                  "expired_at": "2026-07-01T08:50:00Z",
+                  "id": "purchase-and-activate-next-debit",
+                  "recharge_id": "purchase-and-activate-next-charge",
+                  "started_at": "2026-06-30T08:50:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "authorization_id": {
+                  "description": "已开通的续费授权编号",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.debit-authorization",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.debit-authorization"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.auto-debit-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.auto-debit-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "recharge_id": {
+                  "description": "本次扣款对应的充值申请编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "recharge_id",
+                "authorization_id",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/auto-renewals/{contractId}/auto-debits"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.payment-channel",
+            "asOf": "2026-06-30T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-06-30T09:00:00Z",
+              "$[\"id\"]": "purchase-and-activate-next-paid",
+              "$[\"paid_minor\"]": 3000,
+              "$[\"recharge_id\"]": "purchase-and-activate-next-charge",
+              "$[\"transaction_id\"]": "txn-next-period"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "purchase-and-activate-next-paid",
+              "paid_minor": 3000,
+              "transaction_id": "txn-next-period"
+            },
+            "parameters": {
+              "contractId": "capture_2_0",
+              "debitId": "capture_11_0"
+            },
+            "ref": "purchase-and-activate#next-paid",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/auto-debits/{autoDebitId}"
+                    }
+                  },
+                  "confirmed_at": "2026-06-01T09:00:00Z",
+                  "id": "purchase-and-activate-paid",
+                  "paid_minor": 3000,
+                  "recharge_id": "purchase-and-activate-charge",
+                  "transaction_id": "txn-first-period"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/auto-debits/{autoDebitId}"
+                    }
+                  },
+                  "confirmed_at": "2026-06-30T09:00:00Z",
+                  "id": "purchase-and-activate-next-paid",
+                  "paid_minor": 3000,
+                  "recharge_id": "purchase-and-activate-next-charge",
+                  "transaction_id": "txn-next-period"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "paid_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "实际扣款金额（分）",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "recharge_id": {
+                  "description": "已支付的充值申请编号",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.debit-recharge",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.debit-recharge"
+                },
+                "transaction_id": {
+                  "description": "支付通道流水号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "recharge_id",
+                "transaction_id",
+                "paid_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation"
+            },
+            "status": 201
+          },
+          {
             "actingRoleRef": "role.member",
             "asOf": "2026-06-30T10:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-01T10:00:00Z",
               "$[\"id\"]": "purchase-and-activate-renew",
               "$[\"period_number\"]": 2,
+              "$[\"recharge_id\"]": "purchase-and-activate-next-charge",
               "$[\"started_at\"]": "2026-06-30T10:00:00Z"
             },
             "captures": {
-              "capture_6_0": "$.id"
+              "capture_13_0": "$.id"
             },
             "inputs": {
               "id": "purchase-and-activate-renew",
-              "period_number": 2
+              "period_number": 2,
+              "recharge_id": "purchase-and-activate-next-charge"
             },
             "parameters": {
-              "contractId": "capture_1_0"
+              "contractId": "capture_4_0"
             },
             "ref": "purchase-and-activate#renew",
             "responseSchema": {
@@ -1346,6 +2818,7 @@
                   "expired_at": "2026-07-01T10:00:00Z",
                   "id": "purchase-and-activate-renew",
                   "period_number": 2,
+                  "recharge_id": "purchase-and-activate-next-charge",
                   "started_at": "2026-06-30T10:00:00Z"
                 }
               ],
@@ -1405,6 +2878,12 @@
                   "x-evidence-caller-input": true,
                   "x-evidence-origin": "caller"
                 },
+                "recharge_id": {
+                  "description": "续订期充值申请编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -1419,6 +2898,7 @@
                 "started_at",
                 "expired_at",
                 "period_number",
+                "recharge_id",
                 "_links"
               ],
               "type": "object"
@@ -1441,13 +2921,11 @@
             },
             "captures": {},
             "inputs": {
-              "id": "purchase-and-activate-renewed",
-              "paid_minor": 3000,
-              "transaction_id": "txn-next-period"
+              "id": "purchase-and-activate-renewed"
             },
             "parameters": {
-              "contractId": "capture_1_0",
-              "renewalId": "capture_6_0"
+              "contractId": "capture_4_0",
+              "renewalId": "capture_13_0"
             },
             "ref": "purchase-and-activate#renewed",
             "responseSchema": {
@@ -1528,14 +3006,20 @@
                     }
                   ],
                   "description": "续费实收金额，单位为人民币分",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "readOnly": true,
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.renewal-amount",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.renewal-amount"
                 },
                 "transaction_id": {
                   "description": "续费支付流水号",
+                  "readOnly": true,
                   "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.renewal-transaction",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.renewal-transaction"
                 }
               },
               "required": [

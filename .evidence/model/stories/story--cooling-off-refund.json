@@ -10,26 +10,63 @@
   },
   "steps": [
     {
-      "id": "excess-refund",
+      "id": "stop",
       "sequence": 1,
+      "actorRef": "role.renewing-member",
+      "activity": "申请关闭后续自动续费",
+      "workObjectRef": "request.stop-renewal",
+      "targetActorRef": "role.billing-provider",
+      "asOf": "2026-06-03T08:00:00Z",
+      "basedOn": [
+        "purchase-and-activate#enabled"
+      ],
+      "values": {
+        "id": "cooling-off-refund-stop",
+        "started_at": "2026-06-03T08:00:00Z",
+        "expired_at": "2026-06-04T08:00:00Z"
+      }
+    },
+    {
+      "id": "stopped",
+      "sequence": 2,
+      "actorRef": "role.billing-provider",
+      "activity": "确认终止后续代扣授权",
+      "workObjectRef": "confirmation.stop-renewal",
+      "targetActorRef": "role.renewing-member",
+      "asOf": "2026-06-03T08:05:00Z",
+      "basedOn": [
+        "stop"
+      ],
+      "values": {
+        "id": "cooling-off-refund-stopped",
+        "authorization_id": "purchase-and-activate-enabled",
+        "confirmed_at": "2026-06-03T08:05:00Z"
+      }
+    },
+    {
+      "id": "excess-refund",
+      "sequence": 3,
       "actorRef": "role.member",
       "activity": "尝试申请超过实付的退款",
       "workObjectRef": "request.refund",
       "targetActorRef": "role.provider",
       "asOf": "2026-06-03T09:00:00Z",
       "basedOn": [
-        "purchase-and-activate#activated"
+        "purchase-and-activate#activated",
+        "stopped"
       ],
       "values": {
         "id": "cooling-off-refund-excess-refund",
         "requested_minor": 3500,
         "started_at": "2026-06-03T09:00:00Z",
-        "expired_at": "2026-06-08T09:00:00Z"
+        "expired_at": "2026-06-08T09:00:00Z",
+        "recharge_id": "purchase-and-activate-charge"
       },
       "expectedStatus": 422,
       "inputs": {
         "id": "cooling-off-refund-excess-refund",
-        "requested_minor": 3500
+        "requested_minor": 3500,
+        "recharge_id": "purchase-and-activate-charge"
       },
       "expect": {
         "$.error": "REFUND_EXCEEDS_PAYMENT"
@@ -37,25 +74,27 @@
     },
     {
       "id": "cancel",
-      "sequence": 2,
+      "sequence": 4,
       "actorRef": "role.member",
       "activity": "申请退订并退回首期会员费",
       "workObjectRef": "request.refund",
       "targetActorRef": "role.provider",
       "asOf": "2026-06-03T09:00:00Z",
       "basedOn": [
-        "purchase-and-activate#activated"
+        "purchase-and-activate#activated",
+        "stopped"
       ],
       "values": {
         "id": "cooling-off-refund-cancel",
         "requested_minor": 3000,
         "started_at": "2026-06-03T09:00:00Z",
-        "expired_at": "2026-06-08T09:00:00Z"
+        "expired_at": "2026-06-08T09:00:00Z",
+        "recharge_id": "purchase-and-activate-charge"
       }
     },
     {
       "id": "refund",
-      "sequence": 3,
+      "sequence": 5,
       "actorRef": "role.provider",
       "activity": "按原流水退回会员费",
       "workObjectRef": "confirmation.refund",

@@ -1,0 +1,8 @@
+{
+  "type": "entity",
+  "id": "role.recharge-confirmation",
+  "category": "role",
+  "kind": "evidence",
+  "label": "充值确认（Recharge Confirmation）",
+  "contextRef": "context.membership-service"
+}

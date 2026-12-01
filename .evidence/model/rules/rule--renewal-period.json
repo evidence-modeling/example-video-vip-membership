@@ -12,8 +12,12 @@
     "prior": {
       "ref": "confirmation.renewal",
       "cardinality": "many"
+    },
+    "debits": {
+      "ref": "confirmation.auto-debit",
+      "cardinality": "many"
     }
   },
-  "expression": "renewal.period_number == 2 + prior.filter(r, r.confirmed_at < renewal.started_at).size()",
+  "expression": "renewal.period_number == 2 + prior.filter(r, r.confirmed_at < renewal.started_at).size() && debits.exists_one(d, d.recharge_id == renewal.recharge_id && d.confirmed_at <= renewal.started_at)",
   "resultType": "bool"
 }

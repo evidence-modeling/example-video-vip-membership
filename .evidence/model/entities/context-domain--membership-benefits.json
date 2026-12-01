@@ -1,0 +1,11 @@
+{
+  "type": "entity",
+  "id": "context.membership-benefits",
+  "category": "context",
+  "kind": "domain",
+  "label": "会员权益（Membership Benefits）",
+  "rootRefs": [
+    "thing.entitlement-engine",
+    "thing.membership-plan"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "entity",
+  "id": "thing.entitlement-engine",
+  "category": "participant",
+  "kind": "thing",
+  "label": "权益试算引擎（Entitlement Engine）",
+  "contextRef": "context.membership-benefits",
+  "domainRole": "calculator",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "试算引擎编号",
+      "meaning": "试算引擎编号",
+      "valueType": "id",
+      "required": true
+    }
+  ]
+}

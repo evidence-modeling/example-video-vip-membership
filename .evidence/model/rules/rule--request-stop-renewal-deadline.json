@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.stop-renewal-deadline",
+  "kind": "derivation",
+  "label": "自动续费退订申请自发起起 24 小时有效",
+  "description": "自动续费退订申请自发起起 24 小时有效",
+  "contextRef": "context.auto-renewal",
+  "bindings": {
+    "self": {
+      "ref": "request.stop-renewal"
+    }
+  },
+  "expression": "self.started_at + duration(\"24h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "request.stop-renewal",
+    "attribute": "expired_at"
+  }
+}

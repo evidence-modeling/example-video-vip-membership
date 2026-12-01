@@ -1,0 +1,44 @@
+{
+  "type": "entity",
+  "id": "contract.auto-renewal",
+  "category": "evidence",
+  "kind": "contract",
+  "label": "自动续费服务规则（Auto Renewal Agreement）",
+  "contextRef": "context.auto-renewal",
+  "roleRefs": [
+    "role.renewing-member",
+    "role.billing-provider"
+  ],
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "signed_at",
+      "label": "签订时间",
+      "meaning": "签订时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "membership_id",
+      "label": "授权续费的会员协议编号",
+      "meaning": "授权续费的会员协议编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "plan_code",
+      "label": "授权续费的套餐编号",
+      "meaning": "授权续费的套餐编号",
+      "valueType": "id",
+      "required": true
+    }
+  ]
+}

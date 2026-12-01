@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.auto-debit-contract.auto-renewal",
+  "kind": "references",
+  "sourceRef": "request.auto-debit",
+  "targetRef": "contract.auto-renewal",
+  "label": "依据本次续费协议申请",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

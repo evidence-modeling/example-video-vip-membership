@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.renewal-transaction",
+  "kind": "derivation",
+  "label": "按续订期充值编号提取对应扣款回执的流水号",
+  "description": "按续订期充值编号提取对应扣款回执的流水号",
+  "contextRef": "context.membership-service",
+  "bindings": {
+    "debits": {
+      "ref": "confirmation.auto-debit",
+      "cardinality": "many"
+    },
+    "renewal": {
+      "ref": "request.renewal"
+    }
+  },
+  "expression": "debits.filter(d, d.recharge_id == renewal.recharge_id).map(d, d.transaction_id)[0]",
+  "resultType": "id",
+  "target": {
+    "entityRef": "confirmation.renewal",
+    "attribute": "transaction_id"
+  }
+}

@@ -40,6 +40,13 @@
       "meaning": "申请退款金额，单位为人民币分",
       "valueType": "int",
       "required": true
+    },
+    {
+      "name": "recharge_id",
+      "label": "原充值申请编号",
+      "meaning": "原充值申请编号",
+      "valueType": "id",
+      "required": true
     }
   ]
 }

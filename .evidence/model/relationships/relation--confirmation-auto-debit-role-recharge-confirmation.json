@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.auto-debit-role.recharge-confirmation",
+  "kind": "plays_role",
+  "sourceRef": "confirmation.auto-debit",
+  "targetRef": "role.recharge-confirmation",
+  "label": "自动代扣回执作为主协议当期的充值确认"
+}

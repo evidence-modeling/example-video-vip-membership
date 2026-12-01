@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.video-service-role.billing-provider",
+  "kind": "plays_role",
+  "sourceRef": "party.video-service",
+  "targetRef": "role.billing-provider",
+  "label": "视频服务商按授权执行扣款"
+}

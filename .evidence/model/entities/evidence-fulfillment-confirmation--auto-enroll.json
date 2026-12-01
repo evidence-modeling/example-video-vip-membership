@@ -1,0 +1,27 @@
+{
+  "type": "entity",
+  "id": "confirmation.auto-enroll",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "label": "自动续费开通确认（Auto Renewal Enrollment Confirmation）",
+  "contextRef": "context.auto-renewal",
+  "responsibleRoleRef": "role.billing-provider",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    }
+  ]
+}

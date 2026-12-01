@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.recharge-contract.membership",
+  "kind": "references",
+  "sourceRef": "request.recharge",
+  "targetRef": "contract.membership",
+  "label": "每期按会员协议申请充值",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

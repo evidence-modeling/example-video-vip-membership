@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.request.refund-request.recharge",
+  "kind": "references",
+  "sourceRef": "request.refund",
+  "targetRef": "request.recharge",
+  "label": "指定需要退款的充值申请"
+}

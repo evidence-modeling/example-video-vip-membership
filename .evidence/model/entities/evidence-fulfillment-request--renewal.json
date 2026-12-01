@@ -40,6 +40,13 @@
       "meaning": "续订期次",
       "valueType": "int",
       "required": true
+    },
+    {
+      "name": "recharge_id",
+      "label": "续订期充值申请编号",
+      "meaning": "续订期充值申请编号",
+      "valueType": "id",
+      "required": true
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.debit-recharge",
+  "kind": "derivation",
+  "label": "扣款回执标明实际支付的充值申请",
+  "description": "扣款回执标明实际支付的充值申请",
+  "contextRef": "context.auto-renewal",
+  "bindings": {
+    "debit": {
+      "ref": "request.auto-debit"
+    }
+  },
+  "expression": "debit.recharge_id",
+  "resultType": "id",
+  "target": {
+    "entityRef": "confirmation.auto-debit",
+    "attribute": "recharge_id"
+  }
+}

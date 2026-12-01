@@ -1,0 +1,38 @@
+{
+  "type": "entity",
+  "id": "request.stop-renewal",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "label": "自动续费退订申请（Auto Renewal Cancellation Request）",
+  "contextRef": "context.auto-renewal",
+  "responsibleRoleRef": "role.renewing-member",
+  "fulfillmentAction": "关闭后续自动代扣",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.stop-renewal-deadline"
+    }
+  ]
+}

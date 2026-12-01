@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.auto-enroll-deadline",
+  "kind": "derivation",
+  "label": "自动续费开通申请自发起起 24 小时有效",
+  "description": "自动续费开通申请自发起起 24 小时有效",
+  "contextRef": "context.auto-renewal",
+  "bindings": {
+    "self": {
+      "ref": "request.auto-enroll"
+    }
+  },
+  "expression": "self.started_at + duration(\"24h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "request.auto-enroll",
+    "attribute": "expired_at"
+  }
+}

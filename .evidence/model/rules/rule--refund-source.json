@@ -7,7 +7,7 @@
   "contextRef": "context.membership-service",
   "bindings": {
     "payment": {
-      "ref": "confirmation.membership-fee"
+      "ref": "confirmation.auto-debit"
     }
   },
   "expression": "payment.transaction_id",

@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.contract.auto-renewal-thing.membership-plan",
+  "kind": "references",
+  "sourceRef": "contract.auto-renewal",
+  "targetRef": "thing.membership-plan",
+  "label": "按同一会员套餐续费"
+}

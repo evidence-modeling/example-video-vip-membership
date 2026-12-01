@@ -28,14 +28,16 @@
       "label": "续费支付流水号",
       "meaning": "续费支付流水号",
       "valueType": "id",
-      "required": true
+      "required": true,
+      "derivedByRuleRef": "rule.renewal-transaction"
     },
     {
       "name": "paid_minor",
       "label": "续费实收金额",
       "meaning": "续费实收金额，单位为人民币分",
       "valueType": "int",
-      "required": true
+      "required": true,
+      "derivedByRuleRef": "rule.renewal-amount"
     },
     {
       "name": "active_until",
