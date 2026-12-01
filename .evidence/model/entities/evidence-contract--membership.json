@@ -3,7 +3,8 @@
   "id": "contract.membership",
   "category": "evidence",
   "kind": "contract",
-  "label": "视频会员订阅协议（Video Membership Agreement）",
+  "name": "Video Membership Agreement",
+  "label": "视频会员订阅协议",
   "contextRef": "context.membership-service",
   "roleRefs": [
     "role.member",

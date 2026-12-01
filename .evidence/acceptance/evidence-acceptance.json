@@ -27,7 +27,7 @@
             "ref": "purchase-and-activate#join",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "签署视频会员订阅协议（Video Membership Agreement），双方权责自此成立",
+              "description": "签署视频会员订阅协议，双方权责自此成立",
               "examples": [
                 {
                   "_links": {
@@ -156,7 +156,7 @@
             "ref": "purchase-and-activate#terms",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "签署自动续费服务规则（Auto Renewal Agreement），双方权责自此成立",
+              "description": "签署自动续费服务规则，双方权责自此成立",
               "examples": [
                 {
                   "_links": {
@@ -254,7 +254,7 @@
             "ref": "purchase-and-activate#enroll",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起自动续费开通申请（Auto Renewal Enrollment Request），开启一个有截止时间的履约窗口",
+              "description": "发起自动续费开通申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -429,7 +429,7 @@
             "ref": "purchase-and-activate#charge",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起充值申请（Recharge Request），开启一个有截止时间的履约窗口",
+              "description": "发起充值申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -538,7 +538,7 @@
             "ref": "purchase-and-activate#debit",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起自动代扣申请（Automatic Debit Request），开启一个有截止时间的履约窗口",
+              "description": "发起自动代扣申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -799,7 +799,7 @@
             "ref": "purchase-and-activate#activate",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起会员权益开通申请（Membership Activation Request），开启一个有截止时间的履约窗口",
+              "description": "发起会员权益开通申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -1000,7 +1000,7 @@
             "ref": "cooling-off-refund#stop",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起自动续费退订申请（Auto Renewal Cancellation Request），开启一个有截止时间的履约窗口",
+              "description": "发起自动续费退订申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -1213,7 +1213,7 @@
             "ref": "cooling-off-refund#cancel",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起会员退订退款申请（Membership Refund Request），开启一个有截止时间的履约窗口",
+              "description": "发起会员退订退款申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -1458,7 +1458,7 @@
             "ref": "purchase-and-activate#join",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "签署视频会员订阅协议（Video Membership Agreement），双方权责自此成立",
+              "description": "签署视频会员订阅协议，双方权责自此成立",
               "examples": [
                 {
                   "_links": {
@@ -1587,7 +1587,7 @@
             "ref": "purchase-and-activate#terms",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "签署自动续费服务规则（Auto Renewal Agreement），双方权责自此成立",
+              "description": "签署自动续费服务规则，双方权责自此成立",
               "examples": [
                 {
                   "_links": {
@@ -1685,7 +1685,7 @@
             "ref": "purchase-and-activate#enroll",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起自动续费开通申请（Auto Renewal Enrollment Request），开启一个有截止时间的履约窗口",
+              "description": "发起自动续费开通申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -1860,7 +1860,7 @@
             "ref": "purchase-and-activate#charge",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起充值申请（Recharge Request），开启一个有截止时间的履约窗口",
+              "description": "发起充值申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -1969,7 +1969,7 @@
             "ref": "purchase-and-activate#debit",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起自动代扣申请（Automatic Debit Request），开启一个有截止时间的履约窗口",
+              "description": "发起自动代扣申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -2230,7 +2230,7 @@
             "ref": "purchase-and-activate#activate",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起会员权益开通申请（Membership Activation Request），开启一个有截止时间的履约窗口",
+              "description": "发起会员权益开通申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -2431,7 +2431,7 @@
             "ref": "purchase-and-activate#next-charge",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起充值申请（Recharge Request），开启一个有截止时间的履约窗口",
+              "description": "发起充值申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -2540,7 +2540,7 @@
             "ref": "purchase-and-activate#next-debit",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起自动代扣申请（Automatic Debit Request），开启一个有截止时间的履约窗口",
+              "description": "发起自动代扣申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -2807,7 +2807,7 @@
             "ref": "purchase-and-activate#renew",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起会员续费申请（Membership Renewal Request），开启一个有截止时间的履约窗口",
+              "description": "发起会员续费申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {

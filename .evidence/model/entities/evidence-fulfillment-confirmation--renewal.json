@@ -3,7 +3,8 @@
   "id": "confirmation.renewal",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
-  "label": "会员续期回执（Membership Renewal）",
+  "name": "Membership Renewal",
+  "label": "会员续期回执",
   "contextRef": "context.membership-service",
   "responsibleRoleRef": "role.provider",
   "attributes": [

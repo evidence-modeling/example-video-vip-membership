@@ -3,6 +3,7 @@
   "id": "role.recharge-confirmation",
   "category": "role",
   "kind": "evidence",
-  "label": "充值确认（Recharge Confirmation）",
+  "name": "Recharge Confirmation",
+  "label": "充值确认",
   "contextRef": "context.membership-service"
 }

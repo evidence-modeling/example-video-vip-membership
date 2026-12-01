@@ -3,5 +3,6 @@
   "id": "party.video-service",
   "category": "participant",
   "kind": "party",
-  "label": "视频服务商（Video Service）"
+  "name": "Video Service",
+  "label": "视频服务商"
 }

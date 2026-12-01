@@ -3,6 +3,7 @@
   "id": "role.billing-provider",
   "category": "role",
   "kind": "party",
-  "label": "续费服务商（Recurring Billing Provider）",
+  "name": "Recurring Billing Provider",
+  "label": "续费服务商",
   "contextRef": "context.auto-renewal"
 }

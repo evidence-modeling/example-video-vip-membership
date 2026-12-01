@@ -3,7 +3,8 @@
   "id": "confirmation.stop-renewal",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
-  "label": "自动续费关闭确认（Auto Renewal Closure）",
+  "name": "Auto Renewal Closure",
+  "label": "自动续费关闭确认",
   "contextRef": "context.auto-renewal",
   "responsibleRoleRef": "role.billing-provider",
   "attributes": [

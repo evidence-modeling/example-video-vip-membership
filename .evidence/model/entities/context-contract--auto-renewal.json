@@ -3,7 +3,8 @@
   "id": "context.auto-renewal",
   "category": "context",
   "kind": "contract",
-  "label": "会员自动续费（Membership Auto Renewal）",
+  "name": "Membership Auto Renewal",
+  "label": "会员自动续费",
   "rootRefs": [
     "contract.auto-renewal"
   ]

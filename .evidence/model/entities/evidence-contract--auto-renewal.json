@@ -3,7 +3,8 @@
   "id": "contract.auto-renewal",
   "category": "evidence",
   "kind": "contract",
-  "label": "自动续费服务规则（Auto Renewal Agreement）",
+  "name": "Auto Renewal Agreement",
+  "label": "自动续费服务规则",
   "contextRef": "context.auto-renewal",
   "roleRefs": [
     "role.renewing-member",

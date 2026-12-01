@@ -3,7 +3,8 @@
   "id": "context.membership-benefits",
   "category": "context",
   "kind": "domain",
-  "label": "会员权益（Membership Benefits）",
+  "name": "Membership Benefits",
+  "label": "会员权益",
   "rootRefs": [
     "thing.entitlement-engine",
     "thing.membership-plan"

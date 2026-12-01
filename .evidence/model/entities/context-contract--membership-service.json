@@ -3,7 +3,8 @@
   "id": "context.membership-service",
   "category": "context",
   "kind": "contract",
-  "label": "会员服务协议（Membership Service）",
+  "name": "Membership Service",
+  "label": "会员服务协议",
   "rootRefs": [
     "contract.membership"
   ]

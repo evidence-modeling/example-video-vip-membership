@@ -3,5 +3,6 @@
   "id": "party.viewer",
   "category": "participant",
   "kind": "party",
-  "label": "订阅用户（Viewer）"
+  "name": "Viewer",
+  "label": "订阅用户"
 }

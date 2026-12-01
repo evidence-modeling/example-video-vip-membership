@@ -3,7 +3,8 @@
   "id": "thing.entitlement-engine",
   "category": "participant",
   "kind": "thing",
-  "label": "权益试算引擎（Entitlement Engine）",
+  "name": "Entitlement Engine",
+  "label": "权益试算引擎",
   "contextRef": "context.membership-benefits",
   "domainRole": "calculator",
   "attributes": [

@@ -3,7 +3,8 @@
   "id": "confirmation.activation",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
-  "label": "会员权益开通回执（Membership Activation）",
+  "name": "Membership Activation",
+  "label": "会员权益开通回执",
   "contextRef": "context.membership-service",
   "responsibleRoleRef": "role.provider",
   "attributes": [

@@ -3,7 +3,8 @@
   "id": "thing.membership-plan",
   "category": "participant",
   "kind": "thing",
-  "label": "视频会员套餐（Video Membership Plan）",
+  "name": "Video Membership Plan",
+  "label": "视频会员套餐",
   "contextRef": "context.membership-benefits",
   "attributes": [
     {

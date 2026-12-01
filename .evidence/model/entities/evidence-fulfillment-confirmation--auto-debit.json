@@ -3,7 +3,8 @@
   "id": "confirmation.auto-debit",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
-  "label": "自动代扣确认（Automatic Debit Confirmation）",
+  "name": "Automatic Debit Confirmation",
+  "label": "自动代扣确认",
   "contextRef": "context.auto-renewal",
   "responsibleRoleRef": "role.renewing-member",
   "callbackRoleRefs": [

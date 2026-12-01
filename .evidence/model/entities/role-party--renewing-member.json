@@ -3,6 +3,7 @@
   "id": "role.renewing-member",
   "category": "role",
   "kind": "party",
-  "label": "续费订户（Renewing Subscriber）",
+  "name": "Renewing Subscriber",
+  "label": "续费订户",
   "contextRef": "context.auto-renewal"
 }

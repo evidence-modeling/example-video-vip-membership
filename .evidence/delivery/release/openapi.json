@@ -777,7 +777,7 @@
       },
       "contract_auto-renewal": {
         "additionalProperties": false,
-        "description": "签署自动续费服务规则（Auto Renewal Agreement），双方权责自此成立",
+        "description": "签署自动续费服务规则，双方权责自此成立",
         "examples": [
           {
             "_links": {
@@ -967,7 +967,7 @@
       },
       "contract_membership": {
         "additionalProperties": false,
-        "description": "签署视频会员订阅协议（Video Membership Agreement），双方权责自此成立",
+        "description": "签署视频会员订阅协议，双方权责自此成立",
         "examples": [
           {
             "_links": {
@@ -1210,7 +1210,7 @@
       },
       "request_activation": {
         "additionalProperties": false,
-        "description": "发起会员权益开通申请（Membership Activation Request），开启一个有截止时间的履约窗口",
+        "description": "发起会员权益开通申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -1282,7 +1282,7 @@
       },
       "request_auto-debit": {
         "additionalProperties": false,
-        "description": "发起自动代扣申请（Automatic Debit Request），开启一个有截止时间的履约窗口",
+        "description": "发起自动代扣申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -1512,7 +1512,7 @@
       },
       "request_auto-enroll": {
         "additionalProperties": false,
-        "description": "发起自动续费开通申请（Auto Renewal Enrollment Request），开启一个有截止时间的履约窗口",
+        "description": "发起自动续费开通申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -1584,7 +1584,7 @@
       },
       "request_recharge": {
         "additionalProperties": false,
-        "description": "发起充值申请（Recharge Request），开启一个有截止时间的履约窗口",
+        "description": "发起充值申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -1776,7 +1776,7 @@
       },
       "request_refund": {
         "additionalProperties": false,
-        "description": "发起会员退订退款申请（Membership Refund Request），开启一个有截止时间的履约窗口",
+        "description": "发起会员退订退款申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -1874,7 +1874,7 @@
       },
       "request_renewal": {
         "additionalProperties": false,
-        "description": "发起会员续费申请（Membership Renewal Request），开启一个有截止时间的履约窗口",
+        "description": "发起会员续费申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -2105,7 +2105,7 @@
       },
       "request_stop-renewal": {
         "additionalProperties": false,
-        "description": "发起自动续费退订申请（Auto Renewal Cancellation Request），开启一个有截止时间的履约窗口",
+        "description": "发起自动续费退订申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -3023,7 +3023,7 @@
                 }
               }
             },
-            "description": "签署自动续费服务规则（Auto Renewal Agreement），双方权责自此成立",
+            "description": "签署自动续费服务规则，双方权责自此成立",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -3042,7 +3042,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "签署自动续费服务规则（Auto Renewal Agreement），双方权责自此成立",
+        "summary": "签署自动续费服务规则，双方权责自此成立",
         "tags": [
           "flow:signing"
         ],
@@ -3441,7 +3441,7 @@
                 }
               }
             },
-            "description": "发起自动代扣申请（Automatic Debit Request），开启一个有截止时间的履约窗口",
+            "description": "发起自动代扣申请，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -3460,7 +3460,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起自动代扣申请（Automatic Debit Request），开启一个有截止时间的履约窗口",
+        "summary": "发起自动代扣申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -3767,7 +3767,7 @@
                 }
               }
             },
-            "description": "登记自动代扣确认（Automatic Debit Confirmation）",
+            "description": "登记自动代扣确认",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -3786,7 +3786,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "登记自动代扣确认（Automatic Debit Confirmation）",
+        "summary": "登记自动代扣确认",
         "tags": [
           "flow:fulfillment"
         ],
@@ -3993,7 +3993,7 @@
                 }
               }
             },
-            "description": "发起自动续费开通申请（Auto Renewal Enrollment Request），开启一个有截止时间的履约窗口",
+            "description": "发起自动续费开通申请，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -4012,7 +4012,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起自动续费开通申请（Auto Renewal Enrollment Request），开启一个有截止时间的履约窗口",
+        "summary": "发起自动续费开通申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -4151,7 +4151,7 @@
                 }
               }
             },
-            "description": "登记自动续费开通确认（Auto Renewal Enrollment Confirmation）",
+            "description": "登记自动续费开通确认",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -4170,7 +4170,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "登记自动续费开通确认（Auto Renewal Enrollment Confirmation）",
+        "summary": "登记自动续费开通确认",
         "tags": [
           "flow:fulfillment"
         ],
@@ -4369,7 +4369,7 @@
                 }
               }
             },
-            "description": "发起自动续费退订申请（Auto Renewal Cancellation Request），开启一个有截止时间的履约窗口",
+            "description": "发起自动续费退订申请，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -4388,7 +4388,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起自动续费退订申请（Auto Renewal Cancellation Request），开启一个有截止时间的履约窗口",
+        "summary": "发起自动续费退订申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -4503,7 +4503,7 @@
                 }
               }
             },
-            "description": "登记自动续费关闭确认（Auto Renewal Closure）",
+            "description": "登记自动续费关闭确认",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -4522,7 +4522,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "登记自动续费关闭确认（Auto Renewal Closure）",
+        "summary": "登记自动续费关闭确认",
         "tags": [
           "flow:fulfillment"
         ],
@@ -5000,7 +5000,7 @@
                 }
               }
             },
-            "description": "签署视频会员订阅协议（Video Membership Agreement），双方权责自此成立",
+            "description": "签署视频会员订阅协议，双方权责自此成立",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -5019,7 +5019,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "签署视频会员订阅协议（Video Membership Agreement），双方权责自此成立",
+        "summary": "签署视频会员订阅协议，双方权责自此成立",
         "tags": [
           "flow:signing"
         ],
@@ -5339,7 +5339,7 @@
                 }
               }
             },
-            "description": "发起会员权益开通申请（Membership Activation Request），开启一个有截止时间的履约窗口",
+            "description": "发起会员权益开通申请，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -5358,7 +5358,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起会员权益开通申请（Membership Activation Request），开启一个有截止时间的履约窗口",
+        "summary": "发起会员权益开通申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -5499,7 +5499,7 @@
                 }
               }
             },
-            "description": "登记会员权益开通回执（Membership Activation）",
+            "description": "登记会员权益开通回执",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -5518,7 +5518,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "登记会员权益开通回执（Membership Activation）",
+        "summary": "登记会员权益开通回执",
         "tags": [
           "flow:fulfillment"
         ],
@@ -5871,7 +5871,7 @@
                 }
               }
             },
-            "description": "发起充值申请（Recharge Request），开启一个有截止时间的履约窗口",
+            "description": "发起充值申请，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -5890,7 +5890,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起充值申请（Recharge Request），开启一个有截止时间的履约窗口",
+        "summary": "发起充值申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -6286,7 +6286,7 @@
                 }
               }
             },
-            "description": "发起会员退订退款申请（Membership Refund Request），开启一个有截止时间的履约窗口",
+            "description": "发起会员退订退款申请，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -6318,7 +6318,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起会员退订退款申请（Membership Refund Request），开启一个有截止时间的履约窗口",
+        "summary": "发起会员退订退款申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -6439,7 +6439,7 @@
                 }
               }
             },
-            "description": "登记原路退款回执（Membership Refund Receipt）",
+            "description": "登记原路退款回执",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -6458,7 +6458,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "登记原路退款回执（Membership Refund Receipt）",
+        "summary": "登记原路退款回执",
         "tags": [
           "flow:fulfillment"
         ],
@@ -6702,7 +6702,7 @@
                 }
               }
             },
-            "description": "发起会员续费申请（Membership Renewal Request），开启一个有截止时间的履约窗口",
+            "description": "发起会员续费申请，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -6721,7 +6721,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起会员续费申请（Membership Renewal Request），开启一个有截止时间的履约窗口",
+        "summary": "发起会员续费申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -6941,7 +6941,7 @@
                 }
               }
             },
-            "description": "登记会员续期回执（Membership Renewal）",
+            "description": "登记会员续期回执",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -6960,7 +6960,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "登记会员续期回执（Membership Renewal）",
+        "summary": "登记会员续期回执",
         "tags": [
           "flow:fulfillment"
         ],

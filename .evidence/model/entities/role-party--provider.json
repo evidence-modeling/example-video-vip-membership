@@ -3,6 +3,7 @@
   "id": "role.provider",
   "category": "role",
   "kind": "party",
-  "label": "会员服务商（Membership Provider）",
+  "name": "Membership Provider",
+  "label": "会员服务商",
   "contextRef": "context.membership-service"
 }

@@ -3,7 +3,8 @@
   "id": "confirmation.refund",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
-  "label": "原路退款回执（Membership Refund Receipt）",
+  "name": "Membership Refund Receipt",
+  "label": "原路退款回执",
   "contextRef": "context.membership-service",
   "responsibleRoleRef": "role.provider",
   "attributes": [

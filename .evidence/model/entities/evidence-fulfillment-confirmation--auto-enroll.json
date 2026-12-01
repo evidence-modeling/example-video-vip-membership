@@ -3,7 +3,8 @@
   "id": "confirmation.auto-enroll",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
-  "label": "自动续费开通确认（Auto Renewal Enrollment Confirmation）",
+  "name": "Auto Renewal Enrollment Confirmation",
+  "label": "自动续费开通确认",
   "contextRef": "context.auto-renewal",
   "responsibleRoleRef": "role.billing-provider",
   "attributes": [

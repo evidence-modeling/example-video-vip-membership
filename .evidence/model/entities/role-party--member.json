@@ -3,6 +3,7 @@
   "id": "role.member",
   "category": "role",
   "kind": "party",
-  "label": "个人会员（Member）",
+  "name": "Member",
+  "label": "个人会员",
   "contextRef": "context.membership-service"
 }
