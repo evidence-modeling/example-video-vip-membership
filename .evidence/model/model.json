@@ -1,13 +1,10 @@
 {
   "type": "fm_model",
-  "schemaVersion": "7.0",
+  "schemaVersion": "8.0",
   "id": "video-vip-membership",
   "name": "在线视频会员订阅与自动续费",
   "description": "会员服务协议以实际扣款凭证确认每期充值，自动续费协议记录授权、扣款与关闭，冷静期退款追溯首笔流水。",
   "version": "1.0.0",
   "ruleLanguage": "CEL",
-  "entryContextRefs": [
-    "context.membership-service",
-    "context.auto-renewal"
-  ]
+  "entryContextRefs": ["context.membership-service", "context.auto-renewal"]
 }

@@ -5,8 +5,5 @@
   "kind": "domain",
   "name": "Membership Benefits",
   "label": "会员权益",
-  "rootRefs": [
-    "thing.entitlement-engine",
-    "thing.membership-plan"
-  ]
+  "rootRefs": ["thing.membership-plan"]
 }
