@@ -4,7 +4,7 @@
 
 | 协议 | 权责与凭证 |
 | --- | --- |
-| 会员服务 | 视频服务商发起 `request.recharge`，由本协议的 `role.recharge-confirmation` 收取到账依据。会员申请开通时引用权益计算器，按套餐天数确定到期时间。 |
+| 会员服务 | 视频服务商发起 `request.recharge`，由本协议的 `role.recharge-confirmation` 收取到账依据。会员申请开通时引用权益角色，CEL 规则按套餐天数确定到期时间。 |
 | 自动续费 | 续费订户授权后，服务商逐期申请扣款。支付通道以 `role.payment-channel` 回调 `confirmation.auto-debit`，这张回执同时扮演主协议的充值确认。关闭授权后不能再代扣。 |
 
 ## 故事演练
