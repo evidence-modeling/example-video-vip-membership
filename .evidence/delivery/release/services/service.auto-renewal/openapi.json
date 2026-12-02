@@ -5,8 +5,16 @@
         "summary": "purchase-and-activate#next-paid",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}"
+              "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
+              "templated": true
             }
           },
           "confirmed_at": "2026-06-30T09:00:00Z",
@@ -20,8 +28,16 @@
         "summary": "purchase-and-activate#paid",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}"
+              "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
+              "templated": true
             }
           },
           "confirmed_at": "2026-06-01T09:00:00Z",
@@ -35,8 +51,16 @@
         "summary": "purchase-and-activate#enabled",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/auto-renewals/{contractId}/confirmations/auto-enrolls/{autoEnrollId}"
+              "href": "/auto-renewals/{contractId}/confirmations/auto-enrolls/{autoEnrollId}",
+              "templated": true
             }
           },
           "confirmed_at": "2026-06-01T08:15:00Z",
@@ -47,8 +71,16 @@
         "summary": "cooling-off-refund#stopped",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}"
+              "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
+              "templated": true
             }
           },
           "authorization_id": "purchase-and-activate-enabled",
@@ -60,8 +92,16 @@
         "summary": "purchase-and-activate#terms",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/auto-renewals/{contractId}"
+              "href": "/auto-renewals/{contractId}",
+              "templated": true
             }
           },
           "id": "purchase-and-activate-terms",
@@ -74,8 +114,16 @@
         "summary": "purchase-and-activate#debit",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/auto-renewals/{contractId}/auto-debits/{debitId}"
+              "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+              "templated": true
             }
           },
           "authorization_id": "purchase-and-activate-enabled",
@@ -89,8 +137,16 @@
         "summary": "purchase-and-activate#next-debit",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/auto-renewals/{contractId}/auto-debits/{debitId}"
+              "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+              "templated": true
             }
           },
           "authorization_id": "purchase-and-activate-enabled",
@@ -104,8 +160,16 @@
         "summary": "purchase-and-activate#enroll",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/auto-renewals/{contractId}/auto-enroll"
+              "href": "/auto-renewals/{contractId}/auto-enroll",
+              "templated": true
             }
           },
           "expired_at": "2026-06-02T08:10:00Z",
@@ -117,8 +181,16 @@
         "summary": "cooling-off-refund#stop",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/auto-renewals/{contractId}/stop-renewal"
+              "href": "/auto-renewals/{contractId}/stop-renewal",
+              "templated": true
             }
           },
           "expired_at": "2026-06-04T08:00:00Z",
@@ -128,14 +200,120 @@
       }
     },
     "schemas": {
+      "HALLink": {
+        "additionalProperties": false,
+        "properties": {
+          "deprecation": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "hreflang": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "templated": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "href"
+        ],
+        "type": "object"
+      },
+      "HALLinks": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/HALLink"
+            },
+            {
+              "items": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "properties": {
+          "curies": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "enum": [
+                    true
+                  ],
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href",
+                "templated",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "self": {
+            "$ref": "#/components/schemas/HALLink"
+          }
+        },
+        "required": [
+          "self"
+        ],
+        "type": "object"
+      },
       "confirmation_auto-debit": {
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}"
+                "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
+                "templated": true
               }
             },
             "confirmed_at": "2026-06-01T09:00:00Z",
@@ -146,8 +324,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}"
+                "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
+                "templated": true
               }
             },
             "confirmed_at": "2026-06-30T09:00:00Z",
@@ -159,27 +345,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "confirmed_at": {
             "description": "确认时间",
@@ -243,8 +409,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/auto-renewals/{contractId}/confirmations/auto-enrolls/{autoEnrollId}"
+                "href": "/auto-renewals/{contractId}/confirmations/auto-enrolls/{autoEnrollId}",
+                "templated": true
               }
             },
             "confirmed_at": "2026-06-01T08:15:00Z",
@@ -253,27 +427,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "confirmed_at": {
             "description": "确认时间",
@@ -303,8 +457,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}"
+                "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
+                "templated": true
               }
             },
             "authorization_id": "purchase-and-activate-enabled",
@@ -314,27 +476,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "authorization_id": {
             "description": "已关闭的续费授权编号",
@@ -374,8 +516,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/auto-renewals/{contractId}"
+                "href": "/auto-renewals/{contractId}",
+                "templated": true
               }
             },
             "id": "purchase-and-activate-terms",
@@ -386,27 +536,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "id": {
             "description": "凭证编号",
@@ -450,7 +580,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "auto-renewals": {
+              "ev:auto-renewals": {
                 "items": {
                   "$ref": "#/components/schemas/contract_auto-renewalSummary"
                 },
@@ -458,32 +588,12 @@
               }
             },
             "required": [
-              "auto-renewals"
+              "ev:auto-renewals"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -501,27 +611,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "id": {
             "description": "凭证编号",
@@ -564,8 +654,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/auto-renewals/{contractId}/auto-debits/{debitId}"
+                "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+                "templated": true
               }
             },
             "authorization_id": "purchase-and-activate-enabled",
@@ -576,8 +674,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/auto-renewals/{contractId}/auto-debits/{debitId}"
+                "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+                "templated": true
               }
             },
             "authorization_id": "purchase-and-activate-enabled",
@@ -589,27 +695,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "authorization_id": {
             "description": "已开通的续费授权编号",
@@ -667,7 +753,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "auto-debits": {
+              "ev:auto-debits": {
                 "items": {
                   "$ref": "#/components/schemas/request_auto-debitSummary"
                 },
@@ -675,32 +761,12 @@
               }
             },
             "required": [
-              "auto-debits"
+              "ev:auto-debits"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -718,27 +784,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "authorization_id": {
             "description": "已开通的续费授权编号",
@@ -794,8 +840,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/auto-renewals/{contractId}/auto-enroll"
+                "href": "/auto-renewals/{contractId}/auto-enroll",
+                "templated": true
               }
             },
             "expired_at": "2026-06-02T08:10:00Z",
@@ -805,27 +859,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -866,8 +900,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/auto-renewals/{contractId}/stop-renewal"
+                "href": "/auto-renewals/{contractId}/stop-renewal",
+                "templated": true
               }
             },
             "expired_at": "2026-06-04T08:00:00Z",
@@ -877,27 +919,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -954,9 +976,16 @@
                     "summary": "purchase-and-activate#terms",
                     "value": {
                       "_embedded": {
-                        "auto-renewals": [
+                        "ev:auto-renewals": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/auto-renewals/{contractId}",
                                 "templated": true
@@ -970,24 +999,27 @@
                         ]
                       },
                       "_links": {
-                        "next:request.auto-debit": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-auto-debit": {
                           "href": "/auto-renewals/{contractId}/auto-debits",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.auto-enroll": {
+                        "ev:request-auto-enroll": {
                           "href": "/auto-renewals/{contractId}/auto-enroll",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.stop-renewal": {
+                        "ev:request-stop-renewal": {
                           "href": "/auto-renewals/{contractId}/stop-renewal",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
-                          "href": "/auto-renewals",
-                          "templated": false
+                          "href": "/auto-renewals"
                         }
                       },
                       "total": 1
@@ -998,24 +1030,27 @@
                   "$ref": "#/components/schemas/contract_auto-renewalCollection"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.auto-debit": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-auto-debit": {
                     "href": "/auto-renewals/{contractId}/auto-debits",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.auto-enroll": {
+                  "ev:request-auto-enroll": {
                     "href": "/auto-renewals/{contractId}/auto-enroll",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.stop-renewal": {
+                  "ev:request-stop-renewal": {
                     "href": "/auto-renewals/{contractId}/stop-renewal",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
-                    "href": "/auto-renewals",
-                    "templated": false
+                    "href": "/auto-renewals"
                   }
                 }
               }
@@ -1100,28 +1135,34 @@
                     "summary": "purchase-and-activate#terms",
                     "value": {
                       "_links": {
-                        "next:request.auto-debit": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-auto-debit": {
                           "href": "/auto-renewals/{contractId}/auto-debits",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.auto-enroll": {
+                        "ev:request-auto-enroll": {
                           "href": "/auto-renewals/{contractId}/auto-enroll",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.stop-renewal": {
+                        "ev:request-stop-renewal": {
                           "href": "/auto-renewals/{contractId}/stop-renewal",
-                          "method": "POST",
                           "templated": true
                         },
+                        "ev:subject": [
+                          {
+                            "href": "/membership-plans/{planId}",
+                            "name": "thing.membership-plan",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/auto-renewals/{contractId}",
-                          "templated": true
-                        },
-                        "subject:thing.membership-plan": {
-                          "href": "/membership-plans/{planId}",
-                          "method": "GET",
                           "templated": true
                         }
                       },
@@ -1136,28 +1177,34 @@
                   "$ref": "#/components/schemas/contract_auto-renewal"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.auto-debit": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-auto-debit": {
                     "href": "/auto-renewals/{contractId}/auto-debits",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.auto-enroll": {
+                  "ev:request-auto-enroll": {
                     "href": "/auto-renewals/{contractId}/auto-enroll",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.stop-renewal": {
+                  "ev:request-stop-renewal": {
                     "href": "/auto-renewals/{contractId}/stop-renewal",
-                    "method": "POST",
                     "templated": true
                   },
+                  "ev:subject": [
+                    {
+                      "href": "/membership-plans/{planId}",
+                      "name": "thing.membership-plan",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/auto-renewals/{contractId}",
-                    "templated": true
-                  },
-                  "subject:thing.membership-plan": {
-                    "href": "/membership-plans/{planId}",
-                    "method": "GET",
                     "templated": true
                   }
                 }
@@ -1237,28 +1284,34 @@
                     "summary": "purchase-and-activate#terms",
                     "value": {
                       "_links": {
-                        "next:request.auto-debit": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-auto-debit": {
                           "href": "/auto-renewals/{contractId}/auto-debits",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.auto-enroll": {
+                        "ev:request-auto-enroll": {
                           "href": "/auto-renewals/{contractId}/auto-enroll",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.stop-renewal": {
+                        "ev:request-stop-renewal": {
                           "href": "/auto-renewals/{contractId}/stop-renewal",
-                          "method": "POST",
                           "templated": true
                         },
+                        "ev:subject": [
+                          {
+                            "href": "/membership-plans/{planId}",
+                            "name": "thing.membership-plan",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/auto-renewals/{contractId}",
-                          "templated": true
-                        },
-                        "subject:thing.membership-plan": {
-                          "href": "/membership-plans/{planId}",
-                          "method": "GET",
                           "templated": true
                         }
                       },
@@ -1273,28 +1326,34 @@
                   "$ref": "#/components/schemas/contract_auto-renewal"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.auto-debit": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-auto-debit": {
                     "href": "/auto-renewals/{contractId}/auto-debits",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.auto-enroll": {
+                  "ev:request-auto-enroll": {
                     "href": "/auto-renewals/{contractId}/auto-enroll",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.stop-renewal": {
+                  "ev:request-stop-renewal": {
                     "href": "/auto-renewals/{contractId}/stop-renewal",
-                    "method": "POST",
                     "templated": true
                   },
+                  "ev:subject": [
+                    {
+                      "href": "/membership-plans/{planId}",
+                      "name": "thing.membership-plan",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/auto-renewals/{contractId}",
-                    "templated": true
-                  },
-                  "subject:thing.membership-plan": {
-                    "href": "/membership-plans/{planId}",
-                    "method": "GET",
                     "templated": true
                   }
                 }
@@ -1348,9 +1407,16 @@
                     "summary": "purchase-and-activate#debit",
                     "value": {
                       "_embedded": {
-                        "auto-debits": [
+                        "ev:auto-debits": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
                                 "templated": true
@@ -1365,9 +1431,15 @@
                         ]
                       },
                       "_links": {
-                        "next:confirmation.auto-debit": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-auto-debit": {
                           "href": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1382,9 +1454,16 @@
                     "summary": "purchase-and-activate#next-debit",
                     "value": {
                       "_embedded": {
-                        "auto-debits": [
+                        "ev:auto-debits": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
                                 "templated": true
@@ -1399,9 +1478,15 @@
                         ]
                       },
                       "_links": {
-                        "next:confirmation.auto-debit": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-auto-debit": {
                           "href": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1417,9 +1502,15 @@
                   "$ref": "#/components/schemas/request_auto-debitCollection"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.auto-debit": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-auto-debit": {
                     "href": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -1440,7 +1531,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.billing-provider"
+          "role.billing-provider",
+          "role.renewing-member"
         ],
         "x-evidence-context": "context.auto-renewal",
         "x-evidence-contract": "contract.auto-renewal",
@@ -1527,9 +1619,15 @@
                     "summary": "purchase-and-activate#debit",
                     "value": {
                       "_links": {
-                        "next:confirmation.auto-debit": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-auto-debit": {
                           "href": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1548,9 +1646,15 @@
                     "summary": "purchase-and-activate#next-debit",
                     "value": {
                       "_links": {
-                        "next:confirmation.auto-debit": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-auto-debit": {
                           "href": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1570,9 +1674,15 @@
                   "$ref": "#/components/schemas/request_auto-debit"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.auto-debit": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-auto-debit": {
                     "href": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -1673,9 +1783,20 @@
                     "summary": "purchase-and-activate#debit",
                     "value": {
                       "_links": {
-                        "next:confirmation.auto-debit": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-auto-debit": {
                           "href": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
+                          "name": "confirmation.auto-debit",
                           "templated": true
                         },
                         "self": {
@@ -1694,9 +1815,20 @@
                     "summary": "purchase-and-activate#next-debit",
                     "value": {
                       "_links": {
-                        "next:confirmation.auto-debit": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-auto-debit": {
                           "href": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
+                          "name": "confirmation.auto-debit",
                           "templated": true
                         },
                         "self": {
@@ -1716,9 +1848,20 @@
                   "$ref": "#/components/schemas/request_auto-debit"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.auto-debit": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-auto-debit": {
                     "href": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation",
-                    "method": "POST",
+                    "templated": true
+                  },
+                  "ev:result": {
+                    "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
+                    "name": "confirmation.auto-debit",
                     "templated": true
                   },
                   "self": {
@@ -1739,7 +1882,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.billing-provider"
+          "role.billing-provider",
+          "role.renewing-member"
         ],
         "x-evidence-context": "context.auto-renewal",
         "x-evidence-contract": "contract.auto-renewal",
@@ -1854,11 +1998,20 @@
                     "summary": "purchase-and-activate#next-paid",
                     "value": {
                       "_links": {
-                        "request:request.auto-debit": {
-                          "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+                            "name": "request.auto-debit",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
                           "templated": true
@@ -1875,11 +2028,20 @@
                     "summary": "purchase-and-activate#paid",
                     "value": {
                       "_links": {
-                        "request:request.auto-debit": {
-                          "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+                            "name": "request.auto-debit",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
                           "templated": true
@@ -1897,11 +2059,20 @@
                   "$ref": "#/components/schemas/confirmation_auto-debit"
                 },
                 "x-evidence-link-templates": {
-                  "request:request.auto-debit": {
-                    "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+                      "name": "request.auto-debit",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
                     "templated": true
@@ -1992,9 +2163,20 @@
                     "summary": "purchase-and-activate#enroll",
                     "value": {
                       "_links": {
-                        "next:confirmation.auto-enroll": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-auto-enroll": {
                           "href": "/auto-renewals/{contractId}/auto-enroll/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/auto-renewals/{contractId}/confirmations/auto-enrolls/{autoEnrollId}",
+                          "name": "confirmation.auto-enroll",
                           "templated": true
                         },
                         "self": {
@@ -2012,9 +2194,20 @@
                   "$ref": "#/components/schemas/request_auto-enroll"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.auto-enroll": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-auto-enroll": {
                     "href": "/auto-renewals/{contractId}/auto-enroll/confirmation",
-                    "method": "POST",
+                    "templated": true
+                  },
+                  "ev:result": {
+                    "href": "/auto-renewals/{contractId}/confirmations/auto-enrolls/{autoEnrollId}",
+                    "name": "confirmation.auto-enroll",
                     "templated": true
                   },
                   "self": {
@@ -2035,6 +2228,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.billing-provider",
           "role.renewing-member"
         ],
         "x-evidence-context": "context.auto-renewal",
@@ -2104,9 +2298,15 @@
                     "summary": "purchase-and-activate#enroll",
                     "value": {
                       "_links": {
-                        "next:confirmation.auto-enroll": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-auto-enroll": {
                           "href": "/auto-renewals/{contractId}/auto-enroll/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -2124,9 +2324,15 @@
                   "$ref": "#/components/schemas/request_auto-enroll"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.auto-enroll": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-auto-enroll": {
                     "href": "/auto-renewals/{contractId}/auto-enroll/confirmation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -2244,19 +2450,26 @@
                     "summary": "purchase-and-activate#enabled",
                     "value": {
                       "_links": {
-                        "next:request.auto-debit": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/auto-renewals/{contractId}/auto-enroll",
+                            "name": "request.auto-enroll",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-auto-debit": {
                           "href": "/auto-renewals/{contractId}/auto-debits",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.stop-renewal": {
+                        "ev:request-stop-renewal": {
                           "href": "/auto-renewals/{contractId}/stop-renewal",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.auto-enroll": {
-                          "href": "/auto-renewals/{contractId}/auto-enroll",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -2273,19 +2486,26 @@
                   "$ref": "#/components/schemas/confirmation_auto-enroll"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.auto-debit": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/auto-renewals/{contractId}/auto-enroll",
+                      "name": "request.auto-enroll",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-auto-debit": {
                     "href": "/auto-renewals/{contractId}/auto-debits",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.stop-renewal": {
+                  "ev:request-stop-renewal": {
                     "href": "/auto-renewals/{contractId}/stop-renewal",
-                    "method": "POST",
-                    "templated": true
-                  },
-                  "request:request.auto-enroll": {
-                    "href": "/auto-renewals/{contractId}/auto-enroll",
-                    "method": "GET",
                     "templated": true
                   },
                   "self": {
@@ -2378,11 +2598,20 @@
                     "summary": "purchase-and-activate#next-paid",
                     "value": {
                       "_links": {
-                        "request:request.auto-debit": {
-                          "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+                            "name": "request.auto-debit",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
                           "templated": true
@@ -2399,11 +2628,20 @@
                     "summary": "purchase-and-activate#paid",
                     "value": {
                       "_links": {
-                        "request:request.auto-debit": {
-                          "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+                            "name": "request.auto-debit",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
                           "templated": true
@@ -2421,11 +2659,20 @@
                   "$ref": "#/components/schemas/confirmation_auto-debit"
                 },
                 "x-evidence-link-templates": {
-                  "request:request.auto-debit": {
-                    "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+                      "name": "request.auto-debit",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
                     "templated": true
@@ -2444,6 +2691,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.billing-provider",
           "role.renewing-member"
         ],
         "x-evidence-context": "context.auto-renewal",
@@ -2495,19 +2743,26 @@
                     "summary": "purchase-and-activate#enabled",
                     "value": {
                       "_links": {
-                        "next:request.auto-debit": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/auto-renewals/{contractId}/auto-enroll",
+                            "name": "request.auto-enroll",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-auto-debit": {
                           "href": "/auto-renewals/{contractId}/auto-debits",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.stop-renewal": {
+                        "ev:request-stop-renewal": {
                           "href": "/auto-renewals/{contractId}/stop-renewal",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.auto-enroll": {
-                          "href": "/auto-renewals/{contractId}/auto-enroll",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -2524,19 +2779,26 @@
                   "$ref": "#/components/schemas/confirmation_auto-enroll"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.auto-debit": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/auto-renewals/{contractId}/auto-enroll",
+                      "name": "request.auto-enroll",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-auto-debit": {
                     "href": "/auto-renewals/{contractId}/auto-debits",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.stop-renewal": {
+                  "ev:request-stop-renewal": {
                     "href": "/auto-renewals/{contractId}/stop-renewal",
-                    "method": "POST",
-                    "templated": true
-                  },
-                  "request:request.auto-enroll": {
-                    "href": "/auto-renewals/{contractId}/auto-enroll",
-                    "method": "GET",
                     "templated": true
                   },
                   "self": {
@@ -2557,7 +2819,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.billing-provider"
+          "role.billing-provider",
+          "role.renewing-member"
         ],
         "x-evidence-context": "context.auto-renewal",
         "x-evidence-contract": "contract.auto-renewal",
@@ -2603,11 +2866,20 @@
                     "summary": "cooling-off-refund#stopped",
                     "value": {
                       "_links": {
-                        "request:request.stop-renewal": {
-                          "href": "/auto-renewals/{contractId}/stop-renewal",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/auto-renewals/{contractId}/stop-renewal",
+                            "name": "request.stop-renewal",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
                           "templated": true
@@ -2623,11 +2895,20 @@
                   "$ref": "#/components/schemas/confirmation_stop-renewal"
                 },
                 "x-evidence-link-templates": {
-                  "request:request.stop-renewal": {
-                    "href": "/auto-renewals/{contractId}/stop-renewal",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/auto-renewals/{contractId}/stop-renewal",
+                      "name": "request.stop-renewal",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
                     "templated": true
@@ -2646,7 +2927,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.billing-provider"
+          "role.billing-provider",
+          "role.renewing-member"
         ],
         "x-evidence-context": "context.auto-renewal",
         "x-evidence-contract": "contract.auto-renewal",
@@ -2689,9 +2971,20 @@
                     "summary": "cooling-off-refund#stop",
                     "value": {
                       "_links": {
-                        "next:confirmation.stop-renewal": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-stop-renewal": {
                           "href": "/auto-renewals/{contractId}/stop-renewal/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
+                          "name": "confirmation.stop-renewal",
                           "templated": true
                         },
                         "self": {
@@ -2709,9 +3002,20 @@
                   "$ref": "#/components/schemas/request_stop-renewal"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.stop-renewal": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-stop-renewal": {
                     "href": "/auto-renewals/{contractId}/stop-renewal/confirmation",
-                    "method": "POST",
+                    "templated": true
+                  },
+                  "ev:result": {
+                    "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
+                    "name": "confirmation.stop-renewal",
                     "templated": true
                   },
                   "self": {
@@ -2732,6 +3036,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.billing-provider",
           "role.renewing-member"
         ],
         "x-evidence-context": "context.auto-renewal",
@@ -2801,9 +3106,15 @@
                     "summary": "cooling-off-refund#stop",
                     "value": {
                       "_links": {
-                        "next:confirmation.stop-renewal": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-stop-renewal": {
                           "href": "/auto-renewals/{contractId}/stop-renewal/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -2821,9 +3132,15 @@
                   "$ref": "#/components/schemas/request_stop-renewal"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.stop-renewal": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-stop-renewal": {
                     "href": "/auto-renewals/{contractId}/stop-renewal/confirmation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -2936,11 +3253,20 @@
                     "summary": "cooling-off-refund#stopped",
                     "value": {
                       "_links": {
-                        "request:request.stop-renewal": {
-                          "href": "/auto-renewals/{contractId}/stop-renewal",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/auto-renewals/{contractId}/stop-renewal",
+                            "name": "request.stop-renewal",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
                           "templated": true
@@ -2956,11 +3282,20 @@
                   "$ref": "#/components/schemas/confirmation_stop-renewal"
                 },
                 "x-evidence-link-templates": {
-                  "request:request.stop-renewal": {
-                    "href": "/auto-renewals/{contractId}/stop-renewal",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/auto-renewals/{contractId}/stop-renewal",
+                      "name": "request.stop-renewal",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
                     "templated": true
@@ -3039,6 +3374,7 @@
       "x-displayName": "台账与详情查询"
     }
   ],
+  "x-evidence-hypermedia-format": "hal",
   "x-evidence-model": "video-vip-membership",
   "x-evidence-model-version": "1.0.0",
   "x-evidence-service": "service.auto-renewal",

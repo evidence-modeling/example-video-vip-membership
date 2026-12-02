@@ -29,13 +29,8 @@ body:json {
 vars:post-response {
   capture_2_1_1: res.body?.id
   address_2_1: req.getUrl()
-  address_2_1_1: res.body?._links?.["self"]
-  address_2_1_2: res.body?._links?.["next:request.activation"]
-  address_2_1_3: res.body?._links?.["next:request.recharge"]
-  address_2_1_4: res.body?._links?.["next:request.refund"]
-  address_2_1_5: res.body?._links?.["next:request.renewal"]
-  address_2_1_6: res.body?._links?.["subject:thing.membership-plan"]
-  address_2_1_7: res.getHeader("location")
+  address_2_1_1: res.body?._links?.["ev:request-recharge"]
+  address_2_1_2: res.body?._links?.["ev:request-activation"]
 }
 
 assert {
@@ -48,26 +43,39 @@ assert {
 }
 
 tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
   test("201 requires a non-empty Location header", function () {
     expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
   });
   test("HAL link self", function () {
-    expect(res.body?._links?.["self"]?.href).to.be.a("string").and.match(/\S/);
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link next:request.activation", function () {
-    expect(res.body?._links?.["next:request.activation"]?.href).to.be.a("string").and.match(/\S/);
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
-  test("HAL link next:request.recharge", function () {
-    expect(res.body?._links?.["next:request.recharge"]?.href).to.be.a("string").and.match(/\S/);
+  test("HAL link ev:subject", function () {
+    const value = res.body?._links?.["ev:subject"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link next:request.refund", function () {
-    expect(res.body?._links?.["next:request.refund"]?.href).to.be.a("string").and.match(/\S/);
+  test("HAL link ev:request-activation", function () {
+    const value = res.body?._links?.["ev:request-activation"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link next:request.renewal", function () {
-    expect(res.body?._links?.["next:request.renewal"]?.href).to.be.a("string").and.match(/\S/);
+  test("HAL link ev:request-recharge", function () {
+    const value = res.body?._links?.["ev:request-recharge"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link subject:thing.membership-plan", function () {
-    expect(res.body?._links?.["subject:thing.membership-plan"]?.href).to.be.a("string").and.match(/\S/);
+  test("HAL link ev:request-refund", function () {
+    const value = res.body?._links?.["ev:request-refund"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-renewal", function () {
+    const value = res.body?._links?.["ev:request-renewal"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
 }
 
