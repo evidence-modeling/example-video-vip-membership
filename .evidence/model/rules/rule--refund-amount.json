@@ -4,19 +4,19 @@
   "kind": "derivation",
   "label": "按申请金额原路退款，金额以实收会员费为上限",
   "description": "按申请金额原路退款，金额以实收会员费为上限",
-  "contextRef": "context.membership-service",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
   "bindings": {
     "request": {
-      "ref": "request.refund"
+      "ref": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
     },
     "payment": {
-      "ref": "confirmation.auto-debit"
+      "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
     }
   },
   "expression": "request.requested_minor <= payment.paid_minor ? request.requested_minor : payment.paid_minor",
   "resultType": "int",
   "target": {
-    "entityRef": "confirmation.refund",
+    "entityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
     "attribute": "refunded_minor"
   }
 }

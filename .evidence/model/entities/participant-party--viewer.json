@@ -1,8 +1,9 @@
 {
   "type": "entity",
-  "id": "party.viewer",
+  "id": "419a50cd-283c-57f1-905c-6e967b68930a",
   "category": "participant",
   "kind": "party",
   "name": "Viewer",
-  "label": "订阅用户"
+  "label": "订阅用户",
+  "key": "party.viewer"
 }

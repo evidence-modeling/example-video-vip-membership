@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "confirmation.refund",
+  "id": "49b445a7-fc01-56f0-b2d6-226a311e953f",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
   "name": "Membership Refund Receipt",
   "label": "原路退款回执",
-  "contextRef": "context.membership-service",
-  "responsibleRoleRef": "role.provider",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+  "responsibleRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
   "attributes": [
     {
       "name": "id",
@@ -40,5 +40,6 @@
       "required": true,
       "derivedByRuleRef": "rule.refund-amount"
     }
-  ]
+  ],
+  "key": "confirmation.refund"
 }

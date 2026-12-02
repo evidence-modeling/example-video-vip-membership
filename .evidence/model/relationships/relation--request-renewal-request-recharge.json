@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.request.renewal-request.recharge",
   "kind": "references",
-  "sourceRef": "request.renewal",
-  "targetRef": "request.recharge",
+  "sourceRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+  "targetRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
   "label": "指定下一期的充值申请"
 }

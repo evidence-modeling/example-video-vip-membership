@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.confirmation.activation-request.activation",
   "kind": "references",
-  "sourceRef": "confirmation.activation",
-  "targetRef": "request.activation",
+  "sourceRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+  "targetRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
   "label": "对本次申请出具回执",
   "sourceCardinality": {
     "min": 0,

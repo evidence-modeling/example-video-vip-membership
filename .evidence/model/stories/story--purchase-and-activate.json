@@ -7,10 +7,10 @@
     {
       "id": "join",
       "sequence": 1,
-      "actorRef": "role.member",
+      "actorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "activity": "签订三十天会员服务协议",
-      "workObjectRef": "contract.membership",
-      "targetActorRef": "role.provider",
+      "workObjectRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+      "targetActorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
       "asOf": "2026-06-01T08:00:00Z",
       "basedOn": [],
       "values": {
@@ -24,10 +24,10 @@
     {
       "id": "terms",
       "sequence": 2,
-      "actorRef": "role.renewing-member",
+      "actorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
       "activity": "为同一会员套餐签署自动续费服务规则",
-      "workObjectRef": "contract.auto-renewal",
-      "targetActorRef": "role.billing-provider",
+      "workObjectRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+      "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "asOf": "2026-06-01T08:05:00Z",
       "basedOn": [
         "join"
@@ -42,10 +42,10 @@
     {
       "id": "enroll",
       "sequence": 3,
-      "actorRef": "role.renewing-member",
+      "actorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
       "activity": "申请开通套餐自动续费",
-      "workObjectRef": "request.auto-enroll",
-      "targetActorRef": "role.billing-provider",
+      "workObjectRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+      "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "asOf": "2026-06-01T08:10:00Z",
       "basedOn": [
         "terms"
@@ -59,10 +59,10 @@
     {
       "id": "enabled",
       "sequence": 4,
-      "actorRef": "role.billing-provider",
+      "actorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "activity": "登记续费授权生效",
-      "workObjectRef": "confirmation.auto-enroll",
-      "targetActorRef": "role.renewing-member",
+      "workObjectRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+      "targetActorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
       "asOf": "2026-06-01T08:15:00Z",
       "basedOn": [
         "enroll"
@@ -75,10 +75,10 @@
     {
       "id": "charge",
       "sequence": 5,
-      "actorRef": "role.provider",
+      "actorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
       "activity": "提出本期会员充值申请",
-      "workObjectRef": "request.recharge",
-      "targetActorRef": "role.member",
+      "workObjectRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "targetActorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "asOf": "2026-06-01T08:45:00Z",
       "basedOn": [
         "join"
@@ -92,10 +92,10 @@
     {
       "id": "debit",
       "sequence": 6,
-      "actorRef": "role.billing-provider",
+      "actorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "activity": "依据授权发起本期自动代扣",
-      "workObjectRef": "request.auto-debit",
-      "targetActorRef": "role.renewing-member",
+      "workObjectRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+      "targetActorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
       "asOf": "2026-06-01T08:50:00Z",
       "basedOn": [
         "enabled",
@@ -112,10 +112,10 @@
     {
       "id": "paid",
       "sequence": 7,
-      "actorRef": "role.payment-channel",
+      "actorRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
       "activity": "回调确认本期会员费已扣取",
-      "workObjectRef": "confirmation.auto-debit",
-      "targetActorRef": "role.billing-provider",
+      "workObjectRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+      "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "asOf": "2026-06-01T09:00:00Z",
       "basedOn": [
         "debit"
@@ -131,10 +131,10 @@
     {
       "id": "activate",
       "sequence": 8,
-      "actorRef": "role.member",
+      "actorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "activity": "凭首期充值申请开通观看权益",
-      "workObjectRef": "request.activation",
-      "targetActorRef": "role.provider",
+      "workObjectRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+      "targetActorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
       "asOf": "2026-06-01T10:00:00Z",
       "basedOn": [
         "paid"
@@ -148,10 +148,10 @@
     {
       "id": "activated",
       "sequence": 9,
-      "actorRef": "role.provider",
+      "actorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
       "activity": "开通首期权益并登记起止日期",
-      "workObjectRef": "confirmation.activation",
-      "targetActorRef": "role.member",
+      "workObjectRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+      "targetActorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "asOf": "2026-06-01T10:00:00Z",
       "basedOn": [
         "activate"
@@ -166,10 +166,10 @@
     {
       "id": "next-charge",
       "sequence": 10,
-      "actorRef": "role.provider",
+      "actorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
       "activity": "提出本期会员充值申请",
-      "workObjectRef": "request.recharge",
-      "targetActorRef": "role.member",
+      "workObjectRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "targetActorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "asOf": "2026-06-30T08:45:00Z",
       "basedOn": [
         "join"
@@ -183,10 +183,10 @@
     {
       "id": "next-debit",
       "sequence": 11,
-      "actorRef": "role.billing-provider",
+      "actorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "activity": "依据授权发起本期自动代扣",
-      "workObjectRef": "request.auto-debit",
-      "targetActorRef": "role.renewing-member",
+      "workObjectRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+      "targetActorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
       "asOf": "2026-06-30T08:50:00Z",
       "basedOn": [
         "enabled",
@@ -203,10 +203,10 @@
     {
       "id": "next-paid",
       "sequence": 12,
-      "actorRef": "role.payment-channel",
+      "actorRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
       "activity": "回调确认本期会员费已扣取",
-      "workObjectRef": "confirmation.auto-debit",
-      "targetActorRef": "role.billing-provider",
+      "workObjectRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+      "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "asOf": "2026-06-30T09:00:00Z",
       "basedOn": [
         "next-debit"
@@ -222,10 +222,10 @@
     {
       "id": "renew",
       "sequence": 13,
-      "actorRef": "role.member",
+      "actorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "activity": "凭第二期自动扣款续订套餐",
-      "workObjectRef": "request.renewal",
-      "targetActorRef": "role.provider",
+      "workObjectRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+      "targetActorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
       "asOf": "2026-06-30T10:00:00Z",
       "basedOn": [
         "activated",
@@ -242,10 +242,10 @@
     {
       "id": "renewed",
       "sequence": 14,
-      "actorRef": "role.provider",
+      "actorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
       "activity": "按第二期流水顺延会员有效期",
-      "workObjectRef": "confirmation.renewal",
-      "targetActorRef": "role.member",
+      "workObjectRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+      "targetActorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "asOf": "2026-06-30T10:00:00Z",
       "basedOn": [
         "renew"

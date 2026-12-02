@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.activation-contract.membership",
   "kind": "references",
-  "sourceRef": "request.activation",
-  "targetRef": "contract.membership",
+  "sourceRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+  "targetRef": "f753be58-567e-55d6-b7de-2596b50e712b",
   "label": "依据已签订的合同发起申请",
   "sourceCardinality": {
     "min": 0,

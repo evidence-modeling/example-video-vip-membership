@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "request.recharge",
+  "id": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
   "category": "evidence",
   "kind": "fulfillment_request",
   "name": "Recharge Request",
   "label": "充值申请",
-  "contextRef": "context.membership-service",
-  "responsibleRoleRef": "role.provider",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+  "responsibleRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
   "fulfillmentAction": "支付本期会员费并提供充值确认",
   "attributes": [
     {
@@ -35,5 +35,6 @@
       "timeRole": "deadline",
       "derivedByRuleRef": "rule.request.recharge-deadline"
     }
-  ]
+  ],
+  "key": "request.recharge"
 }

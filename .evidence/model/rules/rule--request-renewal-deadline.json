@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "会员续费申请自发起起 24 小时有效",
   "description": "会员续费申请自发起起 24 小时有效",
-  "contextRef": "context.membership-service",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
   "bindings": {
     "self": {
-      "ref": "request.renewal"
+      "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
     }
   },
   "expression": "self.started_at + duration(\"24h\")",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "request.renewal",
+    "entityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
     "attribute": "expired_at"
   }
 }

@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.party.viewer-role.renewing-member",
   "kind": "plays_role",
-  "sourceRef": "party.viewer",
-  "targetRef": "role.renewing-member",
+  "sourceRef": "419a50cd-283c-57f1-905c-6e967b68930a",
+  "targetRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
   "label": "订户自行授权或关闭续费"
 }

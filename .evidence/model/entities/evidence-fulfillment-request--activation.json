@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "request.activation",
+  "id": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
   "category": "evidence",
   "kind": "fulfillment_request",
   "name": "Membership Activation Request",
   "label": "会员权益开通申请",
-  "contextRef": "context.membership-service",
-  "responsibleRoleRef": "role.member",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+  "responsibleRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
   "fulfillmentAction": "开通本期观看权益",
   "attributes": [
     {
@@ -35,5 +35,6 @@
       "timeRole": "deadline",
       "derivedByRuleRef": "rule.request.activation-deadline"
     }
-  ]
+  ],
+  "key": "request.activation"
 }

@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.request.activation-request.recharge",
   "kind": "references",
-  "sourceRef": "request.activation",
-  "targetRef": "request.recharge",
+  "sourceRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+  "targetRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
   "label": "开通本期已充值的权益"
 }

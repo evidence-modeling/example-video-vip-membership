@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.provider",
+  "id": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
   "category": "role",
   "kind": "party",
   "name": "Membership Provider",
   "label": "会员服务商",
-  "contextRef": "context.membership-service"
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+  "key": "role.provider"
 }

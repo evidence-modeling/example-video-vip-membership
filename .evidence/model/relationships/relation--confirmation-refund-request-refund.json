@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.confirmation.refund-request.refund",
   "kind": "references",
-  "sourceRef": "confirmation.refund",
-  "targetRef": "request.refund",
+  "sourceRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
+  "targetRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
   "label": "对本次申请出具回执",
   "sourceCardinality": {
     "min": 0,

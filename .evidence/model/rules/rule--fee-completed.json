@@ -4,16 +4,16 @@
   "kind": "completion",
   "label": "充值申请须在窗口内收到足额的对应扣款",
   "description": "按充值申请编号、交易时间和本期金额核对自动代扣回执。",
-  "contextRef": "context.membership-service",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
   "bindings": {
     "payment": {
-      "ref": "confirmation.auto-debit"
+      "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
     },
     "bill": {
-      "ref": "request.recharge"
+      "ref": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
     },
     "agreement": {
-      "ref": "contract.membership"
+      "ref": "f753be58-567e-55d6-b7de-2596b50e712b"
     }
   },
   "expression": "payment.recharge_id == bill.id && payment.paid_minor == agreement.fee_minor && payment.confirmed_at >= bill.started_at && payment.confirmed_at <= bill.expired_at",

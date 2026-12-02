@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "记录本次操作对应的续费授权编号",
   "description": "记录本次操作对应的续费授权编号",
-  "contextRef": "context.auto-renewal",
+  "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
   "bindings": {
     "authorization": {
-      "ref": "confirmation.auto-enroll"
+      "ref": "da71f9a0-1572-5ad1-8941-80b3e4507dff"
     }
   },
   "expression": "authorization.id",
   "resultType": "id",
   "target": {
-    "entityRef": "confirmation.stop-renewal",
+    "entityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
     "attribute": "authorization_id"
   }
 }

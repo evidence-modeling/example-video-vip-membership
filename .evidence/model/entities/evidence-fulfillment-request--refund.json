@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "request.refund",
+  "id": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
   "category": "evidence",
   "kind": "fulfillment_request",
   "name": "Membership Refund Request",
   "label": "会员退订退款申请",
-  "contextRef": "context.membership-service",
-  "responsibleRoleRef": "role.member",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+  "responsibleRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
   "fulfillmentAction": "在冷静期内退回本期会员费",
   "attributes": [
     {
@@ -49,5 +49,6 @@
       "valueType": "id",
       "required": true
     }
-  ]
+  ],
+  "key": "request.refund"
 }

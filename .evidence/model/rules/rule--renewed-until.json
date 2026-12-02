@@ -4,22 +4,22 @@
   "kind": "derivation",
   "label": "按首期生效时间、续订期次及每期天数计算新的到期时间",
   "description": "按首期生效时间、续订期次及每期天数计算新的到期时间",
-  "contextRef": "context.membership-service",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
   "bindings": {
     "activation": {
-      "ref": "confirmation.activation"
+      "ref": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
     },
     "plan": {
-      "ref": "contract.membership"
+      "ref": "f753be58-567e-55d6-b7de-2596b50e712b"
     },
     "renewal": {
-      "ref": "request.renewal"
+      "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
     }
   },
   "expression": "activation.active_from + duration(string(renewal.period_number * plan.plan_days * 24) + \"h\")",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "confirmation.renewal",
+    "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
     "attribute": "active_until"
   }
 }

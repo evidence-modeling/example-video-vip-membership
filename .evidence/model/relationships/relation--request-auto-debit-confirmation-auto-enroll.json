@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.request.auto-debit-confirmation.auto-enroll",
   "kind": "references",
-  "sourceRef": "request.auto-debit",
-  "targetRef": "confirmation.auto-enroll",
+  "sourceRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+  "targetRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
   "label": "每期扣款依据已生效的续费授权"
 }

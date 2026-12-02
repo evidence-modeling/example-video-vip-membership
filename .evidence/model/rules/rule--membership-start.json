@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "权益在服务商确认开通时生效",
   "description": "权益在服务商确认开通时生效",
-  "contextRef": "context.membership-service",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
   "bindings": {
     "activation": {
-      "ref": "confirmation.activation"
+      "ref": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
     }
   },
   "expression": "activation.confirmed_at",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "confirmation.activation",
+    "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
     "attribute": "active_from"
   }
 }

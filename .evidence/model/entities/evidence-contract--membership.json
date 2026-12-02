@@ -1,14 +1,14 @@
 {
   "type": "entity",
-  "id": "contract.membership",
+  "id": "f753be58-567e-55d6-b7de-2596b50e712b",
   "category": "evidence",
   "kind": "contract",
   "name": "Video Membership Agreement",
   "label": "视频会员订阅协议",
-  "contextRef": "context.membership-service",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
   "roleRefs": [
-    "role.member",
-    "role.provider"
+    "13995f1a-e06f-5f09-955f-098486f65417",
+    "63bc742d-5c24-54f1-b692-6863b5dbce7d"
   ],
   "attributes": [
     {
@@ -48,5 +48,6 @@
       "valueType": "id",
       "required": true
     }
-  ]
+  ],
+  "key": "contract.membership"
 }

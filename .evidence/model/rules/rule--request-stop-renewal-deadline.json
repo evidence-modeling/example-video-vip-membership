@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "自动续费退订申请自发起起 24 小时有效",
   "description": "自动续费退订申请自发起起 24 小时有效",
-  "contextRef": "context.auto-renewal",
+  "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
   "bindings": {
     "self": {
-      "ref": "request.stop-renewal"
+      "ref": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
     }
   },
   "expression": "self.started_at + duration(\"24h\")",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "request.stop-renewal",
+    "entityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
     "attribute": "expired_at"
   }
 }

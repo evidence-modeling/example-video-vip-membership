@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.contract.auto-renewal-thing.membership-plan",
   "kind": "references",
-  "sourceRef": "contract.auto-renewal",
-  "targetRef": "thing.membership-plan",
+  "sourceRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+  "targetRef": "e86428e5-8084-5692-a860-5032b2d808a2",
   "label": "按同一会员套餐续费"
 }

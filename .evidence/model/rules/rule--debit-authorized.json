@@ -4,16 +4,16 @@
   "kind": "precondition",
   "label": "扣款时授权已经开通且仍然有效",
   "description": "扣款时授权已经开通且仍然有效",
-  "contextRef": "context.auto-renewal",
+  "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
   "bindings": {
     "debit": {
-      "ref": "request.auto-debit"
+      "ref": "cea0eaac-309c-5a8a-bb08-741493d8fffd"
     },
     "authorization": {
-      "ref": "confirmation.auto-enroll"
+      "ref": "da71f9a0-1572-5ad1-8941-80b3e4507dff"
     },
     "closures": {
-      "ref": "confirmation.stop-renewal",
+      "ref": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
       "cardinality": "many"
     }
   },

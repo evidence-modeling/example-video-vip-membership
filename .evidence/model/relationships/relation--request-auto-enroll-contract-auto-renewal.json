@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.auto-enroll-contract.auto-renewal",
   "kind": "references",
-  "sourceRef": "request.auto-enroll",
-  "targetRef": "contract.auto-renewal",
+  "sourceRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+  "targetRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
   "label": "依据本次续费协议申请",
   "sourceCardinality": {
     "min": 0,

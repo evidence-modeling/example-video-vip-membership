@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.recharge-confirmation",
+  "id": "5a519521-61de-5f6d-8198-97ac3ef6ab99",
   "category": "role",
   "kind": "evidence",
   "name": "Recharge Confirmation",
   "label": "充值确认",
-  "contextRef": "context.membership-service"
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+  "key": "role.recharge-confirmation"
 }

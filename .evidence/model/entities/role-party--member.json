@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.member",
+  "id": "13995f1a-e06f-5f09-955f-098486f65417",
   "category": "role",
   "kind": "party",
   "name": "Member",
   "label": "个人会员",
-  "contextRef": "context.membership-service"
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+  "key": "role.member"
 }

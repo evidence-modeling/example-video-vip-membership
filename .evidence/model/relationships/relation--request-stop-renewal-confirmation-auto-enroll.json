@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.request.stop-renewal-confirmation.auto-enroll",
   "kind": "references",
-  "sourceRef": "request.stop-renewal",
-  "targetRef": "confirmation.auto-enroll",
+  "sourceRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+  "targetRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
   "label": "退订时指定已开通的授权"
 }

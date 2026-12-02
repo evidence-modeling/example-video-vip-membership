@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "冷静期自原支付成功起七天",
   "description": "冷静期自原支付成功起七天",
-  "contextRef": "context.membership-service",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
   "bindings": {
     "payment": {
-      "ref": "confirmation.auto-debit"
+      "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
     }
   },
   "expression": "payment.confirmed_at + duration(\"168h\")",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "request.refund",
+    "entityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
     "attribute": "expired_at"
   }
 }

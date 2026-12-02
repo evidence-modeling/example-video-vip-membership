@@ -4,17 +4,17 @@
   "kind": "precondition",
   "label": "从第二期起按同一协议已确认的续费期数顺序续订",
   "description": "从第二期起按同一协议已确认的续费期数顺序续订",
-  "contextRef": "context.membership-service",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
   "bindings": {
     "renewal": {
-      "ref": "request.renewal"
+      "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
     },
     "prior": {
-      "ref": "confirmation.renewal",
+      "ref": "4794f9dd-05c3-5239-8538-65b586158f5f",
       "cardinality": "many"
     },
     "debits": {
-      "ref": "confirmation.auto-debit",
+      "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
       "cardinality": "many"
     }
   },

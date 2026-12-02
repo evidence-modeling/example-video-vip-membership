@@ -1,8 +1,9 @@
 {
   "type": "entity",
-  "id": "party.video-service",
+  "id": "f8ada2bc-f147-53f7-81dc-bab49b236aac",
   "category": "participant",
   "kind": "party",
   "name": "Video Service",
-  "label": "视频服务商"
+  "label": "视频服务商",
+  "key": "party.video-service"
 }

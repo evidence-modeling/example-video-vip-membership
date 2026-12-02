@@ -1,11 +1,12 @@
 {
   "type": "entity",
-  "id": "context.membership-service",
+  "id": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
   "category": "context",
   "kind": "contract",
   "name": "Membership Service",
   "label": "会员服务协议",
   "rootRefs": [
-    "contract.membership"
-  ]
+    "f753be58-567e-55d6-b7de-2596b50e712b"
+  ],
+  "key": "context.membership-service"
 }

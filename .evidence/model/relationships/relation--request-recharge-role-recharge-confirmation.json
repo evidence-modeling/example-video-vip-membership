@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.recharge-role.recharge-confirmation",
   "kind": "references",
-  "sourceRef": "request.recharge",
-  "targetRef": "role.recharge-confirmation",
+  "sourceRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+  "targetRef": "5a519521-61de-5f6d-8198-97ac3ef6ab99",
   "label": "以实际到账凭证完成本期充值",
   "sourceCardinality": {
     "min": 0,

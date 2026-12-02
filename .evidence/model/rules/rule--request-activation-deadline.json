@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "会员权益开通申请自发起起 24 小时有效",
   "description": "会员权益开通申请自发起起 24 小时有效",
-  "contextRef": "context.membership-service",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
   "bindings": {
     "self": {
-      "ref": "request.activation"
+      "ref": "58ebb49b-dda6-5595-a446-ed3aeea11b78"
     }
   },
   "expression": "self.started_at + duration(\"24h\")",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "request.activation",
+    "entityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
     "attribute": "expired_at"
   }
 }

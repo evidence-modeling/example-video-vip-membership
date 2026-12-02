@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.confirmation.renewal-request.renewal",
   "kind": "references",
-  "sourceRef": "confirmation.renewal",
-  "targetRef": "request.renewal",
+  "sourceRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+  "targetRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
   "label": "对本次申请出具回执",
   "sourceCardinality": {
     "min": 0,

@@ -1,9 +1,12 @@
 {
   "type": "entity",
-  "id": "context.membership-benefits",
+  "id": "60102e20-279e-5d7f-a9a5-adafba5e476f",
   "category": "context",
   "kind": "domain",
   "name": "Membership Benefits",
   "label": "会员权益",
-  "rootRefs": ["thing.membership-plan"]
+  "rootRefs": [
+    "e86428e5-8084-5692-a860-5032b2d808a2"
+  ],
+  "key": "context.membership-benefits"
 }

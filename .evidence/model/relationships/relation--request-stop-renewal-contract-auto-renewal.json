@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.stop-renewal-contract.auto-renewal",
   "kind": "references",
-  "sourceRef": "request.stop-renewal",
-  "targetRef": "contract.auto-renewal",
+  "sourceRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+  "targetRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
   "label": "依据本次续费协议申请",
   "sourceCardinality": {
     "min": 0,

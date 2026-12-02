@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.confirmation.auto-enroll-request.auto-enroll",
   "kind": "references",
-  "sourceRef": "confirmation.auto-enroll",
-  "targetRef": "request.auto-enroll",
+  "sourceRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+  "targetRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
   "label": "对本次申请签发回执",
   "sourceCardinality": {
     "min": 0,

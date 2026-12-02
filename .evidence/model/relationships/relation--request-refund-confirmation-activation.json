@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.refund-confirmation.activation",
   "kind": "references",
-  "sourceRef": "request.refund",
-  "targetRef": "confirmation.activation",
+  "sourceRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+  "targetRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
   "label": "撤销本次开通的权益",
   "sourceCardinality": {
     "min": 0,

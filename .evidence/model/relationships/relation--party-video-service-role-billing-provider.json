@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.party.video-service-role.billing-provider",
   "kind": "plays_role",
-  "sourceRef": "party.video-service",
-  "targetRef": "role.billing-provider",
+  "sourceRef": "f8ada2bc-f147-53f7-81dc-bab49b236aac",
+  "targetRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
   "label": "视频服务商按授权执行扣款"
 }

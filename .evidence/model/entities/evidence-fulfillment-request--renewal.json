@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "request.renewal",
+  "id": "1b65ef0a-0844-5c72-be84-93d554094d30",
   "category": "evidence",
   "kind": "fulfillment_request",
   "name": "Membership Renewal Request",
   "label": "会员续费申请",
-  "contextRef": "context.membership-service",
-  "responsibleRoleRef": "role.member",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+  "responsibleRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
   "fulfillmentAction": "续订下一期会员权益",
   "attributes": [
     {
@@ -49,5 +49,6 @@
       "valueType": "id",
       "required": true
     }
-  ]
+  ],
+  "key": "request.renewal"
 }

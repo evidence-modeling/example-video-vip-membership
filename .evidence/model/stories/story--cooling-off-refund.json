@@ -12,10 +12,10 @@
     {
       "id": "stop",
       "sequence": 1,
-      "actorRef": "role.renewing-member",
+      "actorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
       "activity": "申请关闭后续自动续费",
-      "workObjectRef": "request.stop-renewal",
-      "targetActorRef": "role.billing-provider",
+      "workObjectRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+      "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "asOf": "2026-06-03T08:00:00Z",
       "basedOn": [
         "purchase-and-activate#enabled"
@@ -29,10 +29,10 @@
     {
       "id": "stopped",
       "sequence": 2,
-      "actorRef": "role.billing-provider",
+      "actorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "activity": "确认终止后续代扣授权",
-      "workObjectRef": "confirmation.stop-renewal",
-      "targetActorRef": "role.renewing-member",
+      "workObjectRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+      "targetActorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
       "asOf": "2026-06-03T08:05:00Z",
       "basedOn": [
         "stop"
@@ -46,10 +46,10 @@
     {
       "id": "excess-refund",
       "sequence": 3,
-      "actorRef": "role.member",
+      "actorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "activity": "尝试申请超过实付的退款",
-      "workObjectRef": "request.refund",
-      "targetActorRef": "role.provider",
+      "workObjectRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+      "targetActorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
       "asOf": "2026-06-03T09:00:00Z",
       "basedOn": [
         "purchase-and-activate#activated",
@@ -75,10 +75,10 @@
     {
       "id": "cancel",
       "sequence": 4,
-      "actorRef": "role.member",
+      "actorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "activity": "申请退订并退回首期会员费",
-      "workObjectRef": "request.refund",
-      "targetActorRef": "role.provider",
+      "workObjectRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+      "targetActorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
       "asOf": "2026-06-03T09:00:00Z",
       "basedOn": [
         "purchase-and-activate#activated",
@@ -95,10 +95,10 @@
     {
       "id": "refund",
       "sequence": 5,
-      "actorRef": "role.provider",
+      "actorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
       "activity": "按原流水退回会员费",
-      "workObjectRef": "confirmation.refund",
-      "targetActorRef": "role.member",
+      "workObjectRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
+      "targetActorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "asOf": "2026-06-03T10:00:00Z",
       "basedOn": [
         "cancel"

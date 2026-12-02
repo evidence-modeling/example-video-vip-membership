@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.confirmation.auto-debit-request.auto-debit",
   "kind": "references",
-  "sourceRef": "confirmation.auto-debit",
-  "targetRef": "request.auto-debit",
+  "sourceRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+  "targetRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
   "label": "对本次申请签发回执",
   "sourceCardinality": {
     "min": 0,

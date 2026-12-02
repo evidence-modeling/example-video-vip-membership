@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.renewal-contract.membership",
   "kind": "references",
-  "sourceRef": "request.renewal",
-  "targetRef": "contract.membership",
+  "sourceRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+  "targetRef": "f753be58-567e-55d6-b7de-2596b50e712b",
   "label": "依据已签订的合同发起申请",
   "sourceCardinality": {
     "min": 0,

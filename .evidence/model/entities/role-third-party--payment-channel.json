@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.payment-channel",
+  "id": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
   "category": "role",
   "kind": "third_party",
   "name": "Payment Channel",
   "label": "支付通道",
-  "contextRef": "context.auto-renewal"
+  "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+  "key": "role.payment-channel"
 }

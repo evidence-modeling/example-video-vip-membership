@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.recharge-contract.membership",
   "kind": "references",
-  "sourceRef": "request.recharge",
-  "targetRef": "contract.membership",
+  "sourceRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+  "targetRef": "f753be58-567e-55d6-b7de-2596b50e712b",
   "label": "每期按会员协议申请充值",
   "sourceCardinality": {
     "min": 0,

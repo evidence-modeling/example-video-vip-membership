@@ -4,20 +4,20 @@
   "kind": "derivation",
   "label": "按续订期充值编号提取对应扣款回执的流水号",
   "description": "按续订期充值编号提取对应扣款回执的流水号",
-  "contextRef": "context.membership-service",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
   "bindings": {
     "debits": {
-      "ref": "confirmation.auto-debit",
+      "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
       "cardinality": "many"
     },
     "renewal": {
-      "ref": "request.renewal"
+      "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
     }
   },
   "expression": "debits.filter(d, d.recharge_id == renewal.recharge_id).map(d, d.transaction_id)[0]",
   "resultType": "id",
   "target": {
-    "entityRef": "confirmation.renewal",
+    "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
     "attribute": "transaction_id"
   }
 }

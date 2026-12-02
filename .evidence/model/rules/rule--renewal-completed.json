@@ -4,19 +4,19 @@
   "kind": "completion",
   "label": "本次续费须足额支付并延长原有权益",
   "description": "本次续费须足额支付并延长原有权益",
-  "contextRef": "context.membership-service",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
   "bindings": {
     "payment": {
-      "ref": "confirmation.renewal"
+      "ref": "4794f9dd-05c3-5239-8538-65b586158f5f"
     },
     "request": {
-      "ref": "request.renewal"
+      "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
     },
     "plan": {
-      "ref": "contract.membership"
+      "ref": "f753be58-567e-55d6-b7de-2596b50e712b"
     },
     "activation": {
-      "ref": "confirmation.activation"
+      "ref": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
     }
   },
   "expression": "payment.confirmed_at <= request.expired_at && payment.paid_minor == plan.fee_minor && payment.active_until > activation.active_until",

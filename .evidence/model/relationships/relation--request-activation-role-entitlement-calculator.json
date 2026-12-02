@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.request.activation-role.entitlement-calculator",
   "kind": "references",
-  "sourceRef": "request.activation",
-  "targetRef": "role.entitlement-calculator",
+  "sourceRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+  "targetRef": "4652a63a-89c6-5332-a361-c951013bf257",
   "label": "开通申请按套餐核算权益有效期"
 }

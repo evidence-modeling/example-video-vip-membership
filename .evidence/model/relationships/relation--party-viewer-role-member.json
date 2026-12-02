@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.party.viewer-role.member",
   "kind": "plays_role",
-  "sourceRef": "party.viewer",
-  "targetRef": "role.member",
+  "sourceRef": "419a50cd-283c-57f1-905c-6e967b68930a",
+  "targetRef": "13995f1a-e06f-5f09-955f-098486f65417",
   "label": "担任个人会员"
 }

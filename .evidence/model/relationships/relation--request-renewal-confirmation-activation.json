@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.renewal-confirmation.activation",
   "kind": "references",
-  "sourceRef": "request.renewal",
-  "targetRef": "confirmation.activation",
+  "sourceRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+  "targetRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
   "label": "从本期权益到期时刻接续下一期",
   "sourceCardinality": {
     "min": 0,

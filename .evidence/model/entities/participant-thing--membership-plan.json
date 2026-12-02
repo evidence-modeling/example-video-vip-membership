@@ -1,11 +1,11 @@
 {
   "type": "entity",
-  "id": "thing.membership-plan",
+  "id": "e86428e5-8084-5692-a860-5032b2d808a2",
   "category": "participant",
   "kind": "thing",
   "name": "Video Membership Plan",
   "label": "视频会员套餐",
-  "contextRef": "context.membership-benefits",
+  "contextRef": "60102e20-279e-5d7f-a9a5-adafba5e476f",
   "attributes": [
     {
       "name": "id",
@@ -21,5 +21,6 @@
       "valueType": "int",
       "required": true
     }
-  ]
+  ],
+  "key": "thing.membership-plan"
 }

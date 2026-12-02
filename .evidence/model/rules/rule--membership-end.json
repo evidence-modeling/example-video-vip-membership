@@ -4,19 +4,19 @@
   "kind": "derivation",
   "label": "从权益起始时间起按套餐天数计算本期截止时间",
   "description": "从权益起始时间起按套餐天数计算本期截止时间",
-  "contextRef": "context.membership-service",
+  "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
   "bindings": {
     "activation": {
-      "ref": "confirmation.activation"
+      "ref": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
     },
     "plan": {
-      "ref": "contract.membership"
+      "ref": "f753be58-567e-55d6-b7de-2596b50e712b"
     }
   },
   "expression": "activation.active_from + duration(string(plan.plan_days * 24) + \"h\")",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "confirmation.activation",
+    "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
     "attribute": "active_until"
   }
 }
