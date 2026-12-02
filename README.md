@@ -2,9 +2,9 @@
 
 会员服务协议管理充值、观看权益和退款，自动续费服务规则记录会员授权、逐期扣款和关闭授权。两份协议都指向同一视频会员套餐。首期和次期各有独立的充值申请，可按申请编号查到对应的支付流水。
 
-| 协议 | 权责与凭证 |
-| --- | --- |
-| 会员服务 | 视频服务商发起 `request.recharge`，由本协议的 `role.recharge-confirmation` 收取到账依据。会员申请开通时引用权益角色，CEL 规则按套餐天数确定到期时间。 |
+| 协议     | 权责与凭证                                                                                                                                                     |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 会员服务 | 视频服务商发起 `request.recharge`，由本协议的 `role.recharge-confirmation` 收取到账依据。会员申请开通时引用权益角色，CEL 规则按套餐天数确定到期时间。          |
 | 自动续费 | 续费订户授权后，服务商逐期申请扣款。支付通道以 `role.payment-channel` 回调 `confirmation.auto-debit`，这张回执同时扮演主协议的充值确认。关闭授权后不能再代扣。 |
 
 ## 故事演练
@@ -14,7 +14,7 @@
 
 ```sh
 pnpm nx build cli
-pnpm evidence check --workspace examples/video-vip-membership --scope context.membership-service --scope context.auto-renewal
+pnpm evidence check --workspace examples/video-vip-membership --scope 4bedbc80-0c2a-5cdd-83ba-79a773c95fbb --scope 42eeb3c9-671f-57ec-8d84-75873a4801bb
 pnpm evidence story --workspace examples/video-vip-membership --flow cooling-off-refund --no-ai
 pnpm evidence export --workspace examples/video-vip-membership --verify
 ```

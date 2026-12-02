@@ -5,7 +5,7 @@
         "id": "cooling-off-refund",
         "steps": [
           {
-            "actingRoleRef": "role.member",
+            "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T08:00:00Z",
             "assertions": {
               "$[\"fee_minor\"]": 3000,
@@ -17,7 +17,7 @@
             "captures": {
               "capture_1_0": "$.id"
             },
-            "contextRef": "context.membership-service",
+            "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [],
             "inputs": {
               "fee_minor": 3000,
@@ -243,7 +243,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.renewing-member",
+            "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-01T08:05:00Z",
             "assertions": {
               "$[\"id\"]": "purchase-and-activate-terms",
@@ -254,7 +254,7 @@
             "captures": {
               "capture_2_0": "$.id"
             },
-            "contextRef": "context.auto-renewal",
+            "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "purchase-and-activate#join"
             ],
@@ -452,7 +452,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.renewing-member",
+            "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-01T08:10:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-06-02T08:10:00Z",
@@ -460,7 +460,7 @@
               "$[\"started_at\"]": "2026-06-01T08:10:00Z"
             },
             "captures": {},
-            "contextRef": "context.auto-renewal",
+            "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "purchase-and-activate#terms"
             ],
@@ -652,14 +652,14 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.billing-provider",
+            "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-01T08:15:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-06-01T08:15:00Z",
               "$[\"id\"]": "purchase-and-activate-enabled"
             },
             "captures": {},
-            "contextRef": "context.auto-renewal",
+            "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "purchase-and-activate#enroll"
             ],
@@ -840,7 +840,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.provider",
+            "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-01T08:45:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-06-02T08:45:00Z",
@@ -848,7 +848,7 @@
               "$[\"started_at\"]": "2026-06-01T08:45:00Z"
             },
             "captures": {},
-            "contextRef": "context.membership-service",
+            "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
               "purchase-and-activate#join"
             ],
@@ -1060,7 +1060,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.billing-provider",
+            "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-01T08:50:00Z",
             "assertions": {
               "$[\"authorization_id\"]": "purchase-and-activate-enabled",
@@ -1072,7 +1072,7 @@
             "captures": {
               "capture_6_0": "$.id"
             },
-            "contextRef": "context.auto-renewal",
+            "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "purchase-and-activate#enabled",
               "purchase-and-activate#charge"
@@ -1305,7 +1305,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.payment-channel",
+            "actingRoleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
             "asOf": "2026-06-01T09:00:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-06-01T09:00:00Z",
@@ -1315,7 +1315,7 @@
               "$[\"transaction_id\"]": "txn-first-period"
             },
             "captures": {},
-            "contextRef": "context.auto-renewal",
+            "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "purchase-and-activate#debit"
             ],
@@ -1554,7 +1554,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.member",
+            "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T10:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-06-02T10:00:00Z",
@@ -1562,7 +1562,7 @@
               "$[\"started_at\"]": "2026-06-01T10:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.membership-service",
+            "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
               "purchase-and-activate#paid"
             ],
@@ -1754,7 +1754,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.provider",
+            "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-01T10:00:00Z",
             "assertions": {
               "$[\"active_from\"]": "2026-06-01T10:00:00Z",
@@ -1763,7 +1763,7 @@
               "$[\"id\"]": "purchase-and-activate-activated"
             },
             "captures": {},
-            "contextRef": "context.membership-service",
+            "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
               "purchase-and-activate#activate"
             ],
@@ -1968,7 +1968,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.renewing-member",
+            "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-03T08:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-06-04T08:00:00Z",
@@ -1976,7 +1976,7 @@
               "$[\"started_at\"]": "2026-06-03T08:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.auto-renewal",
+            "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "purchase-and-activate#enabled"
             ],
@@ -2168,7 +2168,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.billing-provider",
+            "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-03T08:05:00Z",
             "assertions": {
               "$[\"authorization_id\"]": "purchase-and-activate-enabled",
@@ -2176,7 +2176,7 @@
               "$[\"id\"]": "cooling-off-refund-stopped"
             },
             "captures": {},
-            "contextRef": "context.auto-renewal",
+            "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "cooling-off-refund#stop"
             ],
@@ -2366,13 +2366,13 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.member",
+            "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-03T09:00:00Z",
             "assertions": {
               "$.error": "REFUND_EXCEEDS_PAYMENT"
             },
             "captures": {},
-            "contextRef": "context.membership-service",
+            "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
               "purchase-and-activate#activated",
               "cooling-off-refund#stopped"
@@ -2400,7 +2400,7 @@
             "status": 422
           },
           {
-            "actingRoleRef": "role.member",
+            "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-03T09:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-06-08T09:00:00Z",
@@ -2410,7 +2410,7 @@
               "$[\"started_at\"]": "2026-06-03T09:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.membership-service",
+            "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
               "purchase-and-activate#activated",
               "cooling-off-refund#stopped"
@@ -2631,7 +2631,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.provider",
+            "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-03T10:00:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-06-03T10:00:00Z",
@@ -2640,7 +2640,7 @@
               "$[\"refunded_minor\"]": 3000
             },
             "captures": {},
-            "contextRef": "context.membership-service",
+            "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
               "cooling-off-refund#cancel"
             ],
@@ -2856,7 +2856,7 @@
         "id": "purchase-and-activate",
         "steps": [
           {
-            "actingRoleRef": "role.member",
+            "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T08:00:00Z",
             "assertions": {
               "$[\"fee_minor\"]": 3000,
@@ -2868,7 +2868,7 @@
             "captures": {
               "capture_1_0": "$.id"
             },
-            "contextRef": "context.membership-service",
+            "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [],
             "inputs": {
               "fee_minor": 3000,
@@ -3094,7 +3094,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.renewing-member",
+            "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-01T08:05:00Z",
             "assertions": {
               "$[\"id\"]": "purchase-and-activate-terms",
@@ -3105,7 +3105,7 @@
             "captures": {
               "capture_2_0": "$.id"
             },
-            "contextRef": "context.auto-renewal",
+            "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "purchase-and-activate#join"
             ],
@@ -3303,7 +3303,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.renewing-member",
+            "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-01T08:10:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-06-02T08:10:00Z",
@@ -3311,7 +3311,7 @@
               "$[\"started_at\"]": "2026-06-01T08:10:00Z"
             },
             "captures": {},
-            "contextRef": "context.auto-renewal",
+            "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "purchase-and-activate#terms"
             ],
@@ -3503,14 +3503,14 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.billing-provider",
+            "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-01T08:15:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-06-01T08:15:00Z",
               "$[\"id\"]": "purchase-and-activate-enabled"
             },
             "captures": {},
-            "contextRef": "context.auto-renewal",
+            "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "purchase-and-activate#enroll"
             ],
@@ -3691,7 +3691,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.provider",
+            "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-01T08:45:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-06-02T08:45:00Z",
@@ -3699,7 +3699,7 @@
               "$[\"started_at\"]": "2026-06-01T08:45:00Z"
             },
             "captures": {},
-            "contextRef": "context.membership-service",
+            "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
               "purchase-and-activate#join"
             ],
@@ -3911,7 +3911,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.billing-provider",
+            "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-01T08:50:00Z",
             "assertions": {
               "$[\"authorization_id\"]": "purchase-and-activate-enabled",
@@ -3923,7 +3923,7 @@
             "captures": {
               "capture_6_0": "$.id"
             },
-            "contextRef": "context.auto-renewal",
+            "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "purchase-and-activate#enabled",
               "purchase-and-activate#charge"
@@ -4156,7 +4156,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.payment-channel",
+            "actingRoleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
             "asOf": "2026-06-01T09:00:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-06-01T09:00:00Z",
@@ -4166,7 +4166,7 @@
               "$[\"transaction_id\"]": "txn-first-period"
             },
             "captures": {},
-            "contextRef": "context.auto-renewal",
+            "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "purchase-and-activate#debit"
             ],
@@ -4405,7 +4405,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.member",
+            "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T10:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-06-02T10:00:00Z",
@@ -4413,7 +4413,7 @@
               "$[\"started_at\"]": "2026-06-01T10:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.membership-service",
+            "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
               "purchase-and-activate#paid"
             ],
@@ -4605,7 +4605,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.provider",
+            "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-01T10:00:00Z",
             "assertions": {
               "$[\"active_from\"]": "2026-06-01T10:00:00Z",
@@ -4614,7 +4614,7 @@
               "$[\"id\"]": "purchase-and-activate-activated"
             },
             "captures": {},
-            "contextRef": "context.membership-service",
+            "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
               "purchase-and-activate#activate"
             ],
@@ -4819,7 +4819,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.provider",
+            "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-30T08:45:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-01T08:45:00Z",
@@ -4827,7 +4827,7 @@
               "$[\"started_at\"]": "2026-06-30T08:45:00Z"
             },
             "captures": {},
-            "contextRef": "context.membership-service",
+            "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
               "purchase-and-activate#join"
             ],
@@ -5039,7 +5039,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.billing-provider",
+            "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-30T08:50:00Z",
             "assertions": {
               "$[\"authorization_id\"]": "purchase-and-activate-enabled",
@@ -5051,7 +5051,7 @@
             "captures": {
               "capture_11_0": "$.id"
             },
-            "contextRef": "context.auto-renewal",
+            "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "purchase-and-activate#enabled",
               "purchase-and-activate#next-charge"
@@ -5284,7 +5284,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.payment-channel",
+            "actingRoleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
             "asOf": "2026-06-30T09:00:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-06-30T09:00:00Z",
@@ -5294,7 +5294,7 @@
               "$[\"transaction_id\"]": "txn-next-period"
             },
             "captures": {},
-            "contextRef": "context.auto-renewal",
+            "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "purchase-and-activate#next-debit"
             ],
@@ -5533,7 +5533,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.member",
+            "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-30T10:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-01T10:00:00Z",
@@ -5545,7 +5545,7 @@
             "captures": {
               "capture_13_0": "$.id"
             },
-            "contextRef": "context.membership-service",
+            "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
               "purchase-and-activate#activated",
               "purchase-and-activate#next-paid"
@@ -5766,7 +5766,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.provider",
+            "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-30T10:00:00Z",
             "assertions": {
               "$[\"active_until\"]": "2026-07-31T10:00:00Z",
@@ -5776,7 +5776,7 @@
               "$[\"transaction_id\"]": "txn-next-period"
             },
             "captures": {},
-            "contextRef": "context.membership-service",
+            "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
               "purchase-and-activate#renew"
             ],

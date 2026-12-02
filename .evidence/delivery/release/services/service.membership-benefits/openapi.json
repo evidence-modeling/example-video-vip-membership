@@ -250,9 +250,9 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [],
-        "x-evidence-context": "context.membership-benefits",
+        "x-evidence-context": "60102e20-279e-5d7f-a9a5-adafba5e476f",
         "x-evidence-derived": [],
-        "x-evidence-entity": "thing.membership-plan",
+        "x-evidence-entity": "e86428e5-8084-5692-a860-5032b2d808a2",
         "x-evidence-exposure": "internal",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.membership-benefits",
@@ -305,9 +305,9 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [],
-        "x-evidence-context": "context.membership-benefits",
+        "x-evidence-context": "60102e20-279e-5d7f-a9a5-adafba5e476f",
         "x-evidence-derived": [],
-        "x-evidence-entity": "thing.membership-plan",
+        "x-evidence-entity": "e86428e5-8084-5692-a860-5032b2d808a2",
         "x-evidence-exposure": "internal",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.membership-benefits",
@@ -328,15 +328,15 @@
   "x-evidence-service": "service.membership-benefits",
   "x-evidence-services": [
     {
-      "contextRef": "context.membership-benefits",
+      "contextRef": "60102e20-279e-5d7f-a9a5-adafba5e476f",
       "id": "service.membership-benefits",
       "kind": "domain",
       "routePrefixes": [
         "/membership-plans"
       ],
       "routes": [
-        "route.list.thing.membership-plan",
-        "route.read.thing.membership-plan"
+        "route.list.e86428e5-8084-5692-a860-5032b2d808a2",
+        "route.read.e86428e5-8084-5692-a860-5032b2d808a2"
       ]
     }
   ],
