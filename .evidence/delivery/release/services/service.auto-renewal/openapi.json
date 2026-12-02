@@ -1066,8 +1066,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "d983f38e-de18-59d6-a8be-6f782be5efcc",
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
         ],
         "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
         "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -1235,8 +1235,8 @@
           "flow:signing"
         ],
         "x-evidence-allowed-party-roles": [
-          "d983f38e-de18-59d6-a8be-6f782be5efcc",
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
         ],
         "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
         "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -1370,8 +1370,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "d983f38e-de18-59d6-a8be-6f782be5efcc",
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
         ],
         "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
         "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -1531,8 +1531,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "d983f38e-de18-59d6-a8be-6f782be5efcc",
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
         ],
         "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
         "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -1882,8 +1882,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "d983f38e-de18-59d6-a8be-6f782be5efcc",
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
         ],
         "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
         "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -2228,8 +2228,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "d983f38e-de18-59d6-a8be-6f782be5efcc",
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
         ],
         "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
         "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -2691,8 +2691,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "d983f38e-de18-59d6-a8be-6f782be5efcc",
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
         ],
         "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
         "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -2819,8 +2819,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "d983f38e-de18-59d6-a8be-6f782be5efcc",
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
         ],
         "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
         "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -2927,8 +2927,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "d983f38e-de18-59d6-a8be-6f782be5efcc",
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
         ],
         "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
         "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -3036,8 +3036,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "d983f38e-de18-59d6-a8be-6f782be5efcc",
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
         ],
         "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
         "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
