@@ -15,7 +15,7 @@
 ```sh
 pnpm nx build cli
 pnpm evidence check --workspace examples/video-vip-membership --scope 4bedbc80-0c2a-5cdd-83ba-79a773c95fbb --scope 42eeb3c9-671f-57ec-8d84-75873a4801bb
-pnpm evidence story --workspace examples/video-vip-membership --flow cooling-off-refund --no-ai
+pnpm evidence story --workspace examples/video-vip-membership --flow cooling-off-refund
 pnpm evidence export --workspace examples/video-vip-membership --verify
 ```
 
