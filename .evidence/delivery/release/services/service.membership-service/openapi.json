@@ -2,6 +2,7 @@
   "components": {
     "examples": {
       "route_read_confirmation_activation_purchase-and-activate_activated_1": {
+        "description": "会员服务商响应《会员权益开通申请》，向个人会员签发《会员权益开通回执》，确认首期观看权益从六月一日十时起生效，至七月一日十时到期，以上时间均为协调世界时。会员可凭这张回执核对首期权益，并在续订时查看原有到期时间。",
         "summary": "purchase-and-activate#activated",
         "value": {
           "_links": {
@@ -24,6 +25,7 @@
         }
       },
       "route_read_confirmation_refund_cooling-off-refund_refund_1": {
+        "description": "会员服务商依据已受理的《会员退订退款申请》，将首期实付的三十元沿原支付流水退回个人会员，并签发《原路退款回执》。会员可凭回执把退款金额与首期扣款核对，也可用之前的关闭确认查明续费授权已终止，分别确认退费和停扣的结果。",
         "summary": "cooling-off-refund#refund",
         "value": {
           "_links": {
@@ -46,6 +48,7 @@
         }
       },
       "route_read_confirmation_renewal_purchase-and-activate_renewed_1": {
+        "description": "会员服务商核对第二期《会员续费申请》后，向个人会员签发《会员续期回执》，记录第二期流水和实付三十元，将有效期从七月一日十时顺延到七月三十一日十时，以上时间均为协调世界时。会员可据此核对第二期费用和延长后的观看权益。",
         "summary": "purchase-and-activate#renewed",
         "value": {
           "_links": {
@@ -69,6 +72,7 @@
         }
       },
       "route_read_contract_membership_purchase-and-activate_join_1": {
+        "description": "个人会员与会员服务商签订《视频会员订阅协议》，选用三十天的视频会员套餐，约定每期费用三十元。协议确定双方购买的是哪项服务以及应付价款。会员接下来可以就同一套餐另行签署自动续费安排，首期观看权益待充值到账后办理开通。",
         "summary": "purchase-and-activate#join",
         "value": {
           "_links": {
@@ -92,6 +96,7 @@
         }
       },
       "route_read_request_activation_purchase-and-activate_activate_1": {
+        "description": "个人会员凭首期扣款到账的《自动代扣确认》，向会员服务商提交《会员权益开通申请》，请求开放已购买的三十天观看权益。申请自发起起二十四小时内有效。会员服务商接续核对到账记录，再以开通回执确认实际生效的时间和首期权益何时到期。",
         "summary": "purchase-and-activate#activate",
         "value": {
           "_links": {
@@ -113,6 +118,7 @@
         }
       },
       "route_read_request_recharge_purchase-and-activate_charge_1": {
+        "description": "会员服务商凭《视频会员订阅协议》向个人会员发出首期《充值申请》，请支付三十天会员套餐的首期费用三十元。申请自发出起二十四小时内有效。已有续费授权的情况下，由续费服务商接续办理首期代扣，扣款记录需能对应这份充值申请。",
         "summary": "purchase-and-activate#charge",
         "value": {
           "_links": {
@@ -134,6 +140,7 @@
         }
       },
       "route_read_request_recharge_purchase-and-activate_next-charge_2": {
+        "description": "会员服务商根据同一份《视频会员订阅协议》向个人会员发出第二期《充值申请》，请支付新一期套餐费用三十元。申请从发出起二十四小时内有效。续费服务商接续凭仍有效的续费授权办理代扣，将新一期付款与首期充值记录分别对应。",
         "summary": "purchase-and-activate#next-charge",
         "value": {
           "_links": {
@@ -155,6 +162,7 @@
         }
       },
       "route_read_request_refund_cooling-off-refund_cancel_1": {
+        "description": "个人会员在首期付款后七天的冷静期内，凭首期开通记录和《自动续费关闭确认》向会员服务商提交《会员退订退款申请》，请求退回与原付款一致的三十元。服务商接续核对该申请和首期实付，按原支付流水办理并出具退款回执。",
         "summary": "cooling-off-refund#cancel",
         "value": {
           "_links": {
@@ -178,6 +186,7 @@
         }
       },
       "route_read_request_renewal_purchase-and-activate_renew_1": {
+        "description": "个人会员依据《会员权益开通回执》和第二期《自动代扣确认》，向会员服务商提交《会员续费申请》，请求为同一套餐续订第二期。申请从发起起二十四小时内有效。服务商接续核对第二期付款及首期权益的起止日期，并出具续期回执。",
         "summary": "purchase-and-activate#renew",
         "value": {
           "_links": {
@@ -1227,6 +1236,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_list_contract_membership_purchase-and-activate_join_1": {
+                    "description": "个人会员与会员服务商签订《视频会员订阅协议》，选用三十天的视频会员套餐，约定每期费用三十元。协议确定双方购买的是哪项服务以及应付价款。会员接下来可以就同一套餐另行签署自动续费安排，首期观看权益待充值到账后办理开通。",
                     "summary": "purchase-and-activate#join",
                     "value": {
                       "_embedded": {
@@ -1351,6 +1361,7 @@
             "application/json": {
               "examples": {
                 "route_sign_contract_membership_purchase-and-activate_join_1": {
+                  "description": "个人会员与会员服务商签订《视频会员订阅协议》，选用三十天的视频会员套餐，约定每期费用三十元。协议确定双方购买的是哪项服务以及应付价款。会员接下来可以就同一套餐另行签署自动续费安排，首期观看权益待充值到账后办理开通。",
                   "summary": "purchase-and-activate#join",
                   "value": {
                     "fee_minor": 3000,
@@ -1422,6 +1433,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign_contract_membership_purchase-and-activate_join_1": {
+                    "description": "个人会员与会员服务商签订《视频会员订阅协议》，选用三十天的视频会员套餐，约定每期费用三十元。协议确定双方购买的是哪项服务以及应付价款。会员接下来可以就同一套餐另行签署自动续费安排，首期观看权益待充值到账后办理开通。",
                     "summary": "purchase-and-activate#join",
                     "value": {
                       "_links": {
@@ -1580,6 +1592,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_contract_membership_purchase-and-activate_join_1": {
+                    "description": "个人会员与会员服务商签订《视频会员订阅协议》，选用三十天的视频会员套餐，约定每期费用三十元。协议确定双方购买的是哪项服务以及应付价款。会员接下来可以就同一套餐另行签署自动续费安排，首期观看权益待充值到账后办理开通。",
                     "summary": "purchase-and-activate#join",
                     "value": {
                       "_links": {
@@ -1712,6 +1725,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_activation_purchase-and-activate_activate_1": {
+                    "description": "个人会员凭首期扣款到账的《自动代扣确认》，向会员服务商提交《会员权益开通申请》，请求开放已购买的三十天观看权益。申请自发起起二十四小时内有效。会员服务商接续核对到账记录，再以开通回执确认实际生效的时间和首期权益何时到期。",
                     "summary": "purchase-and-activate#activate",
                     "value": {
                       "_links": {
@@ -1817,6 +1831,7 @@
             "application/json": {
               "examples": {
                 "route_request_request_activation_purchase-and-activate_activate_1": {
+                  "description": "个人会员凭首期扣款到账的《自动代扣确认》，向会员服务商提交《会员权益开通申请》，请求开放已购买的三十天观看权益。申请自发起起二十四小时内有效。会员服务商接续核对到账记录，再以开通回执确认实际生效的时间和首期权益何时到期。",
                   "summary": "purchase-and-activate#activate",
                   "value": {
                     "id": "purchase-and-activate-activate"
@@ -1847,6 +1862,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_activation_purchase-and-activate_activate_1": {
+                    "description": "个人会员凭首期扣款到账的《自动代扣确认》，向会员服务商提交《会员权益开通申请》，请求开放已购买的三十天观看权益。申请自发起起二十四小时内有效。会员服务商接续核对到账记录，再以开通回执确认实际生效的时间和首期权益何时到期。",
                     "summary": "purchase-and-activate#activate",
                     "value": {
                       "_links": {
@@ -1969,6 +1985,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_activation_purchase-and-activate_activated_1": {
+                  "description": "会员服务商响应《会员权益开通申请》，向个人会员签发《会员权益开通回执》，确认首期观看权益从六月一日十时起生效，至七月一日十时到期，以上时间均为协调世界时。会员可凭这张回执核对首期权益，并在续订时查看原有到期时间。",
                   "summary": "purchase-and-activate#activated",
                   "value": {
                     "id": "purchase-and-activate-activated"
@@ -1999,6 +2016,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_activation_purchase-and-activate_activated_1": {
+                    "description": "会员服务商响应《会员权益开通申请》，向个人会员签发《会员权益开通回执》，确认首期观看权益从六月一日十时起生效，至七月一日十时到期，以上时间均为协调世界时。会员可凭这张回执核对首期权益，并在续订时查看原有到期时间。",
                     "summary": "purchase-and-activate#activated",
                     "value": {
                       "_links": {
@@ -2158,6 +2176,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_confirmation_activation_purchase-and-activate_activated_1": {
+                    "description": "会员服务商响应《会员权益开通申请》，向个人会员签发《会员权益开通回执》，确认首期观看权益从六月一日十时起生效，至七月一日十时到期，以上时间均为协调世界时。会员可凭这张回执核对首期权益，并在续订时查看原有到期时间。",
                     "summary": "purchase-and-activate#activated",
                     "value": {
                       "_links": {
@@ -2292,6 +2311,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_confirmation_refund_cooling-off-refund_refund_1": {
+                    "description": "会员服务商依据已受理的《会员退订退款申请》，将首期实付的三十元沿原支付流水退回个人会员，并签发《原路退款回执》。会员可凭回执把退款金额与首期扣款核对，也可用之前的关闭确认查明续费授权已终止，分别确认退费和停扣的结果。",
                     "summary": "cooling-off-refund#refund",
                     "value": {
                       "_links": {
@@ -2410,6 +2430,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_confirmation_renewal_purchase-and-activate_renewed_1": {
+                    "description": "会员服务商核对第二期《会员续费申请》后，向个人会员签发《会员续期回执》，记录第二期流水和实付三十元，将有效期从七月一日十时顺延到七月三十一日十时，以上时间均为协调世界时。会员可据此核对第二期费用和延长后的观看权益。",
                     "summary": "purchase-and-activate#renewed",
                     "value": {
                       "_links": {
@@ -2525,6 +2546,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_ledger_request_recharge_purchase-and-activate_charge_1": {
+                    "description": "会员服务商凭《视频会员订阅协议》向个人会员发出首期《充值申请》，请支付三十天会员套餐的首期费用三十元。申请自发出起二十四小时内有效。已有续费授权的情况下，由续费服务商接续办理首期代扣，扣款记录需能对应这份充值申请。",
                     "summary": "purchase-and-activate#charge",
                     "value": {
                       "_embedded": {
@@ -2578,6 +2600,7 @@
                     }
                   },
                   "route_ledger_request_recharge_purchase-and-activate_next-charge_2": {
+                    "description": "会员服务商根据同一份《视频会员订阅协议》向个人会员发出第二期《充值申请》，请支付新一期套餐费用三十元。申请从发出起二十四小时内有效。续费服务商接续凭仍有效的续费授权办理代扣，将新一期付款与首期充值记录分别对应。",
                     "summary": "purchase-and-activate#next-charge",
                     "value": {
                       "_embedded": {
@@ -2709,12 +2732,14 @@
             "application/json": {
               "examples": {
                 "route_request_request_recharge_purchase-and-activate_charge_1": {
+                  "description": "会员服务商凭《视频会员订阅协议》向个人会员发出首期《充值申请》，请支付三十天会员套餐的首期费用三十元。申请自发出起二十四小时内有效。已有续费授权的情况下，由续费服务商接续办理首期代扣，扣款记录需能对应这份充值申请。",
                   "summary": "purchase-and-activate#charge",
                   "value": {
                     "id": "purchase-and-activate-charge"
                   }
                 },
                 "route_request_request_recharge_purchase-and-activate_next-charge_2": {
+                  "description": "会员服务商根据同一份《视频会员订阅协议》向个人会员发出第二期《充值申请》，请支付新一期套餐费用三十元。申请从发出起二十四小时内有效。续费服务商接续凭仍有效的续费授权办理代扣，将新一期付款与首期充值记录分别对应。",
                   "summary": "purchase-and-activate#next-charge",
                   "value": {
                     "id": "purchase-and-activate-next-charge"
@@ -2745,6 +2770,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_recharge_purchase-and-activate_charge_1": {
+                    "description": "会员服务商凭《视频会员订阅协议》向个人会员发出首期《充值申请》，请支付三十天会员套餐的首期费用三十元。申请自发出起二十四小时内有效。已有续费授权的情况下，由续费服务商接续办理首期代扣，扣款记录需能对应这份充值申请。",
                     "summary": "purchase-and-activate#charge",
                     "value": {
                       "_links": {
@@ -2778,6 +2804,7 @@
                     }
                   },
                   "route_request_request_recharge_purchase-and-activate_next-charge_2": {
+                    "description": "会员服务商根据同一份《视频会员订阅协议》向个人会员发出第二期《充值申请》，请支付新一期套餐费用三十元。申请从发出起二十四小时内有效。续费服务商接续凭仍有效的续费授权办理代扣，将新一期付款与首期充值记录分别对应。",
                     "summary": "purchase-and-activate#next-charge",
                     "value": {
                       "_links": {
@@ -2925,6 +2952,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_recharge_purchase-and-activate_charge_1": {
+                    "description": "会员服务商凭《视频会员订阅协议》向个人会员发出首期《充值申请》，请支付三十天会员套餐的首期费用三十元。申请自发出起二十四小时内有效。已有续费授权的情况下，由续费服务商接续办理首期代扣，扣款记录需能对应这份充值申请。",
                     "summary": "purchase-and-activate#charge",
                     "value": {
                       "_links": {
@@ -2965,6 +2993,7 @@
                     }
                   },
                   "route_read_request_recharge_purchase-and-activate_next-charge_2": {
+                    "description": "会员服务商根据同一份《视频会员订阅协议》向个人会员发出第二期《充值申请》，请支付新一期套餐费用三十元。申请从发出起二十四小时内有效。续费服务商接续凭仍有效的续费授权办理代扣，将新一期付款与首期充值记录分别对应。",
                     "summary": "purchase-and-activate#next-charge",
                     "value": {
                       "_links": {
@@ -3093,6 +3122,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_refund_cooling-off-refund_cancel_1": {
+                    "description": "个人会员在首期付款后七天的冷静期内，凭首期开通记录和《自动续费关闭确认》向会员服务商提交《会员退订退款申请》，请求退回与原付款一致的三十元。服务商接续核对该申请和首期实付，按原支付流水办理并出具退款回执。",
                     "summary": "cooling-off-refund#cancel",
                     "value": {
                       "_links": {
@@ -3200,6 +3230,7 @@
             "application/json": {
               "examples": {
                 "route_request_request_refund_cooling-off-refund_cancel_2": {
+                  "description": "个人会员在首期付款后七天的冷静期内，凭首期开通记录和《自动续费关闭确认》向会员服务商提交《会员退订退款申请》，请求退回与原付款一致的三十元。服务商接续核对该申请和首期实付，按原支付流水办理并出具退款回执。",
                   "summary": "cooling-off-refund#cancel",
                   "value": {
                     "id": "cooling-off-refund-cancel",
@@ -3208,6 +3239,7 @@
                   }
                 },
                 "route_request_request_refund_cooling-off-refund_excess-refund_1": {
+                  "description": "个人会员凭首期开通回执和续费关闭确认，尝试向会员服务商提交《会员退订退款申请》，要求退三十五元。原首期实际支付三十元，申请超过了该笔实付，预期不予受理。这次尝试没有确认退款，也不会形成一笔超过原扣款的资金退回。",
                   "summary": "cooling-off-refund#excess-refund",
                   "value": {
                     "id": "cooling-off-refund-excess-refund",
@@ -3262,6 +3294,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_refund_cooling-off-refund_cancel_2": {
+                    "description": "个人会员在首期付款后七天的冷静期内，凭首期开通记录和《自动续费关闭确认》向会员服务商提交《会员退订退款申请》，请求退回与原付款一致的三十元。服务商接续核对该申请和首期实付，按原支付流水办理并出具退款回执。",
                     "summary": "cooling-off-refund#cancel",
                     "value": {
                       "_links": {
@@ -3332,6 +3365,7 @@
               "application/json": {
                 "examples": {
                   "route_request_request_refund_cooling-off-refund_excess-refund_1": {
+                    "description": "个人会员凭首期开通回执和续费关闭确认，尝试向会员服务商提交《会员退订退款申请》，要求退三十五元。原首期实际支付三十元，申请超过了该笔实付，预期不予受理。这次尝试没有确认退款，也不会形成一笔超过原扣款的资金退回。",
                     "summary": "cooling-off-refund#excess-refund",
                     "value": {
                       "error": "REFUND_EXCEEDS_PAYMENT"
@@ -3399,6 +3433,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_refund_cooling-off-refund_refund_1": {
+                  "description": "会员服务商依据已受理的《会员退订退款申请》，将首期实付的三十元沿原支付流水退回个人会员，并签发《原路退款回执》。会员可凭回执把退款金额与首期扣款核对，也可用之前的关闭确认查明续费授权已终止，分别确认退费和停扣的结果。",
                   "summary": "cooling-off-refund#refund",
                   "value": {
                     "id": "cooling-off-refund-refund"
@@ -3429,6 +3464,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_refund_cooling-off-refund_refund_1": {
+                    "description": "会员服务商依据已受理的《会员退订退款申请》，将首期实付的三十元沿原支付流水退回个人会员，并签发《原路退款回执》。会员可凭回执把退款金额与首期扣款核对，也可用之前的关闭确认查明续费授权已终止，分别确认退费和停扣的结果。",
                     "summary": "cooling-off-refund#refund",
                     "value": {
                       "_links": {
@@ -3559,6 +3595,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_ledger_request_renewal_purchase-and-activate_renew_1": {
+                    "description": "个人会员依据《会员权益开通回执》和第二期《自动代扣确认》，向会员服务商提交《会员续费申请》，请求为同一套餐续订第二期。申请从发起起二十四小时内有效。服务商接续核对第二期付款及首期权益的起止日期，并出具续期回执。",
                     "summary": "purchase-and-activate#renew",
                     "value": {
                       "_embedded": {
@@ -3676,6 +3713,7 @@
             "application/json": {
               "examples": {
                 "route_request_request_renewal_purchase-and-activate_renew_1": {
+                  "description": "个人会员依据《会员权益开通回执》和第二期《自动代扣确认》，向会员服务商提交《会员续费申请》，请求为同一套餐续订第二期。申请从发起起二十四小时内有效。服务商接续核对第二期付款及首期权益的起止日期，并出具续期回执。",
                   "summary": "purchase-and-activate#renew",
                   "value": {
                     "id": "purchase-and-activate-renew",
@@ -3730,6 +3768,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_renewal_purchase-and-activate_renew_1": {
+                    "description": "个人会员依据《会员权益开通回执》和第二期《自动代扣确认》，向会员服务商提交《会员续费申请》，请求为同一套餐续订第二期。申请从发起起二十四小时内有效。服务商接续核对第二期付款及首期权益的起止日期，并出具续期回执。",
                     "summary": "purchase-and-activate#renew",
                     "value": {
                       "_links": {
@@ -3858,6 +3897,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_renewal_purchase-and-activate_renew_1": {
+                    "description": "个人会员依据《会员权益开通回执》和第二期《自动代扣确认》，向会员服务商提交《会员续费申请》，请求为同一套餐续订第二期。申请从发起起二十四小时内有效。服务商接续核对第二期付款及首期权益的起止日期，并出具续期回执。",
                     "summary": "purchase-and-activate#renew",
                     "value": {
                       "_links": {
@@ -3975,6 +4015,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_renewal_purchase-and-activate_renewed_1": {
+                  "description": "会员服务商核对第二期《会员续费申请》后，向个人会员签发《会员续期回执》，记录第二期流水和实付三十元，将有效期从七月一日十时顺延到七月三十一日十时，以上时间均为协调世界时。会员可据此核对第二期费用和延长后的观看权益。",
                   "summary": "purchase-and-activate#renewed",
                   "value": {
                     "id": "purchase-and-activate-renewed"
@@ -4005,6 +4046,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_renewal_purchase-and-activate_renewed_1": {
+                    "description": "会员服务商核对第二期《会员续费申请》后，向个人会员签发《会员续期回执》，记录第二期流水和实付三十元，将有效期从七月一日十时顺延到七月三十一日十时，以上时间均为协调世界时。会员可据此核对第二期费用和延长后的观看权益。",
                     "summary": "purchase-and-activate#renewed",
                     "value": {
                       "_links": {

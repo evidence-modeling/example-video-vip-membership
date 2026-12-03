@@ -2,6 +2,7 @@
   "components": {
     "examples": {
       "route_read_confirmation_auto-debit_purchase-and-activate_next-paid_2": {
+        "description": "支付通道响应第二期《自动代扣申请》，向续费服务商回传《自动代扣确认》，记录本期实付三十元和独立的第二期支付流水。新记录对应的是第二期充值申请。个人会员接下来凭这笔到账和首期权益开通记录申请续订，会员服务商据此确定续期。",
         "summary": "purchase-and-activate#next-paid",
         "value": {
           "_links": {
@@ -25,6 +26,7 @@
         }
       },
       "route_read_confirmation_auto-debit_purchase-and-activate_paid_1": {
+        "description": "支付通道收到首期《自动代扣申请》后，向续费服务商回传《自动代扣确认》，记下首期实付三十元、扣款时间和支付流水。该回执还在会员服务中作为首期充值到账的凭据。会员可沿同一份充值申请核对扣款，并凭到账记录向会员服务商申请开通。",
         "summary": "purchase-and-activate#paid",
         "value": {
           "_links": {
@@ -48,6 +50,7 @@
         }
       },
       "route_read_confirmation_auto-enroll_purchase-and-activate_enabled_1": {
+        "description": "续费服务商依据订户的《自动续费开通申请》出具《自动续费开通确认》，向订户说明办理本套餐的续费授权已经生效，并登记确认时间。此后每笔自动扣款仍要对应具体一期的充值申请，续费服务商可在发起代扣前用这份确认核对授权状态。",
         "summary": "purchase-and-activate#enabled",
         "value": {
           "_links": {
@@ -68,6 +71,7 @@
         }
       },
       "route_read_confirmation_stop-renewal_cooling-off-refund_stopped_1": {
+        "description": "续费服务商依据《自动续费退订申请》出具《自动续费关闭确认》，向续费订户确认原有授权已经终止，后续不能凭该授权继续扣款。这张确认供会员核对续费安排已关闭。已付的首期会员费需要个人会员另向会员服务商提出退订退款申请。",
         "summary": "cooling-off-refund#stopped",
         "value": {
           "_links": {
@@ -89,6 +93,7 @@
         }
       },
       "route_read_contract_auto-renewal_purchase-and-activate_terms_1": {
+        "description": "同一名会员以续费订户身份，与续费服务商签署《自动续费服务规则》，将自动续费约定对应到刚签订的《视频会员订阅协议》和同一款三十天套餐。该约定明确后续授权所针对的服务。订户接着申请开通自动续费，授权生效后方可据此发起代扣。",
         "summary": "purchase-and-activate#terms",
         "value": {
           "_links": {
@@ -111,6 +116,7 @@
         }
       },
       "route_read_request_auto-debit_purchase-and-activate_debit_1": {
+        "description": "续费服务商核对生效的《自动续费开通确认》和首期《充值申请》，向续费订户发出《自动代扣申请》，安排按授权扣取本期会员费。代扣申请从发出起二十四小时内有效。支付通道接续出具实际扣款确认，并保留这笔扣款对应的首期充值申请。",
         "summary": "purchase-and-activate#debit",
         "value": {
           "_links": {
@@ -134,6 +140,7 @@
         }
       },
       "route_read_request_auto-debit_purchase-and-activate_next-debit_2": {
+        "description": "续费服务商核对《自动续费开通确认》和第二期《充值申请》，向续费订户发出第二期《自动代扣申请》，仍用同一份有效授权办理本期扣款。申请自发出起二十四小时内有效。支付通道接续回传新的扣款记录，供会员服务商与第二期充值单核对。",
         "summary": "purchase-and-activate#next-debit",
         "value": {
           "_links": {
@@ -157,6 +164,7 @@
         }
       },
       "route_read_request_auto-enroll_purchase-and-activate_enroll_1": {
+        "description": "续费订户按已签署的《自动续费服务规则》向续费服务商发出《自动续费开通申请》，请为同一视频会员套餐开通自动续费授权。申请自发出起二十四小时内有效。服务商接续登记授权何时生效，之后启动每一期代扣时可核对这份授权凭据。",
         "summary": "purchase-and-activate#enroll",
         "value": {
           "_links": {
@@ -178,6 +186,7 @@
         }
       },
       "route_read_request_stop-renewal_cooling-off-refund_stop_1": {
+        "description": "首期观看权益已开通，会员在支付后的冷静期内选择退订，以续费订户身份向续费服务商提交《自动续费退订申请》，请求关闭原续费授权。申请自发出起二十四小时内有效。续费服务商接续确认关闭，会员再凭首期开通及扣款记录申请退款。",
         "summary": "cooling-off-refund#stop",
         "value": {
           "_links": {
@@ -973,6 +982,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_list_contract_auto-renewal_purchase-and-activate_terms_1": {
+                    "description": "同一名会员以续费订户身份，与续费服务商签署《自动续费服务规则》，将自动续费约定对应到刚签订的《视频会员订阅协议》和同一款三十天套餐。该约定明确后续授权所针对的服务。订户接着申请开通自动续费，授权生效后方可据此发起代扣。",
                     "summary": "purchase-and-activate#terms",
                     "value": {
                       "_embedded": {
@@ -1088,6 +1098,7 @@
             "application/json": {
               "examples": {
                 "route_sign_contract_auto-renewal_purchase-and-activate_terms_1": {
+                  "description": "同一名会员以续费订户身份，与续费服务商签署《自动续费服务规则》，将自动续费约定对应到刚签订的《视频会员订阅协议》和同一款三十天套餐。该约定明确后续授权所针对的服务。订户接着申请开通自动续费，授权生效后方可据此发起代扣。",
                   "summary": "purchase-and-activate#terms",
                   "value": {
                     "id": "purchase-and-activate-terms",
@@ -1132,6 +1143,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign_contract_auto-renewal_purchase-and-activate_terms_1": {
+                    "description": "同一名会员以续费订户身份，与续费服务商签署《自动续费服务规则》，将自动续费约定对应到刚签订的《视频会员订阅协议》和同一款三十天套餐。该约定明确后续授权所针对的服务。订户接着申请开通自动续费，授权生效后方可据此发起代扣。",
                     "summary": "purchase-and-activate#terms",
                     "value": {
                       "_links": {
@@ -1281,6 +1293,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_contract_auto-renewal_purchase-and-activate_terms_1": {
+                    "description": "同一名会员以续费订户身份，与续费服务商签署《自动续费服务规则》，将自动续费约定对应到刚签订的《视频会员订阅协议》和同一款三十天套餐。该约定明确后续授权所针对的服务。订户接着申请开通自动续费，授权生效后方可据此发起代扣。",
                     "summary": "purchase-and-activate#terms",
                     "value": {
                       "_links": {
@@ -1404,6 +1417,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_ledger_request_auto-debit_purchase-and-activate_debit_1": {
+                    "description": "续费服务商核对生效的《自动续费开通确认》和首期《充值申请》，向续费订户发出《自动代扣申请》，安排按授权扣取本期会员费。代扣申请从发出起二十四小时内有效。支付通道接续出具实际扣款确认，并保留这笔扣款对应的首期充值申请。",
                     "summary": "purchase-and-activate#debit",
                     "value": {
                       "_embedded": {
@@ -1451,6 +1465,7 @@
                     }
                   },
                   "route_ledger_request_auto-debit_purchase-and-activate_next-debit_2": {
+                    "description": "续费服务商核对《自动续费开通确认》和第二期《充值申请》，向续费订户发出第二期《自动代扣申请》，仍用同一份有效授权办理本期扣款。申请自发出起二十四小时内有效。支付通道接续回传新的扣款记录，供会员服务商与第二期充值单核对。",
                     "summary": "purchase-and-activate#next-debit",
                     "value": {
                       "_embedded": {
@@ -1572,6 +1587,7 @@
             "application/json": {
               "examples": {
                 "route_request_request_auto-debit_purchase-and-activate_debit_1": {
+                  "description": "续费服务商核对生效的《自动续费开通确认》和首期《充值申请》，向续费订户发出《自动代扣申请》，安排按授权扣取本期会员费。代扣申请从发出起二十四小时内有效。支付通道接续出具实际扣款确认，并保留这笔扣款对应的首期充值申请。",
                   "summary": "purchase-and-activate#debit",
                   "value": {
                     "id": "purchase-and-activate-debit",
@@ -1579,6 +1595,7 @@
                   }
                 },
                 "route_request_request_auto-debit_purchase-and-activate_next-debit_2": {
+                  "description": "续费服务商核对《自动续费开通确认》和第二期《充值申请》，向续费订户发出第二期《自动代扣申请》，仍用同一份有效授权办理本期扣款。申请自发出起二十四小时内有效。支付通道接续回传新的扣款记录，供会员服务商与第二期充值单核对。",
                   "summary": "purchase-and-activate#next-debit",
                   "value": {
                     "id": "purchase-and-activate-next-debit",
@@ -1616,6 +1633,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_auto-debit_purchase-and-activate_debit_1": {
+                    "description": "续费服务商核对生效的《自动续费开通确认》和首期《充值申请》，向续费订户发出《自动代扣申请》，安排按授权扣取本期会员费。代扣申请从发出起二十四小时内有效。支付通道接续出具实际扣款确认，并保留这笔扣款对应的首期充值申请。",
                     "summary": "purchase-and-activate#debit",
                     "value": {
                       "_links": {
@@ -1643,6 +1661,7 @@
                     }
                   },
                   "route_request_request_auto-debit_purchase-and-activate_next-debit_2": {
+                    "description": "续费服务商核对《自动续费开通确认》和第二期《充值申请》，向续费订户发出第二期《自动代扣申请》，仍用同一份有效授权办理本期扣款。申请自发出起二十四小时内有效。支付通道接续回传新的扣款记录，供会员服务商与第二期充值单核对。",
                     "summary": "purchase-and-activate#next-debit",
                     "value": {
                       "_links": {
@@ -1780,6 +1799,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_auto-debit_purchase-and-activate_debit_1": {
+                    "description": "续费服务商核对生效的《自动续费开通确认》和首期《充值申请》，向续费订户发出《自动代扣申请》，安排按授权扣取本期会员费。代扣申请从发出起二十四小时内有效。支付通道接续出具实际扣款确认，并保留这笔扣款对应的首期充值申请。",
                     "summary": "purchase-and-activate#debit",
                     "value": {
                       "_links": {
@@ -1812,6 +1832,7 @@
                     }
                   },
                   "route_read_request_auto-debit_purchase-and-activate_next-debit_2": {
+                    "description": "续费服务商核对《自动续费开通确认》和第二期《充值申请》，向续费订户发出第二期《自动代扣申请》，仍用同一份有效授权办理本期扣款。申请自发出起二十四小时内有效。支付通道接续回传新的扣款记录，供会员服务商与第二期充值单核对。",
                     "summary": "purchase-and-activate#next-debit",
                     "value": {
                       "_links": {
@@ -1933,6 +1954,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_auto-debit_purchase-and-activate_next-paid_2": {
+                  "description": "支付通道响应第二期《自动代扣申请》，向续费服务商回传《自动代扣确认》，记录本期实付三十元和独立的第二期支付流水。新记录对应的是第二期充值申请。个人会员接下来凭这笔到账和首期权益开通记录申请续订，会员服务商据此确定续期。",
                   "summary": "purchase-and-activate#next-paid",
                   "value": {
                     "id": "purchase-and-activate-next-paid",
@@ -1941,6 +1963,7 @@
                   }
                 },
                 "route_confirm_confirmation_auto-debit_purchase-and-activate_paid_1": {
+                  "description": "支付通道收到首期《自动代扣申请》后，向续费服务商回传《自动代扣确认》，记下首期实付三十元、扣款时间和支付流水。该回执还在会员服务中作为首期充值到账的凭据。会员可沿同一份充值申请核对扣款，并凭到账记录向会员服务商申请开通。",
                   "summary": "purchase-and-activate#paid",
                   "value": {
                     "id": "purchase-and-activate-paid",
@@ -1995,6 +2018,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_auto-debit_purchase-and-activate_next-paid_2": {
+                    "description": "支付通道响应第二期《自动代扣申请》，向续费服务商回传《自动代扣确认》，记录本期实付三十元和独立的第二期支付流水。新记录对应的是第二期充值申请。个人会员接下来凭这笔到账和首期权益开通记录申请续订，会员服务商据此确定续期。",
                     "summary": "purchase-and-activate#next-paid",
                     "value": {
                       "_links": {
@@ -2025,6 +2049,7 @@
                     }
                   },
                   "route_confirm_confirmation_auto-debit_purchase-and-activate_paid_1": {
+                    "description": "支付通道收到首期《自动代扣申请》后，向续费服务商回传《自动代扣确认》，记下首期实付三十元、扣款时间和支付流水。该回执还在会员服务中作为首期充值到账的凭据。会员可沿同一份充值申请核对扣款，并凭到账记录向会员服务商申请开通。",
                     "summary": "purchase-and-activate#paid",
                     "value": {
                       "_links": {
@@ -2160,6 +2185,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_auto-enroll_purchase-and-activate_enroll_1": {
+                    "description": "续费订户按已签署的《自动续费服务规则》向续费服务商发出《自动续费开通申请》，请为同一视频会员套餐开通自动续费授权。申请自发出起二十四小时内有效。服务商接续登记授权何时生效，之后启动每一期代扣时可核对这份授权凭据。",
                     "summary": "purchase-and-activate#enroll",
                     "value": {
                       "_links": {
@@ -2265,6 +2291,7 @@
             "application/json": {
               "examples": {
                 "route_request_request_auto-enroll_purchase-and-activate_enroll_1": {
+                  "description": "续费订户按已签署的《自动续费服务规则》向续费服务商发出《自动续费开通申请》，请为同一视频会员套餐开通自动续费授权。申请自发出起二十四小时内有效。服务商接续登记授权何时生效，之后启动每一期代扣时可核对这份授权凭据。",
                   "summary": "purchase-and-activate#enroll",
                   "value": {
                     "id": "purchase-and-activate-enroll"
@@ -2295,6 +2322,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_auto-enroll_purchase-and-activate_enroll_1": {
+                    "description": "续费订户按已签署的《自动续费服务规则》向续费服务商发出《自动续费开通申请》，请为同一视频会员套餐开通自动续费授权。申请自发出起二十四小时内有效。服务商接续登记授权何时生效，之后启动每一期代扣时可核对这份授权凭据。",
                     "summary": "purchase-and-activate#enroll",
                     "value": {
                       "_links": {
@@ -2417,6 +2445,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_auto-enroll_purchase-and-activate_enabled_1": {
+                  "description": "续费服务商依据订户的《自动续费开通申请》出具《自动续费开通确认》，向订户说明办理本套餐的续费授权已经生效，并登记确认时间。此后每笔自动扣款仍要对应具体一期的充值申请，续费服务商可在发起代扣前用这份确认核对授权状态。",
                   "summary": "purchase-and-activate#enabled",
                   "value": {
                     "id": "purchase-and-activate-enabled"
@@ -2447,6 +2476,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_auto-enroll_purchase-and-activate_enabled_1": {
+                    "description": "续费服务商依据订户的《自动续费开通申请》出具《自动续费开通确认》，向订户说明办理本套餐的续费授权已经生效，并登记确认时间。此后每笔自动扣款仍要对应具体一期的充值申请，续费服务商可在发起代扣前用这份确认核对授权状态。",
                     "summary": "purchase-and-activate#enabled",
                     "value": {
                       "_links": {
@@ -2595,6 +2625,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_confirmation_auto-debit_purchase-and-activate_next-paid_2": {
+                    "description": "支付通道响应第二期《自动代扣申请》，向续费服务商回传《自动代扣确认》，记录本期实付三十元和独立的第二期支付流水。新记录对应的是第二期充值申请。个人会员接下来凭这笔到账和首期权益开通记录申请续订，会员服务商据此确定续期。",
                     "summary": "purchase-and-activate#next-paid",
                     "value": {
                       "_links": {
@@ -2625,6 +2656,7 @@
                     }
                   },
                   "route_read_confirmation_auto-debit_purchase-and-activate_paid_1": {
+                    "description": "支付通道收到首期《自动代扣申请》后，向续费服务商回传《自动代扣确认》，记下首期实付三十元、扣款时间和支付流水。该回执还在会员服务中作为首期充值到账的凭据。会员可沿同一份充值申请核对扣款，并凭到账记录向会员服务商申请开通。",
                     "summary": "purchase-and-activate#paid",
                     "value": {
                       "_links": {
@@ -2740,6 +2772,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_confirmation_auto-enroll_purchase-and-activate_enabled_1": {
+                    "description": "续费服务商依据订户的《自动续费开通申请》出具《自动续费开通确认》，向订户说明办理本套餐的续费授权已经生效，并登记确认时间。此后每笔自动扣款仍要对应具体一期的充值申请，续费服务商可在发起代扣前用这份确认核对授权状态。",
                     "summary": "purchase-and-activate#enabled",
                     "value": {
                       "_links": {
@@ -2863,6 +2896,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_confirmation_stop-renewal_cooling-off-refund_stopped_1": {
+                    "description": "续费服务商依据《自动续费退订申请》出具《自动续费关闭确认》，向续费订户确认原有授权已经终止，后续不能凭该授权继续扣款。这张确认供会员核对续费安排已关闭。已付的首期会员费需要个人会员另向会员服务商提出退订退款申请。",
                     "summary": "cooling-off-refund#stopped",
                     "value": {
                       "_links": {
@@ -2968,6 +3002,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_stop-renewal_cooling-off-refund_stop_1": {
+                    "description": "首期观看权益已开通，会员在支付后的冷静期内选择退订，以续费订户身份向续费服务商提交《自动续费退订申请》，请求关闭原续费授权。申请自发出起二十四小时内有效。续费服务商接续确认关闭，会员再凭首期开通及扣款记录申请退款。",
                     "summary": "cooling-off-refund#stop",
                     "value": {
                       "_links": {
@@ -3073,6 +3108,7 @@
             "application/json": {
               "examples": {
                 "route_request_request_stop-renewal_cooling-off-refund_stop_1": {
+                  "description": "首期观看权益已开通，会员在支付后的冷静期内选择退订，以续费订户身份向续费服务商提交《自动续费退订申请》，请求关闭原续费授权。申请自发出起二十四小时内有效。续费服务商接续确认关闭，会员再凭首期开通及扣款记录申请退款。",
                   "summary": "cooling-off-refund#stop",
                   "value": {
                     "id": "cooling-off-refund-stop"
@@ -3103,6 +3139,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_stop-renewal_cooling-off-refund_stop_1": {
+                    "description": "首期观看权益已开通，会员在支付后的冷静期内选择退订，以续费订户身份向续费服务商提交《自动续费退订申请》，请求关闭原续费授权。申请自发出起二十四小时内有效。续费服务商接续确认关闭，会员再凭首期开通及扣款记录申请退款。",
                     "summary": "cooling-off-refund#stop",
                     "value": {
                       "_links": {
@@ -3220,6 +3257,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_stop-renewal_cooling-off-refund_stopped_1": {
+                  "description": "续费服务商依据《自动续费退订申请》出具《自动续费关闭确认》，向续费订户确认原有授权已经终止，后续不能凭该授权继续扣款。这张确认供会员核对续费安排已关闭。已付的首期会员费需要个人会员另向会员服务商提出退订退款申请。",
                   "summary": "cooling-off-refund#stopped",
                   "value": {
                     "id": "cooling-off-refund-stopped"
@@ -3250,6 +3288,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_stop-renewal_cooling-off-refund_stopped_1": {
+                    "description": "续费服务商依据《自动续费退订申请》出具《自动续费关闭确认》，向续费订户确认原有授权已经终止，后续不能凭该授权继续扣款。这张确认供会员核对续费安排已关闭。已付的首期会员费需要个人会员另向会员服务商提出退订退款申请。",
                     "summary": "cooling-off-refund#stopped",
                     "value": {
                       "_links": {
