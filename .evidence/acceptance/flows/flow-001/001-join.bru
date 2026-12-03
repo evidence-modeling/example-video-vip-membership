@@ -57,10 +57,6 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
-  test("HAL link ev:subject", function () {
-    const value = res.body?._links?.["ev:subject"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
   test("HAL link ev:request-activation", function () {
     const value = res.body?._links?.["ev:request-activation"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);

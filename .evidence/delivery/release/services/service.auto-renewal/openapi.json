@@ -1,213 +1,6 @@
 {
   "components": {
-    "examples": {
-      "route_read_confirmation_auto-debit_purchase-and-activate_next-paid_2": {
-        "description": "支付通道响应第二期《自动代扣申请》，向续费服务商回传《自动代扣确认》，记录本期实付三十元和独立的第二期支付流水。新记录对应的是第二期充值申请。个人会员接下来凭这笔到账和首期权益开通记录申请续订，会员服务商据此确定续期。",
-        "summary": "purchase-and-activate#next-paid",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
-              "templated": true
-            }
-          },
-          "confirmed_at": "2026-06-30T09:00:00Z",
-          "id": "purchase-and-activate-next-paid",
-          "paid_minor": 3000,
-          "recharge_id": "purchase-and-activate-next-charge",
-          "transaction_id": "txn-next-period"
-        }
-      },
-      "route_read_confirmation_auto-debit_purchase-and-activate_paid_1": {
-        "description": "支付通道收到首期《自动代扣申请》后，向续费服务商回传《自动代扣确认》，记下首期实付三十元、扣款时间和支付流水。该回执还在会员服务中作为首期充值到账的凭据。会员可沿同一份充值申请核对扣款，并凭到账记录向会员服务商申请开通。",
-        "summary": "purchase-and-activate#paid",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
-              "templated": true
-            }
-          },
-          "confirmed_at": "2026-06-01T09:00:00Z",
-          "id": "purchase-and-activate-paid",
-          "paid_minor": 3000,
-          "recharge_id": "purchase-and-activate-charge",
-          "transaction_id": "txn-first-period"
-        }
-      },
-      "route_read_confirmation_auto-enroll_purchase-and-activate_enabled_1": {
-        "description": "续费服务商依据订户的《自动续费开通申请》出具《自动续费开通确认》，向订户说明办理本套餐的续费授权已经生效，并登记确认时间。此后每笔自动扣款仍要对应具体一期的充值申请，续费服务商可在发起代扣前用这份确认核对授权状态。",
-        "summary": "purchase-and-activate#enabled",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/auto-renewals/{contractId}/confirmations/auto-enrolls/{autoEnrollId}",
-              "templated": true
-            }
-          },
-          "confirmed_at": "2026-06-01T08:15:00Z",
-          "id": "purchase-and-activate-enabled"
-        }
-      },
-      "route_read_confirmation_stop-renewal_cooling-off-refund_stopped_1": {
-        "description": "续费服务商依据《自动续费退订申请》出具《自动续费关闭确认》，向续费订户确认原有授权已经终止，后续不能凭该授权继续扣款。这张确认供会员核对续费安排已关闭。已付的首期会员费需要个人会员另向会员服务商提出退订退款申请。",
-        "summary": "cooling-off-refund#stopped",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
-              "templated": true
-            }
-          },
-          "authorization_id": "purchase-and-activate-enabled",
-          "confirmed_at": "2026-06-03T08:05:00Z",
-          "id": "cooling-off-refund-stopped"
-        }
-      },
-      "route_read_contract_auto-renewal_purchase-and-activate_terms_1": {
-        "description": "同一名会员以续费订户身份，与续费服务商签署《自动续费服务规则》，将自动续费约定对应到刚签订的《视频会员订阅协议》和同一款三十天套餐。该约定明确后续授权所针对的服务。订户接着申请开通自动续费，授权生效后方可据此发起代扣。",
-        "summary": "purchase-and-activate#terms",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/auto-renewals/{contractId}",
-              "templated": true
-            }
-          },
-          "id": "purchase-and-activate-terms",
-          "membership_id": "purchase-and-activate-join",
-          "plan_code": "video-monthly",
-          "signed_at": "2026-06-01T08:05:00Z"
-        }
-      },
-      "route_read_request_auto-debit_purchase-and-activate_debit_1": {
-        "description": "续费服务商核对生效的《自动续费开通确认》和首期《充值申请》，向续费订户发出《自动代扣申请》，安排按授权扣取本期会员费。代扣申请从发出起二十四小时内有效。支付通道接续出具实际扣款确认，并保留这笔扣款对应的首期充值申请。",
-        "summary": "purchase-and-activate#debit",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-              "templated": true
-            }
-          },
-          "authorization_id": "purchase-and-activate-enabled",
-          "expired_at": "2026-06-02T08:50:00Z",
-          "id": "purchase-and-activate-debit",
-          "recharge_id": "purchase-and-activate-charge",
-          "started_at": "2026-06-01T08:50:00Z"
-        }
-      },
-      "route_read_request_auto-debit_purchase-and-activate_next-debit_2": {
-        "description": "续费服务商核对《自动续费开通确认》和第二期《充值申请》，向续费订户发出第二期《自动代扣申请》，仍用同一份有效授权办理本期扣款。申请自发出起二十四小时内有效。支付通道接续回传新的扣款记录，供会员服务商与第二期充值单核对。",
-        "summary": "purchase-and-activate#next-debit",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-              "templated": true
-            }
-          },
-          "authorization_id": "purchase-and-activate-enabled",
-          "expired_at": "2026-07-01T08:50:00Z",
-          "id": "purchase-and-activate-next-debit",
-          "recharge_id": "purchase-and-activate-next-charge",
-          "started_at": "2026-06-30T08:50:00Z"
-        }
-      },
-      "route_read_request_auto-enroll_purchase-and-activate_enroll_1": {
-        "description": "续费订户按已签署的《自动续费服务规则》向续费服务商发出《自动续费开通申请》，请为同一视频会员套餐开通自动续费授权。申请自发出起二十四小时内有效。服务商接续登记授权何时生效，之后启动每一期代扣时可核对这份授权凭据。",
-        "summary": "purchase-and-activate#enroll",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/auto-renewals/{contractId}/auto-enroll",
-              "templated": true
-            }
-          },
-          "expired_at": "2026-06-02T08:10:00Z",
-          "id": "purchase-and-activate-enroll",
-          "started_at": "2026-06-01T08:10:00Z"
-        }
-      },
-      "route_read_request_stop-renewal_cooling-off-refund_stop_1": {
-        "description": "首期观看权益已开通，会员在支付后的冷静期内选择退订，以续费订户身份向续费服务商提交《自动续费退订申请》，请求关闭原续费授权。申请自发出起二十四小时内有效。续费服务商接续确认关闭，会员再凭首期开通及扣款记录申请退款。",
-        "summary": "cooling-off-refund#stop",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/auto-renewals/{contractId}/stop-renewal",
-              "templated": true
-            }
-          },
-          "expired_at": "2026-06-04T08:00:00Z",
-          "id": "cooling-off-refund-stop",
-          "started_at": "2026-06-03T08:00:00Z"
-        }
-      }
-    },
+    "examples": {},
     "schemas": {
       "HALLink": {
         "additionalProperties": false,
@@ -309,7 +102,7 @@
       },
       "confirmation_auto-debit": {
         "additionalProperties": false,
-        "description": "读取资源详情",
+        "description": "登记自动代扣确认",
         "examples": [
           {
             "_links": {
@@ -414,7 +207,7 @@
       },
       "confirmation_auto-enroll": {
         "additionalProperties": false,
-        "description": "读取资源详情",
+        "description": "登记自动续费开通确认",
         "examples": [
           {
             "_links": {
@@ -462,7 +255,7 @@
       },
       "confirmation_stop-renewal": {
         "additionalProperties": false,
-        "description": "读取资源详情",
+        "description": "登记自动续费关闭确认",
         "examples": [
           {
             "_links": {
@@ -521,7 +314,7 @@
       },
       "contract_auto-renewal": {
         "additionalProperties": false,
-        "description": "读取资源详情",
+        "description": "签署自动续费服务规则，双方权责自此成立",
         "examples": [
           {
             "_links": {
@@ -583,83 +376,9 @@
         ],
         "type": "object"
       },
-      "contract_auto-renewalCollection": {
-        "additionalProperties": false,
-        "properties": {
-          "_embedded": {
-            "additionalProperties": false,
-            "properties": {
-              "ev:auto-renewals": {
-                "items": {
-                  "$ref": "#/components/schemas/contract_auto-renewalSummary"
-                },
-                "type": "array"
-              }
-            },
-            "required": [
-              "ev:auto-renewals"
-            ],
-            "type": "object"
-          },
-          "_links": {
-            "$ref": "#/components/schemas/HALLinks"
-          },
-          "total": {
-            "minimum": 0,
-            "type": "integer"
-          }
-        },
-        "required": [
-          "_links",
-          "_embedded",
-          "total"
-        ],
-        "type": "object"
-      },
-      "contract_auto-renewalSummary": {
-        "additionalProperties": false,
-        "properties": {
-          "_links": {
-            "$ref": "#/components/schemas/HALLinks"
-          },
-          "id": {
-            "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
-          },
-          "membership_id": {
-            "description": "授权续费的会员协议编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
-          },
-          "plan_code": {
-            "description": "授权续费的套餐编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
-          },
-          "signed_at": {
-            "description": "签订时间",
-            "format": "date-time",
-            "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
-          }
-        },
-        "required": [
-          "_links",
-          "id",
-          "membership_id",
-          "plan_code"
-        ],
-        "type": "object"
-      },
       "request_auto-debit": {
         "additionalProperties": false,
-        "description": "读取资源详情",
+        "description": "发起自动代扣申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -756,96 +475,9 @@
         ],
         "type": "object"
       },
-      "request_auto-debitCollection": {
-        "additionalProperties": false,
-        "properties": {
-          "_embedded": {
-            "additionalProperties": false,
-            "properties": {
-              "ev:auto-debits": {
-                "items": {
-                  "$ref": "#/components/schemas/request_auto-debitSummary"
-                },
-                "type": "array"
-              }
-            },
-            "required": [
-              "ev:auto-debits"
-            ],
-            "type": "object"
-          },
-          "_links": {
-            "$ref": "#/components/schemas/HALLinks"
-          },
-          "total": {
-            "minimum": 0,
-            "type": "integer"
-          }
-        },
-        "required": [
-          "_links",
-          "_embedded",
-          "total"
-        ],
-        "type": "object"
-      },
-      "request_auto-debitSummary": {
-        "additionalProperties": false,
-        "properties": {
-          "_links": {
-            "$ref": "#/components/schemas/HALLinks"
-          },
-          "authorization_id": {
-            "description": "已开通的续费授权编号",
-            "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.debit-authorization",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.debit-authorization"
-          },
-          "expired_at": {
-            "description": "截止时间",
-            "format": "date-time",
-            "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.request.auto-debit-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.request.auto-debit-deadline"
-          },
-          "id": {
-            "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
-          },
-          "recharge_id": {
-            "description": "本次扣款对应的充值申请编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
-          },
-          "started_at": {
-            "description": "发起时间",
-            "format": "date-time",
-            "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
-          }
-        },
-        "required": [
-          "_links",
-          "id",
-          "recharge_id",
-          "authorization_id"
-        ],
-        "type": "object"
-      },
       "request_auto-enroll": {
         "additionalProperties": false,
-        "description": "读取资源详情",
+        "description": "发起自动续费开通申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -905,7 +537,7 @@
       },
       "request_stop-renewal": {
         "additionalProperties": false,
-        "description": "读取资源详情",
+        "description": "发起自动续费退订申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -973,123 +605,6 @@
   "openapi": "3.1.0",
   "paths": {
     "/auto-renewals": {
-      "get": {
-        "operationId": "listContractAutoRenewal",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_list_contract_auto-renewal_purchase-and-activate_terms_1": {
-                    "description": "同一名会员以续费订户身份，与续费服务商签署《自动续费服务规则》，将自动续费约定对应到刚签订的《视频会员订阅协议》和同一款三十天套餐。该约定明确后续授权所针对的服务。订户接着申请开通自动续费，授权生效后方可据此发起代扣。",
-                    "summary": "purchase-and-activate#terms",
-                    "value": {
-                      "_embedded": {
-                        "ev:auto-renewals": [
-                          {
-                            "_links": {
-                              "curies": [
-                                {
-                                  "href": "https://evidence.local/rels/{rel}",
-                                  "name": "ev",
-                                  "templated": true
-                                }
-                              ],
-                              "self": {
-                                "href": "/auto-renewals/{contractId}",
-                                "templated": true
-                              }
-                            },
-                            "id": "purchase-and-activate-terms",
-                            "membership_id": "purchase-and-activate-join",
-                            "plan_code": "video-monthly",
-                            "signed_at": "2026-06-01T08:05:00Z"
-                          }
-                        ]
-                      },
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:request-auto-debit": {
-                          "href": "/auto-renewals/{contractId}/auto-debits",
-                          "templated": true
-                        },
-                        "ev:request-auto-enroll": {
-                          "href": "/auto-renewals/{contractId}/auto-enroll",
-                          "templated": true
-                        },
-                        "ev:request-stop-renewal": {
-                          "href": "/auto-renewals/{contractId}/stop-renewal",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/auto-renewals"
-                        }
-                      },
-                      "total": 1
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/contract_auto-renewalCollection"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-auto-debit": {
-                    "href": "/auto-renewals/{contractId}/auto-debits",
-                    "templated": true
-                  },
-                  "ev:request-auto-enroll": {
-                    "href": "/auto-renewals/{contractId}/auto-enroll",
-                    "templated": true
-                  },
-                  "ev:request-stop-renewal": {
-                    "href": "/auto-renewals/{contractId}/stop-renewal",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/auto-renewals"
-                  }
-                }
-              }
-            },
-            "description": "读取资源集合"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源集合",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-          "d983f38e-de18-59d6-a8be-6f782be5efcc"
-        ],
-        "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-        "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "685bbe02-6128-5e1d-bf7a-1ac562607671",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.auto-renewal",
-        "x-evidence-stamped": [
-          "signed_at"
-        ]
-      },
       "post": {
         "operationId": "signContractAutoRenewal",
         "parameters": [],
@@ -1166,13 +681,6 @@
                           "href": "/auto-renewals/{contractId}/stop-renewal",
                           "templated": true
                         },
-                        "ev:subject": [
-                          {
-                            "href": "/membership-plans/{planId}",
-                            "name": "thing.membership-plan",
-                            "templated": true
-                          }
-                        ],
                         "self": {
                           "href": "/auto-renewals/{contractId}",
                           "templated": true
@@ -1208,13 +716,6 @@
                     "href": "/auto-renewals/{contractId}/stop-renewal",
                     "templated": true
                   },
-                  "ev:subject": [
-                    {
-                      "href": "/membership-plans/{planId}",
-                      "name": "thing.membership-plan",
-                      "templated": true
-                    }
-                  ],
                   "self": {
                     "href": "/auto-renewals/{contractId}",
                     "templated": true
@@ -1274,302 +775,7 @@
         ]
       }
     },
-    "/auto-renewals/{contractId}": {
-      "get": {
-        "operationId": "readContractAutoRenewal",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "contractId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_read_contract_auto-renewal_purchase-and-activate_terms_1": {
-                    "description": "同一名会员以续费订户身份，与续费服务商签署《自动续费服务规则》，将自动续费约定对应到刚签订的《视频会员订阅协议》和同一款三十天套餐。该约定明确后续授权所针对的服务。订户接着申请开通自动续费，授权生效后方可据此发起代扣。",
-                    "summary": "purchase-and-activate#terms",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:request-auto-debit": {
-                          "href": "/auto-renewals/{contractId}/auto-debits",
-                          "templated": true
-                        },
-                        "ev:request-auto-enroll": {
-                          "href": "/auto-renewals/{contractId}/auto-enroll",
-                          "templated": true
-                        },
-                        "ev:request-stop-renewal": {
-                          "href": "/auto-renewals/{contractId}/stop-renewal",
-                          "templated": true
-                        },
-                        "ev:subject": [
-                          {
-                            "href": "/membership-plans/{planId}",
-                            "name": "thing.membership-plan",
-                            "templated": true
-                          }
-                        ],
-                        "self": {
-                          "href": "/auto-renewals/{contractId}",
-                          "templated": true
-                        }
-                      },
-                      "id": "purchase-and-activate-terms",
-                      "membership_id": "purchase-and-activate-join",
-                      "plan_code": "video-monthly",
-                      "signed_at": "2026-06-01T08:05:00Z"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/contract_auto-renewal"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-auto-debit": {
-                    "href": "/auto-renewals/{contractId}/auto-debits",
-                    "templated": true
-                  },
-                  "ev:request-auto-enroll": {
-                    "href": "/auto-renewals/{contractId}/auto-enroll",
-                    "templated": true
-                  },
-                  "ev:request-stop-renewal": {
-                    "href": "/auto-renewals/{contractId}/stop-renewal",
-                    "templated": true
-                  },
-                  "ev:subject": [
-                    {
-                      "href": "/membership-plans/{planId}",
-                      "name": "thing.membership-plan",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/auto-renewals/{contractId}",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源详情"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源详情",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-          "d983f38e-de18-59d6-a8be-6f782be5efcc"
-        ],
-        "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-        "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "685bbe02-6128-5e1d-bf7a-1ac562607671",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.auto-renewal",
-        "x-evidence-stamped": [
-          "signed_at"
-        ]
-      }
-    },
     "/auto-renewals/{contractId}/auto-debits": {
-      "get": {
-        "operationId": "ledgerRequestAutoDebit",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "contractId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_ledger_request_auto-debit_purchase-and-activate_debit_1": {
-                    "description": "续费服务商核对生效的《自动续费开通确认》和首期《充值申请》，向续费订户发出《自动代扣申请》，安排按授权扣取本期会员费。代扣申请从发出起二十四小时内有效。支付通道接续出具实际扣款确认，并保留这笔扣款对应的首期充值申请。",
-                    "summary": "purchase-and-activate#debit",
-                    "value": {
-                      "_embedded": {
-                        "ev:auto-debits": [
-                          {
-                            "_links": {
-                              "curies": [
-                                {
-                                  "href": "https://evidence.local/rels/{rel}",
-                                  "name": "ev",
-                                  "templated": true
-                                }
-                              ],
-                              "self": {
-                                "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                                "templated": true
-                              }
-                            },
-                            "authorization_id": "purchase-and-activate-enabled",
-                            "expired_at": "2026-06-02T08:50:00Z",
-                            "id": "purchase-and-activate-debit",
-                            "recharge_id": "purchase-and-activate-charge",
-                            "started_at": "2026-06-01T08:50:00Z"
-                          }
-                        ]
-                      },
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:confirm-auto-debit": {
-                          "href": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/auto-renewals/{contractId}/auto-debits",
-                          "templated": true
-                        }
-                      },
-                      "total": 1
-                    }
-                  },
-                  "route_ledger_request_auto-debit_purchase-and-activate_next-debit_2": {
-                    "description": "续费服务商核对《自动续费开通确认》和第二期《充值申请》，向续费订户发出第二期《自动代扣申请》，仍用同一份有效授权办理本期扣款。申请自发出起二十四小时内有效。支付通道接续回传新的扣款记录，供会员服务商与第二期充值单核对。",
-                    "summary": "purchase-and-activate#next-debit",
-                    "value": {
-                      "_embedded": {
-                        "ev:auto-debits": [
-                          {
-                            "_links": {
-                              "curies": [
-                                {
-                                  "href": "https://evidence.local/rels/{rel}",
-                                  "name": "ev",
-                                  "templated": true
-                                }
-                              ],
-                              "self": {
-                                "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                                "templated": true
-                              }
-                            },
-                            "authorization_id": "purchase-and-activate-enabled",
-                            "expired_at": "2026-07-01T08:50:00Z",
-                            "id": "purchase-and-activate-next-debit",
-                            "recharge_id": "purchase-and-activate-next-charge",
-                            "started_at": "2026-06-30T08:50:00Z"
-                          }
-                        ]
-                      },
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:confirm-auto-debit": {
-                          "href": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/auto-renewals/{contractId}/auto-debits",
-                          "templated": true
-                        }
-                      },
-                      "total": 1
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/request_auto-debitCollection"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-auto-debit": {
-                    "href": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/auto-renewals/{contractId}/auto-debits",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源集合"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源集合",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-          "d983f38e-de18-59d6-a8be-6f782be5efcc"
-        ],
-        "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-        "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.auto-debit-deadline"
-          },
-          {
-            "name": "authorization_id",
-            "ruleRef": "rule.debit-authorization"
-          }
-        ],
-        "x-evidence-entity": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.auto-renewal",
-        "x-evidence-stamped": [
-          "started_at"
-        ]
-      },
       "post": {
         "operationId": "requestRequestAutoDebit",
         "parameters": [
@@ -1772,162 +978,6 @@
         ]
       }
     },
-    "/auto-renewals/{contractId}/auto-debits/{debitId}": {
-      "get": {
-        "operationId": "readRequestAutoDebit",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "contractId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "debitId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_read_request_auto-debit_purchase-and-activate_debit_1": {
-                    "description": "续费服务商核对生效的《自动续费开通确认》和首期《充值申请》，向续费订户发出《自动代扣申请》，安排按授权扣取本期会员费。代扣申请从发出起二十四小时内有效。支付通道接续出具实际扣款确认，并保留这笔扣款对应的首期充值申请。",
-                    "summary": "purchase-and-activate#debit",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:confirm-auto-debit": {
-                          "href": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation",
-                          "templated": true
-                        },
-                        "ev:result": {
-                          "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
-                          "name": "confirmation.auto-debit",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                          "templated": true
-                        }
-                      },
-                      "authorization_id": "purchase-and-activate-enabled",
-                      "expired_at": "2026-06-02T08:50:00Z",
-                      "id": "purchase-and-activate-debit",
-                      "recharge_id": "purchase-and-activate-charge",
-                      "started_at": "2026-06-01T08:50:00Z"
-                    }
-                  },
-                  "route_read_request_auto-debit_purchase-and-activate_next-debit_2": {
-                    "description": "续费服务商核对《自动续费开通确认》和第二期《充值申请》，向续费订户发出第二期《自动代扣申请》，仍用同一份有效授权办理本期扣款。申请自发出起二十四小时内有效。支付通道接续回传新的扣款记录，供会员服务商与第二期充值单核对。",
-                    "summary": "purchase-and-activate#next-debit",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:confirm-auto-debit": {
-                          "href": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation",
-                          "templated": true
-                        },
-                        "ev:result": {
-                          "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
-                          "name": "confirmation.auto-debit",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                          "templated": true
-                        }
-                      },
-                      "authorization_id": "purchase-and-activate-enabled",
-                      "expired_at": "2026-07-01T08:50:00Z",
-                      "id": "purchase-and-activate-next-debit",
-                      "recharge_id": "purchase-and-activate-next-charge",
-                      "started_at": "2026-06-30T08:50:00Z"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/request_auto-debit"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-auto-debit": {
-                    "href": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation",
-                    "templated": true
-                  },
-                  "ev:result": {
-                    "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
-                    "name": "confirmation.auto-debit",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源详情"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源详情",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-          "d983f38e-de18-59d6-a8be-6f782be5efcc"
-        ],
-        "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-        "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.auto-debit-deadline"
-          },
-          {
-            "name": "authorization_id",
-            "ruleRef": "rule.debit-authorization"
-          }
-        ],
-        "x-evidence-entity": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.auto-renewal",
-        "x-evidence-stamped": [
-          "started_at"
-        ]
-      }
-    },
     "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation": {
       "post": {
         "operationId": "confirmConfirmationAutoDebit",
@@ -2029,13 +1079,6 @@
                             "templated": true
                           }
                         ],
-                        "ev:request": [
-                          {
-                            "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                            "name": "request.auto-debit",
-                            "templated": true
-                          }
-                        ],
                         "self": {
                           "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
                           "templated": true
@@ -2060,13 +1103,6 @@
                             "templated": true
                           }
                         ],
-                        "ev:request": [
-                          {
-                            "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                            "name": "request.auto-debit",
-                            "templated": true
-                          }
-                        ],
                         "self": {
                           "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
                           "templated": true
@@ -2088,13 +1124,6 @@
                     {
                       "href": "https://evidence.local/rels/{rel}",
                       "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request": [
-                    {
-                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                      "name": "request.auto-debit",
                       "templated": true
                     }
                   ],
@@ -2167,113 +1196,6 @@
       }
     },
     "/auto-renewals/{contractId}/auto-enroll": {
-      "get": {
-        "operationId": "readRequestAutoEnroll",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "contractId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_read_request_auto-enroll_purchase-and-activate_enroll_1": {
-                    "description": "续费订户按已签署的《自动续费服务规则》向续费服务商发出《自动续费开通申请》，请为同一视频会员套餐开通自动续费授权。申请自发出起二十四小时内有效。服务商接续登记授权何时生效，之后启动每一期代扣时可核对这份授权凭据。",
-                    "summary": "purchase-and-activate#enroll",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:confirm-auto-enroll": {
-                          "href": "/auto-renewals/{contractId}/auto-enroll/confirmation",
-                          "templated": true
-                        },
-                        "ev:result": {
-                          "href": "/auto-renewals/{contractId}/confirmations/auto-enrolls/{autoEnrollId}",
-                          "name": "confirmation.auto-enroll",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/auto-renewals/{contractId}/auto-enroll",
-                          "templated": true
-                        }
-                      },
-                      "expired_at": "2026-06-02T08:10:00Z",
-                      "id": "purchase-and-activate-enroll",
-                      "started_at": "2026-06-01T08:10:00Z"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/request_auto-enroll"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-auto-enroll": {
-                    "href": "/auto-renewals/{contractId}/auto-enroll/confirmation",
-                    "templated": true
-                  },
-                  "ev:result": {
-                    "href": "/auto-renewals/{contractId}/confirmations/auto-enrolls/{autoEnrollId}",
-                    "name": "confirmation.auto-enroll",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/auto-renewals/{contractId}/auto-enroll",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源详情"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源详情",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-          "d983f38e-de18-59d6-a8be-6f782be5efcc"
-        ],
-        "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-        "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.auto-enroll-deadline"
-          }
-        ],
-        "x-evidence-entity": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.auto-renewal",
-        "x-evidence-stamped": [
-          "started_at"
-        ]
-      },
       "post": {
         "operationId": "requestRequestAutoEnroll",
         "parameters": [
@@ -2487,13 +1409,6 @@
                             "templated": true
                           }
                         ],
-                        "ev:request": [
-                          {
-                            "href": "/auto-renewals/{contractId}/auto-enroll",
-                            "name": "request.auto-enroll",
-                            "templated": true
-                          }
-                        ],
                         "ev:request-auto-debit": {
                           "href": "/auto-renewals/{contractId}/auto-debits",
                           "templated": true
@@ -2520,13 +1435,6 @@
                     {
                       "href": "https://evidence.local/rels/{rel}",
                       "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request": [
-                    {
-                      "href": "/auto-renewals/{contractId}/auto-enroll",
-                      "name": "request.auto-enroll",
                       "templated": true
                     }
                   ],
@@ -2598,499 +1506,7 @@
         ]
       }
     },
-    "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}": {
-      "get": {
-        "operationId": "readConfirmationAutoDebit",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "contractId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "autoDebitId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_read_confirmation_auto-debit_purchase-and-activate_next-paid_2": {
-                    "description": "支付通道响应第二期《自动代扣申请》，向续费服务商回传《自动代扣确认》，记录本期实付三十元和独立的第二期支付流水。新记录对应的是第二期充值申请。个人会员接下来凭这笔到账和首期权益开通记录申请续订，会员服务商据此确定续期。",
-                    "summary": "purchase-and-activate#next-paid",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:request": [
-                          {
-                            "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                            "name": "request.auto-debit",
-                            "templated": true
-                          }
-                        ],
-                        "self": {
-                          "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
-                          "templated": true
-                        }
-                      },
-                      "confirmed_at": "2026-06-30T09:00:00Z",
-                      "id": "purchase-and-activate-next-paid",
-                      "paid_minor": 3000,
-                      "recharge_id": "purchase-and-activate-next-charge",
-                      "transaction_id": "txn-next-period"
-                    }
-                  },
-                  "route_read_confirmation_auto-debit_purchase-and-activate_paid_1": {
-                    "description": "支付通道收到首期《自动代扣申请》后，向续费服务商回传《自动代扣确认》，记下首期实付三十元、扣款时间和支付流水。该回执还在会员服务中作为首期充值到账的凭据。会员可沿同一份充值申请核对扣款，并凭到账记录向会员服务商申请开通。",
-                    "summary": "purchase-and-activate#paid",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:request": [
-                          {
-                            "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                            "name": "request.auto-debit",
-                            "templated": true
-                          }
-                        ],
-                        "self": {
-                          "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
-                          "templated": true
-                        }
-                      },
-                      "confirmed_at": "2026-06-01T09:00:00Z",
-                      "id": "purchase-and-activate-paid",
-                      "paid_minor": 3000,
-                      "recharge_id": "purchase-and-activate-charge",
-                      "transaction_id": "txn-first-period"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/confirmation_auto-debit"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request": [
-                    {
-                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
-                      "name": "request.auto-debit",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源详情"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源详情",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-          "d983f38e-de18-59d6-a8be-6f782be5efcc"
-        ],
-        "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-        "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
-        "x-evidence-derived": [
-          {
-            "name": "recharge_id",
-            "ruleRef": "rule.debit-recharge"
-          }
-        ],
-        "x-evidence-entity": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
-        "x-evidence-fulfillment-request": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.auto-renewal",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ]
-      }
-    },
-    "/auto-renewals/{contractId}/confirmations/auto-enrolls/{autoEnrollId}": {
-      "get": {
-        "operationId": "readConfirmationAutoEnroll",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "contractId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "autoEnrollId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_read_confirmation_auto-enroll_purchase-and-activate_enabled_1": {
-                    "description": "续费服务商依据订户的《自动续费开通申请》出具《自动续费开通确认》，向订户说明办理本套餐的续费授权已经生效，并登记确认时间。此后每笔自动扣款仍要对应具体一期的充值申请，续费服务商可在发起代扣前用这份确认核对授权状态。",
-                    "summary": "purchase-and-activate#enabled",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:request": [
-                          {
-                            "href": "/auto-renewals/{contractId}/auto-enroll",
-                            "name": "request.auto-enroll",
-                            "templated": true
-                          }
-                        ],
-                        "ev:request-auto-debit": {
-                          "href": "/auto-renewals/{contractId}/auto-debits",
-                          "templated": true
-                        },
-                        "ev:request-stop-renewal": {
-                          "href": "/auto-renewals/{contractId}/stop-renewal",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/auto-renewals/{contractId}/confirmations/auto-enrolls/{autoEnrollId}",
-                          "templated": true
-                        }
-                      },
-                      "confirmed_at": "2026-06-01T08:15:00Z",
-                      "id": "purchase-and-activate-enabled"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/confirmation_auto-enroll"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request": [
-                    {
-                      "href": "/auto-renewals/{contractId}/auto-enroll",
-                      "name": "request.auto-enroll",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-auto-debit": {
-                    "href": "/auto-renewals/{contractId}/auto-debits",
-                    "templated": true
-                  },
-                  "ev:request-stop-renewal": {
-                    "href": "/auto-renewals/{contractId}/stop-renewal",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/auto-renewals/{contractId}/confirmations/auto-enrolls/{autoEnrollId}",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源详情"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源详情",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-          "d983f38e-de18-59d6-a8be-6f782be5efcc"
-        ],
-        "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-        "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
-        "x-evidence-fulfillment-request": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.auto-renewal",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ]
-      }
-    },
-    "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}": {
-      "get": {
-        "operationId": "readConfirmationStopRenewal",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "contractId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "stopRenewalId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_read_confirmation_stop-renewal_cooling-off-refund_stopped_1": {
-                    "description": "续费服务商依据《自动续费退订申请》出具《自动续费关闭确认》，向续费订户确认原有授权已经终止，后续不能凭该授权继续扣款。这张确认供会员核对续费安排已关闭。已付的首期会员费需要个人会员另向会员服务商提出退订退款申请。",
-                    "summary": "cooling-off-refund#stopped",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:request": [
-                          {
-                            "href": "/auto-renewals/{contractId}/stop-renewal",
-                            "name": "request.stop-renewal",
-                            "templated": true
-                          }
-                        ],
-                        "self": {
-                          "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
-                          "templated": true
-                        }
-                      },
-                      "authorization_id": "purchase-and-activate-enabled",
-                      "confirmed_at": "2026-06-03T08:05:00Z",
-                      "id": "cooling-off-refund-stopped"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/confirmation_stop-renewal"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request": [
-                    {
-                      "href": "/auto-renewals/{contractId}/stop-renewal",
-                      "name": "request.stop-renewal",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源详情"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源详情",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-          "d983f38e-de18-59d6-a8be-6f782be5efcc"
-        ],
-        "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-        "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
-        "x-evidence-derived": [
-          {
-            "name": "authorization_id",
-            "ruleRef": "rule.closed-authorization"
-          }
-        ],
-        "x-evidence-entity": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
-        "x-evidence-fulfillment-request": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.auto-renewal",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ]
-      }
-    },
     "/auto-renewals/{contractId}/stop-renewal": {
-      "get": {
-        "operationId": "readRequestStopRenewal",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "contractId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_read_request_stop-renewal_cooling-off-refund_stop_1": {
-                    "description": "首期观看权益已开通，会员在支付后的冷静期内选择退订，以续费订户身份向续费服务商提交《自动续费退订申请》，请求关闭原续费授权。申请自发出起二十四小时内有效。续费服务商接续确认关闭，会员再凭首期开通及扣款记录申请退款。",
-                    "summary": "cooling-off-refund#stop",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:confirm-stop-renewal": {
-                          "href": "/auto-renewals/{contractId}/stop-renewal/confirmation",
-                          "templated": true
-                        },
-                        "ev:result": {
-                          "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
-                          "name": "confirmation.stop-renewal",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/auto-renewals/{contractId}/stop-renewal",
-                          "templated": true
-                        }
-                      },
-                      "expired_at": "2026-06-04T08:00:00Z",
-                      "id": "cooling-off-refund-stop",
-                      "started_at": "2026-06-03T08:00:00Z"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/request_stop-renewal"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-stop-renewal": {
-                    "href": "/auto-renewals/{contractId}/stop-renewal/confirmation",
-                    "templated": true
-                  },
-                  "ev:result": {
-                    "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
-                    "name": "confirmation.stop-renewal",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/auto-renewals/{contractId}/stop-renewal",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源详情"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源详情",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-          "d983f38e-de18-59d6-a8be-6f782be5efcc"
-        ],
-        "x-evidence-context": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-        "x-evidence-contract": "685bbe02-6128-5e1d-bf7a-1ac562607671",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.stop-renewal-deadline"
-          }
-        ],
-        "x-evidence-entity": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.auto-renewal",
-        "x-evidence-stamped": [
-          "started_at"
-        ]
-      },
       "post": {
         "operationId": "requestRequestStopRenewal",
         "parameters": [
@@ -3299,13 +1715,6 @@
                             "templated": true
                           }
                         ],
-                        "ev:request": [
-                          {
-                            "href": "/auto-renewals/{contractId}/stop-renewal",
-                            "name": "request.stop-renewal",
-                            "templated": true
-                          }
-                        ],
                         "self": {
                           "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
                           "templated": true
@@ -3325,13 +1734,6 @@
                     {
                       "href": "https://evidence.local/rels/{rel}",
                       "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request": [
-                    {
-                      "href": "/auto-renewals/{contractId}/stop-renewal",
-                      "name": "request.stop-renewal",
                       "templated": true
                     }
                   ],
@@ -3406,11 +1808,6 @@
       "description": "发起履约请求与登记确认凭证。",
       "name": "flow:fulfillment",
       "x-displayName": "正常履约"
-    },
-    {
-      "description": "读取凭证与领域资源详情、集合及关联台账。",
-      "name": "flow:queries",
-      "x-displayName": "台账与详情查询"
     }
   ],
   "x-evidence-hypermedia-format": "hal",
@@ -3429,15 +1826,6 @@
         "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
         "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
         "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
-        "route.ledger.cea0eaac-309c-5a8a-bb08-741493d8fffd",
-        "route.list.685bbe02-6128-5e1d-bf7a-1ac562607671",
-        "route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
-        "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
-        "route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
-        "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
-        "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
-        "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
-        "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
         "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
         "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
         "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
@@ -3451,12 +1839,6 @@
       "tags": [
         "flow:signing",
         "flow:fulfillment"
-      ]
-    },
-    {
-      "name": "查询与台账（Queries）",
-      "tags": [
-        "flow:queries"
       ]
     }
   ]

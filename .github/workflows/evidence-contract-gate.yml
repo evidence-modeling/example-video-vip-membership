@@ -42,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: ["service.auto-renewal","service.membership-benefits","service.membership-service"]
+        service: ["service.auto-renewal","service.membership-service"]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,7 +93,7 @@ jobs:
           persist-credentials: false
       - name: Check for removed service contracts
         env:
-          CURRENT_SERVICES: '["service.auto-renewal","service.membership-benefits","service.membership-service"]'
+          CURRENT_SERVICES: '["service.auto-renewal","service.membership-service"]'
         run: |
           shopt -s nullglob
           result=0
