@@ -483,7 +483,7 @@
   ],
   "diagnostics": [],
   "digests": {
-    "model": "sha256:29b81e95129bfb72ca3920985b163efa7d71651d003072dd3a4b0e02f5b6c015"
+    "model": "sha256:cf3ab7cd45f4881b70fcec08979684323c3ff212bd71781b468383e0e975cae3"
   },
   "hypermedia": [],
   "hypermediaFormat": "hal",
@@ -3840,21 +3840,6 @@
       "rules": [
         {
           "bindings": {
-            "payment": {
-              "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
-            }
-          },
-          "expression": "payment.confirmed_at + duration(\"168h\")",
-          "id": "rule.cooling-deadline",
-          "kind": "derivation",
-          "resultType": "timestamp",
-          "target": {
-            "attribute": "expired_at",
-            "entityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
-          }
-        },
-        {
-          "bindings": {
             "debit": {
               "ref": "cea0eaac-309c-5a8a-bb08-741493d8fffd"
             }
@@ -3883,110 +3868,11 @@
           "expression": "payment.recharge_id == bill.id && payment.paid_minor == agreement.fee_minor && payment.confirmed_at >= bill.started_at && payment.confirmed_at <= bill.expired_at",
           "id": "rule.fee-completed",
           "kind": "completion",
-          "resultType": "bool"
-        },
-        {
-          "bindings": {
-            "payment": {
-              "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
-            },
-            "request": {
-              "ref": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
-            }
-          },
-          "expression": "request.requested_minor <= payment.paid_minor ? request.requested_minor : payment.paid_minor",
-          "id": "rule.refund-amount",
-          "kind": "derivation",
-          "resultType": "int",
-          "target": {
-            "attribute": "refunded_minor",
-            "entityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f"
-          }
-        },
-        {
-          "bindings": {
-            "payment": {
-              "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
-            },
-            "request": {
-              "ref": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
-            }
-          },
-          "expression": "request.recharge_id == payment.recharge_id && request.started_at >= payment.confirmed_at && request.started_at <= request.expired_at && request.requested_minor > 0 && request.requested_minor <= payment.paid_minor",
-          "id": "rule.refund-eligible",
-          "kind": "precondition",
-          "resultType": "bool"
-        },
-        {
-          "bindings": {
-            "payment": {
-              "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
-            }
-          },
-          "expression": "payment.transaction_id",
-          "id": "rule.refund-source",
-          "kind": "derivation",
-          "resultType": "id",
-          "target": {
-            "attribute": "original_transaction_id",
-            "entityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f"
-          }
-        },
-        {
-          "bindings": {
-            "debits": {
-              "cardinality": "many",
-              "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
-            },
-            "renewal": {
-              "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
-            }
-          },
-          "expression": "debits.filter(d, d.recharge_id == renewal.recharge_id).map(d, d.paid_minor)[0]",
-          "id": "rule.renewal-amount",
-          "kind": "derivation",
-          "resultType": "int",
-          "target": {
-            "attribute": "paid_minor",
-            "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f"
-          }
-        },
-        {
-          "bindings": {
-            "debits": {
-              "cardinality": "many",
-              "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
-            },
-            "prior": {
-              "cardinality": "many",
-              "ref": "4794f9dd-05c3-5239-8538-65b586158f5f"
-            },
-            "renewal": {
-              "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
-            }
-          },
-          "expression": "renewal.period_number == 2 + prior.filter(r, r.confirmed_at < renewal.started_at).size() && debits.exists_one(d, d.recharge_id == renewal.recharge_id && d.confirmed_at <= renewal.started_at)",
-          "id": "rule.renewal-period",
-          "kind": "precondition",
-          "resultType": "bool"
-        },
-        {
-          "bindings": {
-            "debits": {
-              "cardinality": "many",
-              "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
-            },
-            "renewal": {
-              "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
-            }
-          },
-          "expression": "debits.filter(d, d.recharge_id == renewal.recharge_id).map(d, d.transaction_id)[0]",
-          "id": "rule.renewal-transaction",
-          "kind": "derivation",
-          "resultType": "id",
-          "target": {
-            "attribute": "transaction_id",
-            "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f"
+          "resultType": "bool",
+          "trigger": {
+            "event": "on_emit",
+            "requestRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+            "subjectRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
           }
         }
       ],
@@ -4084,56 +3970,7 @@
           "status": 422
         }
       ],
-      "rules": [
-        {
-          "bindings": {
-            "authorization": {
-              "ref": "da71f9a0-1572-5ad1-8941-80b3e4507dff"
-            }
-          },
-          "expression": "authorization.id",
-          "id": "rule.closed-authorization",
-          "kind": "derivation",
-          "resultType": "id",
-          "target": {
-            "attribute": "authorization_id",
-            "entityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e"
-          }
-        },
-        {
-          "bindings": {
-            "authorization": {
-              "ref": "da71f9a0-1572-5ad1-8941-80b3e4507dff"
-            }
-          },
-          "expression": "authorization.id",
-          "id": "rule.debit-authorization",
-          "kind": "derivation",
-          "resultType": "id",
-          "target": {
-            "attribute": "authorization_id",
-            "entityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd"
-          }
-        },
-        {
-          "bindings": {
-            "authorization": {
-              "ref": "da71f9a0-1572-5ad1-8941-80b3e4507dff"
-            },
-            "closures": {
-              "cardinality": "many",
-              "ref": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e"
-            },
-            "debit": {
-              "ref": "cea0eaac-309c-5a8a-bb08-741493d8fffd"
-            }
-          },
-          "expression": "debit.authorization_id == authorization.id && debit.started_at >= authorization.confirmed_at && !closures.exists(c, c.authorization_id == authorization.id && c.confirmed_at <= debit.started_at)",
-          "id": "rule.debit-authorized",
-          "kind": "precondition",
-          "resultType": "bool"
-        }
-      ],
+      "rules": [],
       "shape": "collection",
       "stamped": [
         {
@@ -4265,24 +4102,6 @@
             "attribute": "authorization_id",
             "entityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e"
           }
-        },
-        {
-          "bindings": {
-            "authorization": {
-              "ref": "da71f9a0-1572-5ad1-8941-80b3e4507dff"
-            },
-            "closures": {
-              "cardinality": "many",
-              "ref": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e"
-            },
-            "debit": {
-              "ref": "cea0eaac-309c-5a8a-bb08-741493d8fffd"
-            }
-          },
-          "expression": "debit.authorization_id == authorization.id && debit.started_at >= authorization.confirmed_at && !closures.exists(c, c.authorization_id == authorization.id && c.confirmed_at <= debit.started_at)",
-          "id": "rule.debit-authorized",
-          "kind": "precondition",
-          "resultType": "bool"
         }
       ],
       "shape": "collection",
@@ -4486,21 +4305,10 @@
           "expression": "debit.authorization_id == authorization.id && debit.started_at >= authorization.confirmed_at && !closures.exists(c, c.authorization_id == authorization.id && c.confirmed_at <= debit.started_at)",
           "id": "rule.debit-authorized",
           "kind": "precondition",
-          "resultType": "bool"
-        },
-        {
-          "bindings": {
-            "debit": {
-              "ref": "cea0eaac-309c-5a8a-bb08-741493d8fffd"
-            }
-          },
-          "expression": "debit.recharge_id",
-          "id": "rule.debit-recharge",
-          "kind": "derivation",
-          "resultType": "id",
-          "target": {
-            "attribute": "recharge_id",
-            "entityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
+          "resultType": "bool",
+          "trigger": {
+            "event": "before_emit",
+            "subjectRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd"
           }
         },
         {
@@ -5082,47 +4890,6 @@
             "attribute": "active_from",
             "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
           }
-        },
-        {
-          "bindings": {
-            "activation": {
-              "ref": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
-            },
-            "payment": {
-              "ref": "4794f9dd-05c3-5239-8538-65b586158f5f"
-            },
-            "plan": {
-              "ref": "f753be58-567e-55d6-b7de-2596b50e712b"
-            },
-            "request": {
-              "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
-            }
-          },
-          "expression": "payment.confirmed_at <= request.expired_at && payment.paid_minor == plan.fee_minor && payment.active_until > activation.active_until",
-          "id": "rule.renewal-completed",
-          "kind": "completion",
-          "resultType": "bool"
-        },
-        {
-          "bindings": {
-            "activation": {
-              "ref": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
-            },
-            "plan": {
-              "ref": "f753be58-567e-55d6-b7de-2596b50e712b"
-            },
-            "renewal": {
-              "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
-            }
-          },
-          "expression": "activation.active_from + duration(string(renewal.period_number * plan.plan_days * 24) + \"h\")",
-          "id": "rule.renewed-until",
-          "kind": "derivation",
-          "resultType": "timestamp",
-          "target": {
-            "attribute": "active_until",
-            "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f"
-          }
         }
       ],
       "shape": "collection",
@@ -5493,26 +5260,12 @@
           "expression": "payment.confirmed_at <= request.expired_at && payment.paid_minor == plan.fee_minor && payment.active_until > activation.active_until",
           "id": "rule.renewal-completed",
           "kind": "completion",
-          "resultType": "bool"
-        },
-        {
-          "bindings": {
-            "debits": {
-              "cardinality": "many",
-              "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
-            },
-            "prior": {
-              "cardinality": "many",
-              "ref": "4794f9dd-05c3-5239-8538-65b586158f5f"
-            },
-            "renewal": {
-              "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
-            }
-          },
-          "expression": "renewal.period_number == 2 + prior.filter(r, r.confirmed_at < renewal.started_at).size() && debits.exists_one(d, d.recharge_id == renewal.recharge_id && d.confirmed_at <= renewal.started_at)",
-          "id": "rule.renewal-period",
-          "kind": "precondition",
-          "resultType": "bool"
+          "resultType": "bool",
+          "trigger": {
+            "event": "on_emit",
+            "requestRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+            "subjectRef": "4794f9dd-05c3-5239-8538-65b586158f5f"
+          }
         },
         {
           "bindings": {
@@ -5819,23 +5572,6 @@
       "rules": [
         {
           "bindings": {
-            "agreement": {
-              "ref": "f753be58-567e-55d6-b7de-2596b50e712b"
-            },
-            "bill": {
-              "ref": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
-            },
-            "payment": {
-              "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
-            }
-          },
-          "expression": "payment.recharge_id == bill.id && payment.paid_minor == agreement.fee_minor && payment.confirmed_at >= bill.started_at && payment.confirmed_at <= bill.expired_at",
-          "id": "rule.fee-completed",
-          "kind": "completion",
-          "resultType": "bool"
-        },
-        {
-          "bindings": {
             "self": {
               "ref": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
             }
@@ -6047,28 +5783,14 @@
               "ref": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
             }
           },
-          "expression": "request.requested_minor <= payment.paid_minor ? request.requested_minor : payment.paid_minor",
-          "id": "rule.refund-amount",
-          "kind": "derivation",
-          "resultType": "int",
-          "target": {
-            "attribute": "refunded_minor",
-            "entityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f"
-          }
-        },
-        {
-          "bindings": {
-            "payment": {
-              "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
-            },
-            "request": {
-              "ref": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
-            }
-          },
           "expression": "request.recharge_id == payment.recharge_id && request.started_at >= payment.confirmed_at && request.started_at <= request.expired_at && request.requested_minor > 0 && request.requested_minor <= payment.paid_minor",
           "id": "rule.refund-eligible",
           "kind": "precondition",
-          "resultType": "bool"
+          "resultType": "bool",
+          "trigger": {
+            "event": "before_emit",
+            "subjectRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+          }
         }
       ],
       "shape": "singleton",
@@ -6228,45 +5950,6 @@
               "cardinality": "many",
               "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
             },
-            "renewal": {
-              "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
-            }
-          },
-          "expression": "debits.filter(d, d.recharge_id == renewal.recharge_id).map(d, d.paid_minor)[0]",
-          "id": "rule.renewal-amount",
-          "kind": "derivation",
-          "resultType": "int",
-          "target": {
-            "attribute": "paid_minor",
-            "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f"
-          }
-        },
-        {
-          "bindings": {
-            "activation": {
-              "ref": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
-            },
-            "payment": {
-              "ref": "4794f9dd-05c3-5239-8538-65b586158f5f"
-            },
-            "plan": {
-              "ref": "f753be58-567e-55d6-b7de-2596b50e712b"
-            },
-            "request": {
-              "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
-            }
-          },
-          "expression": "payment.confirmed_at <= request.expired_at && payment.paid_minor == plan.fee_minor && payment.active_until > activation.active_until",
-          "id": "rule.renewal-completed",
-          "kind": "completion",
-          "resultType": "bool"
-        },
-        {
-          "bindings": {
-            "debits": {
-              "cardinality": "many",
-              "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
-            },
             "prior": {
               "cardinality": "many",
               "ref": "4794f9dd-05c3-5239-8538-65b586158f5f"
@@ -6278,46 +5961,10 @@
           "expression": "renewal.period_number == 2 + prior.filter(r, r.confirmed_at < renewal.started_at).size() && debits.exists_one(d, d.recharge_id == renewal.recharge_id && d.confirmed_at <= renewal.started_at)",
           "id": "rule.renewal-period",
           "kind": "precondition",
-          "resultType": "bool"
-        },
-        {
-          "bindings": {
-            "debits": {
-              "cardinality": "many",
-              "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
-            },
-            "renewal": {
-              "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
-            }
-          },
-          "expression": "debits.filter(d, d.recharge_id == renewal.recharge_id).map(d, d.transaction_id)[0]",
-          "id": "rule.renewal-transaction",
-          "kind": "derivation",
-          "resultType": "id",
-          "target": {
-            "attribute": "transaction_id",
-            "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f"
-          }
-        },
-        {
-          "bindings": {
-            "activation": {
-              "ref": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
-            },
-            "plan": {
-              "ref": "f753be58-567e-55d6-b7de-2596b50e712b"
-            },
-            "renewal": {
-              "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
-            }
-          },
-          "expression": "activation.active_from + duration(string(renewal.period_number * plan.plan_days * 24) + \"h\")",
-          "id": "rule.renewed-until",
-          "kind": "derivation",
-          "resultType": "timestamp",
-          "target": {
-            "attribute": "active_until",
-            "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f"
+          "resultType": "bool",
+          "trigger": {
+            "event": "before_emit",
+            "subjectRef": "1b65ef0a-0844-5c72-be84-93d554094d30"
           }
         },
         {
@@ -6481,84 +6128,7 @@
           "status": 422
         }
       ],
-      "rules": [
-        {
-          "bindings": {
-            "agreement": {
-              "ref": "f753be58-567e-55d6-b7de-2596b50e712b"
-            },
-            "bill": {
-              "ref": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
-            },
-            "payment": {
-              "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
-            }
-          },
-          "expression": "payment.recharge_id == bill.id && payment.paid_minor == agreement.fee_minor && payment.confirmed_at >= bill.started_at && payment.confirmed_at <= bill.expired_at",
-          "id": "rule.fee-completed",
-          "kind": "completion",
-          "resultType": "bool"
-        },
-        {
-          "bindings": {
-            "activation": {
-              "ref": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
-            },
-            "plan": {
-              "ref": "f753be58-567e-55d6-b7de-2596b50e712b"
-            }
-          },
-          "expression": "activation.active_from + duration(string(plan.plan_days * 24) + \"h\")",
-          "id": "rule.membership-end",
-          "kind": "derivation",
-          "resultType": "timestamp",
-          "target": {
-            "attribute": "active_until",
-            "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
-          }
-        },
-        {
-          "bindings": {
-            "activation": {
-              "ref": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
-            },
-            "payment": {
-              "ref": "4794f9dd-05c3-5239-8538-65b586158f5f"
-            },
-            "plan": {
-              "ref": "f753be58-567e-55d6-b7de-2596b50e712b"
-            },
-            "request": {
-              "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
-            }
-          },
-          "expression": "payment.confirmed_at <= request.expired_at && payment.paid_minor == plan.fee_minor && payment.active_until > activation.active_until",
-          "id": "rule.renewal-completed",
-          "kind": "completion",
-          "resultType": "bool"
-        },
-        {
-          "bindings": {
-            "activation": {
-              "ref": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
-            },
-            "plan": {
-              "ref": "f753be58-567e-55d6-b7de-2596b50e712b"
-            },
-            "renewal": {
-              "ref": "1b65ef0a-0844-5c72-be84-93d554094d30"
-            }
-          },
-          "expression": "activation.active_from + duration(string(renewal.period_number * plan.plan_days * 24) + \"h\")",
-          "id": "rule.renewed-until",
-          "kind": "derivation",
-          "resultType": "timestamp",
-          "target": {
-            "attribute": "active_until",
-            "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f"
-          }
-        }
-      ],
+      "rules": [],
       "shape": "collection",
       "stamped": [
         {
