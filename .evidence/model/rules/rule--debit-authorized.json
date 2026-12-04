@@ -2,6 +2,10 @@
   "type": "rule",
   "id": "rule.debit-authorized",
   "kind": "precondition",
+  "trigger": {
+    "event": "before_emit",
+    "subjectRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd"
+  },
   "label": "扣款时授权已经开通且仍然有效",
   "description": "扣款时授权已经开通且仍然有效",
   "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",

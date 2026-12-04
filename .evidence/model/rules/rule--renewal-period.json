@@ -2,6 +2,10 @@
   "type": "rule",
   "id": "rule.renewal-period",
   "kind": "precondition",
+  "trigger": {
+    "event": "before_emit",
+    "subjectRef": "1b65ef0a-0844-5c72-be84-93d554094d30"
+  },
   "label": "从第二期起按同一协议已确认的续费期数顺序续订",
   "description": "从第二期起按同一协议已确认的续费期数顺序续订",
   "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",

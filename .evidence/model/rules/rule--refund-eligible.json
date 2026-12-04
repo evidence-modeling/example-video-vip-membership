@@ -2,6 +2,10 @@
   "type": "rule",
   "id": "rule.refund-eligible",
   "kind": "precondition",
+  "trigger": {
+    "event": "before_emit",
+    "subjectRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+  },
   "label": "冷静期内的退款申请金额须为正且不超过实付",
   "description": "冷静期内的退款申请金额须为正且不超过实付",
   "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",

@@ -2,6 +2,11 @@
   "type": "rule",
   "id": "rule.fee-completed",
   "kind": "completion",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+    "requestRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
+  },
   "label": "充值申请须在窗口内收到足额的对应扣款",
   "description": "按充值申请编号、交易时间和本期金额核对自动代扣回执。",
   "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",

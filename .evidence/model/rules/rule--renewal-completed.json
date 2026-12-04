@@ -2,6 +2,11 @@
   "type": "rule",
   "id": "rule.renewal-completed",
   "kind": "completion",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+    "requestRef": "1b65ef0a-0844-5c72-be84-93d554094d30"
+  },
   "label": "本次续费须足额支付并延长原有权益",
   "description": "本次续费须足额支付并延长原有权益",
   "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
