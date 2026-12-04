@@ -483,7 +483,7 @@
   ],
   "diagnostics": [],
   "digests": {
-    "model": "sha256:4df4771c79fa4eea3dae7aee1dba5d1d56e01930b39b3bfdfa84e1f656f77d66"
+    "model": "sha256:29b81e95129bfb72ca3920985b163efa7d71651d003072dd3a4b0e02f5b6c015"
   },
   "hypermedia": [],
   "hypermediaFormat": "hal",
@@ -1819,7 +1819,7 @@
               "application/json": {
                 "examples": {
                   "route_sign_contract_auto-renewal_purchase-and-activate_terms_1": {
-                    "description": "续费订户与续费服务商签署《自动续费服务规则》。规则关联同一份《视频会员订阅协议》，适用于其中的月度套餐。",
+                    "description": "续费订户（订阅用户）与续费服务商（视频服务商）签署《自动续费服务规则》。规则关联同一份《视频会员订阅协议》，适用于其中的月度套餐。",
                     "summary": "purchase-and-activate#terms",
                     "value": {
                       "id": "purchase-and-activate-terms",
@@ -1861,7 +1861,7 @@
                 "application/hal+json": {
                   "examples": {
                     "route_sign_contract_auto-renewal_purchase-and-activate_terms_1": {
-                      "description": "续费订户与续费服务商签署《自动续费服务规则》。规则关联同一份《视频会员订阅协议》，适用于其中的月度套餐。",
+                      "description": "续费订户（订阅用户）与续费服务商（视频服务商）签署《自动续费服务规则》。规则关联同一份《视频会员订阅协议》，适用于其中的月度套餐。",
                       "summary": "purchase-and-activate#terms",
                       "value": {
                         "_links": {
@@ -2100,7 +2100,7 @@
               "application/json": {
                 "examples": {
                   "route_confirm_confirmation_auto-debit_purchase-and-activate_next-paid_2": {
-                    "description": "支付通道按第二期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。本次扣款流水为 txn-next-period。",
+                    "description": "支付通道按第二期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为第二期《充值申请》的《充值确认》，扣款流水为 txn-next-period。",
                     "summary": "purchase-and-activate#next-paid",
                     "value": {
                       "id": "purchase-and-activate-next-paid",
@@ -2109,7 +2109,7 @@
                     }
                   },
                   "route_confirm_confirmation_auto-debit_purchase-and-activate_paid_1": {
-                    "description": "支付通道按首期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。本次扣款流水为 txn-first-period。",
+                    "description": "支付通道按首期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为首期《充值申请》的《充值确认》，扣款流水为 txn-first-period。",
                     "summary": "purchase-and-activate#paid",
                     "value": {
                       "id": "purchase-and-activate-paid",
@@ -2161,7 +2161,7 @@
                 "application/hal+json": {
                   "examples": {
                     "route_confirm_confirmation_auto-debit_purchase-and-activate_next-paid_2": {
-                      "description": "支付通道按第二期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。本次扣款流水为 txn-next-period。",
+                      "description": "支付通道按第二期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为第二期《充值申请》的《充值确认》，扣款流水为 txn-next-period。",
                       "summary": "purchase-and-activate#next-paid",
                       "value": {
                         "_links": {
@@ -2185,7 +2185,7 @@
                       }
                     },
                     "route_confirm_confirmation_auto-debit_purchase-and-activate_paid_1": {
-                      "description": "支付通道按首期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。本次扣款流水为 txn-first-period。",
+                      "description": "支付通道按首期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为首期《充值申请》的《充值确认》，扣款流水为 txn-first-period。",
                       "summary": "purchase-and-activate#paid",
                       "value": {
                         "_links": {
@@ -2468,7 +2468,7 @@
               "application/json": {
                 "examples": {
                   "route_request_request_stop-renewal_cooling-off-refund_stop_1": {
-                    "description": "续费订户就《自动续费开通确认》中的授权，向续费服务商提交《自动续费退订申请》。本次申请要求关闭后续续费，有效至6月4日 08:00（UTC）。",
+                    "description": "续费订户（订阅用户）就《自动续费开通确认》中的授权，向续费服务商（视频服务商）提交《自动续费退订申请》。本次申请要求关闭后续续费，有效至6月4日 08:00（UTC）。",
                     "summary": "cooling-off-refund#stop",
                     "value": {
                       "id": "cooling-off-refund-stop"
@@ -2498,7 +2498,7 @@
                 "application/hal+json": {
                   "examples": {
                     "route_request_request_stop-renewal_cooling-off-refund_stop_1": {
-                      "description": "续费订户就《自动续费开通确认》中的授权，向续费服务商提交《自动续费退订申请》。本次申请要求关闭后续续费，有效至6月4日 08:00（UTC）。",
+                      "description": "续费订户（订阅用户）就《自动续费开通确认》中的授权，向续费服务商（视频服务商）提交《自动续费退订申请》。本次申请要求关闭后续续费，有效至6月4日 08:00（UTC）。",
                       "summary": "cooling-off-refund#stop",
                       "value": {
                         "_links": {
@@ -2663,7 +2663,7 @@
               "application/json": {
                 "examples": {
                   "route_sign_contract_membership_purchase-and-activate_join_1": {
-                    "description": "个人会员与会员服务商签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。",
+                    "description": "个人会员（订阅用户）与会员服务商（视频服务商）签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。",
                     "summary": "purchase-and-activate#join",
                     "value": {
                       "fee_minor": 3000,
@@ -2731,7 +2731,7 @@
                 "application/hal+json": {
                   "examples": {
                     "route_sign_contract_membership_purchase-and-activate_join_1": {
-                      "description": "个人会员与会员服务商签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。",
+                      "description": "个人会员（订阅用户）与会员服务商（视频服务商）签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。",
                       "summary": "purchase-and-activate#join",
                       "value": {
                         "_links": {
@@ -2819,7 +2819,7 @@
               "application/json": {
                 "examples": {
                   "route_request_request_activation_purchase-and-activate_activate_1": {
-                    "description": "个人会员凭《自动代扣确认》向会员服务商提交《会员权益开通申请》，请求开通首期观看权益。申请有效至6月2日 10:00（UTC）。",
+                    "description": "个人会员以首期《自动代扣确认》作为《充值确认》，向会员服务商提交《会员权益开通申请》，请求开通首期观看权益。申请有效至6月2日 10:00（UTC）。",
                     "summary": "purchase-and-activate#activate",
                     "value": {
                       "id": "purchase-and-activate-activate"
@@ -2849,7 +2849,7 @@
                 "application/hal+json": {
                   "examples": {
                     "route_request_request_activation_purchase-and-activate_activate_1": {
-                      "description": "个人会员凭《自动代扣确认》向会员服务商提交《会员权益开通申请》，请求开通首期观看权益。申请有效至6月2日 10:00（UTC）。",
+                      "description": "个人会员以首期《自动代扣确认》作为《充值确认》，向会员服务商提交《会员权益开通申请》，请求开通首期观看权益。申请有效至6月2日 10:00（UTC）。",
                       "summary": "purchase-and-activate#activate",
                       "value": {
                         "_links": {
@@ -3194,7 +3194,7 @@
                     }
                   },
                   "route_request_request_refund_cooling-off-refund_excess-refund_1": {
-                    "description": "个人会员凭首期权益开通回执和续费关闭确认，尝试向会员服务商提交《会员退订退款申请》。申请退款35元，超过该笔充值的实付金额，这次申请预期不予受理。",
+                    "description": "个人会员（订阅用户）凭首期权益开通回执和续费关闭确认，尝试向会员服务商（视频服务商）提交《会员退订退款申请》。申请退款35元，超过该笔充值的实付金额，这次申请预期不予受理。",
                     "summary": "cooling-off-refund#excess-refund",
                     "value": {
                       "id": "cooling-off-refund-excess-refund",
@@ -3299,7 +3299,7 @@
                 "application/json": {
                   "examples": {
                     "route_request_request_refund_cooling-off-refund_excess-refund_1": {
-                      "description": "个人会员凭首期权益开通回执和续费关闭确认，尝试向会员服务商提交《会员退订退款申请》。申请退款35元，超过该笔充值的实付金额，这次申请预期不予受理。",
+                      "description": "个人会员（订阅用户）凭首期权益开通回执和续费关闭确认，尝试向会员服务商（视频服务商）提交《会员退订退款申请》。申请退款35元，超过该笔充值的实付金额，这次申请预期不予受理。",
                       "summary": "cooling-off-refund#excess-refund",
                       "value": {
                         "error": "REFUND_EXCEEDS_PAYMENT"
@@ -3437,7 +3437,7 @@
               "application/json": {
                 "examples": {
                   "route_request_request_renewal_purchase-and-activate_renew_1": {
-                    "description": "个人会员凭首期《会员权益开通回执》和第二期《自动代扣确认》，向会员服务商提交《会员续费申请》。这份第二期续费申请有效至7月1日 10:00（UTC）。",
+                    "description": "个人会员以第二期《自动代扣确认》作为本期《充值确认》，连同首期《会员权益开通回执》一起向会员服务商提交《会员续费申请》。这份第二期续费申请有效至7月1日 10:00（UTC）。",
                     "summary": "purchase-and-activate#renew",
                     "value": {
                       "id": "purchase-and-activate-renew",
@@ -3489,7 +3489,7 @@
                 "application/hal+json": {
                   "examples": {
                     "route_request_request_renewal_purchase-and-activate_renew_1": {
-                      "description": "个人会员凭首期《会员权益开通回执》和第二期《自动代扣确认》，向会员服务商提交《会员续费申请》。这份第二期续费申请有效至7月1日 10:00（UTC）。",
+                      "description": "个人会员以第二期《自动代扣确认》作为本期《充值确认》，连同首期《会员权益开通回执》一起向会员服务商提交《会员续费申请》。这份第二期续费申请有效至7月1日 10:00（UTC）。",
                       "summary": "purchase-and-activate#renew",
                       "value": {
                         "_links": {
@@ -3707,7 +3707,7 @@
       "entityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
       "examples": [
         {
-          "description": "支付通道按首期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。本次扣款流水为 txn-first-period。",
+          "description": "支付通道按首期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为首期《充值申请》的《充值确认》，扣款流水为 txn-first-period。",
           "expectedStatus": 201,
           "label": "purchase-and-activate#paid",
           "stepId": "paid",
@@ -3722,7 +3722,7 @@
           }
         },
         {
-          "description": "支付通道按第二期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。本次扣款流水为 txn-next-period。",
+          "description": "支付通道按第二期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为第二期《充值申请》的《充值确认》，扣款流水为 txn-next-period。",
           "expectedStatus": 201,
           "label": "purchase-and-activate#next-paid",
           "stepId": "next-paid",
@@ -4687,7 +4687,7 @@
       "entityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
       "examples": [
         {
-          "description": "续费订户就《自动续费开通确认》中的授权，向续费服务商提交《自动续费退订申请》。本次申请要求关闭后续续费，有效至6月4日 08:00（UTC）。",
+          "description": "续费订户（订阅用户）就《自动续费开通确认》中的授权，向续费服务商（视频服务商）提交《自动续费退订申请》。本次申请要求关闭后续续费，有效至6月4日 08:00（UTC）。",
           "expectedStatus": 201,
           "label": "cooling-off-refund#stop",
           "stepId": "stop",
@@ -4809,7 +4809,7 @@
       "entityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
       "examples": [
         {
-          "description": "续费订户与续费服务商签署《自动续费服务规则》。规则关联同一份《视频会员订阅协议》，适用于其中的月度套餐。",
+          "description": "续费订户（订阅用户）与续费服务商（视频服务商）签署《自动续费服务规则》。规则关联同一份《视频会员订阅协议》，适用于其中的月度套餐。",
           "expectedStatus": 201,
           "label": "purchase-and-activate#terms",
           "stepId": "terms",
@@ -5591,7 +5591,7 @@
       "entityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
       "examples": [
         {
-          "description": "个人会员凭《自动代扣确认》向会员服务商提交《会员权益开通申请》，请求开通首期观看权益。申请有效至6月2日 10:00（UTC）。",
+          "description": "个人会员以首期《自动代扣确认》作为《充值确认》，向会员服务商提交《会员权益开通申请》，请求开通首期观看权益。申请有效至6月2日 10:00（UTC）。",
           "expectedStatus": 201,
           "label": "purchase-and-activate#activate",
           "stepId": "activate",
@@ -5886,7 +5886,7 @@
       "entityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
       "examples": [
         {
-          "description": "个人会员凭首期权益开通回执和续费关闭确认，尝试向会员服务商提交《会员退订退款申请》。申请退款35元，超过该笔充值的实付金额，这次申请预期不予受理。",
+          "description": "个人会员（订阅用户）凭首期权益开通回执和续费关闭确认，尝试向会员服务商（视频服务商）提交《会员退订退款申请》。申请退款35元，超过该笔充值的实付金额，这次申请预期不予受理。",
           "expect": {
             "$.error": "REFUND_EXCEEDS_PAYMENT"
           },
@@ -6107,7 +6107,7 @@
       "entityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
       "examples": [
         {
-          "description": "个人会员凭首期《会员权益开通回执》和第二期《自动代扣确认》，向会员服务商提交《会员续费申请》。这份第二期续费申请有效至7月1日 10:00（UTC）。",
+          "description": "个人会员以第二期《自动代扣确认》作为本期《充值确认》，连同首期《会员权益开通回执》一起向会员服务商提交《会员续费申请》。这份第二期续费申请有效至7月1日 10:00（UTC）。",
           "expectedStatus": 201,
           "label": "purchase-and-activate#renew",
           "stepId": "renew",
@@ -6362,7 +6362,7 @@
       "entityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
       "examples": [
         {
-          "description": "个人会员与会员服务商签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。",
+          "description": "个人会员（订阅用户）与会员服务商（视频服务商）签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。",
           "expectedStatus": 201,
           "label": "purchase-and-activate#join",
           "stepId": "join",

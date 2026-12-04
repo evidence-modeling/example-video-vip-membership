@@ -674,7 +674,7 @@
             "application/json": {
               "examples": {
                 "route_sign_contract_membership_purchase-and-activate_join_1": {
-                  "description": "个人会员与会员服务商签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。",
+                  "description": "个人会员（订阅用户）与会员服务商（视频服务商）签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。",
                   "summary": "purchase-and-activate#join",
                   "value": {
                     "fee_minor": 3000,
@@ -742,7 +742,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign_contract_membership_purchase-and-activate_join_1": {
-                    "description": "个人会员与会员服务商签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。",
+                    "description": "个人会员（订阅用户）与会员服务商（视频服务商）签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。",
                     "summary": "purchase-and-activate#join",
                     "value": {
                       "_links": {
@@ -830,7 +830,7 @@
             "application/json": {
               "examples": {
                 "route_request_request_activation_purchase-and-activate_activate_1": {
-                  "description": "个人会员凭《自动代扣确认》向会员服务商提交《会员权益开通申请》，请求开通首期观看权益。申请有效至6月2日 10:00（UTC）。",
+                  "description": "个人会员以首期《自动代扣确认》作为《充值确认》，向会员服务商提交《会员权益开通申请》，请求开通首期观看权益。申请有效至6月2日 10:00（UTC）。",
                   "summary": "purchase-and-activate#activate",
                   "value": {
                     "id": "purchase-and-activate-activate"
@@ -860,7 +860,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_activation_purchase-and-activate_activate_1": {
-                    "description": "个人会员凭《自动代扣确认》向会员服务商提交《会员权益开通申请》，请求开通首期观看权益。申请有效至6月2日 10:00（UTC）。",
+                    "description": "个人会员以首期《自动代扣确认》作为《充值确认》，向会员服务商提交《会员权益开通申请》，请求开通首期观看权益。申请有效至6月2日 10:00（UTC）。",
                     "summary": "purchase-and-activate#activate",
                     "value": {
                       "_links": {
@@ -1205,7 +1205,7 @@
                   }
                 },
                 "route_request_request_refund_cooling-off-refund_excess-refund_1": {
-                  "description": "个人会员凭首期权益开通回执和续费关闭确认，尝试向会员服务商提交《会员退订退款申请》。申请退款35元，超过该笔充值的实付金额，这次申请预期不予受理。",
+                  "description": "个人会员（订阅用户）凭首期权益开通回执和续费关闭确认，尝试向会员服务商（视频服务商）提交《会员退订退款申请》。申请退款35元，超过该笔充值的实付金额，这次申请预期不予受理。",
                   "summary": "cooling-off-refund#excess-refund",
                   "value": {
                     "id": "cooling-off-refund-excess-refund",
@@ -1310,7 +1310,7 @@
               "application/json": {
                 "examples": {
                   "route_request_request_refund_cooling-off-refund_excess-refund_1": {
-                    "description": "个人会员凭首期权益开通回执和续费关闭确认，尝试向会员服务商提交《会员退订退款申请》。申请退款35元，超过该笔充值的实付金额，这次申请预期不予受理。",
+                    "description": "个人会员（订阅用户）凭首期权益开通回执和续费关闭确认，尝试向会员服务商（视频服务商）提交《会员退订退款申请》。申请退款35元，超过该笔充值的实付金额，这次申请预期不予受理。",
                     "summary": "cooling-off-refund#excess-refund",
                     "value": {
                       "error": "REFUND_EXCEEDS_PAYMENT"
@@ -1448,7 +1448,7 @@
             "application/json": {
               "examples": {
                 "route_request_request_renewal_purchase-and-activate_renew_1": {
-                  "description": "个人会员凭首期《会员权益开通回执》和第二期《自动代扣确认》，向会员服务商提交《会员续费申请》。这份第二期续费申请有效至7月1日 10:00（UTC）。",
+                  "description": "个人会员以第二期《自动代扣确认》作为本期《充值确认》，连同首期《会员权益开通回执》一起向会员服务商提交《会员续费申请》。这份第二期续费申请有效至7月1日 10:00（UTC）。",
                   "summary": "purchase-and-activate#renew",
                   "value": {
                     "id": "purchase-and-activate-renew",
@@ -1500,7 +1500,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_renewal_purchase-and-activate_renew_1": {
-                    "description": "个人会员凭首期《会员权益开通回执》和第二期《自动代扣确认》，向会员服务商提交《会员续费申请》。这份第二期续费申请有效至7月1日 10:00（UTC）。",
+                    "description": "个人会员以第二期《自动代扣确认》作为本期《充值确认》，连同首期《会员权益开通回执》一起向会员服务商提交《会员续费申请》。这份第二期续费申请有效至7月1日 10:00（UTC）。",
                     "summary": "purchase-and-activate#renew",
                     "value": {
                       "_links": {
