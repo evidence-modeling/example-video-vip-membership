@@ -61,10 +61,6 @@ tests {
     const value = res.body?._links?.["ev:request-activation"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:request-recharge", function () {
-    const value = res.body?._links?.["ev:request-recharge"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
   test("HAL link ev:request-refund", function () {
     const value = res.body?._links?.["ev:request-refund"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);

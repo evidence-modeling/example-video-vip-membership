@@ -1379,6 +1379,15 @@
               "description": "凭证编号",
               "type": "string"
             },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
+              "type": "string"
+            },
             "started_at": {
               "description": "发起时间",
               "format": "date-time",
@@ -1462,6 +1471,15 @@
               "description": "本次扣款对应的充值申请编号",
               "type": "string"
             },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
+              "type": "string"
+            },
             "started_at": {
               "description": "发起时间",
               "format": "date-time",
@@ -1514,6 +1532,15 @@
             },
             "id": {
               "description": "凭证编号",
+              "type": "string"
+            },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
               "type": "string"
             },
             "started_at": {
@@ -1586,6 +1613,15 @@
               "description": "凭证编号",
               "type": "string"
             },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
+              "type": "string"
+            },
             "started_at": {
               "description": "发起时间",
               "format": "date-time",
@@ -1642,6 +1678,15 @@
             },
             "recharge_id": {
               "description": "原充值申请编号",
+              "type": "string"
+            },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
               "type": "string"
             },
             "requested_minor": {
@@ -1732,6 +1777,15 @@
               "description": "续订期充值申请编号",
               "type": "string"
             },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
+              "type": "string"
+            },
             "started_at": {
               "description": "发起时间",
               "format": "date-time",
@@ -1784,6 +1838,15 @@
             },
             "id": {
               "description": "凭证编号",
+              "type": "string"
+            },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
               "type": "string"
             },
             "started_at": {
@@ -3768,6 +3831,17 @@
       "itemPath": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.auto-debit",
+      "operation": {
+        "breaches": [],
+        "completions": [
+          "rule.fee-completed"
+        ],
+        "derivations": [
+          "rule.debit-recharge"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "confirmConfirmationAutoDebit",
       "outputFields": [
         {
@@ -3876,6 +3950,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -3928,6 +4003,13 @@
       "itemPath": "/auto-renewals/{contractId}/confirmations/auto-enrolls/{autoEnrollId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.auto-enroll",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "confirmConfirmationAutoEnroll",
       "outputFields": [
         {
@@ -3971,6 +4053,7 @@
         }
       ],
       "rules": [],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -4035,6 +4118,15 @@
       "itemPath": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.stop-renewal",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.closed-authorization"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "confirmConfirmationStopRenewal",
       "outputFields": [
         {
@@ -4104,6 +4196,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -4203,6 +4296,18 @@
       "itemPath": "/auto-renewals/{contractId}/auto-debits/{debitId}",
       "method": "POST",
       "namingId": "route.request.request.auto-debit",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.debit-authorization",
+          "rule.request.auto-debit-deadline"
+        ],
+        "guards": [
+          "rule.debit-authorized"
+        ],
+        "invariants": []
+      },
       "operationId": "requestRequestAutoDebit",
       "outputFields": [
         {
@@ -4327,6 +4432,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -4391,6 +4497,15 @@
       "itemPath": "/auto-renewals/{contractId}/auto-enroll",
       "method": "POST",
       "namingId": "route.request.request.auto-enroll",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.auto-enroll-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "requestRequestAutoEnroll",
       "outputFields": [
         {
@@ -4459,6 +4574,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "singleton",
       "stamped": [
         {
@@ -4523,6 +4639,15 @@
       "itemPath": "/auto-renewals/{contractId}/stop-renewal",
       "method": "POST",
       "namingId": "route.request.request.stop-renewal",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.stop-renewal-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "requestRequestStopRenewal",
       "outputFields": [
         {
@@ -4591,6 +4716,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "singleton",
       "stamped": [
         {
@@ -4662,6 +4788,13 @@
       "itemPath": "/auto-renewals/{contractId}",
       "method": "POST",
       "namingId": "route.sign.contract.auto-renewal",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "signContractAutoRenewal",
       "outputFields": [
         {
@@ -4720,6 +4853,7 @@
         }
       ],
       "rules": [],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -4795,6 +4929,16 @@
       "itemPath": "/memberships/{contractId}/confirmations/activations/{activationId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.activation",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.membership-end",
+          "rule.membership-start"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "confirmConfirmationActivation",
       "outputFields": [
         {
@@ -4892,6 +5036,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -4967,6 +5112,16 @@
       "itemPath": "/memberships/{contractId}/confirmations/refunds/{refundId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.refund",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.refund-amount",
+          "rule.refund-source"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "confirmConfirmationRefund",
       "outputFields": [
         {
@@ -5064,6 +5219,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -5150,6 +5306,19 @@
       "itemPath": "/memberships/{contractId}/confirmations/renewals/{renewalId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.renewal",
+      "operation": {
+        "breaches": [],
+        "completions": [
+          "rule.renewal-completed"
+        ],
+        "derivations": [
+          "rule.renewal-amount",
+          "rule.renewal-transaction",
+          "rule.renewed-until"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "confirmConfirmationRenewal",
       "outputFields": [
         {
@@ -5308,6 +5477,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -5372,6 +5542,15 @@
       "itemPath": "/memberships/{contractId}/activation",
       "method": "POST",
       "namingId": "route.request.request.activation",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.activation-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "requestRequestActivation",
       "outputFields": [
         {
@@ -5440,6 +5619,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "singleton",
       "stamped": [
         {
@@ -5517,6 +5697,15 @@
       "itemPath": "/memberships/{contractId}/recharges/{rechargeId}",
       "method": "POST",
       "namingId": "route.request.request.recharge",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.recharge-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "requestRequestRecharge",
       "outputFields": [
         {
@@ -5586,6 +5775,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -5691,6 +5881,17 @@
       "itemPath": "/memberships/{contractId}/refund",
       "method": "POST",
       "namingId": "route.request.request.refund",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.cooling-deadline"
+        ],
+        "guards": [
+          "rule.refund-eligible"
+        ],
+        "invariants": []
+      },
       "operationId": "requestRequestRefund",
       "outputFields": [
         {
@@ -5793,6 +5994,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "singleton",
       "stamped": [
         {
@@ -5875,6 +6077,17 @@
       "itemPath": "/memberships/{contractId}/renewals/{renewalId}",
       "method": "POST",
       "namingId": "route.request.request.renewal",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.renewal-deadline"
+        ],
+        "guards": [
+          "rule.renewal-period"
+        ],
+        "invariants": []
+      },
       "operationId": "requestRequestRenewal",
       "outputFields": [
         {
@@ -5983,6 +6196,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -6063,6 +6277,13 @@
       "itemPath": "/memberships/{contractId}",
       "method": "POST",
       "namingId": "route.sign.contract.membership",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "signContractMembership",
       "outputFields": [
         {
@@ -6129,6 +6350,7 @@
         }
       ],
       "rules": [],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {

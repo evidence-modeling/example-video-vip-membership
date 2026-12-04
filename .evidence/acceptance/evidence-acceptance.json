@@ -35,7 +35,6 @@
               "self",
               "curies",
               "ev:request-activation",
-              "ev:request-recharge",
               "ev:request-refund",
               "ev:request-renewal"
             ],
@@ -260,7 +259,6 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:request-auto-debit",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
             ],
@@ -456,8 +454,7 @@
             "ref": "purchase-and-activate#enroll",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-auto-enroll"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -599,6 +596,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -638,6 +644,7 @@
             "navigation": {
               "fromStepRef": "purchase-and-activate#enroll",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-auto-enroll"
             },
             "parameters": {
@@ -647,8 +654,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:request-auto-debit",
-              "ev:request-stop-renewal"
+              "ev:request-auto-debit"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -822,6 +828,7 @@
             "navigation": {
               "fromStepRef": "purchase-and-activate#join",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-recharge"
             },
             "parameters": {
@@ -830,10 +837,7 @@
             "ref": "purchase-and-activate#charge",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:request-activation",
-              "ev:request-refund",
-              "ev:request-renewal"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -993,6 +997,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -1047,8 +1060,7 @@
             "ref": "purchase-and-activate#debit",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-auto-debit"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -1221,6 +1233,15 @@
                   "description": "本次扣款对应的充值申请编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -1267,6 +1288,7 @@
             "navigation": {
               "fromStepRef": "purchase-and-activate#debit",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-auto-debit"
             },
             "parameters": {
@@ -1507,8 +1529,7 @@
             "ref": "purchase-and-activate#activate",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-activation"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -1650,6 +1671,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -1691,6 +1721,7 @@
             "navigation": {
               "fromStepRef": "purchase-and-activate#activate",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-activation"
             },
             "parameters": {
@@ -1699,9 +1730,7 @@
             "ref": "purchase-and-activate#activated",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:request-refund",
-              "ev:request-renewal"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -1891,6 +1920,7 @@
             "navigation": {
               "fromStepRef": "purchase-and-activate#enabled",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-stop-renewal"
             },
             "parameters": {
@@ -1899,8 +1929,7 @@
             "ref": "cooling-off-refund#stop",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-stop-renewal"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -2042,6 +2071,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -2082,6 +2120,7 @@
             "navigation": {
               "fromStepRef": "cooling-off-refund#stop",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-stop-renewal"
             },
             "parameters": {
@@ -2272,6 +2311,7 @@
             "navigation": {
               "fromStepRef": "purchase-and-activate#activated",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-refund"
             },
             "parameters": {
@@ -2309,6 +2349,7 @@
             "navigation": {
               "fromStepRef": "purchase-and-activate#activated",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-refund"
             },
             "parameters": {
@@ -2317,8 +2358,7 @@
             "ref": "cooling-off-refund#cancel",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-refund"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -2466,6 +2506,15 @@
                   "description": "原充值申请编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "requested_minor": {
                   "anyOf": [
                     {
@@ -2523,6 +2572,7 @@
             "navigation": {
               "fromStepRef": "cooling-off-refund#cancel",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-refund"
             },
             "parameters": {
@@ -2746,7 +2796,6 @@
               "self",
               "curies",
               "ev:request-activation",
-              "ev:request-recharge",
               "ev:request-refund",
               "ev:request-renewal"
             ],
@@ -2971,7 +3020,6 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:request-auto-debit",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
             ],
@@ -3167,8 +3215,7 @@
             "ref": "purchase-and-activate#enroll",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-auto-enroll"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -3310,6 +3357,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -3349,6 +3405,7 @@
             "navigation": {
               "fromStepRef": "purchase-and-activate#enroll",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-auto-enroll"
             },
             "parameters": {
@@ -3358,8 +3415,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:request-auto-debit",
-              "ev:request-stop-renewal"
+              "ev:request-auto-debit"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -3533,6 +3589,7 @@
             "navigation": {
               "fromStepRef": "purchase-and-activate#join",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-recharge"
             },
             "parameters": {
@@ -3541,10 +3598,7 @@
             "ref": "purchase-and-activate#charge",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:request-activation",
-              "ev:request-refund",
-              "ev:request-renewal"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -3704,6 +3758,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -3758,8 +3821,7 @@
             "ref": "purchase-and-activate#debit",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-auto-debit"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -3932,6 +3994,15 @@
                   "description": "本次扣款对应的充值申请编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -3978,6 +4049,7 @@
             "navigation": {
               "fromStepRef": "purchase-and-activate#debit",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-auto-debit"
             },
             "parameters": {
@@ -4218,8 +4290,7 @@
             "ref": "purchase-and-activate#activate",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-activation"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -4361,6 +4432,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -4402,6 +4482,7 @@
             "navigation": {
               "fromStepRef": "purchase-and-activate#activate",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-activation"
             },
             "parameters": {
@@ -4410,9 +4491,7 @@
             "ref": "purchase-and-activate#activated",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:request-refund",
-              "ev:request-renewal"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -4602,6 +4681,7 @@
             "navigation": {
               "fromStepRef": "purchase-and-activate#join",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-recharge"
             },
             "parameters": {
@@ -4610,10 +4690,7 @@
             "ref": "purchase-and-activate#next-charge",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:request-activation",
-              "ev:request-refund",
-              "ev:request-renewal"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -4773,6 +4850,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -4827,8 +4913,7 @@
             "ref": "purchase-and-activate#next-debit",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-auto-debit"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -5001,6 +5086,15 @@
                   "description": "本次扣款对应的充值申请编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -5047,6 +5141,7 @@
             "navigation": {
               "fromStepRef": "purchase-and-activate#next-debit",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-auto-debit"
             },
             "parameters": {
@@ -5286,6 +5381,7 @@
             "navigation": {
               "fromStepRef": "purchase-and-activate#activated",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-renewal"
             },
             "parameters": {
@@ -5294,8 +5390,7 @@
             "ref": "purchase-and-activate#renew",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-renewal"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -5457,6 +5552,15 @@
                   "description": "续订期充值申请编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -5501,6 +5605,7 @@
             "navigation": {
               "fromStepRef": "purchase-and-activate#renew",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-renewal"
             },
             "parameters": {
