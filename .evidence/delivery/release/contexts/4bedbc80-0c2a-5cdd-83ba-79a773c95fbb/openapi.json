@@ -132,35 +132,23 @@
             "description": "权益起始时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.membership-start",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.membership-start"
+            "type": "string"
           },
           "active_until": {
             "description": "权益截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.membership-end",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.membership-end"
+            "type": "string"
           },
           "confirmed_at": {
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           }
         },
         "required": [
@@ -204,24 +192,16 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "original_transaction_id": {
             "description": "原支付流水号",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.refund-source",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.refund-source"
+            "type": "string"
           },
           "refunded_minor": {
             "anyOf": [
@@ -236,11 +216,7 @@
               }
             ],
             "description": "实际退款金额，单位为人民币分",
-            "readOnly": true,
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.refund-amount",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.refund-amount"
+            "readOnly": true
           }
         },
         "required": [
@@ -285,25 +261,17 @@
             "description": "续期后的截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.renewed-until",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.renewed-until"
+            "type": "string"
           },
           "confirmed_at": {
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "paid_minor": {
             "anyOf": [
@@ -318,20 +286,12 @@
               }
             ],
             "description": "续费实收金额，单位为人民币分",
-            "readOnly": true,
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.renewal-amount",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.renewal-amount"
+            "readOnly": true
           },
           "transaction_id": {
             "description": "续费支付流水号",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.renewal-transaction",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.renewal-transaction"
+            "type": "string"
           }
         },
         "required": [
@@ -385,21 +345,15 @@
                 "type": "string"
               }
             ],
-            "description": "每期会员费，单位为人民币分",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "description": "每期会员费，单位为人民币分"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "plan_code": {
             "description": "所选套餐编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "plan_days": {
             "anyOf": [
@@ -413,17 +367,13 @@
                 "type": "string"
               }
             ],
-            "description": "套餐天数",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "description": "套餐天数"
           },
           "signed_at": {
             "description": "签订时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -467,25 +417,17 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.request.activation-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.request.activation-deadline"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -545,25 +487,17 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.request.recharge-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.request.recharge-deadline"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -607,23 +541,15 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.cooling-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.cooling-deadline"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "recharge_id": {
             "description": "原充值申请编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "requested_minor": {
             "anyOf": [
@@ -637,17 +563,13 @@
                 "type": "string"
               }
             ],
-            "description": "申请退款金额，单位为人民币分",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "description": "申请退款金额，单位为人民币分"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -693,17 +615,11 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.request.renewal-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.request.renewal-deadline"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "period_number": {
             "anyOf": [
@@ -717,23 +633,17 @@
                 "type": "string"
               }
             ],
-            "description": "续订期次",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "description": "续订期次"
           },
           "recharge_id": {
             "description": "续订期充值申请编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -789,18 +699,15 @@
                         "type": "string"
                       }
                     ],
-                    "description": "每期会员费，单位为人民币分",
-                    "x-evidence-caller-input": true
+                    "description": "每期会员费，单位为人民币分"
                   },
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "plan_code": {
                     "description": "所选套餐编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "plan_days": {
                     "anyOf": [
@@ -814,8 +721,7 @@
                         "type": "string"
                       }
                     ],
-                    "description": "套餐天数",
-                    "x-evidence-caller-input": true
+                    "description": "套餐天数"
                   }
                 },
                 "required": [
@@ -878,35 +784,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/contract_membership"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-activation": {
-                    "href": "/memberships/{contractId}/activation",
-                    "templated": true
-                  },
-                  "ev:request-recharge": {
-                    "href": "/memberships/{contractId}/recharges",
-                    "templated": true
-                  },
-                  "ev:request-refund": {
-                    "href": "/memberships/{contractId}/refund",
-                    "templated": true
-                  },
-                  "ev:request-renewal": {
-                    "href": "/memberships/{contractId}/renewals",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/memberships/{contractId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -918,8 +795,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/memberships/{contractId}"
+                }
               }
             }
           },
@@ -933,32 +809,6 @@
         "summary": "签署视频会员订阅协议，双方权责自此成立",
         "tags": [
           "flow:signing"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "13995f1a-e06f-5f09-955f-098486f65417",
-          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
-        ],
-        "x-evidence-context": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-        "x-evidence-contract": "f753be58-567e-55d6-b7de-2596b50e712b",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "f753be58-567e-55d6-b7de-2596b50e712b",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "sign",
-        "x-evidence-service": "service.membership-service",
-        "x-evidence-stamped": [
-          "signed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "purchase-and-activate"
-          },
-          {
-            "kind": "breach_branch",
-            "role": "shared",
-            "storyId": "cooling-off-refund"
-          }
         ]
       }
     },
@@ -992,8 +842,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1039,23 +888,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/request_activation"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-activation": {
-                    "href": "/memberships/{contractId}/activation/confirmation",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/memberships/{contractId}/activation",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1067,8 +899,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/memberships/{contractId}/activation"
+                }
               }
             }
           },
@@ -1082,37 +913,6 @@
         "summary": "发起会员权益开通申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "13995f1a-e06f-5f09-955f-098486f65417"
-        ],
-        "x-evidence-context": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-        "x-evidence-contract": "f753be58-567e-55d6-b7de-2596b50e712b",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.activation-deadline"
-          }
-        ],
-        "x-evidence-entity": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
-        "x-evidence-purpose": "request",
-        "x-evidence-service": "service.membership-service",
-        "x-evidence-stamped": [
-          "started_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "purchase-and-activate"
-          },
-          {
-            "kind": "breach_branch",
-            "role": "shared",
-            "storyId": "cooling-off-refund"
-          }
         ]
       }
     },
@@ -1146,8 +946,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1198,27 +997,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/confirmation_activation"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-refund": {
-                    "href": "/memberships/{contractId}/refund",
-                    "templated": true
-                  },
-                  "ev:request-renewal": {
-                    "href": "/memberships/{contractId}/renewals",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/memberships/{contractId}/confirmations/activations/{activationId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1230,8 +1008,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/memberships/{contractId}/confirmations/activations/{activationId}"
+                }
               }
             }
           },
@@ -1245,42 +1022,6 @@
         "summary": "登记会员权益开通回执",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
-        ],
-        "x-evidence-context": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-        "x-evidence-contract": "f753be58-567e-55d6-b7de-2596b50e712b",
-        "x-evidence-derived": [
-          {
-            "name": "active_from",
-            "ruleRef": "rule.membership-start"
-          },
-          {
-            "name": "active_until",
-            "ruleRef": "rule.membership-end"
-          }
-        ],
-        "x-evidence-entity": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
-        "x-evidence-fulfillment-request": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
-        "x-evidence-purpose": "confirm",
-        "x-evidence-service": "service.membership-service",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "purchase-and-activate"
-          },
-          {
-            "kind": "breach_branch",
-            "role": "shared",
-            "storyId": "cooling-off-refund"
-          }
         ]
       }
     },
@@ -1321,8 +1062,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1410,31 +1150,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/request_recharge"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-activation": {
-                    "href": "/memberships/{contractId}/activation",
-                    "templated": true
-                  },
-                  "ev:request-refund": {
-                    "href": "/memberships/{contractId}/refund",
-                    "templated": true
-                  },
-                  "ev:request-renewal": {
-                    "href": "/memberships/{contractId}/renewals",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/memberships/{contractId}/recharges/{rechargeId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1446,8 +1161,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/memberships/{contractId}/recharges/{rechargeId}"
+                }
               }
             }
           },
@@ -1461,37 +1175,6 @@
         "summary": "发起充值申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
-        ],
-        "x-evidence-context": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-        "x-evidence-contract": "f753be58-567e-55d6-b7de-2596b50e712b",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.recharge-deadline"
-          }
-        ],
-        "x-evidence-entity": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
-        "x-evidence-purpose": "request",
-        "x-evidence-service": "service.membership-service",
-        "x-evidence-stamped": [
-          "started_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "purchase-and-activate"
-          },
-          {
-            "kind": "breach_branch",
-            "role": "shared",
-            "storyId": "cooling-off-refund"
-          }
         ]
       }
     },
@@ -1536,13 +1219,11 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "recharge_id": {
                     "description": "原充值申请编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "requested_minor": {
                     "anyOf": [
@@ -1556,8 +1237,7 @@
                         "type": "string"
                       }
                     ],
-                    "description": "申请退款金额，单位为人民币分",
-                    "x-evidence-caller-input": true
+                    "description": "申请退款金额，单位为人民币分"
                   }
                 },
                 "required": [
@@ -1607,23 +1287,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/request_refund"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-refund": {
-                    "href": "/memberships/{contractId}/refund/confirmation",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/memberships/{contractId}/refund",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1635,8 +1298,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/memberships/{contractId}/refund"
+                }
               }
             }
           },
@@ -1664,37 +1326,6 @@
         "summary": "发起会员退订退款申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "13995f1a-e06f-5f09-955f-098486f65417"
-        ],
-        "x-evidence-context": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-        "x-evidence-contract": "f753be58-567e-55d6-b7de-2596b50e712b",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.cooling-deadline"
-          }
-        ],
-        "x-evidence-entity": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
-        "x-evidence-purpose": "request",
-        "x-evidence-service": "service.membership-service",
-        "x-evidence-stamped": [
-          "started_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "breach_branch",
-            "role": "negative",
-            "storyId": "cooling-off-refund"
-          },
-          {
-            "kind": "breach_branch",
-            "role": "breach",
-            "storyId": "cooling-off-refund"
-          }
         ]
       }
     },
@@ -1728,8 +1359,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1772,19 +1402,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/confirmation_refund"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/memberships/{contractId}/confirmations/refunds/{refundId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1796,8 +1413,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/memberships/{contractId}/confirmations/refunds/{refundId}"
+                }
               }
             }
           },
@@ -1811,37 +1427,6 @@
         "summary": "登记原路退款回执",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
-        ],
-        "x-evidence-context": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-        "x-evidence-contract": "f753be58-567e-55d6-b7de-2596b50e712b",
-        "x-evidence-derived": [
-          {
-            "name": "original_transaction_id",
-            "ruleRef": "rule.refund-source"
-          },
-          {
-            "name": "refunded_minor",
-            "ruleRef": "rule.refund-amount"
-          }
-        ],
-        "x-evidence-entity": "49b445a7-fc01-56f0-b2d6-226a311e953f",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "49b445a7-fc01-56f0-b2d6-226a311e953f",
-        "x-evidence-fulfillment-request": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
-        "x-evidence-purpose": "confirm",
-        "x-evidence-service": "service.membership-service",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "breach_branch",
-            "role": "breach",
-            "storyId": "cooling-off-refund"
-          }
         ]
       }
     },
@@ -1877,8 +1462,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "period_number": {
                     "anyOf": [
@@ -1892,13 +1476,11 @@
                         "type": "string"
                       }
                     ],
-                    "description": "续订期次",
-                    "x-evidence-caller-input": true
+                    "description": "续订期次"
                   },
                   "recharge_id": {
                     "description": "续订期充值申请编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1948,23 +1530,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/request_renewal"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-renewal": {
-                    "href": "/memberships/{contractId}/renewals/{renewalId}/confirmation",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/memberships/{contractId}/renewals/{renewalId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1976,8 +1541,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/memberships/{contractId}/renewals/{renewalId}"
+                }
               }
             }
           },
@@ -1991,32 +1555,6 @@
         "summary": "发起会员续费申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "13995f1a-e06f-5f09-955f-098486f65417"
-        ],
-        "x-evidence-context": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-        "x-evidence-contract": "f753be58-567e-55d6-b7de-2596b50e712b",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.renewal-deadline"
-          }
-        ],
-        "x-evidence-entity": "1b65ef0a-0844-5c72-be84-93d554094d30",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "1b65ef0a-0844-5c72-be84-93d554094d30",
-        "x-evidence-purpose": "request",
-        "x-evidence-service": "service.membership-service",
-        "x-evidence-stamped": [
-          "started_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "purchase-and-activate"
-          }
         ]
       }
     },
@@ -2058,8 +1596,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -2103,19 +1640,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/confirmation_renewal"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/memberships/{contractId}/confirmations/renewals/{renewalId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -2127,8 +1651,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/memberships/{contractId}/confirmations/renewals/{renewalId}"
+                }
               }
             }
           },
@@ -2142,41 +1665,6 @@
         "summary": "登记会员续期回执",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
-        ],
-        "x-evidence-context": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-        "x-evidence-contract": "f753be58-567e-55d6-b7de-2596b50e712b",
-        "x-evidence-derived": [
-          {
-            "name": "transaction_id",
-            "ruleRef": "rule.renewal-transaction"
-          },
-          {
-            "name": "paid_minor",
-            "ruleRef": "rule.renewal-amount"
-          },
-          {
-            "name": "active_until",
-            "ruleRef": "rule.renewed-until"
-          }
-        ],
-        "x-evidence-entity": "4794f9dd-05c3-5239-8538-65b586158f5f",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "4794f9dd-05c3-5239-8538-65b586158f5f",
-        "x-evidence-fulfillment-request": "1b65ef0a-0844-5c72-be84-93d554094d30",
-        "x-evidence-purpose": "confirm",
-        "x-evidence-service": "service.membership-service",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "purchase-and-activate"
-          }
         ]
       }
     }
@@ -2191,30 +1679,6 @@
       "description": "发起履约请求与登记确认凭证。",
       "name": "flow:fulfillment",
       "x-displayName": "正常履约"
-    }
-  ],
-  "x-evidence-hypermedia-format": "hal",
-  "x-evidence-model": "video-vip-membership",
-  "x-evidence-model-version": "1.0.0",
-  "x-evidence-service": "service.membership-service",
-  "x-evidence-services": [
-    {
-      "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-      "id": "service.membership-service",
-      "kind": "fulfillment",
-      "routePrefixes": [
-        "/memberships"
-      ],
-      "routes": [
-        "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f",
-        "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f",
-        "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
-        "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
-        "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
-        "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
-        "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
-        "route.sign.f753be58-567e-55d6-b7de-2596b50e712b"
-      ]
     }
   ],
   "x-tagGroups": [
