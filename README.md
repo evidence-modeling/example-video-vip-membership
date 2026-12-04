@@ -11,8 +11,13 @@
 | 会员服务 | 视频服务商发起 `request.recharge`，由本协议的 `role.recharge-confirmation` 收取到账依据。会员申请开通时引用权益角色，CEL 规则按套餐天数确定到期时间。          |
 | 自动续费 | 续费订户授权后，服务商逐期申请扣款。支付通道以 `role.payment-channel` 回调 `confirmation.auto-debit`，这张回执同时扮演主协议的充值确认。关闭授权后不能再代扣。 |
 
+- **两类 `plays_role` 统一投影**：同一位「订阅用户」在两份协议中分别担任 `个人会员` 与 `续费订户`（`Party → role.party`），画布同时高亮收发双方的 `party_link`；`自动代扣确认` 通过 `plays_role` 扮演主协议的 `充值确认`（`Evidence → role.evidence`），故事与 CLI 报告直接标注 `自动代扣确认（扮演：充值确认）`，首期与二期按因果顺序各自独立闭合对应的《充值申请》，不额外拆分虚拟步骤。
 - `purchase-and-activate` 中，会员选用自动续费，首期扣款 3,000 分。6 月 1 日 10 时（UTC）开通 30 天套餐。6 月 30 日第二期自动扣款后，服务端根据第二笔流水 `txn-next-period` 签发续期回执，有效期从 7 月 1 日顺延至 7 月 31 日 10 时。
 - `cooling-off-refund` 从首期开通回执 `activated` 分叉。会员先关闭自动续费，再在支付后第 48 小时申请退款。超额申请 3,500 分预期返回 HTTP 422，按实付 3,000 分申请则取得原路退款回执，流水号为 `txn-first-period`。
+
+## 产物流转与探索入口
+
+- [完整故事报告](.evidence/stories/story.md) · [OpenAPI 3.1 契约](.evidence/delivery/release/openapi.json) · [HTTP 验收套件](.evidence/acceptance/evidence-acceptance.json)
 
 ## 运行案例
 
@@ -26,4 +31,4 @@ pnpm evidence export --workspace examples/video-vip-membership --verify
 
 ## 在桌面端体验
 
-打开 `examples/video-vip-membership`，按 `Cmd/Ctrl+3` 进入业务流。从 `purchase-and-activate` 的首期开通步骤进入 `cooling-off-refund`。查看原路退款的流水号，在充值申请处讨论第二期扣款不足的后果。 卡片按当前模型的规则显示，也可以用「和 AI 一起续写异常分支」讨论尚未建模的情况。
+打开 `examples/video-vip-membership`，按 `Cmd/Ctrl+3` 进入业务流。播放 `purchase-and-activate` 观察第 1、2 步背后的同一「订阅用户」，以及第 7、12 步《自动代扣确认》如何在画布与剧情卡片中标注「扮演《充值确认》」并分别闭合两期《充值申请》；再从首期开通步骤进入 `cooling-off-refund`，查看原路退款的流水号，在充值申请处讨论第二期扣款不足的后果。卡片按当前模型的规则显示，也可以用「和 AI 一起续写异常分支」讨论尚未建模的情况。
