@@ -483,7 +483,7 @@
   ],
   "diagnostics": [],
   "digests": {
-    "model": "sha256:cf3ab7cd45f4881b70fcec08979684323c3ff212bd71781b468383e0e975cae3"
+    "model": "sha256:ead852f05b804edb1bc05122c2d4525816385f4af0fa8cfdc6c83c5f85eb25aa"
   },
   "hypermedia": [],
   "hypermediaFormat": "hal",
@@ -3365,7 +3365,8 @@
                       "description": "个人会员（订阅用户）凭首期权益开通回执和续费关闭确认，尝试向会员服务商（视频服务商）提交《会员退订退款申请》。申请退款35元，超过该笔充值的实付金额，这次申请预期不予受理。",
                       "summary": "cooling-off-refund#excess-refund",
                       "value": {
-                        "error": "REFUND_EXCEEDS_PAYMENT"
+                        "code": "guard.rejected",
+                        "failedRuleRef": "rule.refund-eligible"
                       }
                     }
                   },
@@ -4407,7 +4408,7 @@
               "ref": "cea0eaac-309c-5a8a-bb08-741493d8fffd"
             }
           },
-          "expression": "debit.authorization_id == authorization.id && debit.started_at >= authorization.confirmed_at && !closures.exists(c, c.authorization_id == authorization.id && c.confirmed_at <= debit.started_at)",
+          "expression": "debit.started_at >= authorization.confirmed_at && !closures.exists(c, c.authorization_id == authorization.id && c.confirmed_at <= debit.started_at)",
           "id": "rule.debit-authorized",
           "kind": "precondition",
           "resultType": "bool",
@@ -5814,7 +5815,8 @@
         {
           "description": "个人会员（订阅用户）凭首期权益开通回执和续费关闭确认，尝试向会员服务商（视频服务商）提交《会员退订退款申请》。申请退款35元，超过该笔充值的实付金额，这次申请预期不予受理。",
           "expect": {
-            "$.error": "REFUND_EXCEEDS_PAYMENT"
+            "$.code": "guard.rejected",
+            "$.failedRuleRef": "rule.refund-eligible"
           },
           "expectedStatus": 422,
           "inputs": {
@@ -5984,9 +5986,9 @@
               "ref": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
             }
           },
-          "expression": "request.recharge_id == payment.recharge_id && request.started_at >= payment.confirmed_at && request.started_at <= request.expired_at && request.requested_minor > 0 && request.requested_minor <= payment.paid_minor",
+          "expression": "request.recharge_id == payment.recharge_id && request.started_at >= payment.confirmed_at && request.started_at <= (payment.confirmed_at + duration(\"168h\")) && request.requested_minor > 0 && request.requested_minor <= payment.paid_minor",
           "id": "rule.refund-eligible",
-          "kind": "precondition",
+          "kind": "eligibility",
           "resultType": "bool",
           "trigger": {
             "event": "before_emit",

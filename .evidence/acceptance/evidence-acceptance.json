@@ -2295,7 +2295,8 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-03T09:00:00Z",
             "assertions": {
-              "$.error": "REFUND_EXCEEDS_PAYMENT"
+              "$.code": "guard.rejected",
+              "$.failedRuleRef": "rule.refund-eligible"
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",

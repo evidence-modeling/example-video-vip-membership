@@ -21,6 +21,6 @@
       "cardinality": "many"
     }
   },
-  "expression": "debit.authorization_id == authorization.id && debit.started_at >= authorization.confirmed_at && !closures.exists(c, c.authorization_id == authorization.id && c.confirmed_at <= debit.started_at)",
+  "expression": "debit.started_at >= authorization.confirmed_at && !closures.exists(c, c.authorization_id == authorization.id && c.confirmed_at <= debit.started_at)",
   "resultType": "bool"
 }

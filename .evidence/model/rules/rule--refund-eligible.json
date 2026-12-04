@@ -1,7 +1,7 @@
 {
   "type": "rule",
   "id": "rule.refund-eligible",
-  "kind": "precondition",
+  "kind": "eligibility",
   "trigger": {
     "event": "before_emit",
     "subjectRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
@@ -17,6 +17,6 @@
       "ref": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
     }
   },
-  "expression": "request.recharge_id == payment.recharge_id && request.started_at >= payment.confirmed_at && request.started_at <= request.expired_at && request.requested_minor > 0 && request.requested_minor <= payment.paid_minor",
+  "expression": "request.recharge_id == payment.recharge_id && request.started_at >= payment.confirmed_at && request.started_at <= (payment.confirmed_at + duration(\"168h\")) && request.requested_minor > 0 && request.requested_minor <= payment.paid_minor",
   "resultType": "bool"
 }
