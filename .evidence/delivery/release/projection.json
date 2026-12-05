@@ -1505,7 +1505,7 @@
     }
   ],
   "limitations": [
-    "派生属性 recharge_id、authorization_id、recharge_id、authorization_id、expired_at、authorization_id、expired_at、expired_at、expired_at、authorization_id、expired_at、expired_at、active_from、active_until、original_transaction_id、refunded_minor、transaction_id、paid_minor、active_until、active_from、active_until、original_transaction_id、refunded_minor、transaction_id、paid_minor、active_until、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 confirmation.auto-debit.recharge_id、confirmation.stop-renewal.authorization_id、request.auto-debit.expired_at、request.auto-debit.authorization_id、request.auto-enroll.expired_at、request.stop-renewal.expired_at、confirmation.activation.active_from、confirmation.activation.active_until、confirmation.refund.original_transaction_id、confirmation.refund.refunded_minor、confirmation.renewal.transaction_id、confirmation.renewal.paid_minor、confirmation.renewal.active_until、request.activation.expired_at、request.recharge.expired_at、request.refund.expired_at、request.renewal.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ],
   "links": [
     {
