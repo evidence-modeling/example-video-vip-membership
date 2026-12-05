@@ -25,6 +25,13 @@
         "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
         "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
         "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
         "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
         "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
         "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
@@ -62,6 +69,14 @@
         "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f",
         "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f",
         "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "route.read.1b65ef0a-0844-5c72-be84-93d554094d30",
+        "route.read.4794f9dd-05c3-5239-8538-65b586158f5f",
+        "route.read.49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+        "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
         "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
         "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
         "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
@@ -72,7 +87,7 @@
     }
   ],
   "limitations": [
-    "派生属性 recharge_id、authorization_id、expired_at、authorization_id、expired_at、expired_at、active_from、active_until、original_transaction_id、refunded_minor、transaction_id、paid_minor、active_until、expired_at、expired_at、expired_at、expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 recharge_id、authorization_id、recharge_id、authorization_id、expired_at、authorization_id、expired_at、expired_at、expired_at、authorization_id、expired_at、expired_at、active_from、active_until、original_transaction_id、refunded_minor、transaction_id、paid_minor、active_until、active_from、active_until、original_transaction_id、refunded_minor、transaction_id、paid_minor、active_until、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ],
   "links": [
     {
