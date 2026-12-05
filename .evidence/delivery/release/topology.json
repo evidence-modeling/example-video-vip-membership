@@ -19,7 +19,13 @@
         "685bbe02-6128-5e1d-bf7a-1ac562607671"
       ],
       "routePrefixes": [
-        "/auto-renewals"
+        "/auto-debit-confirmations",
+        "/auto-debit-requests",
+        "/auto-enroll-confirmations",
+        "/auto-enroll-requests",
+        "/auto-renewals",
+        "/stop-renewal-confirmations",
+        "/stop-renewal-requests"
       ],
       "routes": [
         "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
@@ -63,7 +69,14 @@
         "f753be58-567e-55d6-b7de-2596b50e712b"
       ],
       "routePrefixes": [
-        "/memberships"
+        "/activation-confirmations",
+        "/activation-requests",
+        "/memberships",
+        "/recharges",
+        "/refund-confirmations",
+        "/refund-requests",
+        "/renewal-confirmations",
+        "/renewal-requests"
       ],
       "routes": [
         "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f",

@@ -574,7 +574,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/auto-enroll",
+                      "href": "/auto-enroll-requests/{autoEnrollRequestId}",
                       "templated": true
                     }
                   },
@@ -774,7 +774,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/confirmations/auto-enrolls/{autoEnrollId}",
+                      "href": "/auto-enroll-confirmations/{autoEnrollConfirmationId}",
                       "templated": true
                     }
                   },
@@ -957,7 +957,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/memberships/{contractId}/recharges/{rechargeId}",
+                      "href": "/recharges/{rechargeId}",
                       "templated": true
                     }
                   },
@@ -975,7 +975,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/memberships/{contractId}/recharges/{rechargeId}",
+                      "href": "/recharges/{rechargeId}",
                       "templated": true
                     }
                   },
@@ -1180,7 +1180,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+                      "href": "/auto-debit-requests/{autoDebitRequestId}",
                       "templated": true
                     }
                   },
@@ -1200,7 +1200,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+                      "href": "/auto-debit-requests/{autoDebitRequestId}",
                       "templated": true
                     }
                   },
@@ -1300,8 +1300,7 @@
               "rel": "ev:confirm-auto-debit"
             },
             "parameters": {
-              "contractId": "capture_2_0",
-              "debitId": "capture_6_0"
+              "autoDebitRequestId": "capture_6_0"
             },
             "ref": "purchase-and-activate#paid",
             "requiredLinkRels": [
@@ -1425,7 +1424,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
+                      "href": "/auto-debit-confirmations/{autoDebitConfirmationId}",
                       "templated": true
                     }
                   },
@@ -1445,7 +1444,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
+                      "href": "/auto-debit-confirmations/{autoDebitConfirmationId}",
                       "templated": true
                     }
                   },
@@ -1508,7 +1507,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation"
+              "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation"
             },
             "status": 201
           },
@@ -1667,7 +1666,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/memberships/{contractId}/activation",
+                      "href": "/activation-requests/{activationRequestId}",
                       "templated": true
                     }
                   },
@@ -1876,7 +1875,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/memberships/{contractId}/confirmations/activations/{activationId}",
+                      "href": "/activation-confirmations/{activationConfirmationId}",
                       "templated": true
                     }
                   },
@@ -2075,7 +2074,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/stop-renewal",
+                      "href": "/stop-renewal-requests/{stopRenewalRequestId}",
                       "templated": true
                     }
                   },
@@ -2275,7 +2274,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/confirmations/stop-renewals/{stopRenewalId}",
+                      "href": "/stop-renewal-confirmations/{stopRenewalConfirmationId}",
                       "templated": true
                     }
                   },
@@ -2505,7 +2504,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/memberships/{contractId}/refund",
+                      "href": "/refund-requests/{refundRequestId}",
                       "templated": true
                     }
                   },
@@ -2728,7 +2727,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/memberships/{contractId}/confirmations/refunds/{refundId}",
+                      "href": "/refund-confirmations/{refundConfirmationId}",
                       "templated": true
                     }
                   },
@@ -3363,7 +3362,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/auto-enroll",
+                      "href": "/auto-enroll-requests/{autoEnrollRequestId}",
                       "templated": true
                     }
                   },
@@ -3563,7 +3562,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/confirmations/auto-enrolls/{autoEnrollId}",
+                      "href": "/auto-enroll-confirmations/{autoEnrollConfirmationId}",
                       "templated": true
                     }
                   },
@@ -3746,7 +3745,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/memberships/{contractId}/recharges/{rechargeId}",
+                      "href": "/recharges/{rechargeId}",
                       "templated": true
                     }
                   },
@@ -3764,7 +3763,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/memberships/{contractId}/recharges/{rechargeId}",
+                      "href": "/recharges/{rechargeId}",
                       "templated": true
                     }
                   },
@@ -3969,7 +3968,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+                      "href": "/auto-debit-requests/{autoDebitRequestId}",
                       "templated": true
                     }
                   },
@@ -3989,7 +3988,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+                      "href": "/auto-debit-requests/{autoDebitRequestId}",
                       "templated": true
                     }
                   },
@@ -4089,8 +4088,7 @@
               "rel": "ev:confirm-auto-debit"
             },
             "parameters": {
-              "contractId": "capture_2_0",
-              "debitId": "capture_6_0"
+              "autoDebitRequestId": "capture_6_0"
             },
             "ref": "purchase-and-activate#paid",
             "requiredLinkRels": [
@@ -4214,7 +4212,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
+                      "href": "/auto-debit-confirmations/{autoDebitConfirmationId}",
                       "templated": true
                     }
                   },
@@ -4234,7 +4232,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
+                      "href": "/auto-debit-confirmations/{autoDebitConfirmationId}",
                       "templated": true
                     }
                   },
@@ -4297,7 +4295,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation"
+              "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation"
             },
             "status": 201
           },
@@ -4456,7 +4454,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/memberships/{contractId}/activation",
+                      "href": "/activation-requests/{activationRequestId}",
                       "templated": true
                     }
                   },
@@ -4665,7 +4663,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/memberships/{contractId}/confirmations/activations/{activationId}",
+                      "href": "/activation-confirmations/{activationConfirmationId}",
                       "templated": true
                     }
                   },
@@ -4864,7 +4862,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/memberships/{contractId}/recharges/{rechargeId}",
+                      "href": "/recharges/{rechargeId}",
                       "templated": true
                     }
                   },
@@ -4882,7 +4880,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/memberships/{contractId}/recharges/{rechargeId}",
+                      "href": "/recharges/{rechargeId}",
                       "templated": true
                     }
                   },
@@ -5087,7 +5085,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+                      "href": "/auto-debit-requests/{autoDebitRequestId}",
                       "templated": true
                     }
                   },
@@ -5107,7 +5105,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/auto-debits/{debitId}",
+                      "href": "/auto-debit-requests/{autoDebitRequestId}",
                       "templated": true
                     }
                   },
@@ -5204,14 +5202,13 @@
               "rel": "ev:confirm-auto-debit"
             },
             "parameters": {
-              "contractId": "capture_2_0",
-              "debitId": "capture_11_0"
+              "autoDebitRequestId": "capture_11_0"
             },
             "ref": "purchase-and-activate#channel-timeout",
             "requiredLinkRels": [],
             "route": {
               "method": "POST",
-              "path": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation"
+              "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation"
             },
             "status": 503
           },
@@ -5249,8 +5246,7 @@
               "rel": "ev:confirm-auto-debit"
             },
             "parameters": {
-              "contractId": "capture_2_0",
-              "debitId": "capture_11_0"
+              "autoDebitRequestId": "capture_11_0"
             },
             "ref": "purchase-and-activate#next-paid",
             "requiredLinkRels": [
@@ -5374,7 +5370,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
+                      "href": "/auto-debit-confirmations/{autoDebitConfirmationId}",
                       "templated": true
                     }
                   },
@@ -5394,7 +5390,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/auto-renewals/{contractId}/confirmations/auto-debits/{autoDebitId}",
+                      "href": "/auto-debit-confirmations/{autoDebitConfirmationId}",
                       "templated": true
                     }
                   },
@@ -5457,7 +5453,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation"
+              "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation"
             },
             "status": 201
           },
@@ -5615,7 +5611,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/memberships/{contractId}/renewals/{renewalId}",
+                      "href": "/renewal-requests/{renewalRequestId}",
                       "templated": true
                     }
                   },
@@ -5715,8 +5711,7 @@
               "rel": "ev:confirm-renewal"
             },
             "parameters": {
-              "contractId": "capture_1_0",
-              "renewalId": "capture_14_0"
+              "renewalRequestId": "capture_14_0"
             },
             "ref": "purchase-and-activate#renewed",
             "requiredLinkRels": [
@@ -5840,7 +5835,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/memberships/{contractId}/confirmations/renewals/{renewalId}",
+                      "href": "/renewal-confirmations/{renewalConfirmationId}",
                       "templated": true
                     }
                   },
@@ -5904,7 +5899,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/memberships/{contractId}/renewals/{renewalId}/confirmation"
+              "path": "/renewal-requests/{renewalRequestId}/confirmation"
             },
             "status": 201
           }
