@@ -358,6 +358,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           }
         },
@@ -406,6 +407,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "original_transaction_id": {
@@ -481,6 +483,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "paid_minor": {
@@ -559,6 +562,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "plan_code": {
@@ -638,6 +642,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "requestState": {
@@ -718,6 +723,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "requestState": {
@@ -781,6 +787,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "recharge_id": {
@@ -864,6 +871,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "period_number": {
@@ -913,7 +921,7 @@
     }
   },
   "info": {
-    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
+    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
     "title": "会员服务协议",
     "version": "1.0.0"
   },
@@ -1082,7 +1090,6 @@
                   "summary": "purchase-and-activate#join",
                   "value": {
                     "fee_minor": 3000,
-                    "id": "purchase-and-activate-join",
                     "plan_code": "video-monthly",
                     "plan_days": 30
                   }
@@ -1105,10 +1112,6 @@
                     ],
                     "description": "每期会员费，单位为人民币分"
                   },
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
                   "plan_code": {
                     "description": "所选套餐编号",
                     "type": "string"
@@ -1129,7 +1132,6 @@
                   }
                 },
                 "required": [
-                  "id",
                   "plan_days",
                   "fee_minor",
                   "plan_code"
@@ -1312,22 +1314,12 @@
                 "route_request_request_activation_purchase-and-activate_activate_1": {
                   "description": "个人会员以首期《自动代扣确认》作为《充值确认》，向会员服务商提交《会员权益开通申请》，请求开通首期观看权益。申请有效至6月2日 10:00（UTC）。",
                   "summary": "purchase-and-activate#activate",
-                  "value": {
-                    "id": "purchase-and-activate-activate"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -1481,22 +1473,12 @@
                 "route_confirm_confirmation_activation_purchase-and-activate_activated_1": {
                   "description": "会员服务商按《会员权益开通申请》为个人会员开通观看权益，并出具《会员权益开通回执》。本期权益从6月1日 10:00 至7月1日 10:00（UTC）有效。",
                   "summary": "purchase-and-activate#activated",
-                  "value": {
-                    "id": "purchase-and-activate-activated"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -1597,29 +1579,17 @@
                 "route_request_request_recharge_purchase-and-activate_charge_1": {
                   "description": "会员服务商依《视频会员订阅协议》向个人会员发出《充值申请》，请付首期会员费30元。申请有效至6月2日 08:45（UTC）。",
                   "summary": "purchase-and-activate#charge",
-                  "value": {
-                    "id": "purchase-and-activate-charge"
-                  }
+                  "value": {}
                 },
                 "route_request_request_recharge_purchase-and-activate_next-charge_2": {
                   "description": "会员服务商依《视频会员订阅协议》向个人会员发出《充值申请》，请付第二期会员费30元。申请有效至7月1日 08:45（UTC）。",
                   "summary": "purchase-and-activate#next-charge",
-                  "value": {
-                    "id": "purchase-and-activate-next-charge"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -1751,7 +1721,6 @@
                   "description": "个人会员凭首期权益开通回执和续费关闭确认，向会员服务商提交《会员退订退款申请》，请求退回首期充值的30元。申请有效至6月8日 09:00（UTC）。",
                   "summary": "cooling-off-refund#cancel",
                   "value": {
-                    "id": "cooling-off-refund-cancel",
                     "recharge_id": "purchase-and-activate-charge",
                     "requested_minor": 3000
                   }
@@ -1760,7 +1729,6 @@
                   "description": "个人会员（订阅用户）凭首期权益开通回执和续费关闭确认，尝试向会员服务商（视频服务商）提交《会员退订退款申请》。申请退款35元，超过该笔充值的实付金额，这次申请预期不予受理。",
                   "summary": "cooling-off-refund#excess-refund",
                   "value": {
-                    "id": "cooling-off-refund-excess-refund",
                     "recharge_id": "purchase-and-activate-charge",
                     "requested_minor": 3500
                   }
@@ -1769,10 +1737,6 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
                   "recharge_id": {
                     "description": "原充值申请编号",
                     "type": "string"
@@ -1793,7 +1757,6 @@
                   }
                 },
                 "required": [
-                  "id",
                   "requested_minor",
                   "recharge_id"
                 ],
@@ -1902,22 +1865,12 @@
                 "route_confirm_confirmation_refund_cooling-off-refund_refund_1": {
                   "description": "会员服务商按《会员退订退款申请》，沿首期付款流水退回30元。发给个人会员的《原路退款回执》载明了这笔退款对应的原交易。",
                   "summary": "cooling-off-refund#refund",
-                  "value": {
-                    "id": "cooling-off-refund-refund"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -2011,7 +1964,6 @@
                   "description": "个人会员以第二期《自动代扣确认》作为本期《充值确认》，连同首期《会员权益开通回执》一起向会员服务商提交《会员续费申请》。这份第二期续费申请有效至7月1日 10:00（UTC）。",
                   "summary": "purchase-and-activate#renew",
                   "value": {
-                    "id": "purchase-and-activate-renew",
                     "period_number": 2,
                     "recharge_id": "purchase-and-activate-next-charge"
                   }
@@ -2020,10 +1972,6 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
                   "period_number": {
                     "anyOf": [
                       {
@@ -2044,7 +1992,6 @@
                   }
                 },
                 "required": [
-                  "id",
                   "period_number",
                   "recharge_id"
                 ],
@@ -2551,22 +2498,12 @@
                 "route_confirm_confirmation_renewal_purchase-and-activate_renewed_1": {
                   "description": "会员服务商按第二期《会员续费申请》向个人会员出具《会员续期回执》。回执登记了本期实付的30元，会员有效期延至7月31日 10:00（UTC）。",
                   "summary": "purchase-and-activate#renewed",
-                  "value": {
-                    "id": "purchase-and-activate-renewed"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }

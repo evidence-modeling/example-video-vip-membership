@@ -4,11 +4,6 @@
       "contentType": "application/json",
       "properties": [
         {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
-        {
           "name": "requested_minor",
           "prompt": "申请退款金额",
           "required": true,
@@ -30,11 +25,6 @@
     {
       "contentType": "application/json",
       "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
         {
           "name": "period_number",
           "prompt": "续订期次",
@@ -58,11 +48,6 @@
       "contentType": "application/json",
       "properties": [
         {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
-        {
           "name": "recharge_id",
           "prompt": "本次扣款对应的充值申请编号",
           "required": true
@@ -77,13 +62,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-stop-renewal",
       "sourceRouteId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
       "target": "/auto-renewals/{contractId}/stop-renewal",
@@ -94,11 +73,6 @@
     {
       "contentType": "application/json",
       "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
         {
           "name": "requested_minor",
           "prompt": "申请退款金额",
@@ -122,11 +96,6 @@
       "contentType": "application/json",
       "properties": [
         {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
-        {
           "name": "period_number",
           "prompt": "续订期次",
           "required": true,
@@ -149,11 +118,6 @@
       "contentType": "application/json",
       "properties": [
         {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
-        {
           "name": "recharge_id",
           "prompt": "本次扣款对应的充值申请编号",
           "required": true
@@ -168,13 +132,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-stop-renewal",
       "sourceRouteId": "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
       "target": "/auto-renewals/{contractId}/stop-renewal",
@@ -185,11 +143,6 @@
     {
       "contentType": "application/json",
       "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
         {
           "name": "recharge_id",
           "prompt": "本次扣款对应的充值申请编号",
@@ -205,13 +158,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-auto-enroll",
       "sourceRouteId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
       "target": "/auto-renewals/{contractId}/auto-enroll",
@@ -221,13 +168,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-stop-renewal",
       "sourceRouteId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
       "target": "/auto-renewals/{contractId}/stop-renewal",
@@ -237,13 +178,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-activation",
       "sourceRouteId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
       "target": "/memberships/{contractId}/activation",
@@ -253,13 +188,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-recharge",
       "sourceRouteId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
       "target": "/memberships/{contractId}/recharges",
@@ -271,11 +200,6 @@
       "contentType": "application/json",
       "properties": [
         {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
-        {
           "name": "requested_minor",
           "prompt": "申请退款金额",
           "required": true,
@@ -298,11 +222,6 @@
       "contentType": "application/json",
       "properties": [
         {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
-        {
           "name": "period_number",
           "prompt": "续订期次",
           "required": true,
@@ -323,13 +242,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-activation",
       "sourceRouteId": "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78",
       "target": "/memberships/{contractId}/activation/confirmation",
@@ -339,13 +252,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-auto-debit",
       "sourceRouteId": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
       "target": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
@@ -355,13 +262,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-auto-enroll",
       "sourceRouteId": "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
       "target": "/auto-renewals/{contractId}/auto-enroll/confirmation",
@@ -371,13 +272,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-activation",
       "sourceRouteId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
       "target": "/memberships/{contractId}/activation",
@@ -388,11 +283,6 @@
     {
       "contentType": "application/json",
       "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
         {
           "name": "requested_minor",
           "prompt": "申请退款金额",
@@ -416,11 +306,6 @@
       "contentType": "application/json",
       "properties": [
         {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
-        {
           "name": "period_number",
           "prompt": "续订期次",
           "required": true,
@@ -441,13 +326,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-refund",
       "sourceRouteId": "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
       "target": "/memberships/{contractId}/refund/confirmation",
@@ -457,13 +336,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-renewal",
       "sourceRouteId": "route.read.1b65ef0a-0844-5c72-be84-93d554094d30",
       "target": "/renewal-requests/{renewalRequestId}/confirmation",
@@ -473,13 +346,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-stop-renewal",
       "sourceRouteId": "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
       "target": "/auto-renewals/{contractId}/stop-renewal/confirmation",
@@ -489,13 +356,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-activation",
       "sourceRouteId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
       "target": "/memberships/{contractId}/activation/confirmation",
@@ -505,13 +366,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-auto-debit",
       "sourceRouteId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
       "target": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
@@ -521,13 +376,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-auto-enroll",
       "sourceRouteId": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
       "target": "/auto-renewals/{contractId}/auto-enroll/confirmation",
@@ -537,13 +386,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-activation",
       "sourceRouteId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
       "target": "/memberships/{contractId}/activation",
@@ -554,11 +397,6 @@
     {
       "contentType": "application/json",
       "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
         {
           "name": "requested_minor",
           "prompt": "申请退款金额",
@@ -582,11 +420,6 @@
       "contentType": "application/json",
       "properties": [
         {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
-        {
           "name": "period_number",
           "prompt": "续订期次",
           "required": true,
@@ -607,13 +440,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-refund",
       "sourceRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
       "target": "/memberships/{contractId}/refund/confirmation",
@@ -623,13 +450,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-renewal",
       "sourceRouteId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
       "target": "/renewal-requests/{renewalRequestId}/confirmation",
@@ -639,13 +460,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-stop-renewal",
       "sourceRouteId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
       "target": "/auto-renewals/{contractId}/stop-renewal/confirmation",
@@ -657,11 +472,6 @@
       "contentType": "application/json",
       "properties": [
         {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
-        {
           "name": "recharge_id",
           "prompt": "本次扣款对应的充值申请编号",
           "required": true
@@ -676,13 +486,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-auto-enroll",
       "sourceRouteId": "route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671",
       "target": "/auto-renewals/{contractId}/auto-enroll",
@@ -692,13 +496,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-stop-renewal",
       "sourceRouteId": "route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671",
       "target": "/auto-renewals/{contractId}/stop-renewal",
@@ -708,13 +506,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-activation",
       "sourceRouteId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
       "target": "/memberships/{contractId}/activation",
@@ -724,13 +516,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-recharge",
       "sourceRouteId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
       "target": "/memberships/{contractId}/recharges",
@@ -741,11 +527,6 @@
     {
       "contentType": "application/json",
       "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
         {
           "name": "requested_minor",
           "prompt": "申请退款金额",
@@ -768,11 +549,6 @@
     {
       "contentType": "application/json",
       "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
         {
           "name": "period_number",
           "prompt": "续订期次",
@@ -896,7 +672,7 @@
   ],
   "diagnostics": [],
   "digests": {
-    "model": "sha256:126ecb0a779455f3b268d757781d4ad22f359de26b96d42edc520298eab28c0b"
+    "model": "sha256:35c4951dba333e4e9b1a1bc433550849ec40bbd2171d9a415511020873d96229"
   },
   "hypermedia": [
     {
@@ -2205,6 +1981,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             }
           },
@@ -2274,6 +2051,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "paid_minor": {
@@ -2346,6 +2124,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             }
           },
@@ -2392,6 +2171,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "original_transaction_id": {
@@ -2467,6 +2247,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "paid_minor": {
@@ -2540,6 +2321,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             }
           },
@@ -2581,6 +2363,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "membership_id": {
@@ -2652,6 +2435,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "plan_code": {
@@ -2731,6 +2515,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "requestState": {
@@ -2820,6 +2605,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "recharge_id": {
@@ -2887,6 +2673,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "requestState": {
@@ -2966,6 +2753,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "requestState": {
@@ -3029,6 +2817,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "recharge_id": {
@@ -3112,6 +2901,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "period_number": {
@@ -3193,6 +2983,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "requestState": {
@@ -3222,7 +3013,7 @@
       }
     },
     "info": {
-      "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
+      "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
       "title": "在线视频会员订阅与自动续费",
       "version": "1.0.0"
     },
@@ -3614,36 +3405,22 @@
                   "route_confirm_confirmation_auto-debit_purchase-and-activate_channel-timeout_2": {
                     "description": "支付通道尝试执行第二期自动代扣时超时，本次未取得交易流水，预期不出具代扣确认。",
                     "summary": "purchase-and-activate#channel-timeout",
-                    "value": {
-                      "id": "purchase-and-activate-next-paid"
-                    }
+                    "value": {}
                   },
                   "route_confirm_confirmation_auto-debit_purchase-and-activate_next-paid_3": {
                     "description": "支付通道按第二期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为第二期《充值申请》的《充值确认》，扣款流水为 txn-next-period。",
                     "summary": "purchase-and-activate#next-paid",
-                    "value": {
-                      "id": "purchase-and-activate-next-paid"
-                    }
+                    "value": {}
                   },
                   "route_confirm_confirmation_auto-debit_purchase-and-activate_paid_1": {
                     "description": "支付通道按首期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为首期《充值申请》的《充值确认》，扣款流水为 txn-first-period。",
                     "summary": "purchase-and-activate#paid",
-                    "value": {
-                      "id": "purchase-and-activate-paid"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -4009,7 +3786,6 @@
                     "description": "续费订户（订阅用户）与续费服务商（视频服务商）签署《自动续费服务规则》。规则关联同一份《视频会员订阅协议》，适用于其中的月度套餐。",
                     "summary": "purchase-and-activate#terms",
                     "value": {
-                      "id": "purchase-and-activate-terms",
                       "membership_id": "purchase-and-activate-join",
                       "plan_code": "video-monthly"
                     }
@@ -4018,10 +3794,6 @@
                 "schema": {
                   "additionalProperties": false,
                   "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    },
                     "membership_id": {
                       "description": "授权续费的会员协议编号",
                       "type": "string"
@@ -4032,7 +3804,6 @@
                     }
                   },
                   "required": [
-                    "id",
                     "membership_id",
                     "plan_code"
                   ],
@@ -4205,7 +3976,6 @@
                     "description": "续费服务商依据《自动续费开通确认》，就首期《充值申请》向续费订户提交《自动代扣申请》。这笔扣款申请有效至6月2日 08:50（UTC）。",
                     "summary": "purchase-and-activate#debit",
                     "value": {
-                      "id": "purchase-and-activate-debit",
                       "recharge_id": "purchase-and-activate-charge"
                     }
                   },
@@ -4213,7 +3983,6 @@
                     "description": "续费服务商依据《自动续费开通确认》，就第二期《充值申请》向续费订户提交《自动代扣申请》。这笔扣款申请有效至7月1日 08:50（UTC）。",
                     "summary": "purchase-and-activate#next-debit",
                     "value": {
-                      "id": "purchase-and-activate-next-debit",
                       "recharge_id": "purchase-and-activate-next-charge"
                     }
                   }
@@ -4221,17 +3990,12 @@
                 "schema": {
                   "additionalProperties": false,
                   "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    },
                     "recharge_id": {
                       "description": "本次扣款对应的充值申请编号",
                       "type": "string"
                     }
                   },
                   "required": [
-                    "id",
                     "recharge_id"
                   ],
                   "type": "object"
@@ -4352,22 +4116,12 @@
                   "route_request_request_auto-enroll_purchase-and-activate_enroll_1": {
                     "description": "续费订户按《自动续费服务规则》向续费服务商提交《自动续费开通申请》，请求开通自动续费。申请有效至6月2日 08:10（UTC）。",
                     "summary": "purchase-and-activate#enroll",
-                    "value": {
-                      "id": "purchase-and-activate-enroll"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -4456,22 +4210,12 @@
                   "route_confirm_confirmation_auto-enroll_purchase-and-activate_enabled_1": {
                     "description": "续费服务商受理《自动续费开通申请》，向续费订户出具《自动续费开通确认》。这份授权自6月1日 08:15（UTC）生效。",
                     "summary": "purchase-and-activate#enabled",
-                    "value": {
-                      "id": "purchase-and-activate-enabled"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -4570,22 +4314,12 @@
                   "route_request_request_stop-renewal_cooling-off-refund_stop_1": {
                     "description": "续费订户（订阅用户）就《自动续费开通确认》中的授权，向续费服务商（视频服务商）提交《自动续费退订申请》。本次申请要求关闭后续续费，有效至6月4日 08:00（UTC）。",
                     "summary": "cooling-off-refund#stop",
-                    "value": {
-                      "id": "cooling-off-refund-stop"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -4674,22 +4408,12 @@
                   "route_confirm_confirmation_stop-renewal_cooling-off-refund_stopped_1": {
                     "description": "续费服务商按《自动续费退订申请》关闭代扣授权，向续费订户出具《自动续费关闭确认》。这份授权的关闭时间为6月3日 08:05（UTC）。",
                     "summary": "cooling-off-refund#stopped",
-                    "value": {
-                      "id": "cooling-off-refund-stopped"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -4774,7 +4498,6 @@
                     "summary": "purchase-and-activate#join",
                     "value": {
                       "fee_minor": 3000,
-                      "id": "purchase-and-activate-join",
                       "plan_code": "video-monthly",
                       "plan_days": 30
                     }
@@ -4797,10 +4520,6 @@
                       ],
                       "description": "每期会员费，单位为人民币分"
                     },
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    },
                     "plan_code": {
                       "description": "所选套餐编号",
                       "type": "string"
@@ -4821,7 +4540,6 @@
                     }
                   },
                   "required": [
-                    "id",
                     "plan_days",
                     "fee_minor",
                     "plan_code"
@@ -5004,22 +4722,12 @@
                   "route_request_request_activation_purchase-and-activate_activate_1": {
                     "description": "个人会员以首期《自动代扣确认》作为《充值确认》，向会员服务商提交《会员权益开通申请》，请求开通首期观看权益。申请有效至6月2日 10:00（UTC）。",
                     "summary": "purchase-and-activate#activate",
-                    "value": {
-                      "id": "purchase-and-activate-activate"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -5173,22 +4881,12 @@
                   "route_confirm_confirmation_activation_purchase-and-activate_activated_1": {
                     "description": "会员服务商按《会员权益开通申请》为个人会员开通观看权益，并出具《会员权益开通回执》。本期权益从6月1日 10:00 至7月1日 10:00（UTC）有效。",
                     "summary": "purchase-and-activate#activated",
-                    "value": {
-                      "id": "purchase-and-activate-activated"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -5289,29 +4987,17 @@
                   "route_request_request_recharge_purchase-and-activate_charge_1": {
                     "description": "会员服务商依《视频会员订阅协议》向个人会员发出《充值申请》，请付首期会员费30元。申请有效至6月2日 08:45（UTC）。",
                     "summary": "purchase-and-activate#charge",
-                    "value": {
-                      "id": "purchase-and-activate-charge"
-                    }
+                    "value": {}
                   },
                   "route_request_request_recharge_purchase-and-activate_next-charge_2": {
                     "description": "会员服务商依《视频会员订阅协议》向个人会员发出《充值申请》，请付第二期会员费30元。申请有效至7月1日 08:45（UTC）。",
                     "summary": "purchase-and-activate#next-charge",
-                    "value": {
-                      "id": "purchase-and-activate-next-charge"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -5443,7 +5129,6 @@
                     "description": "个人会员凭首期权益开通回执和续费关闭确认，向会员服务商提交《会员退订退款申请》，请求退回首期充值的30元。申请有效至6月8日 09:00（UTC）。",
                     "summary": "cooling-off-refund#cancel",
                     "value": {
-                      "id": "cooling-off-refund-cancel",
                       "recharge_id": "purchase-and-activate-charge",
                       "requested_minor": 3000
                     }
@@ -5452,7 +5137,6 @@
                     "description": "个人会员（订阅用户）凭首期权益开通回执和续费关闭确认，尝试向会员服务商（视频服务商）提交《会员退订退款申请》。申请退款35元，超过该笔充值的实付金额，这次申请预期不予受理。",
                     "summary": "cooling-off-refund#excess-refund",
                     "value": {
-                      "id": "cooling-off-refund-excess-refund",
                       "recharge_id": "purchase-and-activate-charge",
                       "requested_minor": 3500
                     }
@@ -5461,10 +5145,6 @@
                 "schema": {
                   "additionalProperties": false,
                   "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    },
                     "recharge_id": {
                       "description": "原充值申请编号",
                       "type": "string"
@@ -5485,7 +5165,6 @@
                     }
                   },
                   "required": [
-                    "id",
                     "requested_minor",
                     "recharge_id"
                   ],
@@ -5594,22 +5273,12 @@
                   "route_confirm_confirmation_refund_cooling-off-refund_refund_1": {
                     "description": "会员服务商按《会员退订退款申请》，沿首期付款流水退回30元。发给个人会员的《原路退款回执》载明了这笔退款对应的原交易。",
                     "summary": "cooling-off-refund#refund",
-                    "value": {
-                      "id": "cooling-off-refund-refund"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -5703,7 +5372,6 @@
                     "description": "个人会员以第二期《自动代扣确认》作为本期《充值确认》，连同首期《会员权益开通回执》一起向会员服务商提交《会员续费申请》。这份第二期续费申请有效至7月1日 10:00（UTC）。",
                     "summary": "purchase-and-activate#renew",
                     "value": {
-                      "id": "purchase-and-activate-renew",
                       "period_number": 2,
                       "recharge_id": "purchase-and-activate-next-charge"
                     }
@@ -5712,10 +5380,6 @@
                 "schema": {
                   "additionalProperties": false,
                   "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    },
                     "period_number": {
                       "anyOf": [
                         {
@@ -5736,7 +5400,6 @@
                     }
                   },
                   "required": [
-                    "id",
                     "period_number",
                     "recharge_id"
                   ],
@@ -6243,22 +5906,12 @@
                   "route_confirm_confirmation_renewal_purchase-and-activate_renewed_1": {
                     "description": "会员服务商按第二期《会员续费申请》向个人会员出具《会员续期回执》。回执登记了本期实付的30元，会员有效期延至7月31日 10:00（UTC）。",
                     "summary": "purchase-and-activate#renewed",
-                    "value": {
-                      "id": "purchase-and-activate-renewed"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -6658,16 +6311,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
       "itemPath": "/auto-debit-confirmations/{autoDebitConfirmationId}",
       "method": "POST",
@@ -6689,7 +6333,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6808,6 +6452,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [
         {
           "capability": {
@@ -6875,16 +6529,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
       "itemPath": "/auto-enroll-confirmations/{autoEnrollConfirmationId}",
       "method": "POST",
@@ -6902,7 +6547,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6939,6 +6584,16 @@
         }
       ],
       "rules": [],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "singleton",
       "stamped": [
@@ -6991,16 +6646,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
       "itemPath": "/stop-renewal-confirmations/{stopRenewalConfirmationId}",
       "method": "POST",
@@ -7020,7 +6666,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7081,6 +6727,16 @@
             "attribute": "authorization_id",
             "entityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -7175,7 +6831,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7281,6 +6937,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [
         {
           "capability": {
@@ -7367,7 +7033,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7399,6 +7065,16 @@
         }
       ],
       "rules": [],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -7472,7 +7148,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7528,6 +7204,16 @@
             "attribute": "authorization_id",
             "entityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -7591,7 +7277,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7639,6 +7325,16 @@
         }
       ],
       "rules": [],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -7742,7 +7438,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7855,6 +7551,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -7928,7 +7634,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7984,6 +7690,16 @@
             "attribute": "expired_at",
             "entityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -8059,7 +7775,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -8115,6 +7831,16 @@
             "attribute": "expired_at",
             "entityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -8198,14 +7924,6 @@
       "exposure": "external",
       "fields": [
         {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        },
-        {
           "label": "本次扣款对应的充值申请编号",
           "meaning": "本次扣款对应的充值申请编号",
           "name": "recharge_id",
@@ -8236,7 +7954,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -8354,6 +8072,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -8406,16 +8134,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
       "itemPath": "/auto-enroll-requests/{autoEnrollRequestId}",
       "method": "POST",
@@ -8435,7 +8154,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -8498,6 +8217,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "singleton",
       "stamped": [
@@ -8550,16 +8279,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
       "itemPath": "/stop-renewal-requests/{stopRenewalRequestId}",
       "method": "POST",
@@ -8579,7 +8299,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -8642,6 +8362,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "singleton",
       "stamped": [
@@ -8687,14 +8417,6 @@
       "exposure": "external",
       "fields": [
         {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        },
-        {
           "label": "授权续费的会员协议编号",
           "meaning": "授权续费的会员协议编号",
           "name": "membership_id",
@@ -8728,7 +8450,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -8780,6 +8502,16 @@
         }
       ],
       "rules": [],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -8843,16 +8575,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
       "itemPath": "/activation-confirmations/{activationConfirmationId}",
       "method": "POST",
@@ -8873,7 +8596,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -8961,6 +8684,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "singleton",
       "stamped": [
@@ -9024,16 +8757,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f",
       "itemPath": "/refund-confirmations/{refundConfirmationId}",
       "method": "POST",
@@ -9054,7 +8778,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -9145,6 +8869,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "singleton",
       "stamped": [
@@ -9219,16 +8953,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f",
       "itemPath": "/renewal-confirmations/{renewalConfirmationId}",
       "method": "POST",
@@ -9252,7 +8977,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -9404,6 +9129,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "singleton",
       "stamped": [
@@ -9489,7 +9224,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -9570,6 +9305,16 @@
             "attribute": "active_from",
             "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -9657,7 +9402,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -9741,6 +9486,16 @@
             "attribute": "original_transaction_id",
             "entityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -9842,7 +9597,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -9989,6 +9744,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -10051,7 +9816,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -10107,6 +9872,16 @@
         }
       ],
       "rules": [],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -10181,7 +9956,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -10250,6 +10025,16 @@
             "attribute": "expired_at",
             "entityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [
@@ -10352,7 +10137,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -10408,6 +10193,16 @@
             "attribute": "expired_at",
             "entityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -10487,7 +10282,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -10579,6 +10374,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -10656,7 +10461,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -10751,6 +10556,16 @@
             "attribute": "expired_at",
             "entityRef": "1b65ef0a-0844-5c72-be84-93d554094d30"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -10863,16 +10678,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
       "itemPath": "/activation-requests/{activationRequestId}",
       "method": "POST",
@@ -10892,7 +10698,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -10976,6 +10782,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [
         {
           "capability": {
@@ -11055,16 +10871,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
       "itemPath": "/recharges/{rechargeId}",
       "method": "POST",
@@ -11084,7 +10891,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -11147,6 +10954,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -11192,7 +11009,6 @@
           },
           "expectedStatus": 422,
           "inputs": {
-            "id": "cooling-off-refund-excess-refund",
             "recharge_id": "purchase-and-activate-charge",
             "requested_minor": 3500
           },
@@ -11226,14 +11042,6 @@
       ],
       "exposure": "external",
       "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        },
         {
           "label": "申请退款金额",
           "meaning": "申请退款金额，单位为人民币分",
@@ -11272,7 +11080,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -11369,6 +11177,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "singleton",
       "stamped": [
@@ -11425,14 +11243,6 @@
       "exposure": "external",
       "fields": [
         {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        },
-        {
           "label": "续订期次",
           "meaning": "续订期次",
           "name": "period_number",
@@ -11470,7 +11280,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -11572,6 +11382,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -11618,14 +11438,6 @@
       "exposure": "external",
       "fields": [
         {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        },
-        {
           "label": "套餐天数",
           "meaning": "套餐天数",
           "name": "plan_days",
@@ -11667,7 +11479,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -11727,6 +11539,16 @@
         }
       ],
       "rules": [],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [

@@ -20,9 +20,9 @@
             },
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [],
+            "generatedId": "purchase-and-activate-join",
             "inputs": {
               "fee_minor": 3000,
-              "id": "purchase-and-activate-join",
               "plan_code": "video-monthly",
               "plan_days": 30
             },
@@ -187,6 +187,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "plan_code": {
@@ -246,8 +247,8 @@
             "dependencies": [
               "purchase-and-activate#join"
             ],
+            "generatedId": "purchase-and-activate-terms",
             "inputs": {
-              "id": "purchase-and-activate-terms",
               "membership_id": "purchase-and-activate-join",
               "plan_code": "video-monthly"
             },
@@ -396,6 +397,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "membership_id": {
@@ -441,9 +443,8 @@
             "dependencies": [
               "purchase-and-activate#terms"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-enroll"
-            },
+            "generatedId": "purchase-and-activate-enroll",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#terms",
               "kind": "follow-hal",
@@ -595,6 +596,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -639,9 +641,8 @@
             "dependencies": [
               "purchase-and-activate#enroll"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-enabled"
-            },
+            "generatedId": "purchase-and-activate-enabled",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#enroll",
               "kind": "follow-hal",
@@ -794,6 +795,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -823,9 +825,8 @@
             "dependencies": [
               "purchase-and-activate#join"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-charge"
-            },
+            "generatedId": "purchase-and-activate-charge",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#join",
               "kind": "follow-hal",
@@ -996,6 +997,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -1046,8 +1048,8 @@
               "purchase-and-activate#enabled",
               "purchase-and-activate#charge"
             ],
+            "generatedId": "purchase-and-activate-debit",
             "inputs": {
-              "id": "purchase-and-activate-debit",
               "recharge_id": "purchase-and-activate-charge"
             },
             "navigation": {
@@ -1228,6 +1230,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "recharge_id": {
@@ -1290,9 +1293,8 @@
             "dependencies": [
               "purchase-and-activate#debit"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-paid"
-            },
+            "generatedId": "purchase-and-activate-paid",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#debit",
               "kind": "follow-hal",
@@ -1467,6 +1469,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "paid_minor": {
@@ -1533,9 +1536,8 @@
             "dependencies": [
               "purchase-and-activate#paid"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-activate"
-            },
+            "generatedId": "purchase-and-activate-activate",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#join",
               "kind": "follow-hal",
@@ -1694,6 +1696,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -1741,9 +1744,8 @@
             "dependencies": [
               "purchase-and-activate#activate"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-activated"
-            },
+            "generatedId": "purchase-and-activate-activated",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#activate",
               "kind": "follow-hal",
@@ -1909,6 +1911,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -1940,9 +1943,8 @@
             "dependencies": [
               "purchase-and-activate#enabled"
             ],
-            "inputs": {
-              "id": "cooling-off-refund-stop"
-            },
+            "generatedId": "cooling-off-refund-stop",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#enabled",
               "kind": "follow-hal",
@@ -2095,6 +2097,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -2140,9 +2143,8 @@
             "dependencies": [
               "cooling-off-refund#stop"
             ],
-            "inputs": {
-              "id": "cooling-off-refund-stopped"
-            },
+            "generatedId": "cooling-off-refund-stopped",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "cooling-off-refund#stop",
               "kind": "follow-hal",
@@ -2300,6 +2302,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -2331,7 +2334,6 @@
               "cooling-off-refund#stopped"
             ],
             "inputs": {
-              "id": "cooling-off-refund-excess-refund",
               "recharge_id": "purchase-and-activate-charge",
               "requested_minor": 3500
             },
@@ -2368,8 +2370,8 @@
               "purchase-and-activate#activated",
               "cooling-off-refund#stopped"
             ],
+            "generatedId": "cooling-off-refund-cancel",
             "inputs": {
-              "id": "cooling-off-refund-cancel",
               "recharge_id": "purchase-and-activate-charge",
               "requested_minor": 3000
             },
@@ -2527,6 +2529,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "recharge_id": {
@@ -2593,9 +2596,8 @@
             "dependencies": [
               "cooling-off-refund#cancel"
             ],
-            "inputs": {
-              "id": "cooling-off-refund-refund"
-            },
+            "generatedId": "cooling-off-refund-refund",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "cooling-off-refund#cancel",
               "kind": "follow-hal",
@@ -2749,6 +2751,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "original_transaction_id": {
@@ -2808,9 +2811,9 @@
             },
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [],
+            "generatedId": "purchase-and-activate-join",
             "inputs": {
               "fee_minor": 3000,
-              "id": "purchase-and-activate-join",
               "plan_code": "video-monthly",
               "plan_days": 30
             },
@@ -2975,6 +2978,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "plan_code": {
@@ -3034,8 +3038,8 @@
             "dependencies": [
               "purchase-and-activate#join"
             ],
+            "generatedId": "purchase-and-activate-terms",
             "inputs": {
-              "id": "purchase-and-activate-terms",
               "membership_id": "purchase-and-activate-join",
               "plan_code": "video-monthly"
             },
@@ -3184,6 +3188,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "membership_id": {
@@ -3229,9 +3234,8 @@
             "dependencies": [
               "purchase-and-activate#terms"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-enroll"
-            },
+            "generatedId": "purchase-and-activate-enroll",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#terms",
               "kind": "follow-hal",
@@ -3383,6 +3387,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -3427,9 +3432,8 @@
             "dependencies": [
               "purchase-and-activate#enroll"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-enabled"
-            },
+            "generatedId": "purchase-and-activate-enabled",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#enroll",
               "kind": "follow-hal",
@@ -3582,6 +3586,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -3611,9 +3616,8 @@
             "dependencies": [
               "purchase-and-activate#join"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-charge"
-            },
+            "generatedId": "purchase-and-activate-charge",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#join",
               "kind": "follow-hal",
@@ -3784,6 +3788,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -3834,8 +3839,8 @@
               "purchase-and-activate#enabled",
               "purchase-and-activate#charge"
             ],
+            "generatedId": "purchase-and-activate-debit",
             "inputs": {
-              "id": "purchase-and-activate-debit",
               "recharge_id": "purchase-and-activate-charge"
             },
             "navigation": {
@@ -4016,6 +4021,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "recharge_id": {
@@ -4078,9 +4084,8 @@
             "dependencies": [
               "purchase-and-activate#debit"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-paid"
-            },
+            "generatedId": "purchase-and-activate-paid",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#debit",
               "kind": "follow-hal",
@@ -4255,6 +4260,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "paid_minor": {
@@ -4321,9 +4327,8 @@
             "dependencies": [
               "purchase-and-activate#paid"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-activate"
-            },
+            "generatedId": "purchase-and-activate-activate",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#join",
               "kind": "follow-hal",
@@ -4482,6 +4487,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -4529,9 +4535,8 @@
             "dependencies": [
               "purchase-and-activate#activate"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-activated"
-            },
+            "generatedId": "purchase-and-activate-activated",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#activate",
               "kind": "follow-hal",
@@ -4697,6 +4702,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -4728,9 +4734,8 @@
             "dependencies": [
               "purchase-and-activate#join"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-next-charge"
-            },
+            "generatedId": "purchase-and-activate-next-charge",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#join",
               "kind": "follow-hal",
@@ -4901,6 +4906,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -4951,8 +4957,8 @@
               "purchase-and-activate#enabled",
               "purchase-and-activate#next-charge"
             ],
+            "generatedId": "purchase-and-activate-next-debit",
             "inputs": {
-              "id": "purchase-and-activate-next-debit",
               "recharge_id": "purchase-and-activate-next-charge"
             },
             "navigation": {
@@ -5133,6 +5139,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "recharge_id": {
@@ -5192,9 +5199,7 @@
             "dependencies": [
               "purchase-and-activate#next-debit"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-next-paid"
-            },
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#next-debit",
               "kind": "follow-hal",
@@ -5236,9 +5241,8 @@
             "dependencies": [
               "purchase-and-activate#next-debit"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-next-paid"
-            },
+            "generatedId": "purchase-and-activate-next-paid",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#next-debit",
               "kind": "follow-hal",
@@ -5413,6 +5417,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "paid_minor": {
@@ -5475,8 +5480,8 @@
               "purchase-and-activate#activated",
               "purchase-and-activate#next-paid"
             ],
+            "generatedId": "purchase-and-activate-renew",
             "inputs": {
-              "id": "purchase-and-activate-renew",
               "period_number": 2,
               "recharge_id": "purchase-and-activate-next-charge"
             },
@@ -5634,6 +5639,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "period_number": {
@@ -5701,9 +5707,8 @@
             "dependencies": [
               "purchase-and-activate#renew"
             ],
-            "inputs": {
-              "id": "purchase-and-activate-renewed"
-            },
+            "generatedId": "purchase-and-activate-renewed",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "purchase-and-activate#renew",
               "kind": "follow-hal",
@@ -5864,6 +5869,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "paid_minor": {

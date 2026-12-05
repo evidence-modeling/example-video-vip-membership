@@ -18,9 +18,7 @@ headers {
 }
 
 body:json {
-  {
-    "id": "cooling-off-refund-stop"
-  }
+  {}
 }
 
 script:pre-request {
@@ -52,12 +50,12 @@ script:pre-request {
 vars:post-response {
   address_1_10: req.getUrl()
   address_1_10_1: res.body?._links?.["ev:confirm-stop-renewal"]
+  identity_1_10: res.body?.id
 }
 
 assert {
   res.status: eq 201
   res.body?.expired_at: eq "2026-06-04T08:00:00Z"
-  res.body?.id: eq "cooling-off-refund-stop"
   res.body?.started_at: eq "2026-06-03T08:00:00Z"
 }
 
@@ -67,6 +65,13 @@ tests {
   });
   test("201 requires a non-empty Location header", function () {
     expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
   });
   test("HAL link self", function () {
     const value = res.body?._links?.["self"];

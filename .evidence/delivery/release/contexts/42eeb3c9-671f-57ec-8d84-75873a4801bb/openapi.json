@@ -364,6 +364,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "paid_minor": {
@@ -436,6 +437,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           }
         },
@@ -486,6 +488,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           }
         },
@@ -527,6 +530,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "membership_id": {
@@ -615,6 +619,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "recharge_id": {
@@ -682,6 +687,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "requestState": {
@@ -743,6 +749,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "requestState": {
@@ -772,7 +779,7 @@
     }
   },
   "info": {
-    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
+    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
     "title": "会员自动续费",
     "version": "1.0.0"
   },
@@ -1014,36 +1021,22 @@
                 "route_confirm_confirmation_auto-debit_purchase-and-activate_channel-timeout_2": {
                   "description": "支付通道尝试执行第二期自动代扣时超时，本次未取得交易流水，预期不出具代扣确认。",
                   "summary": "purchase-and-activate#channel-timeout",
-                  "value": {
-                    "id": "purchase-and-activate-next-paid"
-                  }
+                  "value": {}
                 },
                 "route_confirm_confirmation_auto-debit_purchase-and-activate_next-paid_3": {
                   "description": "支付通道按第二期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为第二期《充值申请》的《充值确认》，扣款流水为 txn-next-period。",
                   "summary": "purchase-and-activate#next-paid",
-                  "value": {
-                    "id": "purchase-and-activate-next-paid"
-                  }
+                  "value": {}
                 },
                 "route_confirm_confirmation_auto-debit_purchase-and-activate_paid_1": {
                   "description": "支付通道按首期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为首期《充值申请》的《充值确认》，扣款流水为 txn-first-period。",
                   "summary": "purchase-and-activate#paid",
-                  "value": {
-                    "id": "purchase-and-activate-paid"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -1409,7 +1402,6 @@
                   "description": "续费订户（订阅用户）与续费服务商（视频服务商）签署《自动续费服务规则》。规则关联同一份《视频会员订阅协议》，适用于其中的月度套餐。",
                   "summary": "purchase-and-activate#terms",
                   "value": {
-                    "id": "purchase-and-activate-terms",
                     "membership_id": "purchase-and-activate-join",
                     "plan_code": "video-monthly"
                   }
@@ -1418,10 +1410,6 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
                   "membership_id": {
                     "description": "授权续费的会员协议编号",
                     "type": "string"
@@ -1432,7 +1420,6 @@
                   }
                 },
                 "required": [
-                  "id",
                   "membership_id",
                   "plan_code"
                 ],
@@ -1605,7 +1592,6 @@
                   "description": "续费服务商依据《自动续费开通确认》，就首期《充值申请》向续费订户提交《自动代扣申请》。这笔扣款申请有效至6月2日 08:50（UTC）。",
                   "summary": "purchase-and-activate#debit",
                   "value": {
-                    "id": "purchase-and-activate-debit",
                     "recharge_id": "purchase-and-activate-charge"
                   }
                 },
@@ -1613,7 +1599,6 @@
                   "description": "续费服务商依据《自动续费开通确认》，就第二期《充值申请》向续费订户提交《自动代扣申请》。这笔扣款申请有效至7月1日 08:50（UTC）。",
                   "summary": "purchase-and-activate#next-debit",
                   "value": {
-                    "id": "purchase-and-activate-next-debit",
                     "recharge_id": "purchase-and-activate-next-charge"
                   }
                 }
@@ -1621,17 +1606,12 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
                   "recharge_id": {
                     "description": "本次扣款对应的充值申请编号",
                     "type": "string"
                   }
                 },
                 "required": [
-                  "id",
                   "recharge_id"
                 ],
                 "type": "object"
@@ -1752,22 +1732,12 @@
                 "route_request_request_auto-enroll_purchase-and-activate_enroll_1": {
                   "description": "续费订户按《自动续费服务规则》向续费服务商提交《自动续费开通申请》，请求开通自动续费。申请有效至6月2日 08:10（UTC）。",
                   "summary": "purchase-and-activate#enroll",
-                  "value": {
-                    "id": "purchase-and-activate-enroll"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -1856,22 +1826,12 @@
                 "route_confirm_confirmation_auto-enroll_purchase-and-activate_enabled_1": {
                   "description": "续费服务商受理《自动续费开通申请》，向续费订户出具《自动续费开通确认》。这份授权自6月1日 08:15（UTC）生效。",
                   "summary": "purchase-and-activate#enabled",
-                  "value": {
-                    "id": "purchase-and-activate-enabled"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -1970,22 +1930,12 @@
                 "route_request_request_stop-renewal_cooling-off-refund_stop_1": {
                   "description": "续费订户（订阅用户）就《自动续费开通确认》中的授权，向续费服务商（视频服务商）提交《自动续费退订申请》。本次申请要求关闭后续续费，有效至6月4日 08:00（UTC）。",
                   "summary": "cooling-off-refund#stop",
-                  "value": {
-                    "id": "cooling-off-refund-stop"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -2074,22 +2024,12 @@
                 "route_confirm_confirmation_stop-renewal_cooling-off-refund_stopped_1": {
                   "description": "续费服务商按《自动续费退订申请》关闭代扣授权，向续费订户出具《自动续费关闭确认》。这份授权的关闭时间为6月3日 08:05（UTC）。",
                   "summary": "cooling-off-refund#stopped",
-                  "value": {
-                    "id": "cooling-off-refund-stopped"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }

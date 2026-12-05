@@ -19,13 +19,13 @@ headers {
 
 body:json {
   {
-    "id": "cooling-off-refund-excess-refund",
     "recharge_id": "purchase-and-activate-charge",
     "requested_minor": 3500
   }
 }
 
 script:pre-request {
+  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_1_5")], ["requested_minor", JSON.parse("3500")]]));
   const value = bru.getVar("address_1_9_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
