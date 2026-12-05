@@ -2,6 +2,7 @@
   "projection": {
     "flows": [
       {
+        "domainSeeds": [],
         "id": "cooling-off-refund",
         "steps": [
           {
@@ -2790,6 +2791,7 @@
         ]
       },
       {
+        "domainSeeds": [],
         "id": "purchase-and-activate",
         "steps": [
           {
@@ -5912,5 +5914,5 @@
     "hypermediaFormat": "hal",
     "modelId": "video-vip-membership"
   },
-  "version": 11
+  "version": 12
 }
