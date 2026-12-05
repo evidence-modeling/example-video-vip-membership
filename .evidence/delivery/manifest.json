@@ -1,0 +1,39 @@
+{
+  "mode": "draft",
+  "modelId": "video-vip-membership",
+  "outputs": {
+    "contexts/42eeb3c9-671f-57ec-8d84-75873a4801bb/.context-manifest.json": {
+      "bytes": 334,
+      "sha256": "cce2f8b8542b92aeb4e9a2b6acab9f8a1c90d18a16b3629ed0ad37342801e101"
+    },
+    "contexts/42eeb3c9-671f-57ec-8d84-75873a4801bb/README.md": {
+      "bytes": 154,
+      "sha256": "926733c15f5b0ce6345a74ae70c4ab12be1d2f041215a629b90eb05e609b7045"
+    },
+    "contexts/42eeb3c9-671f-57ec-8d84-75873a4801bb/openapi.json": {
+      "bytes": 83426,
+      "sha256": "8ede8c95d6e638bd9acc825a07dd502785feb8dbc3c09ea4be5a27c827a7dcc2"
+    },
+    "contexts/4bedbc80-0c2a-5cdd-83ba-79a773c95fbb/.context-manifest.json": {
+      "bytes": 334,
+      "sha256": "5063724c9235421c93a7de5ce7786617d1aa2689946286eaf60395a9d09877a1"
+    },
+    "contexts/4bedbc80-0c2a-5cdd-83ba-79a773c95fbb/README.md": {
+      "bytes": 154,
+      "sha256": "a15a6a4262c13ebc2970a9dfbf5f68f7f1aae9285a468b4840243f16fd41a537"
+    },
+    "contexts/4bedbc80-0c2a-5cdd-83ba-79a773c95fbb/openapi.json": {
+      "bytes": 92856,
+      "sha256": "161dbfa7c7f724236b174e8425d99a6ed6d0f602c3c331a730cb7a694609c788"
+    },
+    "openapi.json": {
+      "bytes": 172667,
+      "sha256": "6183bee01899c4845d251298190660b24f000de0daa1d361fb17b5366de84878"
+    }
+  },
+  "runtime": {
+    "dependencies": {
+      "ajv": "8.20.0"
+    }
+  }
+}

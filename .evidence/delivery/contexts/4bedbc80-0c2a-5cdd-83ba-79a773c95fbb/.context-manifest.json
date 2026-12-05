@@ -1,0 +1,10 @@
+{
+  "contextId": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+  "files": {
+    "README.md": "a15a6a4262c13ebc2970a9dfbf5f68f7f1aae9285a468b4840243f16fd41a537",
+    "openapi.json": "161dbfa7c7f724236b174e8425d99a6ed6d0f602c3c331a730cb7a694609c788"
+  },
+  "mode": "draft",
+  "modelId": "video-vip-membership",
+  "releaseAuthorized": false
+}

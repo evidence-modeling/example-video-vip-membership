@@ -1,0 +1,26 @@
+{
+  "aggregateDigest": "6183bee01899c4845d251298190660b24f000de0daa1d361fb17b5366de84878",
+  "contexts": [
+    {
+      "contextId": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+      "issues": [],
+      "status": "synced"
+    },
+    {
+      "contextId": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+      "issues": [],
+      "status": "synced"
+    },
+    {
+      "contextId": "60102e20-279e-5d7f-a9a5-adafba5e476f",
+      "issues": [],
+      "status": "empty"
+    }
+  ],
+  "mode": "draft",
+  "modelDigest": "sha256:35c4951dba333e4e9b1a1bc433550849ec40bbd2171d9a415511020873d96229",
+  "modelId": "video-vip-membership",
+  "releaseAuthorized": false,
+  "schemaVersion": 1,
+  "sourceKey": "../model"
+}
