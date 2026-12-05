@@ -2,18 +2,15 @@
   "type": "rule",
   "id": "rule.membership-end",
   "kind": "derivation",
-  "label": "从权益起始时间起按套餐天数计算本期截止时间",
-  "description": "从权益起始时间起按套餐天数计算本期截止时间",
+  "label": "沿用开通申请核定的权益截止时间",
+  "description": "回执记录权益计算器为本次开通申请核定的截止时间。",
   "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
   "bindings": {
-    "activation": {
-      "ref": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
-    },
-    "plan": {
-      "ref": "f753be58-567e-55d6-b7de-2596b50e712b"
+    "request": {
+      "ref": "58ebb49b-dda6-5595-a446-ed3aeea11b78"
     }
   },
-  "expression": "activation.active_from + duration(string(plan.plan_days * 24) + \"h\")",
+  "expression": "request.active_until",
   "resultType": "timestamp",
   "target": {
     "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",

@@ -114,17 +114,6 @@
           "name": "id",
           "prompt": "凭证编号",
           "required": true
-        },
-        {
-          "name": "transaction_id",
-          "prompt": "支付通道流水号",
-          "required": true
-        },
-        {
-          "name": "paid_minor",
-          "prompt": "实际扣款金额（分）",
-          "required": true,
-          "type": "number"
         }
       ],
       "rel": "ev:confirm-auto-debit",
@@ -483,7 +472,7 @@
   ],
   "diagnostics": [],
   "digests": {
-    "model": "sha256:ead852f05b804edb1bc05122c2d4525816385f4af0fa8cfdc6c83c5f85eb25aa"
+    "model": "sha256:d0d077ea9bda431271bb5382681a12532c813f51b71934aad99884324d623652"
   },
   "hypermedia": [],
   "hypermediaFormat": "hal",
@@ -943,7 +932,8 @@
                   "type": "string"
                 }
               ],
-              "description": "实际扣款金额（分）"
+              "description": "实际扣款金额（分）",
+              "readOnly": true
             },
             "recharge_id": {
               "description": "已支付的充值申请编号",
@@ -952,6 +942,7 @@
             },
             "transaction_id": {
               "description": "支付通道流水号",
+              "readOnly": true,
               "type": "string"
             }
           },
@@ -1360,6 +1351,7 @@
                   "templated": true
                 }
               },
+              "active_until": "2026-07-01T10:00:00Z",
               "expired_at": "2026-06-02T10:00:00Z",
               "id": "purchase-and-activate-activate",
               "started_at": "2026-06-01T10:00:00Z"
@@ -1368,6 +1360,12 @@
           "properties": {
             "_links": {
               "$ref": "#/components/schemas/HALLinks"
+            },
+            "active_until": {
+              "description": "权益截止时间",
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
             },
             "expired_at": {
               "description": "截止时间",
@@ -1399,6 +1397,7 @@
             "id",
             "started_at",
             "expired_at",
+            "active_until",
             "_links"
           ],
           "type": "object"
@@ -2162,22 +2161,25 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "route_confirm_confirmation_auto-debit_purchase-and-activate_next-paid_2": {
+                  "route_confirm_confirmation_auto-debit_purchase-and-activate_channel-timeout_2": {
+                    "description": "支付通道尝试执行第二期自动代扣时超时，本次未取得交易流水，预期不出具代扣确认。",
+                    "summary": "purchase-and-activate#channel-timeout",
+                    "value": {
+                      "id": "purchase-and-activate-next-paid"
+                    }
+                  },
+                  "route_confirm_confirmation_auto-debit_purchase-and-activate_next-paid_3": {
                     "description": "支付通道按第二期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为第二期《充值申请》的《充值确认》，扣款流水为 txn-next-period。",
                     "summary": "purchase-and-activate#next-paid",
                     "value": {
-                      "id": "purchase-and-activate-next-paid",
-                      "paid_minor": 3000,
-                      "transaction_id": "txn-next-period"
+                      "id": "purchase-and-activate-next-paid"
                     }
                   },
                   "route_confirm_confirmation_auto-debit_purchase-and-activate_paid_1": {
                     "description": "支付通道按首期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为首期《充值申请》的《充值确认》，扣款流水为 txn-first-period。",
                     "summary": "purchase-and-activate#paid",
                     "value": {
-                      "id": "purchase-and-activate-paid",
-                      "paid_minor": 3000,
-                      "transaction_id": "txn-first-period"
+                      "id": "purchase-and-activate-paid"
                     }
                   }
                 },
@@ -2187,30 +2189,10 @@
                     "id": {
                       "description": "凭证编号",
                       "type": "string"
-                    },
-                    "paid_minor": {
-                      "anyOf": [
-                        {
-                          "maximum": 9007199254740991,
-                          "minimum": -9007199254740991,
-                          "type": "integer"
-                        },
-                        {
-                          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                          "type": "string"
-                        }
-                      ],
-                      "description": "实际扣款金额（分）"
-                    },
-                    "transaction_id": {
-                      "description": "支付通道流水号",
-                      "type": "string"
                     }
                   },
                   "required": [
-                    "id",
-                    "transaction_id",
-                    "paid_minor"
+                    "id"
                   ],
                   "type": "object"
                 }
@@ -2223,7 +2205,7 @@
               "content": {
                 "application/hal+json": {
                   "examples": {
-                    "route_confirm_confirmation_auto-debit_purchase-and-activate_next-paid_2": {
+                    "route_confirm_confirmation_auto-debit_purchase-and-activate_next-paid_3": {
                       "description": "支付通道按第二期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为第二期《充值申请》的《充值确认》，扣款流水为 txn-next-period。",
                       "summary": "purchase-and-activate#next-paid",
                       "value": {
@@ -2294,11 +2276,113 @@
             },
             "422": {
               "description": "输入内容或业务角色不成立"
+            },
+            "502": {
+              "description": "能力提供方返回不符合契约的结果"
+            },
+            "503": {
+              "content": {
+                "application/json": {
+                  "examples": {
+                    "route_confirm_confirmation_auto-debit_purchase-and-activate_channel-timeout_2": {
+                      "description": "支付通道尝试执行第二期自动代扣时超时，本次未取得交易流水，预期不出具代扣确认。",
+                      "summary": "purchase-and-activate#channel-timeout",
+                      "value": {
+                        "capabilityRef": {
+                          "errorCode": "CHANNEL_TIMEOUT",
+                          "operation": "execute_auto_debit",
+                          "retryable": true,
+                          "roleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+                        },
+                        "code": "capability.rejected"
+                      }
+                    }
+                  },
+                  "schema": {}
+                }
+              },
+              "description": "能力服务暂时不可用"
             }
           },
           "summary": "登记自动代扣确认",
           "tags": [
             "flow:fulfillment"
+          ],
+          "x-evidence-capabilities": [
+            {
+              "bindings": [
+                {
+                  "attribute": "transaction_id",
+                  "output": "transaction_id",
+                  "required": true
+                },
+                {
+                  "attribute": "paid_minor",
+                  "output": "paid_minor",
+                  "required": true
+                }
+              ],
+              "description": "根据有效授权对本期充值扣款，返回通道流水号和实扣金额。",
+              "errors": [
+                {
+                  "code": "INSUFFICIENT_FUNDS",
+                  "httpStatus": 422,
+                  "label": "余额不足",
+                  "retryable": false
+                },
+                {
+                  "code": "CHANNEL_TIMEOUT",
+                  "httpStatus": 503,
+                  "label": "支付通道超时",
+                  "retryable": true
+                }
+              ],
+              "idempotency": "idempotency-key",
+              "inputs": [
+                {
+                  "label": "代扣授权编号",
+                  "meaning": "代扣授权编号",
+                  "name": "authorization_id",
+                  "required": true,
+                  "valueType": "id"
+                },
+                {
+                  "label": "充值申请编号",
+                  "meaning": "充值申请编号",
+                  "name": "recharge_id",
+                  "required": true,
+                  "valueType": "id"
+                },
+                {
+                  "label": "套餐费用（分）",
+                  "meaning": "套餐费用（分）",
+                  "name": "fee_minor",
+                  "required": true,
+                  "valueType": "int"
+                }
+              ],
+              "label": "执行自动代扣",
+              "operation": "execute_auto_debit",
+              "outputs": [
+                {
+                  "label": "支付通道流水号",
+                  "meaning": "支付通道流水号",
+                  "name": "transaction_id",
+                  "required": true,
+                  "valueType": "id"
+                },
+                {
+                  "label": "实扣金额（分）",
+                  "meaning": "实扣金额（分）",
+                  "name": "paid_minor",
+                  "required": true,
+                  "valueType": "int"
+                }
+              ],
+              "roleKey": "role.payment-channel",
+              "roleKind": "third_party",
+              "roleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+            }
           ]
         }
       },
@@ -2932,6 +3016,7 @@
                             "templated": true
                           }
                         },
+                        "active_until": "2026-07-01T10:00:00Z",
                         "expired_at": "2026-06-02T10:00:00Z",
                         "id": "purchase-and-activate-activate",
                         "started_at": "2026-06-01T10:00:00Z"
@@ -2960,11 +3045,75 @@
             },
             "422": {
               "description": "输入内容或业务角色不成立"
+            },
+            "502": {
+              "description": "能力提供方返回不符合契约的结果"
+            },
+            "503": {
+              "description": "能力服务暂时不可用"
             }
           },
           "summary": "发起会员权益开通申请，开启一个有截止时间的履约窗口",
           "tags": [
             "flow:fulfillment"
+          ],
+          "x-evidence-capabilities": [
+            {
+              "bindings": [
+                {
+                  "attribute": "active_until",
+                  "output": "active_until",
+                  "required": true
+                }
+              ],
+              "description": "根据订阅套餐和本期开通起算时点核定首期权益截止时间。",
+              "errors": [
+                {
+                  "code": "PLAN_UNAVAILABLE",
+                  "httpStatus": 422,
+                  "label": "套餐不可用",
+                  "retryable": false
+                }
+              ],
+              "idempotency": "natural-key",
+              "inputs": [
+                {
+                  "label": "套餐编码",
+                  "meaning": "套餐编码",
+                  "name": "plan_code",
+                  "required": true,
+                  "valueType": "id"
+                },
+                {
+                  "label": "套餐天数",
+                  "meaning": "套餐天数",
+                  "name": "plan_days",
+                  "required": true,
+                  "valueType": "int"
+                },
+                {
+                  "label": "开通起算时点",
+                  "meaning": "开通起算时点",
+                  "name": "started_at",
+                  "required": true,
+                  "valueType": "timestamp"
+                }
+              ],
+              "label": "核定会员权益期间",
+              "operation": "calculate_entitlement_window",
+              "outputs": [
+                {
+                  "label": "权益截止时间",
+                  "meaning": "权益截止时间",
+                  "name": "active_until",
+                  "required": true,
+                  "valueType": "timestamp"
+                }
+              ],
+              "roleKey": "role.entitlement-calculator",
+              "roleKind": "domain",
+              "roleRef": "4652a63a-89c6-5332-a361-c951013bf257"
+            }
           ]
         }
       },
@@ -3752,6 +3901,82 @@
       "allowedPartyRoleRefs": [
         "d983f38e-de18-59d6-a8be-6f782be5efcc"
       ],
+      "capabilities": [
+        {
+          "bindings": [
+            {
+              "attribute": "transaction_id",
+              "output": "transaction_id",
+              "required": true
+            },
+            {
+              "attribute": "paid_minor",
+              "output": "paid_minor",
+              "required": true
+            }
+          ],
+          "description": "根据有效授权对本期充值扣款，返回通道流水号和实扣金额。",
+          "errors": [
+            {
+              "code": "INSUFFICIENT_FUNDS",
+              "httpStatus": 422,
+              "label": "余额不足",
+              "retryable": false
+            },
+            {
+              "code": "CHANNEL_TIMEOUT",
+              "httpStatus": 503,
+              "label": "支付通道超时",
+              "retryable": true
+            }
+          ],
+          "idempotency": "idempotency-key",
+          "inputs": [
+            {
+              "label": "代扣授权编号",
+              "meaning": "代扣授权编号",
+              "name": "authorization_id",
+              "required": true,
+              "valueType": "id"
+            },
+            {
+              "label": "充值申请编号",
+              "meaning": "充值申请编号",
+              "name": "recharge_id",
+              "required": true,
+              "valueType": "id"
+            },
+            {
+              "label": "套餐费用（分）",
+              "meaning": "套餐费用（分）",
+              "name": "fee_minor",
+              "required": true,
+              "valueType": "int"
+            }
+          ],
+          "label": "执行自动代扣",
+          "operation": "execute_auto_debit",
+          "outputs": [
+            {
+              "label": "支付通道流水号",
+              "meaning": "支付通道流水号",
+              "name": "transaction_id",
+              "required": true,
+              "valueType": "id"
+            },
+            {
+              "label": "实扣金额（分）",
+              "meaning": "实扣金额（分）",
+              "name": "paid_minor",
+              "required": true,
+              "valueType": "int"
+            }
+          ],
+          "roleKey": "role.payment-channel",
+          "roleKind": "third_party",
+          "roleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+        }
+      ],
       "confirmationRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
       "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
       "contractRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -3786,6 +4011,24 @@
           }
         },
         {
+          "description": "支付通道尝试执行第二期自动代扣时超时，本次未取得交易流水，预期不出具代扣确认。",
+          "expect": {
+            "$.capabilityRef.errorCode": "CHANNEL_TIMEOUT",
+            "$.capabilityRef.operation": "execute_auto_debit",
+            "$.capabilityRef.retryable": true,
+            "$.capabilityRef.roleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
+            "$.code": "capability.rejected"
+          },
+          "expectedStatus": 503,
+          "label": "purchase-and-activate#channel-timeout",
+          "stepId": "channel-timeout",
+          "storyId": "purchase-and-activate",
+          "storyKind": "primary",
+          "value": {
+            "id": "purchase-and-activate-next-paid"
+          }
+        },
+        {
           "description": "支付通道按第二期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为第二期《充值申请》的《充值确认》，扣款流水为 txn-next-period。",
           "expectedStatus": 201,
           "label": "purchase-and-activate#next-paid",
@@ -3810,22 +4053,6 @@
           "reason": "caller",
           "required": true,
           "valueType": "id"
-        },
-        {
-          "label": "支付通道流水号",
-          "meaning": "支付通道流水号",
-          "name": "transaction_id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        },
-        {
-          "label": "实际扣款金额（分）",
-          "meaning": "实际扣款金额（分）",
-          "name": "paid_minor",
-          "reason": "caller",
-          "required": true,
-          "valueType": "int"
         }
       ],
       "id": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
@@ -3872,18 +4099,28 @@
           "valueType": "id"
         },
         {
+          "capability": {
+            "operation": "execute_auto_debit",
+            "output": "transaction_id",
+            "roleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+          },
           "label": "支付通道流水号",
           "meaning": "支付通道流水号",
           "name": "transaction_id",
-          "reason": "caller",
+          "reason": "service-value",
           "required": true,
           "valueType": "id"
         },
         {
+          "capability": {
+            "operation": "execute_auto_debit",
+            "output": "paid_minor",
+            "roleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+          },
           "label": "实际扣款金额（分）",
           "meaning": "实际扣款金额（分）",
           "name": "paid_minor",
-          "reason": "caller",
+          "reason": "service-value",
           "required": true,
           "valueType": "int"
         }
@@ -3910,6 +4147,14 @@
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
+        },
+        {
+          "description": "能力提供方返回不符合契约的结果",
+          "status": 502
+        },
+        {
+          "description": "能力服务暂时不可用",
+          "status": 503
         }
       ],
       "rules": [
@@ -3951,7 +4196,34 @@
           }
         }
       ],
-      "serviceValues": [],
+      "serviceValues": [
+        {
+          "capability": {
+            "operation": "execute_auto_debit",
+            "output": "transaction_id",
+            "roleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+          },
+          "label": "支付通道流水号",
+          "meaning": "支付通道流水号",
+          "name": "transaction_id",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "capability": {
+            "operation": "execute_auto_debit",
+            "output": "paid_minor",
+            "roleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+          },
+          "label": "实际扣款金额（分）",
+          "meaning": "实际扣款金额（分）",
+          "name": "paid_minor",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "int"
+        }
+      ],
       "shape": "collection",
       "stamped": [
         {
@@ -3969,6 +4241,7 @@
       "allowedPartyRoleRefs": [
         "f1006e68-25c2-5860-9d50-03ee5ea4a347"
       ],
+      "capabilities": [],
       "confirmationRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
       "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
       "contractRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -4072,6 +4345,7 @@
       "allowedPartyRoleRefs": [
         "f1006e68-25c2-5860-9d50-03ee5ea4a347"
       ],
+      "capabilities": [],
       "confirmationRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
       "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
       "contractRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -4215,6 +4489,7 @@
       "allowedPartyRoleRefs": [
         "f1006e68-25c2-5860-9d50-03ee5ea4a347"
       ],
+      "capabilities": [],
       "confirmationRef": null,
       "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
       "contractRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -4451,6 +4726,7 @@
       "allowedPartyRoleRefs": [
         "d983f38e-de18-59d6-a8be-6f782be5efcc"
       ],
+      "capabilities": [],
       "confirmationRef": null,
       "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
       "contractRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -4593,6 +4869,7 @@
       "allowedPartyRoleRefs": [
         "d983f38e-de18-59d6-a8be-6f782be5efcc"
       ],
+      "capabilities": [],
       "confirmationRef": null,
       "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
       "contractRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -4736,6 +5013,7 @@
         "f1006e68-25c2-5860-9d50-03ee5ea4a347",
         "d983f38e-de18-59d6-a8be-6f782be5efcc"
       ],
+      "capabilities": [],
       "confirmationRef": null,
       "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
       "contractRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
@@ -4872,6 +5150,7 @@
       "allowedPartyRoleRefs": [
         "63bc742d-5c24-54f1-b692-6863b5dbce7d"
       ],
+      "capabilities": [],
       "confirmationRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
       "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
       "contractRef": "f753be58-567e-55d6-b7de-2596b50e712b",
@@ -4892,7 +5171,7 @@
           "name": "active_until",
           "reason": "derived",
           "required": true,
-          "ruleExpression": "activation.active_from + duration(string(plan.plan_days * 24) + \"h\")",
+          "ruleExpression": "request.active_until",
           "ruleRef": "rule.membership-end",
           "valueType": "timestamp"
         }
@@ -4974,7 +5253,7 @@
           "name": "active_until",
           "reason": "derived",
           "required": true,
-          "ruleExpression": "activation.active_from + duration(string(plan.plan_days * 24) + \"h\")",
+          "ruleExpression": "request.active_until",
           "ruleRef": "rule.membership-end",
           "valueType": "timestamp"
         }
@@ -5005,14 +5284,11 @@
       "rules": [
         {
           "bindings": {
-            "activation": {
-              "ref": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
-            },
-            "plan": {
-              "ref": "f753be58-567e-55d6-b7de-2596b50e712b"
+            "request": {
+              "ref": "58ebb49b-dda6-5595-a446-ed3aeea11b78"
             }
           },
-          "expression": "activation.active_from + duration(string(plan.plan_days * 24) + \"h\")",
+          "expression": "request.active_until",
           "id": "rule.membership-end",
           "kind": "derivation",
           "resultType": "timestamp",
@@ -5055,6 +5331,7 @@
       "allowedPartyRoleRefs": [
         "63bc742d-5c24-54f1-b692-6863b5dbce7d"
       ],
+      "capabilities": [],
       "confirmationRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
       "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
       "contractRef": "f753be58-567e-55d6-b7de-2596b50e712b",
@@ -5238,6 +5515,7 @@
       "allowedPartyRoleRefs": [
         "63bc742d-5c24-54f1-b692-6863b5dbce7d"
       ],
+      "capabilities": [],
       "confirmationRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
       "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
       "contractRef": "f753be58-567e-55d6-b7de-2596b50e712b",
@@ -5496,6 +5774,64 @@
       "allowedPartyRoleRefs": [
         "13995f1a-e06f-5f09-955f-098486f65417"
       ],
+      "capabilities": [
+        {
+          "bindings": [
+            {
+              "attribute": "active_until",
+              "output": "active_until",
+              "required": true
+            }
+          ],
+          "description": "根据订阅套餐和本期开通起算时点核定首期权益截止时间。",
+          "errors": [
+            {
+              "code": "PLAN_UNAVAILABLE",
+              "httpStatus": 422,
+              "label": "套餐不可用",
+              "retryable": false
+            }
+          ],
+          "idempotency": "natural-key",
+          "inputs": [
+            {
+              "label": "套餐编码",
+              "meaning": "套餐编码",
+              "name": "plan_code",
+              "required": true,
+              "valueType": "id"
+            },
+            {
+              "label": "套餐天数",
+              "meaning": "套餐天数",
+              "name": "plan_days",
+              "required": true,
+              "valueType": "int"
+            },
+            {
+              "label": "开通起算时点",
+              "meaning": "开通起算时点",
+              "name": "started_at",
+              "required": true,
+              "valueType": "timestamp"
+            }
+          ],
+          "label": "核定会员权益期间",
+          "operation": "calculate_entitlement_window",
+          "outputs": [
+            {
+              "label": "权益截止时间",
+              "meaning": "权益截止时间",
+              "name": "active_until",
+              "required": true,
+              "valueType": "timestamp"
+            }
+          ],
+          "roleKey": "role.entitlement-calculator",
+          "roleKind": "domain",
+          "roleRef": "4652a63a-89c6-5332-a361-c951013bf257"
+        }
+      ],
       "confirmationRef": null,
       "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
       "contractRef": "f753be58-567e-55d6-b7de-2596b50e712b",
@@ -5522,6 +5858,7 @@
           "storyId": "purchase-and-activate",
           "storyKind": "primary",
           "value": {
+            "active_until": "2026-07-01T10:00:00Z",
             "expired_at": "2026-06-02T10:00:00Z",
             "id": "purchase-and-activate-activate",
             "started_at": "2026-06-01T10:00:00Z"
@@ -5579,6 +5916,19 @@
           "ruleExpression": "self.started_at + duration(\"24h\")",
           "ruleRef": "rule.request.activation-deadline",
           "valueType": "timestamp"
+        },
+        {
+          "capability": {
+            "operation": "calculate_entitlement_window",
+            "output": "active_until",
+            "roleRef": "4652a63a-89c6-5332-a361-c951013bf257"
+          },
+          "label": "权益截止时间",
+          "meaning": "权益截止时间",
+          "name": "active_until",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "timestamp"
         }
       ],
       "parameterEntityRefs": {
@@ -5601,6 +5951,14 @@
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
+        },
+        {
+          "description": "能力提供方返回不符合契约的结果",
+          "status": 502
+        },
+        {
+          "description": "能力服务暂时不可用",
+          "status": 503
         }
       ],
       "rules": [
@@ -5620,7 +5978,21 @@
           }
         }
       ],
-      "serviceValues": [],
+      "serviceValues": [
+        {
+          "capability": {
+            "operation": "calculate_entitlement_window",
+            "output": "active_until",
+            "roleRef": "4652a63a-89c6-5332-a361-c951013bf257"
+          },
+          "label": "权益截止时间",
+          "meaning": "权益截止时间",
+          "name": "active_until",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
       "shape": "singleton",
       "stamped": [
         {
@@ -5638,6 +6010,7 @@
       "allowedPartyRoleRefs": [
         "63bc742d-5c24-54f1-b692-6863b5dbce7d"
       ],
+      "capabilities": [],
       "confirmationRef": null,
       "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
       "contractRef": "f753be58-567e-55d6-b7de-2596b50e712b",
@@ -5794,6 +6167,7 @@
       "allowedPartyRoleRefs": [
         "13995f1a-e06f-5f09-955f-098486f65417"
       ],
+      "capabilities": [],
       "confirmationRef": null,
       "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
       "contractRef": "f753be58-567e-55d6-b7de-2596b50e712b",
@@ -6014,6 +6388,7 @@
       "allowedPartyRoleRefs": [
         "13995f1a-e06f-5f09-955f-098486f65417"
       ],
+      "capabilities": [],
       "confirmationRef": null,
       "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
       "contractRef": "f753be58-567e-55d6-b7de-2596b50e712b",
@@ -6217,6 +6592,7 @@
         "13995f1a-e06f-5f09-955f-098486f65417",
         "63bc742d-5c24-54f1-b692-6863b5dbce7d"
       ],
+      "capabilities": [],
       "confirmationRef": null,
       "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
       "contractRef": "f753be58-567e-55d6-b7de-2596b50e712b",

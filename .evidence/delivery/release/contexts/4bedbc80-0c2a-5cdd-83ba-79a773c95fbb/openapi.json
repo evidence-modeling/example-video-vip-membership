@@ -404,6 +404,7 @@
                 "templated": true
               }
             },
+            "active_until": "2026-07-01T10:00:00Z",
             "expired_at": "2026-06-02T10:00:00Z",
             "id": "purchase-and-activate-activate",
             "started_at": "2026-06-01T10:00:00Z"
@@ -412,6 +413,12 @@
         "properties": {
           "_links": {
             "$ref": "#/components/schemas/HALLinks"
+          },
+          "active_until": {
+            "description": "权益截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
           },
           "expired_at": {
             "description": "截止时间",
@@ -443,6 +450,7 @@
           "id",
           "started_at",
           "expired_at",
+          "active_until",
           "_links"
         ],
         "type": "object"
@@ -916,6 +924,7 @@
                           "templated": true
                         }
                       },
+                      "active_until": "2026-07-01T10:00:00Z",
                       "expired_at": "2026-06-02T10:00:00Z",
                       "id": "purchase-and-activate-activate",
                       "started_at": "2026-06-01T10:00:00Z"
@@ -944,11 +953,75 @@
           },
           "422": {
             "description": "输入内容或业务角色不成立"
+          },
+          "502": {
+            "description": "能力提供方返回不符合契约的结果"
+          },
+          "503": {
+            "description": "能力服务暂时不可用"
           }
         },
         "summary": "发起会员权益开通申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
+        ],
+        "x-evidence-capabilities": [
+          {
+            "bindings": [
+              {
+                "attribute": "active_until",
+                "output": "active_until",
+                "required": true
+              }
+            ],
+            "description": "根据订阅套餐和本期开通起算时点核定首期权益截止时间。",
+            "errors": [
+              {
+                "code": "PLAN_UNAVAILABLE",
+                "httpStatus": 422,
+                "label": "套餐不可用",
+                "retryable": false
+              }
+            ],
+            "idempotency": "natural-key",
+            "inputs": [
+              {
+                "label": "套餐编码",
+                "meaning": "套餐编码",
+                "name": "plan_code",
+                "required": true,
+                "valueType": "id"
+              },
+              {
+                "label": "套餐天数",
+                "meaning": "套餐天数",
+                "name": "plan_days",
+                "required": true,
+                "valueType": "int"
+              },
+              {
+                "label": "开通起算时点",
+                "meaning": "开通起算时点",
+                "name": "started_at",
+                "required": true,
+                "valueType": "timestamp"
+              }
+            ],
+            "label": "核定会员权益期间",
+            "operation": "calculate_entitlement_window",
+            "outputs": [
+              {
+                "label": "权益截止时间",
+                "meaning": "权益截止时间",
+                "name": "active_until",
+                "required": true,
+                "valueType": "timestamp"
+              }
+            ],
+            "roleKey": "role.entitlement-calculator",
+            "roleKind": "domain",
+            "roleRef": "4652a63a-89c6-5332-a361-c951013bf257"
+          }
         ]
       }
     },

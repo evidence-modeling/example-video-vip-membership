@@ -6,5 +6,66 @@
   "name": "Payment Channel",
   "label": "支付通道",
   "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-  "key": "role.payment-channel"
+  "key": "role.payment-channel",
+  "capabilities": [
+    {
+      "name": "execute_auto_debit",
+      "label": "执行自动代扣",
+      "description": "根据有效授权对本期充值扣款，返回通道流水号和实扣金额。",
+      "inputs": [
+        {
+          "name": "authorization_id",
+          "label": "代扣授权编号",
+          "meaning": "代扣授权编号",
+          "valueType": "id",
+          "required": true
+        },
+        {
+          "name": "recharge_id",
+          "label": "充值申请编号",
+          "meaning": "充值申请编号",
+          "valueType": "id",
+          "required": true
+        },
+        {
+          "name": "fee_minor",
+          "label": "套餐费用（分）",
+          "meaning": "套餐费用（分）",
+          "valueType": "int",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "transaction_id",
+          "label": "支付通道流水号",
+          "meaning": "支付通道流水号",
+          "valueType": "id",
+          "required": true
+        },
+        {
+          "name": "paid_minor",
+          "label": "实扣金额（分）",
+          "meaning": "实扣金额（分）",
+          "valueType": "int",
+          "required": true
+        }
+      ],
+      "errors": [
+        {
+          "code": "INSUFFICIENT_FUNDS",
+          "label": "余额不足",
+          "httpStatus": 422,
+          "retryable": false
+        },
+        {
+          "code": "CHANNEL_TIMEOUT",
+          "label": "支付通道超时",
+          "httpStatus": 503,
+          "retryable": true
+        }
+      ],
+      "idempotency": "idempotency-key"
+    }
+  ]
 }

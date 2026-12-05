@@ -149,7 +149,8 @@
       "values": {
         "id": "purchase-and-activate-activate",
         "started_at": "2026-06-01T10:00:00Z",
-        "expired_at": "2026-06-02T10:00:00Z"
+        "expired_at": "2026-06-02T10:00:00Z",
+        "active_until": "2026-07-01T10:00:00Z"
       },
       "narration": "个人会员以首期《自动代扣确认》作为《充值确认》，向会员服务商提交《会员权益开通申请》，请求开通首期观看权益。申请有效至6月2日 10:00（UTC）。"
     },
@@ -212,8 +213,32 @@
       "narration": "续费服务商依据《自动续费开通确认》，就第二期《充值申请》向续费订户提交《自动代扣申请》。这笔扣款申请有效至7月1日 08:50（UTC）。"
     },
     {
-      "id": "next-paid",
+      "id": "channel-timeout",
       "sequence": 12,
+      "actorRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
+      "activity": "扣款",
+      "workObjectRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+      "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+      "asOf": "2026-06-30T09:00:00Z",
+      "basedOn": [
+        "next-debit"
+      ],
+      "values": {
+        "id": "purchase-and-activate-next-paid"
+      },
+      "narration": "支付通道尝试执行第二期自动代扣时超时，本次未取得交易流水，预期不出具代扣确认。",
+      "expectedStatus": 503,
+      "expect": {
+        "capabilityError": {
+          "roleKey": "role.payment-channel",
+          "operation": "execute_auto_debit",
+          "errorCode": "CHANNEL_TIMEOUT"
+        }
+      }
+    },
+    {
+      "id": "next-paid",
+      "sequence": 13,
       "actorRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
       "activity": "出具",
       "workObjectRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
@@ -233,7 +258,7 @@
     },
     {
       "id": "renew",
-      "sequence": 13,
+      "sequence": 14,
       "actorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "activity": "提交",
       "workObjectRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
@@ -254,7 +279,7 @@
     },
     {
       "id": "renewed",
-      "sequence": 14,
+      "sequence": 15,
       "actorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
       "activity": "出具",
       "workObjectRef": "4794f9dd-05c3-5239-8538-65b586158f5f",

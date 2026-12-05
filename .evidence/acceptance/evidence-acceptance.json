@@ -1275,15 +1275,22 @@
               "$[\"recharge_id\"]": "purchase-and-activate-charge",
               "$[\"transaction_id\"]": "txn-first-period"
             },
+            "capabilityResults": {
+              "role.payment-channel.execute_auto_debit": {
+                "ok": true,
+                "outputs": {
+                  "paid_minor": 3000,
+                  "transaction_id": "txn-first-period"
+                }
+              }
+            },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "purchase-and-activate#debit"
             ],
             "inputs": {
-              "id": "purchase-and-activate-paid",
-              "paid_minor": 3000,
-              "transaction_id": "txn-first-period"
+              "id": "purchase-and-activate-paid"
             },
             "navigation": {
               "fromStepRef": "purchase-and-activate#debit",
@@ -1474,7 +1481,8 @@
                       "type": "string"
                     }
                   ],
-                  "description": "实际扣款金额（分）"
+                  "description": "实际扣款金额（分）",
+                  "readOnly": true
                 },
                 "recharge_id": {
                   "description": "已支付的充值申请编号",
@@ -1483,6 +1491,7 @@
                 },
                 "transaction_id": {
                   "description": "支付通道流水号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -1506,9 +1515,18 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T10:00:00Z",
             "assertions": {
+              "$[\"active_until\"]": "2026-07-01T10:00:00Z",
               "$[\"expired_at\"]": "2026-06-02T10:00:00Z",
               "$[\"id\"]": "purchase-and-activate-activate",
               "$[\"started_at\"]": "2026-06-01T10:00:00Z"
+            },
+            "capabilityResults": {
+              "role.entitlement-calculator.calculate_entitlement_window": {
+                "ok": true,
+                "outputs": {
+                  "active_until": "2026-07-01T10:00:00Z"
+                }
+              }
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -1652,6 +1670,7 @@
                       "templated": true
                     }
                   },
+                  "active_until": "2026-07-01T10:00:00Z",
                   "expired_at": "2026-06-02T10:00:00Z",
                   "id": "purchase-and-activate-activate",
                   "started_at": "2026-06-01T10:00:00Z"
@@ -1660,6 +1679,12 @@
               "properties": {
                 "_links": {
                   "$ref": "#/components/schemas/HALLinks"
+                },
+                "active_until": {
+                  "description": "权益截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
                 },
                 "expired_at": {
                   "description": "截止时间",
@@ -1691,6 +1716,7 @@
                 "id",
                 "started_at",
                 "expired_at",
+                "active_until",
                 "_links"
               ],
               "type": "object"
@@ -4037,15 +4063,22 @@
               "$[\"recharge_id\"]": "purchase-and-activate-charge",
               "$[\"transaction_id\"]": "txn-first-period"
             },
+            "capabilityResults": {
+              "role.payment-channel.execute_auto_debit": {
+                "ok": true,
+                "outputs": {
+                  "paid_minor": 3000,
+                  "transaction_id": "txn-first-period"
+                }
+              }
+            },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
               "purchase-and-activate#debit"
             ],
             "inputs": {
-              "id": "purchase-and-activate-paid",
-              "paid_minor": 3000,
-              "transaction_id": "txn-first-period"
+              "id": "purchase-and-activate-paid"
             },
             "navigation": {
               "fromStepRef": "purchase-and-activate#debit",
@@ -4236,7 +4269,8 @@
                       "type": "string"
                     }
                   ],
-                  "description": "实际扣款金额（分）"
+                  "description": "实际扣款金额（分）",
+                  "readOnly": true
                 },
                 "recharge_id": {
                   "description": "已支付的充值申请编号",
@@ -4245,6 +4279,7 @@
                 },
                 "transaction_id": {
                   "description": "支付通道流水号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -4268,9 +4303,18 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T10:00:00Z",
             "assertions": {
+              "$[\"active_until\"]": "2026-07-01T10:00:00Z",
               "$[\"expired_at\"]": "2026-06-02T10:00:00Z",
               "$[\"id\"]": "purchase-and-activate-activate",
               "$[\"started_at\"]": "2026-06-01T10:00:00Z"
+            },
+            "capabilityResults": {
+              "role.entitlement-calculator.calculate_entitlement_window": {
+                "ok": true,
+                "outputs": {
+                  "active_until": "2026-07-01T10:00:00Z"
+                }
+              }
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -4414,6 +4458,7 @@
                       "templated": true
                     }
                   },
+                  "active_until": "2026-07-01T10:00:00Z",
                   "expired_at": "2026-06-02T10:00:00Z",
                   "id": "purchase-and-activate-activate",
                   "started_at": "2026-06-01T10:00:00Z"
@@ -4422,6 +4467,12 @@
               "properties": {
                 "_links": {
                   "$ref": "#/components/schemas/HALLinks"
+                },
+                "active_until": {
+                  "description": "权益截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
                 },
                 "expired_at": {
                   "description": "截止时间",
@@ -4453,6 +4504,7 @@
                 "id",
                 "started_at",
                 "expired_at",
+                "active_until",
                 "_links"
               ],
               "type": "object"
@@ -5123,11 +5175,17 @@
             "actingRoleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
             "asOf": "2026-06-30T09:00:00Z",
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-06-30T09:00:00Z",
-              "$[\"id\"]": "purchase-and-activate-next-paid",
-              "$[\"paid_minor\"]": 3000,
-              "$[\"recharge_id\"]": "purchase-and-activate-next-charge",
-              "$[\"transaction_id\"]": "txn-next-period"
+              "$.capabilityRef.errorCode": "CHANNEL_TIMEOUT",
+              "$.capabilityRef.operation": "execute_auto_debit",
+              "$.capabilityRef.retryable": true,
+              "$.capabilityRef.roleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
+              "$.code": "capability.rejected"
+            },
+            "capabilityResults": {
+              "role.payment-channel.execute_auto_debit": {
+                "errorCode": "CHANNEL_TIMEOUT",
+                "ok": false
+              }
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -5135,9 +5193,52 @@
               "purchase-and-activate#next-debit"
             ],
             "inputs": {
-              "id": "purchase-and-activate-next-paid",
-              "paid_minor": 3000,
-              "transaction_id": "txn-next-period"
+              "id": "purchase-and-activate-next-paid"
+            },
+            "navigation": {
+              "fromStepRef": "purchase-and-activate#next-debit",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-auto-debit"
+            },
+            "parameters": {
+              "contractId": "capture_2_0",
+              "debitId": "capture_11_0"
+            },
+            "ref": "purchase-and-activate#channel-timeout",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "path": "/auto-renewals/{contractId}/auto-debits/{debitId}/confirmation"
+            },
+            "status": 503
+          },
+          {
+            "actingRoleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
+            "asOf": "2026-06-30T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-06-30T09:00:00Z",
+              "$[\"id\"]": "purchase-and-activate-next-paid",
+              "$[\"paid_minor\"]": 3000,
+              "$[\"recharge_id\"]": "purchase-and-activate-next-charge",
+              "$[\"transaction_id\"]": "txn-next-period"
+            },
+            "capabilityResults": {
+              "role.payment-channel.execute_auto_debit": {
+                "ok": true,
+                "outputs": {
+                  "paid_minor": 3000,
+                  "transaction_id": "txn-next-period"
+                }
+              }
+            },
+            "captures": {},
+            "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+            "dependencies": [
+              "purchase-and-activate#next-debit"
+            ],
+            "inputs": {
+              "id": "purchase-and-activate-next-paid"
             },
             "navigation": {
               "fromStepRef": "purchase-and-activate#next-debit",
@@ -5328,7 +5429,8 @@
                       "type": "string"
                     }
                   ],
-                  "description": "实际扣款金额（分）"
+                  "description": "实际扣款金额（分）",
+                  "readOnly": true
                 },
                 "recharge_id": {
                   "description": "已支付的充值申请编号",
@@ -5337,6 +5439,7 @@
                 },
                 "transaction_id": {
                   "description": "支付通道流水号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -5367,7 +5470,7 @@
               "$[\"started_at\"]": "2026-06-30T10:00:00Z"
             },
             "captures": {
-              "capture_13_0": "$.id"
+              "capture_14_0": "$.id"
             },
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
@@ -5611,7 +5714,7 @@
             },
             "parameters": {
               "contractId": "capture_1_0",
-              "renewalId": "capture_13_0"
+              "renewalId": "capture_14_0"
             },
             "ref": "purchase-and-activate#renewed",
             "requiredLinkRels": [

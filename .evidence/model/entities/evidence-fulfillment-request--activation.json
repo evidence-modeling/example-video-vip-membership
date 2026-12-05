@@ -34,6 +34,20 @@
       "keyData": true,
       "timeRole": "deadline",
       "derivedByRuleRef": "rule.request.activation-deadline"
+    },
+    {
+      "name": "active_until",
+      "label": "权益截止时间",
+      "meaning": "权益截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "source": {
+        "kind": "capability-output",
+        "roleRef": "4652a63a-89c6-5332-a361-c951013bf257",
+        "operation": "calculate_entitlement_window",
+        "output": "active_until"
+      },
+      "keyData": true
     }
   ],
   "key": "request.activation"
