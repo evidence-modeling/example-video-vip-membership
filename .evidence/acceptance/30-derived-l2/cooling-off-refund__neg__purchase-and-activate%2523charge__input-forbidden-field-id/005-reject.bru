@@ -1,0 +1,34 @@
+meta {
+  name: cooling-off-refund__neg__purchase-and-activate%23charge__input-forbidden-field-id#reject
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/memberships/{{capture_52_1_1}}/recharges
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 63bc742d-5c24-54f1-b692-6863b5dbce7d
+  x-evidence-asof: {{asOf_5}}
+}
+
+body:json {
+  {
+    "id": "forged-value"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,34 @@
+meta {
+  name: purchase-and-activate__neg__activated__input-forbidden-field-id#reject
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{host}}/memberships/{{capture_29_1_1}}/activation/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 63bc742d-5c24-54f1-b692-6863b5dbce7d
+  x-evidence-asof: {{asOf_8}}
+}
+
+body:json {
+  {
+    "id": "forged-value"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

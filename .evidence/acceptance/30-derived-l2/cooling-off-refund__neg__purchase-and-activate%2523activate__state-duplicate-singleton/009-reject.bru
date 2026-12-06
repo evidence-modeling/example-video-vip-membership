@@ -1,0 +1,32 @@
+meta {
+  name: cooling-off-refund__neg__purchase-and-activate%23activate__state-duplicate-singleton#reject
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{host}}/memberships/{{capture_64_1_1}}/activation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 13995f1a-e06f-5f09-955f-098486f65417
+  x-evidence-asof: {{asOf_8}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}
