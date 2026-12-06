@@ -1,0 +1,12 @@
+{
+  "type": "entity",
+  "id": "0b0c1197-d612-5d36-bbc8-e5669f95ac7a",
+  "category": "context",
+  "kind": "domain",
+  "name": "Video Platform",
+  "label": "视频平台",
+  "rootRefs": [
+    "f8ada2bc-f147-53f7-81dc-bab49b236aac"
+  ],
+  "key": "context.video-platform"
+}

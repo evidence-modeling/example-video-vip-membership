@@ -5,5 +5,22 @@
   "kind": "party",
   "name": "Video Service",
   "label": "视频服务商",
-  "key": "party.video-service"
+  "key": "party.video-service",
+  "contextRef": "0b0c1197-d612-5d36-bbc8-e5669f95ac7a",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "视频服务商编号",
+      "meaning": "唯一标识视频服务商的编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "display_name",
+      "label": "视频服务商名称",
+      "meaning": "视频服务商对业务人员展示的名称",
+      "valueType": "string",
+      "required": true
+    }
+  ]
 }

@@ -1,0 +1,12 @@
+{
+  "type": "entity",
+  "id": "b462fada-7881-5baf-86f6-b0b10ac8de85",
+  "category": "context",
+  "kind": "domain",
+  "name": "User Accounts",
+  "label": "用户账号",
+  "rootRefs": [
+    "419a50cd-283c-57f1-905c-6e967b68930a"
+  ],
+  "key": "context.account"
+}

@@ -2,6 +2,11 @@
   "aggregateDigest": "36be31017299a4a50fa14c72a5cb8a7a0a1cc650635cf4b5e499b2931f8173ef",
   "contexts": [
     {
+      "contextId": "0b0c1197-d612-5d36-bbc8-e5669f95ac7a",
+      "issues": [],
+      "status": "empty"
+    },
+    {
       "contextId": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
       "issues": [],
       "status": "synced"
@@ -15,10 +20,15 @@
       "contextId": "60102e20-279e-5d7f-a9a5-adafba5e476f",
       "issues": [],
       "status": "empty"
+    },
+    {
+      "contextId": "b462fada-7881-5baf-86f6-b0b10ac8de85",
+      "issues": [],
+      "status": "empty"
     }
   ],
   "mode": "draft",
-  "modelDigest": "sha256:35c4951dba333e4e9b1a1bc433550849ec40bbd2171d9a415511020873d96229",
+  "modelDigest": "sha256:92433f12400ea2d3818f20c7c189107b6765189112625f3b314a86636f70fc8d",
   "modelId": "video-vip-membership",
   "releaseAuthorized": false,
   "schemaVersion": 1,
