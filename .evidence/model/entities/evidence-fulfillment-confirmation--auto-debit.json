@@ -7,9 +7,7 @@
   "label": "自动代扣确认",
   "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
   "responsibleRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
-  "callbackRoleRefs": [
-    "acd5f879-abfa-5b3e-a716-fd82f0f42158"
-  ],
+  "callbackRoleRefs": ["acd5f879-abfa-5b3e-a716-fd82f0f42158"],
   "attributes": [
     {
       "name": "id",

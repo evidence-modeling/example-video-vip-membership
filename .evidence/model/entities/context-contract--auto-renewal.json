@@ -5,8 +5,6 @@
   "kind": "contract",
   "name": "Membership Auto Renewal",
   "label": "会员自动续费",
-  "rootRefs": [
-    "685bbe02-6128-5e1d-bf7a-1ac562607671"
-  ],
+  "rootRefs": ["685bbe02-6128-5e1d-bf7a-1ac562607671"],
   "key": "context.auto-renewal"
 }

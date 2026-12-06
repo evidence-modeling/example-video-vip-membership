@@ -5,8 +5,6 @@
   "kind": "domain",
   "name": "Membership Benefits",
   "label": "会员权益",
-  "rootRefs": [
-    "e86428e5-8084-5692-a860-5032b2d808a2"
-  ],
+  "rootRefs": ["e86428e5-8084-5692-a860-5032b2d808a2"],
   "key": "context.membership-benefits"
 }

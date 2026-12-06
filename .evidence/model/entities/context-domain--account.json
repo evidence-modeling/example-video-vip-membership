@@ -5,8 +5,6 @@
   "kind": "domain",
   "name": "User Accounts",
   "label": "用户账号",
-  "rootRefs": [
-    "419a50cd-283c-57f1-905c-6e967b68930a"
-  ],
+  "rootRefs": ["419a50cd-283c-57f1-905c-6e967b68930a"],
   "key": "context.account"
 }

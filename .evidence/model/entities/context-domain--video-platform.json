@@ -5,8 +5,6 @@
   "kind": "domain",
   "name": "Video Platform",
   "label": "视频平台",
-  "rootRefs": [
-    "f8ada2bc-f147-53f7-81dc-bab49b236aac"
-  ],
+  "rootRefs": ["f8ada2bc-f147-53f7-81dc-bab49b236aac"],
   "key": "context.video-platform"
 }

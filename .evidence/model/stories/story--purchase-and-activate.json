@@ -30,9 +30,7 @@
       "workObjectRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
       "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "asOf": "2026-06-01T08:05:00Z",
-      "basedOn": [
-        "join"
-      ],
+      "basedOn": ["join"],
       "values": {
         "id": "purchase-and-activate-terms",
         "membership_id": "purchase-and-activate-join",
@@ -49,9 +47,7 @@
       "workObjectRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
       "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "asOf": "2026-06-01T08:10:00Z",
-      "basedOn": [
-        "terms"
-      ],
+      "basedOn": ["terms"],
       "values": {
         "id": "purchase-and-activate-enroll",
         "started_at": "2026-06-01T08:10:00Z",
@@ -67,9 +63,7 @@
       "workObjectRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
       "targetActorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
       "asOf": "2026-06-01T08:15:00Z",
-      "basedOn": [
-        "enroll"
-      ],
+      "basedOn": ["enroll"],
       "values": {
         "id": "purchase-and-activate-enabled",
         "confirmed_at": "2026-06-01T08:15:00Z"
@@ -84,9 +78,7 @@
       "workObjectRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
       "targetActorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "asOf": "2026-06-01T08:45:00Z",
-      "basedOn": [
-        "join"
-      ],
+      "basedOn": ["join"],
       "values": {
         "id": "purchase-and-activate-charge",
         "started_at": "2026-06-01T08:45:00Z",
@@ -102,10 +94,7 @@
       "workObjectRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
       "targetActorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
       "asOf": "2026-06-01T08:50:00Z",
-      "basedOn": [
-        "enabled",
-        "charge"
-      ],
+      "basedOn": ["enabled", "charge"],
       "values": {
         "id": "purchase-and-activate-debit",
         "recharge_id": "purchase-and-activate-charge",
@@ -123,9 +112,7 @@
       "workObjectRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
       "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "asOf": "2026-06-01T09:00:00Z",
-      "basedOn": [
-        "debit"
-      ],
+      "basedOn": ["debit"],
       "values": {
         "id": "purchase-and-activate-paid",
         "recharge_id": "purchase-and-activate-charge",
@@ -143,9 +130,7 @@
       "workObjectRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
       "targetActorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
       "asOf": "2026-06-01T10:00:00Z",
-      "basedOn": [
-        "paid"
-      ],
+      "basedOn": ["paid"],
       "values": {
         "id": "purchase-and-activate-activate",
         "started_at": "2026-06-01T10:00:00Z",
@@ -162,9 +147,7 @@
       "workObjectRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
       "targetActorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "asOf": "2026-06-01T10:00:00Z",
-      "basedOn": [
-        "activate"
-      ],
+      "basedOn": ["activate"],
       "values": {
         "id": "purchase-and-activate-activated",
         "active_from": "2026-06-01T10:00:00Z",
@@ -181,9 +164,7 @@
       "workObjectRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
       "targetActorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "asOf": "2026-06-30T08:45:00Z",
-      "basedOn": [
-        "join"
-      ],
+      "basedOn": ["join"],
       "values": {
         "id": "purchase-and-activate-next-charge",
         "started_at": "2026-06-30T08:45:00Z",
@@ -199,10 +180,7 @@
       "workObjectRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
       "targetActorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
       "asOf": "2026-06-30T08:50:00Z",
-      "basedOn": [
-        "enabled",
-        "next-charge"
-      ],
+      "basedOn": ["enabled", "next-charge"],
       "values": {
         "id": "purchase-and-activate-next-debit",
         "recharge_id": "purchase-and-activate-next-charge",
@@ -220,9 +198,7 @@
       "workObjectRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
       "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "asOf": "2026-06-30T09:00:00Z",
-      "basedOn": [
-        "next-debit"
-      ],
+      "basedOn": ["next-debit"],
       "values": {
         "id": "purchase-and-activate-next-paid"
       },
@@ -244,9 +220,7 @@
       "workObjectRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
       "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "asOf": "2026-06-30T09:00:00Z",
-      "basedOn": [
-        "next-debit"
-      ],
+      "basedOn": ["next-debit"],
       "values": {
         "id": "purchase-and-activate-next-paid",
         "recharge_id": "purchase-and-activate-next-charge",
@@ -264,10 +238,7 @@
       "workObjectRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
       "targetActorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
       "asOf": "2026-06-30T10:00:00Z",
-      "basedOn": [
-        "activated",
-        "next-paid"
-      ],
+      "basedOn": ["activated", "next-paid"],
       "values": {
         "id": "purchase-and-activate-renew",
         "recharge_id": "purchase-and-activate-next-charge",
@@ -285,9 +256,7 @@
       "workObjectRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
       "targetActorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "asOf": "2026-06-30T10:00:00Z",
-      "basedOn": [
-        "renew"
-      ],
+      "basedOn": ["renew"],
       "values": {
         "id": "purchase-and-activate-renewed",
         "paid_minor": 3000,
