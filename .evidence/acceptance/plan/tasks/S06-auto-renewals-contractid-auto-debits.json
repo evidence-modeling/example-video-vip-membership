@@ -1,0 +1,233 @@
+{
+  "id": "S06",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /auto-renewals/{contractId}/auto-debits",
+  "dependsOn": [
+    "S04",
+    "S05"
+  ],
+  "introducedIn": {
+    "flowId": "purchase-and-activate",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 6,
+    "stepRef": "purchase-and-activate#debit",
+    "bruFile": "00-smoke/flow-001/006-debit.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+    "method": "POST",
+    "path": "/auto-renewals/{contractId}/auto-debits",
+    "itemPath": "/auto-debit-requests/{autoDebitRequestId}",
+    "entityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+    "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+    "purpose": "request",
+    "shape": "collection",
+    "summary": "发起自动代扣申请，开启一个有截止时间的履约窗口",
+    "allowedRoles": [
+      "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+    ],
+    "callerFields": [
+      {
+        "name": "recharge_id",
+        "required": true,
+        "type": "id"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      },
+      {
+        "name": "authorization_id",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+    "method": "GET",
+    "path": "/auto-debit-requests/{autoDebitRequestId}",
+    "entityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+    "responseShape": "item",
+    "allowedRoles": [
+      "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+      "d983f38e-de18-59d6-a8be-6f782be5efcc"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:contract",
+    "ev:result",
+    "ev:confirm-auto-debit"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+      "targetRouteId": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+      "rel": "ev:confirm-auto-debit",
+      "templateKey": "confirm-auto-debit",
+      "title": "登记自动代扣确认",
+      "target": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+      "targetRouteId": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+      "rel": "ev:confirm-auto-debit",
+      "templateKey": "confirm-auto-debit",
+      "title": "登记自动代扣确认",
+      "target": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.debit-authorization",
+      "kind": "derivation",
+      "label": "记录本次操作对应的续费授权编号",
+      "targetAttr": "authorization_id",
+      "expression": "authorization.id"
+    },
+    {
+      "id": "rule.debit-authorized",
+      "kind": "precondition",
+      "label": "扣款时授权已经开通且仍然有效",
+      "targetAttr": null,
+      "expression": "debit.started_at >= authorization.confirmed_at && !closures.exists(c, c.authorization_id == authorization.id && c.confirmed_at <= debit.started_at)"
+    },
+    {
+      "id": "rule.request.auto-debit-deadline",
+      "kind": "derivation",
+      "label": "自动代扣申请自发起起 24 小时有效",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"24h\")"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-join.bru",
+      "00-smoke/flow-001/002-terms.bru",
+      "00-smoke/flow-001/003-enroll.bru",
+      "00-smoke/flow-001/004-enabled.bru",
+      "00-smoke/flow-001/005-charge.bru",
+      "00-smoke/flow-001/006-debit.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-join.bru 00-smoke/flow-001/002-terms.bru 00-smoke/flow-001/003-enroll.bru 00-smoke/flow-001/004-enabled.bru 00-smoke/flow-001/005-charge.bru 00-smoke/flow-001/006-debit.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "purchase-and-activate__neg__debit__auth-forbidden-role",
+        "folder": "30-derived-neg/purchase-and-activate__neg__debit__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "d983f38e-de18-59d6-a8be-6f782be5efcc",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#debit",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__debit__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "purchase-and-activate__neg__debit__input-missing-required-recharge_id",
+        "folder": "30-derived-neg/purchase-and-activate__neg__debit__input-missing-required-recharge_id",
+        "rule": "input.missing_required",
+        "key": "recharge_id",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#debit",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__debit__input-missing-required-recharge_id --env test --bail)"
+      },
+      {
+        "id": "purchase-and-activate__neg__debit__input-forbidden-field-id",
+        "folder": "30-derived-neg/purchase-and-activate__neg__debit__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#debit",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__debit__input-forbidden-field-id --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "purchase-and-activate__neg__next-debit__auth-forbidden-role",
+        "folder": "30-derived-neg/purchase-and-activate__neg__next-debit__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "d983f38e-de18-59d6-a8be-6f782be5efcc",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#next-debit",
+        "stepCount": 11,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__next-debit__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "purchase-and-activate__neg__next-debit__input-missing-required-recharge_id",
+        "folder": "30-derived-neg/purchase-and-activate__neg__next-debit__input-missing-required-recharge_id",
+        "rule": "input.missing_required",
+        "key": "recharge_id",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#next-debit",
+        "stepCount": 11,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__next-debit__input-missing-required-recharge_id --env test --bail)"
+      },
+      {
+        "id": "purchase-and-activate__neg__next-debit__input-forbidden-field-id",
+        "folder": "30-derived-neg/purchase-and-activate__neg__next-debit__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#next-debit",
+        "stepCount": 11,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__next-debit__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "cooling-off-refund__neg__purchase-and-activate%23debit__auth-forbidden-role",
+        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523debit__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "d983f38e-de18-59d6-a8be-6f782be5efcc",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "purchase-and-activate#debit",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523debit__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "cooling-off-refund__neg__purchase-and-activate%23debit__input-missing-required-recharge_id",
+        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523debit__input-missing-required-recharge_id",
+        "rule": "input.missing_required",
+        "key": "recharge_id",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "purchase-and-activate#debit",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523debit__input-missing-required-recharge_id --env test --bail)"
+      },
+      {
+        "id": "cooling-off-refund__neg__purchase-and-activate%23debit__input-forbidden-field-id",
+        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523debit__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "purchase-and-activate#debit",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523debit__input-forbidden-field-id --env test --bail)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "S11",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /renewal-requests/{renewalRequestId}/confirmation",
+  "dependsOn": [
+    "S10"
+  ],
+  "introducedIn": {
+    "flowId": "purchase-and-activate",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 15,
+    "stepRef": "purchase-and-activate#renewed",
+    "bruFile": "00-smoke/flow-001/015-renewed.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f",
+    "method": "POST",
+    "path": "/renewal-requests/{renewalRequestId}/confirmation",
+    "itemPath": "/renewal-confirmations/{renewalConfirmationId}",
+    "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+    "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+    "purpose": "confirm",
+    "shape": "singleton",
+    "summary": "登记会员续期回执",
+    "allowedRoles": [
+      "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+    ],
+    "callerFields": [],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "transaction_id",
+        "reason": "derived"
+      },
+      {
+        "name": "paid_minor",
+        "reason": "derived"
+      },
+      {
+        "name": "active_until",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.4794f9dd-05c3-5239-8538-65b586158f5f",
+    "method": "GET",
+    "path": "/renewal-confirmations/{renewalConfirmationId}",
+    "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+    "responseShape": "item",
+    "allowedRoles": [
+      "13995f1a-e06f-5f09-955f-098486f65417",
+      "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:request",
+    "ev:contract"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [],
+  "rules": [
+    {
+      "id": "rule.renewal-amount",
+      "kind": "derivation",
+      "label": "按续订期充值编号提取对应扣款回执的实收金额",
+      "targetAttr": "paid_minor",
+      "expression": "debits.filter(d, d.recharge_id == renewal.recharge_id).map(d, d.paid_minor)[0]"
+    },
+    {
+      "id": "rule.renewal-completed",
+      "kind": "completion",
+      "label": "本次续费须足额支付并延长原有权益",
+      "targetAttr": null,
+      "expression": "payment.confirmed_at <= request.expired_at && payment.paid_minor == plan.fee_minor && payment.active_until > activation.active_until"
+    },
+    {
+      "id": "rule.renewal-transaction",
+      "kind": "derivation",
+      "label": "按续订期充值编号提取对应扣款回执的流水号",
+      "targetAttr": "transaction_id",
+      "expression": "debits.filter(d, d.recharge_id == renewal.recharge_id).map(d, d.transaction_id)[0]"
+    },
+    {
+      "id": "rule.renewed-until",
+      "kind": "derivation",
+      "label": "按首期生效时间、续订期次及每期天数计算新的到期时间",
+      "targetAttr": "active_until",
+      "expression": "activation.active_from + duration(string(renewal.period_number * plan.plan_days * 24) + \"h\")"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-join.bru",
+      "00-smoke/flow-001/002-terms.bru",
+      "00-smoke/flow-001/003-enroll.bru",
+      "00-smoke/flow-001/004-enabled.bru",
+      "00-smoke/flow-001/005-charge.bru",
+      "00-smoke/flow-001/006-debit.bru",
+      "00-smoke/flow-001/007-paid.bru",
+      "00-smoke/flow-001/008-activate.bru",
+      "00-smoke/flow-001/009-activated.bru",
+      "00-smoke/flow-001/010-next-charge.bru",
+      "00-smoke/flow-001/011-next-debit.bru",
+      "00-smoke/flow-001/012-channel-timeout.bru",
+      "00-smoke/flow-001/013-next-paid.bru",
+      "00-smoke/flow-001/014-renew.bru",
+      "00-smoke/flow-001/015-renewed.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-join.bru 00-smoke/flow-001/002-terms.bru 00-smoke/flow-001/003-enroll.bru 00-smoke/flow-001/004-enabled.bru 00-smoke/flow-001/005-charge.bru 00-smoke/flow-001/006-debit.bru 00-smoke/flow-001/007-paid.bru 00-smoke/flow-001/008-activate.bru 00-smoke/flow-001/009-activated.bru 00-smoke/flow-001/010-next-charge.bru 00-smoke/flow-001/011-next-debit.bru 00-smoke/flow-001/012-channel-timeout.bru 00-smoke/flow-001/013-next-paid.bru 00-smoke/flow-001/014-renew.bru 00-smoke/flow-001/015-renewed.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": []
+  }
+}

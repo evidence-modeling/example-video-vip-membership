@@ -1,0 +1,128 @@
+{
+  "id": "S13",
+  "kind": "slice",
+  "tier": "happy",
+  "title": "Implement POST /auto-renewals/{contractId}/stop-renewal/confirmation",
+  "dependsOn": [
+    "S12"
+  ],
+  "introducedIn": {
+    "flowId": "cooling-off-refund",
+    "flowFolder": "10-happy-path/flow-001",
+    "stepSeq": 11,
+    "stepRef": "cooling-off-refund#stopped",
+    "bruFile": "10-happy-path/flow-001/011-stopped.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+    "method": "POST",
+    "path": "/auto-renewals/{contractId}/stop-renewal/confirmation",
+    "itemPath": "/stop-renewal-confirmations/{stopRenewalConfirmationId}",
+    "entityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+    "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+    "purpose": "confirm",
+    "shape": "singleton",
+    "summary": "登记自动续费关闭确认",
+    "allowedRoles": [
+      "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+    ],
+    "callerFields": [],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "authorization_id",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+    "method": "GET",
+    "path": "/stop-renewal-confirmations/{stopRenewalConfirmationId}",
+    "entityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+    "responseShape": "item",
+    "allowedRoles": [
+      "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+      "d983f38e-de18-59d6-a8be-6f782be5efcc"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:request",
+    "ev:contract"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [],
+  "rules": [
+    {
+      "id": "rule.closed-authorization",
+      "kind": "derivation",
+      "label": "记录本次操作对应的续费授权编号",
+      "targetAttr": "authorization_id",
+      "expression": "authorization.id"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-001",
+    "prefixFiles": [
+      "10-happy-path/flow-001/001-join.bru",
+      "10-happy-path/flow-001/002-terms.bru",
+      "10-happy-path/flow-001/003-enroll.bru",
+      "10-happy-path/flow-001/004-enabled.bru",
+      "10-happy-path/flow-001/005-charge.bru",
+      "10-happy-path/flow-001/006-debit.bru",
+      "10-happy-path/flow-001/007-paid.bru",
+      "10-happy-path/flow-001/008-activate.bru",
+      "10-happy-path/flow-001/009-activated.bru",
+      "10-happy-path/flow-001/010-stop.bru",
+      "10-happy-path/flow-001/011-stopped.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-join.bru 10-happy-path/flow-001/002-terms.bru 10-happy-path/flow-001/003-enroll.bru 10-happy-path/flow-001/004-enabled.bru 10-happy-path/flow-001/005-charge.bru 10-happy-path/flow-001/006-debit.bru 10-happy-path/flow-001/007-paid.bru 10-happy-path/flow-001/008-activate.bru 10-happy-path/flow-001/009-activated.bru 10-happy-path/flow-001/010-stop.bru 10-happy-path/flow-001/011-stopped.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "cooling-off-refund__neg__stopped__auth-forbidden-role",
+        "folder": "30-derived-neg/cooling-off-refund__neg__stopped__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "d983f38e-de18-59d6-a8be-6f782be5efcc",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "cooling-off-refund#stopped",
+        "stepCount": 11,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__stopped__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "cooling-off-refund__neg__stopped__input-forbidden-field-id",
+        "folder": "30-derived-neg/cooling-off-refund__neg__stopped__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "cooling-off-refund#stopped",
+        "stepCount": 11,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__stopped__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "cooling-off-refund__neg__stopped__state-duplicate-singleton",
+        "folder": "30-derived-neg/cooling-off-refund__neg__stopped__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "cooling-off-refund#stopped",
+        "stepCount": 12,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__stopped__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

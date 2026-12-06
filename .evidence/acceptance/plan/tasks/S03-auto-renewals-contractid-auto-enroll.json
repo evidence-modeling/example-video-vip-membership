@@ -1,0 +1,175 @@
+{
+  "id": "S03",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /auto-renewals/{contractId}/auto-enroll",
+  "dependsOn": [
+    "S02"
+  ],
+  "introducedIn": {
+    "flowId": "purchase-and-activate",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 3,
+    "stepRef": "purchase-and-activate#enroll",
+    "bruFile": "00-smoke/flow-001/003-enroll.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+    "method": "POST",
+    "path": "/auto-renewals/{contractId}/auto-enroll",
+    "itemPath": "/auto-enroll-requests/{autoEnrollRequestId}",
+    "entityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+    "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+    "purpose": "request",
+    "shape": "singleton",
+    "summary": "发起自动续费开通申请，开启一个有截止时间的履约窗口",
+    "allowedRoles": [
+      "d983f38e-de18-59d6-a8be-6f782be5efcc"
+    ],
+    "callerFields": [],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+    "method": "GET",
+    "path": "/auto-enroll-requests/{autoEnrollRequestId}",
+    "entityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+    "responseShape": "item",
+    "allowedRoles": [
+      "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+      "d983f38e-de18-59d6-a8be-6f782be5efcc"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:contract",
+    "ev:result",
+    "ev:confirm-auto-enroll"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+      "targetRouteId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+      "rel": "ev:confirm-auto-enroll",
+      "templateKey": "confirm-auto-enroll",
+      "title": "登记自动续费开通确认",
+      "target": "/auto-renewals/{contractId}/auto-enroll/confirmation",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+      "targetRouteId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+      "rel": "ev:confirm-auto-enroll",
+      "templateKey": "confirm-auto-enroll",
+      "title": "登记自动续费开通确认",
+      "target": "/auto-renewals/{contractId}/auto-enroll/confirmation",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.request.auto-enroll-deadline",
+      "kind": "derivation",
+      "label": "自动续费开通申请自发起起 24 小时有效",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"24h\")"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-join.bru",
+      "00-smoke/flow-001/002-terms.bru",
+      "00-smoke/flow-001/003-enroll.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-join.bru 00-smoke/flow-001/002-terms.bru 00-smoke/flow-001/003-enroll.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "purchase-and-activate__neg__enroll__auth-forbidden-role",
+        "folder": "30-derived-neg/purchase-and-activate__neg__enroll__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#enroll",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__enroll__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "purchase-and-activate__neg__enroll__input-forbidden-field-id",
+        "folder": "30-derived-neg/purchase-and-activate__neg__enroll__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#enroll",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__enroll__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "purchase-and-activate__neg__enroll__state-duplicate-singleton",
+        "folder": "30-derived-neg/purchase-and-activate__neg__enroll__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#enroll",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__enroll__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "cooling-off-refund__neg__purchase-and-activate%23enroll__auth-forbidden-role",
+        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523enroll__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "purchase-and-activate#enroll",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523enroll__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "cooling-off-refund__neg__purchase-and-activate%23enroll__input-forbidden-field-id",
+        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523enroll__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "purchase-and-activate#enroll",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523enroll__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "cooling-off-refund__neg__purchase-and-activate%23enroll__state-duplicate-singleton",
+        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523enroll__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "purchase-and-activate#enroll",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523enroll__state-duplicate-singleton --env test --bail)"
+      }
+    ]
+  }
+}

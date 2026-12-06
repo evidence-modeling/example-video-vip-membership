@@ -1,0 +1,151 @@
+{
+  "id": "S12",
+  "kind": "slice",
+  "tier": "happy",
+  "title": "Implement POST /auto-renewals/{contractId}/stop-renewal",
+  "dependsOn": [
+    "S04"
+  ],
+  "introducedIn": {
+    "flowId": "cooling-off-refund",
+    "flowFolder": "10-happy-path/flow-001",
+    "stepSeq": 10,
+    "stepRef": "cooling-off-refund#stop",
+    "bruFile": "10-happy-path/flow-001/010-stop.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+    "method": "POST",
+    "path": "/auto-renewals/{contractId}/stop-renewal",
+    "itemPath": "/stop-renewal-requests/{stopRenewalRequestId}",
+    "entityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+    "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+    "purpose": "request",
+    "shape": "singleton",
+    "summary": "发起自动续费退订申请，开启一个有截止时间的履约窗口",
+    "allowedRoles": [
+      "d983f38e-de18-59d6-a8be-6f782be5efcc"
+    ],
+    "callerFields": [],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+    "method": "GET",
+    "path": "/stop-renewal-requests/{stopRenewalRequestId}",
+    "entityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+    "responseShape": "item",
+    "allowedRoles": [
+      "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+      "d983f38e-de18-59d6-a8be-6f782be5efcc"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:contract",
+    "ev:result",
+    "ev:confirm-stop-renewal"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+      "targetRouteId": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+      "rel": "ev:confirm-stop-renewal",
+      "templateKey": "confirm-stop-renewal",
+      "title": "登记自动续费关闭确认",
+      "target": "/auto-renewals/{contractId}/stop-renewal/confirmation",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+      "targetRouteId": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+      "rel": "ev:confirm-stop-renewal",
+      "templateKey": "confirm-stop-renewal",
+      "title": "登记自动续费关闭确认",
+      "target": "/auto-renewals/{contractId}/stop-renewal/confirmation",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.request.stop-renewal-deadline",
+      "kind": "derivation",
+      "label": "自动续费退订申请自发起起 24 小时有效",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"24h\")"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-001",
+    "prefixFiles": [
+      "10-happy-path/flow-001/001-join.bru",
+      "10-happy-path/flow-001/002-terms.bru",
+      "10-happy-path/flow-001/003-enroll.bru",
+      "10-happy-path/flow-001/004-enabled.bru",
+      "10-happy-path/flow-001/005-charge.bru",
+      "10-happy-path/flow-001/006-debit.bru",
+      "10-happy-path/flow-001/007-paid.bru",
+      "10-happy-path/flow-001/008-activate.bru",
+      "10-happy-path/flow-001/009-activated.bru",
+      "10-happy-path/flow-001/010-stop.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-join.bru 10-happy-path/flow-001/002-terms.bru 10-happy-path/flow-001/003-enroll.bru 10-happy-path/flow-001/004-enabled.bru 10-happy-path/flow-001/005-charge.bru 10-happy-path/flow-001/006-debit.bru 10-happy-path/flow-001/007-paid.bru 10-happy-path/flow-001/008-activate.bru 10-happy-path/flow-001/009-activated.bru 10-happy-path/flow-001/010-stop.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "cooling-off-refund__neg__stop__auth-forbidden-role",
+        "folder": "30-derived-neg/cooling-off-refund__neg__stop__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "cooling-off-refund#stop",
+        "stepCount": 10,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__stop__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "cooling-off-refund__neg__stop__input-forbidden-field-id",
+        "folder": "30-derived-neg/cooling-off-refund__neg__stop__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "cooling-off-refund#stop",
+        "stepCount": 10,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__stop__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "cooling-off-refund__neg__stop__state-duplicate-singleton",
+        "folder": "30-derived-neg/cooling-off-refund__neg__stop__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "cooling-off-refund#stop",
+        "stepCount": 11,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__stop__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "G99",
+  "kind": "gate",
+  "title": "Run the layered acceptance gates",
+  "dependsOn": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15"
+  ],
+  "gates": {
+    "smoke": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke -r --env test --bail)",
+    "happy": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path -r --env test)",
+    "authoredNegative": null,
+    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 10-happy-path 30-derived-neg -r --env test)"
+  },
+  "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
+  "unexercisedPostRoutes": [],
+  "limitations": [
+    "派生属性 confirmation.auto-debit.recharge_id、confirmation.stop-renewal.authorization_id、request.auto-debit.expired_at、request.auto-debit.authorization_id、request.auto-enroll.expired_at、request.stop-renewal.expired_at、confirmation.activation.active_from、confirmation.activation.active_until、confirmation.refund.original_transaction_id、confirmation.refund.refunded_minor、confirmation.renewal.transaction_id、confirmation.renewal.paid_minor、confirmation.renewal.active_until、request.activation.expired_at、request.recharge.expired_at、request.refund.expired_at、request.renewal.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "id": "S04",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /auto-renewals/{contractId}/auto-enroll/confirmation",
+  "dependsOn": [
+    "S03"
+  ],
+  "introducedIn": {
+    "flowId": "purchase-and-activate",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 4,
+    "stepRef": "purchase-and-activate#enabled",
+    "bruFile": "00-smoke/flow-001/004-enabled.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+    "method": "POST",
+    "path": "/auto-renewals/{contractId}/auto-enroll/confirmation",
+    "itemPath": "/auto-enroll-confirmations/{autoEnrollConfirmationId}",
+    "entityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+    "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+    "purpose": "confirm",
+    "shape": "singleton",
+    "summary": "登记自动续费开通确认",
+    "allowedRoles": [
+      "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+    ],
+    "callerFields": [],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+    "method": "GET",
+    "path": "/auto-enroll-confirmations/{autoEnrollConfirmationId}",
+    "entityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+    "responseShape": "item",
+    "allowedRoles": [
+      "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+      "d983f38e-de18-59d6-a8be-6f782be5efcc"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:request-auto-debit",
+    "ev:request",
+    "ev:contract",
+    "ev:request-stop-renewal"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+      "targetRouteId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+      "rel": "ev:request-auto-debit",
+      "templateKey": "request-auto-debit",
+      "title": "发起自动代扣申请，开启一个有截止时间的履约窗口",
+      "target": "/auto-renewals/{contractId}/auto-debits",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "recharge_id",
+          "prompt": "本次扣款对应的充值申请编号",
+          "required": true
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+      "targetRouteId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+      "rel": "ev:request-stop-renewal",
+      "templateKey": "request-stop-renewal",
+      "title": "发起自动续费退订申请，开启一个有截止时间的履约窗口",
+      "target": "/auto-renewals/{contractId}/stop-renewal",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+      "targetRouteId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+      "rel": "ev:request-auto-debit",
+      "templateKey": "request-auto-debit",
+      "title": "发起自动代扣申请，开启一个有截止时间的履约窗口",
+      "target": "/auto-renewals/{contractId}/auto-debits",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "recharge_id",
+          "prompt": "本次扣款对应的充值申请编号",
+          "required": true
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+      "targetRouteId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+      "rel": "ev:request-stop-renewal",
+      "templateKey": "request-stop-renewal",
+      "title": "发起自动续费退订申请，开启一个有截止时间的履约窗口",
+      "target": "/auto-renewals/{contractId}/stop-renewal",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    }
+  ],
+  "rules": [],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-join.bru",
+      "00-smoke/flow-001/002-terms.bru",
+      "00-smoke/flow-001/003-enroll.bru",
+      "00-smoke/flow-001/004-enabled.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-join.bru 00-smoke/flow-001/002-terms.bru 00-smoke/flow-001/003-enroll.bru 00-smoke/flow-001/004-enabled.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "purchase-and-activate__neg__enabled__auth-forbidden-role",
+        "folder": "30-derived-neg/purchase-and-activate__neg__enabled__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "d983f38e-de18-59d6-a8be-6f782be5efcc",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#enabled",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__enabled__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "purchase-and-activate__neg__enabled__input-forbidden-field-id",
+        "folder": "30-derived-neg/purchase-and-activate__neg__enabled__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#enabled",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__enabled__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "purchase-and-activate__neg__enabled__state-duplicate-singleton",
+        "folder": "30-derived-neg/purchase-and-activate__neg__enabled__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#enabled",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__enabled__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "cooling-off-refund__neg__purchase-and-activate%23enabled__auth-forbidden-role",
+        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523enabled__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "d983f38e-de18-59d6-a8be-6f782be5efcc",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "purchase-and-activate#enabled",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523enabled__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "cooling-off-refund__neg__purchase-and-activate%23enabled__input-forbidden-field-id",
+        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523enabled__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "purchase-and-activate#enabled",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523enabled__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "cooling-off-refund__neg__purchase-and-activate%23enabled__state-duplicate-singleton",
+        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523enabled__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "purchase-and-activate#enabled",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523enabled__state-duplicate-singleton --env test --bail)"
+      }
+    ]
+  }
+}

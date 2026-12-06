@@ -1,0 +1,171 @@
+{
+  "id": "S07",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /auto-debit-requests/{autoDebitRequestId}/confirmation",
+  "dependsOn": [
+    "S06"
+  ],
+  "introducedIn": {
+    "flowId": "purchase-and-activate",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 7,
+    "stepRef": "purchase-and-activate#paid",
+    "bruFile": "00-smoke/flow-001/007-paid.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+    "method": "POST",
+    "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+    "itemPath": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+    "entityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+    "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+    "purpose": "confirm",
+    "shape": "singleton",
+    "summary": "登记自动代扣确认",
+    "allowedRoles": [
+      "d983f38e-de18-59d6-a8be-6f782be5efcc",
+      "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+    ],
+    "callerFields": [],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "transaction_id",
+        "reason": "service-value"
+      },
+      {
+        "name": "paid_minor",
+        "reason": "service-value"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "recharge_id",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+    "method": "GET",
+    "path": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+    "entityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+    "responseShape": "item",
+    "allowedRoles": [
+      "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+      "d983f38e-de18-59d6-a8be-6f782be5efcc"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:request",
+    "ev:contract"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [],
+  "rules": [
+    {
+      "id": "rule.debit-recharge",
+      "kind": "derivation",
+      "label": "扣款回执标明实际支付的充值申请",
+      "targetAttr": "recharge_id",
+      "expression": "debit.recharge_id"
+    },
+    {
+      "id": "rule.fee-completed",
+      "kind": "completion",
+      "label": "充值申请须在窗口内收到足额的对应扣款",
+      "targetAttr": null,
+      "expression": "payment.recharge_id == bill.id && payment.paid_minor == agreement.fee_minor && payment.confirmed_at >= bill.started_at && payment.confirmed_at <= bill.expired_at"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-join.bru",
+      "00-smoke/flow-001/002-terms.bru",
+      "00-smoke/flow-001/003-enroll.bru",
+      "00-smoke/flow-001/004-enabled.bru",
+      "00-smoke/flow-001/005-charge.bru",
+      "00-smoke/flow-001/006-debit.bru",
+      "00-smoke/flow-001/007-paid.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-join.bru 00-smoke/flow-001/002-terms.bru 00-smoke/flow-001/003-enroll.bru 00-smoke/flow-001/004-enabled.bru 00-smoke/flow-001/005-charge.bru 00-smoke/flow-001/006-debit.bru 00-smoke/flow-001/007-paid.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "purchase-and-activate__neg__paid__auth-forbidden-role",
+        "folder": "30-derived-neg/purchase-and-activate__neg__paid__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#paid",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__paid__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "purchase-and-activate__neg__paid__input-forbidden-field-id",
+        "folder": "30-derived-neg/purchase-and-activate__neg__paid__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#paid",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__paid__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "purchase-and-activate__neg__paid__state-duplicate-singleton",
+        "folder": "30-derived-neg/purchase-and-activate__neg__paid__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#paid",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__paid__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "cooling-off-refund__neg__purchase-and-activate%23paid__auth-forbidden-role",
+        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523paid__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "purchase-and-activate#paid",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523paid__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "cooling-off-refund__neg__purchase-and-activate%23paid__input-forbidden-field-id",
+        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523paid__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "purchase-and-activate#paid",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523paid__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "cooling-off-refund__neg__purchase-and-activate%23paid__state-duplicate-singleton",
+        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523paid__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "purchase-and-activate#paid",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523paid__state-duplicate-singleton --env test --bail)"
+      }
+    ]
+  }
+}

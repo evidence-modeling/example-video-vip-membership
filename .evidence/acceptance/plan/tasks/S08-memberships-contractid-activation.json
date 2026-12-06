@@ -1,0 +1,185 @@
+{
+  "id": "S08",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /memberships/{contractId}/activation",
+  "dependsOn": [
+    "S07",
+    "S01"
+  ],
+  "introducedIn": {
+    "flowId": "purchase-and-activate",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 8,
+    "stepRef": "purchase-and-activate#activate",
+    "bruFile": "00-smoke/flow-001/008-activate.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+    "method": "POST",
+    "path": "/memberships/{contractId}/activation",
+    "itemPath": "/activation-requests/{activationRequestId}",
+    "entityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+    "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+    "purpose": "request",
+    "shape": "singleton",
+    "summary": "发起会员权益开通申请，开启一个有截止时间的履约窗口",
+    "allowedRoles": [
+      "13995f1a-e06f-5f09-955f-098486f65417"
+    ],
+    "callerFields": [],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "active_until",
+        "reason": "service-value"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+    "method": "GET",
+    "path": "/activation-requests/{activationRequestId}",
+    "entityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+    "responseShape": "item",
+    "allowedRoles": [
+      "13995f1a-e06f-5f09-955f-098486f65417",
+      "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:contract",
+    "ev:result",
+    "ev:confirm-activation"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+      "targetRouteId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+      "rel": "ev:confirm-activation",
+      "templateKey": "confirm-activation",
+      "title": "登记会员权益开通回执",
+      "target": "/memberships/{contractId}/activation/confirmation",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+      "targetRouteId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+      "rel": "ev:confirm-activation",
+      "templateKey": "confirm-activation",
+      "title": "登记会员权益开通回执",
+      "target": "/memberships/{contractId}/activation/confirmation",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.request.activation-deadline",
+      "kind": "derivation",
+      "label": "会员权益开通申请自发起起 24 小时有效",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"24h\")"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-join.bru",
+      "00-smoke/flow-001/002-terms.bru",
+      "00-smoke/flow-001/003-enroll.bru",
+      "00-smoke/flow-001/004-enabled.bru",
+      "00-smoke/flow-001/005-charge.bru",
+      "00-smoke/flow-001/006-debit.bru",
+      "00-smoke/flow-001/007-paid.bru",
+      "00-smoke/flow-001/008-activate.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-join.bru 00-smoke/flow-001/002-terms.bru 00-smoke/flow-001/003-enroll.bru 00-smoke/flow-001/004-enabled.bru 00-smoke/flow-001/005-charge.bru 00-smoke/flow-001/006-debit.bru 00-smoke/flow-001/007-paid.bru 00-smoke/flow-001/008-activate.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "purchase-and-activate__neg__activate__auth-forbidden-role",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activate__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#activate",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activate__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "purchase-and-activate__neg__activate__input-forbidden-field-id",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activate__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#activate",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activate__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "purchase-and-activate__neg__activate__state-duplicate-singleton",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activate__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#activate",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activate__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "cooling-off-refund__neg__purchase-and-activate%23activate__auth-forbidden-role",
+        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523activate__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "purchase-and-activate#activate",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523activate__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "cooling-off-refund__neg__purchase-and-activate%23activate__input-forbidden-field-id",
+        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523activate__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "purchase-and-activate#activate",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523activate__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "cooling-off-refund__neg__purchase-and-activate%23activate__state-duplicate-singleton",
+        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523activate__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "purchase-and-activate#activate",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523activate__state-duplicate-singleton --env test --bail)"
+      }
+    ]
+  }
+}

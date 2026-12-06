@@ -1,0 +1,149 @@
+{
+  "id": "S14",
+  "kind": "slice",
+  "tier": "happy",
+  "title": "Implement POST /memberships/{contractId}/refund",
+  "dependsOn": [
+    "S09",
+    "S13"
+  ],
+  "introducedIn": {
+    "flowId": "cooling-off-refund",
+    "flowFolder": "10-happy-path/flow-001",
+    "stepSeq": 13,
+    "stepRef": "cooling-off-refund#cancel",
+    "bruFile": "10-happy-path/flow-001/013-cancel.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+    "method": "POST",
+    "path": "/memberships/{contractId}/refund",
+    "itemPath": "/refund-requests/{refundRequestId}",
+    "entityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+    "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+    "purpose": "request",
+    "shape": "singleton",
+    "summary": "发起会员退订退款申请，开启一个有截止时间的履约窗口",
+    "allowedRoles": [
+      "13995f1a-e06f-5f09-955f-098486f65417"
+    ],
+    "callerFields": [
+      {
+        "name": "requested_minor",
+        "required": true,
+        "type": "int"
+      },
+      {
+        "name": "recharge_id",
+        "required": true,
+        "type": "id"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+    "method": "GET",
+    "path": "/refund-requests/{refundRequestId}",
+    "entityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+    "responseShape": "item",
+    "allowedRoles": [
+      "13995f1a-e06f-5f09-955f-098486f65417",
+      "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:contract",
+    "ev:result",
+    "ev:confirm-refund"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+      "targetRouteId": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f",
+      "rel": "ev:confirm-refund",
+      "templateKey": "confirm-refund",
+      "title": "登记原路退款回执",
+      "target": "/memberships/{contractId}/refund/confirmation",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+      "targetRouteId": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f",
+      "rel": "ev:confirm-refund",
+      "templateKey": "confirm-refund",
+      "title": "登记原路退款回执",
+      "target": "/memberships/{contractId}/refund/confirmation",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.cooling-deadline",
+      "kind": "derivation",
+      "label": "冷静期自原支付成功起七天",
+      "targetAttr": "expired_at",
+      "expression": "payment.confirmed_at + duration(\"168h\")"
+    },
+    {
+      "id": "rule.refund-eligible",
+      "kind": "eligibility",
+      "label": "冷静期内的退款申请金额须为正且不超过实付",
+      "targetAttr": null,
+      "expression": "request.recharge_id == payment.recharge_id && request.started_at >= payment.confirmed_at && request.started_at <= (payment.confirmed_at + duration(\"168h\")) && request.requested_minor > 0 && request.requested_minor <= payment.paid_minor"
+    }
+  ],
+  "inlineNegativeSteps": [
+    {
+      "seq": 12,
+      "ref": "cooling-off-refund#excess-refund",
+      "status": 422,
+      "bruFile": "10-happy-path/flow-001/012-excess-refund.bru"
+    }
+  ],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-001",
+    "prefixFiles": [
+      "10-happy-path/flow-001/001-join.bru",
+      "10-happy-path/flow-001/002-terms.bru",
+      "10-happy-path/flow-001/003-enroll.bru",
+      "10-happy-path/flow-001/004-enabled.bru",
+      "10-happy-path/flow-001/005-charge.bru",
+      "10-happy-path/flow-001/006-debit.bru",
+      "10-happy-path/flow-001/007-paid.bru",
+      "10-happy-path/flow-001/008-activate.bru",
+      "10-happy-path/flow-001/009-activated.bru",
+      "10-happy-path/flow-001/010-stop.bru",
+      "10-happy-path/flow-001/011-stopped.bru",
+      "10-happy-path/flow-001/012-excess-refund.bru",
+      "10-happy-path/flow-001/013-cancel.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-join.bru 10-happy-path/flow-001/002-terms.bru 10-happy-path/flow-001/003-enroll.bru 10-happy-path/flow-001/004-enabled.bru 10-happy-path/flow-001/005-charge.bru 10-happy-path/flow-001/006-debit.bru 10-happy-path/flow-001/007-paid.bru 10-happy-path/flow-001/008-activate.bru 10-happy-path/flow-001/009-activated.bru 10-happy-path/flow-001/010-stop.bru 10-happy-path/flow-001/011-stopped.bru 10-happy-path/flow-001/012-excess-refund.bru 10-happy-path/flow-001/013-cancel.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": []
+  }
+}
