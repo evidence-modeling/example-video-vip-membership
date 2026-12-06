@@ -670,7 +670,80 @@
       "supplies": []
     }
   ],
-  "diagnostics": [],
+  "diagnostics": [
+    {
+      "category": "design",
+      "code": "API_DEAD_END_REQUEST",
+      "gapKey": "dead-end:route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "location": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "message": "履约请求「充值申请」缺少后续确认或违约处置入口，流程在此处形成死胡同。",
+      "severity": "gap",
+      "targetRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+      "message": "角色「个人会员」虽有权执行 /memberships/{contractId}/renewals，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "1b65ef0a-0844-5c72-be84-93d554094d30"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+      "message": "角色「个人会员」虽有权执行 /memberships/{contractId}/activation，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+      "message": "角色「支付通道」虽有权执行 /auto-debit-requests/{autoDebitRequestId}/confirmation，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+      "message": "角色「续费订户」虽有权执行 /auto-renewals/{contractId}/stop-renewal，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "message": "角色「会员服务商」虽有权执行 /memberships/{contractId}/recharges，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+      "message": "角色「续费订户」虽有权执行 /auto-renewals/{contractId}/auto-enroll，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+      "message": "角色「个人会员」虽有权执行 /memberships/{contractId}/refund，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+      "message": "角色「续费服务商」虽有权执行 /auto-renewals/{contractId}/auto-debits，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+      "message": "角色「会员服务商」虽有权执行 /memberships/{contractId}/activation/confirmation，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
+    }
+  ],
   "digests": {
     "model": "sha256:92433f12400ea2d3818f20c7c189107b6765189112625f3b314a86636f70fc8d"
   },
@@ -1415,6 +1488,2742 @@
   "modelId": "video-vip-membership",
   "modelName": "在线视频会员订阅与自动续费",
   "modelVersion": "1.0.0",
+  "network": {
+    "breachDeclarations": [],
+    "clusters": [
+      {
+        "contextRef": "b462fada-7881-5baf-86f6-b0b10ac8de85",
+        "nodeIds": [
+          "route.list.419a50cd-283c-57f1-905c-6e967b68930a",
+          "route.read.419a50cd-283c-57f1-905c-6e967b68930a"
+        ]
+      },
+      {
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "nodeIds": [
+          "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+          "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+          "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+          "route.ledger.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+          "route.list.685bbe02-6128-5e1d-bf7a-1ac562607671",
+          "route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+          "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+          "route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+          "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
+          "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+          "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+          "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+          "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+          "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+          "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+          "route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671",
+          "capability:acd5f879-abfa-5b3e-a716-fd82f0f42158:execute_auto_debit",
+          "capability:acd5f879-abfa-5b3e-a716-fd82f0f42158:confirmConfirmationAutoDebit"
+        ]
+      },
+      {
+        "contextRef": "60102e20-279e-5d7f-a9a5-adafba5e476f",
+        "nodeIds": [
+          "route.list.e86428e5-8084-5692-a860-5032b2d808a2",
+          "route.read.e86428e5-8084-5692-a860-5032b2d808a2"
+        ]
+      },
+      {
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "nodeIds": [
+          "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+          "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f",
+          "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f",
+          "route.ledger.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+          "route.ledger.1b65ef0a-0844-5c72-be84-93d554094d30",
+          "route.list.f753be58-567e-55d6-b7de-2596b50e712b",
+          "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+          "route.read.49b445a7-fc01-56f0-b2d6-226a311e953f",
+          "route.read.4794f9dd-05c3-5239-8538-65b586158f5f",
+          "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+          "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+          "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+          "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+          "route.read.1b65ef0a-0844-5c72-be84-93d554094d30",
+          "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+          "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+          "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+          "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+          "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
+          "capability:4652a63a-89c6-5332-a361-c951013bf257:calculate_entitlement_window"
+        ]
+      },
+      {
+        "contextRef": "0b0c1197-d612-5d36-bbc8-e5669f95ac7a",
+        "nodeIds": [
+          "route.list.f8ada2bc-f147-53f7-81dc-bab49b236aac",
+          "route.read.f8ada2bc-f147-53f7-81dc-bab49b236aac"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\",\"ev:request\",\"route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "sourceId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "targetEntityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "targetId": "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78"
+      },
+      {
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\",\"self\",\"route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "sourceId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "targetEntityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "targetId": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
+      },
+      {
+        "allowedRoleRefs": [
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed\",\"ev:request\",\"route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "sourceId": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "targetEntityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "targetId": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd"
+      },
+      {
+        "allowedRoleRefs": [
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed\",\"self\",\"route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "sourceId": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "targetEntityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "targetId": "route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff\",\"ev:request\",\"route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "sourceId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "targetEntityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "targetId": "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff\",\"self\",\"route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "sourceId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "targetEntityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "targetId": "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff"
+      },
+      {
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f\",\"ev:request\",\"route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "sourceId": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "targetEntityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "targetId": "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+      },
+      {
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f\",\"self\",\"route.read.49b445a7-fc01-56f0-b2d6-226a311e953f\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "sourceId": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "targetEntityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "targetId": "route.read.49b445a7-fc01-56f0-b2d6-226a311e953f"
+      },
+      {
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f\",\"ev:request\",\"route.read.1b65ef0a-0844-5c72-be84-93d554094d30\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+        "sourceId": "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f",
+        "targetEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetId": "route.read.1b65ef0a-0844-5c72-be84-93d554094d30"
+      },
+      {
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f\",\"self\",\"route.read.4794f9dd-05c3-5239-8538-65b586158f5f\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+        "sourceId": "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f",
+        "targetEntityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+        "targetId": "route.read.4794f9dd-05c3-5239-8538-65b586158f5f"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e\",\"ev:request\",\"route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "sourceId": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "targetEntityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "targetId": "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e\",\"self\",\"route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "sourceId": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "targetEntityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "targetId": "route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\",\"ev:contract\",\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "sourceId": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "targetEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\",\"ev:request\",\"route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "sourceId": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "targetEntityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "targetId": "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed\",\"ev:contract\",\"route.read.685bbe02-6128-5e1d-bf7a-1ac562607671\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "sourceId": "route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "targetEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed\",\"ev:request\",\"route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "sourceId": "route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "targetEntityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "targetId": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff\",\"ev:contract\",\"route.read.685bbe02-6128-5e1d-bf7a-1ac562607671\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "sourceId": "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "targetEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff\",\"ev:request\",\"route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "sourceId": "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "targetEntityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "targetId": "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.49b445a7-fc01-56f0-b2d6-226a311e953f\",\"ev:contract\",\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "sourceId": "route.read.49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "targetEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.49b445a7-fc01-56f0-b2d6-226a311e953f\",\"ev:request\",\"route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "sourceId": "route.read.49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "targetEntityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "targetId": "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.4794f9dd-05c3-5239-8538-65b586158f5f\",\"ev:contract\",\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+        "sourceId": "route.read.4794f9dd-05c3-5239-8538-65b586158f5f",
+        "targetEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.4794f9dd-05c3-5239-8538-65b586158f5f\",\"ev:request\",\"route.read.1b65ef0a-0844-5c72-be84-93d554094d30\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+        "sourceId": "route.read.4794f9dd-05c3-5239-8538-65b586158f5f",
+        "targetEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetId": "route.read.1b65ef0a-0844-5c72-be84-93d554094d30"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e\",\"ev:contract\",\"route.read.685bbe02-6128-5e1d-bf7a-1ac562607671\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "sourceId": "route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "targetEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e\",\"ev:request\",\"route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "sourceId": "route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "targetEntityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "targetId": "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78\",\"ev:contract\",\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "sourceId": "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "targetEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78\",\"ev:result\",\"route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\"]",
+        "layer": "navigation",
+        "rel": "ev:result",
+        "sourceEntityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "sourceId": "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "targetEntityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "targetId": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd\",\"ev:contract\",\"route.read.685bbe02-6128-5e1d-bf7a-1ac562607671\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "sourceId": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "targetEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd\",\"ev:result\",\"route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed\"]",
+        "layer": "navigation",
+        "rel": "ev:result",
+        "sourceEntityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "sourceId": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "targetEntityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "targetId": "route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32\",\"ev:contract\",\"route.read.685bbe02-6128-5e1d-bf7a-1ac562607671\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "sourceId": "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "targetEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32\",\"ev:result\",\"route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff\"]",
+        "layer": "navigation",
+        "rel": "ev:result",
+        "sourceEntityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "sourceId": "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "targetEntityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "targetId": "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"ev:contract\",\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "sourceId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "targetEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b"
+      },
+      {
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"ev:result\",\"route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed\"]",
+        "layer": "navigation",
+        "rel": "ev:result",
+        "sourceEntityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "sourceId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "targetEntityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "targetId": "route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\",\"ev:contract\",\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "sourceId": "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "targetEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\",\"ev:result\",\"route.read.49b445a7-fc01-56f0-b2d6-226a311e953f\"]",
+        "layer": "navigation",
+        "rel": "ev:result",
+        "sourceEntityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "sourceId": "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "targetEntityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "targetId": "route.read.49b445a7-fc01-56f0-b2d6-226a311e953f"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.1b65ef0a-0844-5c72-be84-93d554094d30\",\"ev:contract\",\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "sourceId": "route.read.1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.1b65ef0a-0844-5c72-be84-93d554094d30\",\"ev:result\",\"route.read.4794f9dd-05c3-5239-8538-65b586158f5f\"]",
+        "layer": "navigation",
+        "rel": "ev:result",
+        "sourceEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "sourceId": "route.read.1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetEntityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+        "targetId": "route.read.4794f9dd-05c3-5239-8538-65b586158f5f"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\",\"ev:contract\",\"route.read.685bbe02-6128-5e1d-bf7a-1ac562607671\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "sourceId": "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "targetEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\",\"ev:result\",\"route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e\"]",
+        "layer": "navigation",
+        "rel": "ev:result",
+        "sourceEntityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "sourceId": "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "targetEntityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "targetId": "route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78\",\"self\",\"route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "sourceId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "targetEntityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "targetId": "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd\",\"self\",\"route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "sourceId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "targetEntityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "targetId": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd"
+      },
+      {
+        "allowedRoleRefs": [
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32\",\"self\",\"route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "sourceId": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "targetEntityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "targetId": "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32"
+      },
+      {
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"self\",\"route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "sourceId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "targetEntityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "targetId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\",\"self\",\"route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "sourceId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "targetEntityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "targetId": "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.1b65ef0a-0844-5c72-be84-93d554094d30\",\"self\",\"route.read.1b65ef0a-0844-5c72-be84-93d554094d30\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "sourceId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetId": "route.read.1b65ef0a-0844-5c72-be84-93d554094d30"
+      },
+      {
+        "allowedRoleRefs": [
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\",\"self\",\"route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "sourceId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "targetEntityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "targetId": "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671\",\"self\",\"route.read.685bbe02-6128-5e1d-bf7a-1ac562607671\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "sourceId": "route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.f753be58-567e-55d6-b7de-2596b50e712b\",\"self\",\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "sourceId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "requested_minor",
+              "prompt": "申请退款金额",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "recharge_id",
+              "prompt": "原充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-refund",
+          "sourceRouteId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+          "target": "/memberships/{contractId}/refund",
+          "targetRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+          "templateKey": "request-refund",
+          "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\",\"ev:request-refund\",\"route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\"]",
+        "layer": "transition",
+        "rel": "ev:request-refund",
+        "sourceEntityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "sourceId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "targetEntityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "targetId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "period_number",
+              "prompt": "续订期次",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "recharge_id",
+              "prompt": "续订期充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-renewal",
+          "sourceRouteId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+          "target": "/memberships/{contractId}/renewals",
+          "targetRouteId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+          "templateKey": "request-renewal",
+          "title": "发起会员续费申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\",\"ev:request-renewal\",\"route.request.1b65ef0a-0844-5c72-be84-93d554094d30\"]",
+        "layer": "transition",
+        "rel": "ev:request-renewal",
+        "sourceEntityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "sourceId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "targetEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "recharge_id",
+              "prompt": "本次扣款对应的充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-auto-debit",
+          "sourceRouteId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+          "target": "/auto-renewals/{contractId}/auto-debits",
+          "targetRouteId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+          "templateKey": "request-auto-debit",
+          "title": "发起自动代扣申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff\",\"ev:request-auto-debit\",\"route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd\"]",
+        "layer": "transition",
+        "rel": "ev:request-auto-debit",
+        "sourceEntityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "sourceId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "targetEntityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "targetId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-stop-renewal",
+          "sourceRouteId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+          "target": "/auto-renewals/{contractId}/stop-renewal",
+          "targetRouteId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+          "templateKey": "request-stop-renewal",
+          "title": "发起自动续费退订申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff\",\"ev:request-stop-renewal\",\"route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\"]",
+        "layer": "transition",
+        "rel": "ev:request-stop-renewal",
+        "sourceEntityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "sourceId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "targetEntityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "targetId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "requested_minor",
+              "prompt": "申请退款金额",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "recharge_id",
+              "prompt": "原充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-refund",
+          "sourceRouteId": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+          "target": "/memberships/{contractId}/refund",
+          "targetRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+          "templateKey": "request-refund",
+          "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\",\"ev:request-refund\",\"route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\"]",
+        "layer": "transition",
+        "rel": "ev:request-refund",
+        "sourceEntityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "sourceId": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "targetEntityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "targetId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "period_number",
+              "prompt": "续订期次",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "recharge_id",
+              "prompt": "续订期充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-renewal",
+          "sourceRouteId": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+          "target": "/memberships/{contractId}/renewals",
+          "targetRouteId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+          "templateKey": "request-renewal",
+          "title": "发起会员续费申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\",\"ev:request-renewal\",\"route.request.1b65ef0a-0844-5c72-be84-93d554094d30\"]",
+        "layer": "transition",
+        "rel": "ev:request-renewal",
+        "sourceEntityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "sourceId": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "targetEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "recharge_id",
+              "prompt": "本次扣款对应的充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-auto-debit",
+          "sourceRouteId": "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+          "target": "/auto-renewals/{contractId}/auto-debits",
+          "targetRouteId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+          "templateKey": "request-auto-debit",
+          "title": "发起自动代扣申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff\",\"ev:request-auto-debit\",\"route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd\"]",
+        "layer": "transition",
+        "rel": "ev:request-auto-debit",
+        "sourceEntityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "sourceId": "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "targetEntityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "targetId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-stop-renewal",
+          "sourceRouteId": "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+          "target": "/auto-renewals/{contractId}/stop-renewal",
+          "targetRouteId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+          "templateKey": "request-stop-renewal",
+          "title": "发起自动续费退订申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff\",\"ev:request-stop-renewal\",\"route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\"]",
+        "layer": "transition",
+        "rel": "ev:request-stop-renewal",
+        "sourceEntityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "sourceId": "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "targetEntityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "targetId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "recharge_id",
+              "prompt": "本次扣款对应的充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-auto-debit",
+          "sourceRouteId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
+          "target": "/auto-renewals/{contractId}/auto-debits",
+          "targetRouteId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+          "templateKey": "request-auto-debit",
+          "title": "发起自动代扣申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.685bbe02-6128-5e1d-bf7a-1ac562607671\",\"ev:request-auto-debit\",\"route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd\"]",
+        "layer": "transition",
+        "rel": "ev:request-auto-debit",
+        "sourceEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "sourceId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetEntityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "targetId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-auto-enroll",
+          "sourceRouteId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
+          "target": "/auto-renewals/{contractId}/auto-enroll",
+          "targetRouteId": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+          "templateKey": "request-auto-enroll",
+          "title": "发起自动续费开通申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.685bbe02-6128-5e1d-bf7a-1ac562607671\",\"ev:request-auto-enroll\",\"route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32\"]",
+        "layer": "transition",
+        "rel": "ev:request-auto-enroll",
+        "sourceEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "sourceId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetEntityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "targetId": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-stop-renewal",
+          "sourceRouteId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
+          "target": "/auto-renewals/{contractId}/stop-renewal",
+          "targetRouteId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+          "templateKey": "request-stop-renewal",
+          "title": "发起自动续费退订申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.685bbe02-6128-5e1d-bf7a-1ac562607671\",\"ev:request-stop-renewal\",\"route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\"]",
+        "layer": "transition",
+        "rel": "ev:request-stop-renewal",
+        "sourceEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "sourceId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetEntityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "targetId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-activation",
+          "sourceRouteId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+          "target": "/memberships/{contractId}/activation",
+          "targetRouteId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+          "templateKey": "request-activation",
+          "title": "发起会员权益开通申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:request-activation\",\"route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78\"]",
+        "layer": "transition",
+        "rel": "ev:request-activation",
+        "sourceEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "sourceId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetEntityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "targetId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-recharge",
+          "sourceRouteId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+          "target": "/memberships/{contractId}/recharges",
+          "targetRouteId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+          "templateKey": "request-recharge",
+          "title": "发起充值申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:request-recharge\",\"route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\"]",
+        "layer": "transition",
+        "rel": "ev:request-recharge",
+        "sourceEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "sourceId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetEntityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "targetId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "requested_minor",
+              "prompt": "申请退款金额",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "recharge_id",
+              "prompt": "原充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-refund",
+          "sourceRouteId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+          "target": "/memberships/{contractId}/refund",
+          "targetRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+          "templateKey": "request-refund",
+          "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:request-refund\",\"route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\"]",
+        "layer": "transition",
+        "rel": "ev:request-refund",
+        "sourceEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "sourceId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetEntityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "targetId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "period_number",
+              "prompt": "续订期次",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "recharge_id",
+              "prompt": "续订期充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-renewal",
+          "sourceRouteId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+          "target": "/memberships/{contractId}/renewals",
+          "targetRouteId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+          "templateKey": "request-renewal",
+          "title": "发起会员续费申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:request-renewal\",\"route.request.1b65ef0a-0844-5c72-be84-93d554094d30\"]",
+        "layer": "transition",
+        "rel": "ev:request-renewal",
+        "sourceEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "sourceId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:confirm-activation",
+          "sourceRouteId": "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+          "target": "/memberships/{contractId}/activation/confirmation",
+          "targetRouteId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+          "templateKey": "confirm-activation",
+          "title": "登记会员权益开通回执"
+        },
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78\",\"ev:confirm-activation\",\"route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-activation",
+        "sourceEntityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "sourceId": "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "targetEntityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "targetId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:confirm-auto-debit",
+          "sourceRouteId": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+          "target": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+          "targetRouteId": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+          "templateKey": "confirm-auto-debit",
+          "title": "登记自动代扣确认"
+        },
+        "allowedRoleRefs": [
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd\",\"ev:confirm-auto-debit\",\"route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-auto-debit",
+        "sourceEntityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "sourceId": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "targetEntityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "targetId": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:confirm-auto-enroll",
+          "sourceRouteId": "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+          "target": "/auto-renewals/{contractId}/auto-enroll/confirmation",
+          "targetRouteId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+          "templateKey": "confirm-auto-enroll",
+          "title": "登记自动续费开通确认"
+        },
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32\",\"ev:confirm-auto-enroll\",\"route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-auto-enroll",
+        "sourceEntityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "sourceId": "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "targetEntityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "targetId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-activation",
+          "sourceRouteId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+          "target": "/memberships/{contractId}/activation",
+          "targetRouteId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+          "templateKey": "request-activation",
+          "title": "发起会员权益开通申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"ev:request-activation\",\"route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78\"]",
+        "layer": "transition",
+        "rel": "ev:request-activation",
+        "sourceEntityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "sourceId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "targetEntityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "targetId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "requested_minor",
+              "prompt": "申请退款金额",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "recharge_id",
+              "prompt": "原充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-refund",
+          "sourceRouteId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+          "target": "/memberships/{contractId}/refund",
+          "targetRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+          "templateKey": "request-refund",
+          "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"ev:request-refund\",\"route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\"]",
+        "layer": "transition",
+        "rel": "ev:request-refund",
+        "sourceEntityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "sourceId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "targetEntityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "targetId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "period_number",
+              "prompt": "续订期次",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "recharge_id",
+              "prompt": "续订期充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-renewal",
+          "sourceRouteId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+          "target": "/memberships/{contractId}/renewals",
+          "targetRouteId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+          "templateKey": "request-renewal",
+          "title": "发起会员续费申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"ev:request-renewal\",\"route.request.1b65ef0a-0844-5c72-be84-93d554094d30\"]",
+        "layer": "transition",
+        "rel": "ev:request-renewal",
+        "sourceEntityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "sourceId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "targetEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:confirm-refund",
+          "sourceRouteId": "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+          "target": "/memberships/{contractId}/refund/confirmation",
+          "targetRouteId": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f",
+          "templateKey": "confirm-refund",
+          "title": "登记原路退款回执"
+        },
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\",\"ev:confirm-refund\",\"route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-refund",
+        "sourceEntityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "sourceId": "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "targetEntityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "targetId": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:confirm-renewal",
+          "sourceRouteId": "route.read.1b65ef0a-0844-5c72-be84-93d554094d30",
+          "target": "/renewal-requests/{renewalRequestId}/confirmation",
+          "targetRouteId": "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f",
+          "templateKey": "confirm-renewal",
+          "title": "登记会员续期回执"
+        },
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.1b65ef0a-0844-5c72-be84-93d554094d30\",\"ev:confirm-renewal\",\"route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-renewal",
+        "sourceEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "sourceId": "route.read.1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetEntityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+        "targetId": "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:confirm-stop-renewal",
+          "sourceRouteId": "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+          "target": "/auto-renewals/{contractId}/stop-renewal/confirmation",
+          "targetRouteId": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+          "templateKey": "confirm-stop-renewal",
+          "title": "登记自动续费关闭确认"
+        },
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\",\"ev:confirm-stop-renewal\",\"route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-stop-renewal",
+        "sourceEntityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "sourceId": "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "targetEntityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "targetId": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:confirm-activation",
+          "sourceRouteId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+          "target": "/memberships/{contractId}/activation/confirmation",
+          "targetRouteId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+          "templateKey": "confirm-activation",
+          "title": "登记会员权益开通回执"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78\",\"ev:confirm-activation\",\"route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-activation",
+        "sourceEntityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "sourceId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "targetEntityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "targetId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:confirm-auto-debit",
+          "sourceRouteId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+          "target": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+          "targetRouteId": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+          "templateKey": "confirm-auto-debit",
+          "title": "登记自动代扣确认"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd\",\"ev:confirm-auto-debit\",\"route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-auto-debit",
+        "sourceEntityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "sourceId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "targetEntityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "targetId": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:confirm-auto-enroll",
+          "sourceRouteId": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+          "target": "/auto-renewals/{contractId}/auto-enroll/confirmation",
+          "targetRouteId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+          "templateKey": "confirm-auto-enroll",
+          "title": "登记自动续费开通确认"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32\",\"ev:confirm-auto-enroll\",\"route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-auto-enroll",
+        "sourceEntityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "sourceId": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "targetEntityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "targetId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-activation",
+          "sourceRouteId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+          "target": "/memberships/{contractId}/activation",
+          "targetRouteId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+          "templateKey": "request-activation",
+          "title": "发起会员权益开通申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"ev:request-activation\",\"route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78\"]",
+        "layer": "transition",
+        "rel": "ev:request-activation",
+        "sourceEntityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "sourceId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "targetEntityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "targetId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "requested_minor",
+              "prompt": "申请退款金额",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "recharge_id",
+              "prompt": "原充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-refund",
+          "sourceRouteId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+          "target": "/memberships/{contractId}/refund",
+          "targetRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+          "templateKey": "request-refund",
+          "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"ev:request-refund\",\"route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\"]",
+        "layer": "transition",
+        "rel": "ev:request-refund",
+        "sourceEntityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "sourceId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "targetEntityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "targetId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "period_number",
+              "prompt": "续订期次",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "recharge_id",
+              "prompt": "续订期充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-renewal",
+          "sourceRouteId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+          "target": "/memberships/{contractId}/renewals",
+          "targetRouteId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+          "templateKey": "request-renewal",
+          "title": "发起会员续费申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"ev:request-renewal\",\"route.request.1b65ef0a-0844-5c72-be84-93d554094d30\"]",
+        "layer": "transition",
+        "rel": "ev:request-renewal",
+        "sourceEntityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "sourceId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "targetEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:confirm-refund",
+          "sourceRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+          "target": "/memberships/{contractId}/refund/confirmation",
+          "targetRouteId": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f",
+          "templateKey": "confirm-refund",
+          "title": "登记原路退款回执"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\",\"ev:confirm-refund\",\"route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-refund",
+        "sourceEntityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "sourceId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "targetEntityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "targetId": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:confirm-renewal",
+          "sourceRouteId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+          "target": "/renewal-requests/{renewalRequestId}/confirmation",
+          "targetRouteId": "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f",
+          "templateKey": "confirm-renewal",
+          "title": "登记会员续期回执"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.1b65ef0a-0844-5c72-be84-93d554094d30\",\"ev:confirm-renewal\",\"route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-renewal",
+        "sourceEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "sourceId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetEntityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+        "targetId": "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:confirm-stop-renewal",
+          "sourceRouteId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+          "target": "/auto-renewals/{contractId}/stop-renewal/confirmation",
+          "targetRouteId": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+          "templateKey": "confirm-stop-renewal",
+          "title": "登记自动续费关闭确认"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\",\"ev:confirm-stop-renewal\",\"route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-stop-renewal",
+        "sourceEntityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "sourceId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "targetEntityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "targetId": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "recharge_id",
+              "prompt": "本次扣款对应的充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-auto-debit",
+          "sourceRouteId": "route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671",
+          "target": "/auto-renewals/{contractId}/auto-debits",
+          "targetRouteId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+          "templateKey": "request-auto-debit",
+          "title": "发起自动代扣申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671\",\"ev:request-auto-debit\",\"route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd\"]",
+        "layer": "transition",
+        "rel": "ev:request-auto-debit",
+        "sourceEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "sourceId": "route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetEntityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "targetId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-auto-enroll",
+          "sourceRouteId": "route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671",
+          "target": "/auto-renewals/{contractId}/auto-enroll",
+          "targetRouteId": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+          "templateKey": "request-auto-enroll",
+          "title": "发起自动续费开通申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671\",\"ev:request-auto-enroll\",\"route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32\"]",
+        "layer": "transition",
+        "rel": "ev:request-auto-enroll",
+        "sourceEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "sourceId": "route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetEntityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "targetId": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-stop-renewal",
+          "sourceRouteId": "route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671",
+          "target": "/auto-renewals/{contractId}/stop-renewal",
+          "targetRouteId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+          "templateKey": "request-stop-renewal",
+          "title": "发起自动续费退订申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671\",\"ev:request-stop-renewal\",\"route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\"]",
+        "layer": "transition",
+        "rel": "ev:request-stop-renewal",
+        "sourceEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "sourceId": "route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetEntityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "targetId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-activation",
+          "sourceRouteId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
+          "target": "/memberships/{contractId}/activation",
+          "targetRouteId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+          "templateKey": "request-activation",
+          "title": "发起会员权益开通申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:request-activation\",\"route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78\"]",
+        "layer": "transition",
+        "rel": "ev:request-activation",
+        "sourceEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "sourceId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetEntityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "targetId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-recharge",
+          "sourceRouteId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
+          "target": "/memberships/{contractId}/recharges",
+          "targetRouteId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+          "templateKey": "request-recharge",
+          "title": "发起充值申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:request-recharge\",\"route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\"]",
+        "layer": "transition",
+        "rel": "ev:request-recharge",
+        "sourceEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "sourceId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetEntityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "targetId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "requested_minor",
+              "prompt": "申请退款金额",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "recharge_id",
+              "prompt": "原充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-refund",
+          "sourceRouteId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
+          "target": "/memberships/{contractId}/refund",
+          "targetRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+          "templateKey": "request-refund",
+          "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:request-refund\",\"route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\"]",
+        "layer": "transition",
+        "rel": "ev:request-refund",
+        "sourceEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "sourceId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetEntityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "targetId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "period_number",
+              "prompt": "续订期次",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "recharge_id",
+              "prompt": "续订期充值申请编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:request-renewal",
+          "sourceRouteId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
+          "target": "/memberships/{contractId}/renewals",
+          "targetRouteId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+          "templateKey": "request-renewal",
+          "title": "发起会员续费申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:request-renewal\",\"route.request.1b65ef0a-0844-5c72-be84-93d554094d30\"]",
+        "layer": "transition",
+        "rel": "ev:request-renewal",
+        "sourceEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "sourceId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30"
+      },
+      {
+        "allowedRoleRefs": [
+          "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed\",\"ev:capability\",\"capability:acd5f879-abfa-5b3e-a716-fd82f0f42158:execute_auto_debit\"]",
+        "layer": "capability",
+        "rel": "ev:capability",
+        "sourceEntityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "sourceId": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "targetEntityRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
+        "targetId": "capability:acd5f879-abfa-5b3e-a716-fd82f0f42158:execute_auto_debit"
+      },
+      {
+        "allowedRoleRefs": [
+          "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed\",\"ev:callback\",\"capability:acd5f879-abfa-5b3e-a716-fd82f0f42158:confirmConfirmationAutoDebit\"]",
+        "layer": "capability",
+        "rel": "ev:callback",
+        "sourceEntityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "sourceId": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "targetEntityRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
+        "targetId": "capability:acd5f879-abfa-5b3e-a716-fd82f0f42158:confirmConfirmationAutoDebit"
+      },
+      {
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78\",\"ev:capability\",\"capability:4652a63a-89c6-5332-a361-c951013bf257:calculate_entitlement_window\"]",
+        "layer": "capability",
+        "rel": "ev:capability",
+        "sourceEntityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "sourceId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "targetEntityRef": "4652a63a-89c6-5332-a361-c951013bf257",
+        "targetId": "capability:4652a63a-89c6-5332-a361-c951013bf257:calculate_entitlement_window"
+      }
+    ],
+    "entrypoints": [
+      "route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671",
+      "route.sign.f753be58-567e-55d6-b7de-2596b50e712b"
+    ],
+    "nodes": [
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "b462fada-7881-5baf-86f6-b0b10ac8de85",
+        "entityRef": "419a50cd-283c-57f1-905c-6e967b68930a",
+        "exposure": "internal",
+        "id": "route.list.419a50cd-283c-57f1-905c-6e967b68930a",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "订阅用户",
+        "method": "GET",
+        "path": "/viewers",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "b462fada-7881-5baf-86f6-b0b10ac8de85",
+        "entityRef": "419a50cd-283c-57f1-905c-6e967b68930a",
+        "exposure": "internal",
+        "id": "route.read.419a50cd-283c-57f1-905c-6e967b68930a",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "订阅用户",
+        "method": "GET",
+        "path": "/viewers/{viewerId}",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "d983f38e-de18-59d6-a8be-6f782be5efcc",
+          "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "exposure": "external",
+        "id": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "自动代扣确认",
+        "method": "POST",
+        "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+        "pruned": false,
+        "purpose": "confirm",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "exposure": "external",
+        "id": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "自动续费开通确认",
+        "method": "POST",
+        "path": "/auto-renewals/{contractId}/auto-enroll/confirmation",
+        "pruned": false,
+        "purpose": "confirm",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "exposure": "external",
+        "id": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "自动续费关闭确认",
+        "method": "POST",
+        "path": "/auto-renewals/{contractId}/stop-renewal/confirmation",
+        "pruned": false,
+        "purpose": "confirm",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "exposure": "external",
+        "id": "route.ledger.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "自动代扣申请",
+        "method": "GET",
+        "path": "/auto-renewals/{contractId}/auto-debits",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "exposure": "external",
+        "id": "route.list.685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "自动续费服务规则",
+        "method": "GET",
+        "path": "/auto-renewals",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "exposure": "external",
+        "id": "route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "自动代扣确认",
+        "method": "GET",
+        "path": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "exposure": "external",
+        "id": "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "自动续费开通确认",
+        "method": "GET",
+        "path": "/auto-enroll-confirmations/{autoEnrollConfirmationId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "exposure": "external",
+        "id": "route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "自动续费关闭确认",
+        "method": "GET",
+        "path": "/stop-renewal-confirmations/{stopRenewalConfirmationId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "exposure": "external",
+        "id": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "自动续费服务规则",
+        "method": "GET",
+        "path": "/auto-renewals/{contractId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "exposure": "external",
+        "id": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "自动代扣申请",
+        "method": "GET",
+        "path": "/auto-debit-requests/{autoDebitRequestId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "exposure": "external",
+        "id": "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "自动续费开通申请",
+        "method": "GET",
+        "path": "/auto-enroll-requests/{autoEnrollRequestId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "exposure": "external",
+        "id": "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "自动续费退订申请",
+        "method": "GET",
+        "path": "/stop-renewal-requests/{stopRenewalRequestId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "exposure": "external",
+        "id": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "自动代扣申请",
+        "method": "POST",
+        "path": "/auto-renewals/{contractId}/auto-debits",
+        "pruned": false,
+        "purpose": "request",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "exposure": "external",
+        "id": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "自动续费开通申请",
+        "method": "POST",
+        "path": "/auto-renewals/{contractId}/auto-enroll",
+        "pruned": false,
+        "purpose": "request",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "exposure": "external",
+        "id": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "自动续费退订申请",
+        "method": "POST",
+        "path": "/auto-renewals/{contractId}/stop-renewal",
+        "pruned": false,
+        "purpose": "request",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "exposure": "external",
+        "id": "route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "isEntrypoint": true,
+        "kind": "route",
+        "label": "自动续费服务规则",
+        "method": "POST",
+        "path": "/auto-renewals",
+        "pruned": false,
+        "purpose": "sign",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "60102e20-279e-5d7f-a9a5-adafba5e476f",
+        "entityRef": "e86428e5-8084-5692-a860-5032b2d808a2",
+        "exposure": "internal",
+        "id": "route.list.e86428e5-8084-5692-a860-5032b2d808a2",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "视频会员套餐",
+        "method": "GET",
+        "path": "/membership-plans",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "60102e20-279e-5d7f-a9a5-adafba5e476f",
+        "entityRef": "e86428e5-8084-5692-a860-5032b2d808a2",
+        "exposure": "internal",
+        "id": "route.read.e86428e5-8084-5692-a860-5032b2d808a2",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "视频会员套餐",
+        "method": "GET",
+        "path": "/membership-plans/{planId}",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "exposure": "external",
+        "id": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "会员权益开通回执",
+        "method": "POST",
+        "path": "/memberships/{contractId}/activation/confirmation",
+        "pruned": false,
+        "purpose": "confirm",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "exposure": "external",
+        "id": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "原路退款回执",
+        "method": "POST",
+        "path": "/memberships/{contractId}/refund/confirmation",
+        "pruned": false,
+        "purpose": "confirm",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+        "exposure": "external",
+        "id": "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "会员续期回执",
+        "method": "POST",
+        "path": "/renewal-requests/{renewalRequestId}/confirmation",
+        "pruned": false,
+        "purpose": "confirm",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "exposure": "external",
+        "id": "route.ledger.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "充值申请",
+        "method": "GET",
+        "path": "/memberships/{contractId}/recharges",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "exposure": "external",
+        "id": "route.ledger.1b65ef0a-0844-5c72-be84-93d554094d30",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "会员续费申请",
+        "method": "GET",
+        "path": "/memberships/{contractId}/renewals",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "exposure": "external",
+        "id": "route.list.f753be58-567e-55d6-b7de-2596b50e712b",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "视频会员订阅协议",
+        "method": "GET",
+        "path": "/memberships",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "exposure": "external",
+        "id": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "会员权益开通回执",
+        "method": "GET",
+        "path": "/activation-confirmations/{activationConfirmationId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "exposure": "external",
+        "id": "route.read.49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "原路退款回执",
+        "method": "GET",
+        "path": "/refund-confirmations/{refundConfirmationId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+        "exposure": "external",
+        "id": "route.read.4794f9dd-05c3-5239-8538-65b586158f5f",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "会员续期回执",
+        "method": "GET",
+        "path": "/renewal-confirmations/{renewalConfirmationId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "exposure": "external",
+        "id": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "视频会员订阅协议",
+        "method": "GET",
+        "path": "/memberships/{contractId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "exposure": "external",
+        "id": "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "会员权益开通申请",
+        "method": "GET",
+        "path": "/activation-requests/{activationRequestId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "exposure": "external",
+        "id": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "充值申请",
+        "method": "GET",
+        "path": "/recharges/{rechargeId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "exposure": "external",
+        "id": "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "会员退订退款申请",
+        "method": "GET",
+        "path": "/refund-requests/{refundRequestId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "exposure": "external",
+        "id": "route.read.1b65ef0a-0844-5c72-be84-93d554094d30",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "会员续费申请",
+        "method": "GET",
+        "path": "/renewal-requests/{renewalRequestId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "exposure": "external",
+        "id": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "会员权益开通申请",
+        "method": "POST",
+        "path": "/memberships/{contractId}/activation",
+        "pruned": false,
+        "purpose": "request",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "exposure": "external",
+        "id": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "充值申请",
+        "method": "POST",
+        "path": "/memberships/{contractId}/recharges",
+        "pruned": false,
+        "purpose": "request",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "exposure": "external",
+        "id": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "会员退订退款申请",
+        "method": "POST",
+        "path": "/memberships/{contractId}/refund",
+        "pruned": false,
+        "purpose": "request",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "exposure": "external",
+        "id": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "会员续费申请",
+        "method": "POST",
+        "path": "/memberships/{contractId}/renewals",
+        "pruned": false,
+        "purpose": "request",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "exposure": "external",
+        "id": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
+        "isEntrypoint": true,
+        "kind": "route",
+        "label": "视频会员订阅协议",
+        "method": "POST",
+        "path": "/memberships",
+        "pruned": false,
+        "purpose": "sign",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "0b0c1197-d612-5d36-bbc8-e5669f95ac7a",
+        "entityRef": "f8ada2bc-f147-53f7-81dc-bab49b236aac",
+        "exposure": "internal",
+        "id": "route.list.f8ada2bc-f147-53f7-81dc-bab49b236aac",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "视频服务商",
+        "method": "GET",
+        "path": "/video-services",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "0b0c1197-d612-5d36-bbc8-e5669f95ac7a",
+        "entityRef": "f8ada2bc-f147-53f7-81dc-bab49b236aac",
+        "exposure": "internal",
+        "id": "route.read.f8ada2bc-f147-53f7-81dc-bab49b236aac",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "视频服务商",
+        "method": "GET",
+        "path": "/video-services/{serviceId}",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
+        "id": "capability:acd5f879-abfa-5b3e-a716-fd82f0f42158:execute_auto_debit",
+        "isEntrypoint": false,
+        "kind": "capability",
+        "label": "执行自动代扣",
+        "pruned": false,
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+        ],
+        "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+        "entityRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
+        "id": "capability:acd5f879-abfa-5b3e-a716-fd82f0f42158:confirmConfirmationAutoDebit",
+        "isEntrypoint": false,
+        "kind": "capability",
+        "label": "支付通道",
+        "pruned": false,
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "4652a63a-89c6-5332-a361-c951013bf257"
+        ],
+        "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+        "entityRef": "4652a63a-89c6-5332-a361-c951013bf257",
+        "id": "capability:4652a63a-89c6-5332-a361-c951013bf257:calculate_entitlement_window",
+        "isEntrypoint": false,
+        "kind": "capability",
+        "label": "核定会员权益期间",
+        "pruned": false,
+        "reachable": true
+      }
+    ],
+    "prunedEdges": [
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.685bbe02-6128-5e1d-bf7a-1ac562607671\",\"ev:subject\",\"route.read.e86428e5-8084-5692-a860-5032b2d808a2\"]",
+        "layer": "reference",
+        "rel": "ev:subject",
+        "sourceEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "sourceId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetEntityRef": "e86428e5-8084-5692-a860-5032b2d808a2",
+        "targetId": "route.read.e86428e5-8084-5692-a860-5032b2d808a2"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:subject\",\"route.read.e86428e5-8084-5692-a860-5032b2d808a2\"]",
+        "layer": "reference",
+        "rel": "ev:subject",
+        "sourceEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "sourceId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetEntityRef": "e86428e5-8084-5692-a860-5032b2d808a2",
+        "targetId": "route.read.e86428e5-8084-5692-a860-5032b2d808a2"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671\",\"ev:subject\",\"route.read.e86428e5-8084-5692-a860-5032b2d808a2\"]",
+        "layer": "reference",
+        "rel": "ev:subject",
+        "sourceEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "sourceId": "route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetEntityRef": "e86428e5-8084-5692-a860-5032b2d808a2",
+        "targetId": "route.read.e86428e5-8084-5692-a860-5032b2d808a2"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:subject\",\"route.read.e86428e5-8084-5692-a860-5032b2d808a2\"]",
+        "layer": "reference",
+        "rel": "ev:subject",
+        "sourceEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "sourceId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetEntityRef": "e86428e5-8084-5692-a860-5032b2d808a2",
+        "targetId": "route.read.e86428e5-8084-5692-a860-5032b2d808a2"
+      },
+      {
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.419a50cd-283c-57f1-905c-6e967b68930a\",\"ev:viewers\",\"route.read.419a50cd-283c-57f1-905c-6e967b68930a\"]",
+        "layer": "navigation",
+        "rel": "ev:viewers",
+        "sourceEntityRef": "419a50cd-283c-57f1-905c-6e967b68930a",
+        "sourceId": "route.list.419a50cd-283c-57f1-905c-6e967b68930a",
+        "targetEntityRef": "419a50cd-283c-57f1-905c-6e967b68930a",
+        "targetId": "route.read.419a50cd-283c-57f1-905c-6e967b68930a"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.ledger.cea0eaac-309c-5a8a-bb08-741493d8fffd\",\"ev:auto-debits\",\"route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd\"]",
+        "layer": "navigation",
+        "rel": "ev:auto-debits",
+        "sourceEntityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "sourceId": "route.ledger.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "targetEntityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "targetId": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd"
+      },
+      {
+        "allowedRoleRefs": [
+          "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+          "d983f38e-de18-59d6-a8be-6f782be5efcc"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.685bbe02-6128-5e1d-bf7a-1ac562607671\",\"ev:auto-renewals\",\"route.read.685bbe02-6128-5e1d-bf7a-1ac562607671\"]",
+        "layer": "navigation",
+        "rel": "ev:auto-renewals",
+        "sourceEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "sourceId": "route.list.685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetEntityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+        "targetId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671"
+      },
+      {
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.e86428e5-8084-5692-a860-5032b2d808a2\",\"ev:membership-plans\",\"route.read.e86428e5-8084-5692-a860-5032b2d808a2\"]",
+        "layer": "navigation",
+        "rel": "ev:membership-plans",
+        "sourceEntityRef": "e86428e5-8084-5692-a860-5032b2d808a2",
+        "sourceId": "route.list.e86428e5-8084-5692-a860-5032b2d808a2",
+        "targetEntityRef": "e86428e5-8084-5692-a860-5032b2d808a2",
+        "targetId": "route.read.e86428e5-8084-5692-a860-5032b2d808a2"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.ledger.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"ev:recharges\",\"route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\"]",
+        "layer": "navigation",
+        "rel": "ev:recharges",
+        "sourceEntityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "sourceId": "route.ledger.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "targetEntityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "targetId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.ledger.1b65ef0a-0844-5c72-be84-93d554094d30\",\"ev:renewals\",\"route.read.1b65ef0a-0844-5c72-be84-93d554094d30\"]",
+        "layer": "navigation",
+        "rel": "ev:renewals",
+        "sourceEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "sourceId": "route.ledger.1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetEntityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+        "targetId": "route.read.1b65ef0a-0844-5c72-be84-93d554094d30"
+      },
+      {
+        "allowedRoleRefs": [
+          "13995f1a-e06f-5f09-955f-098486f65417",
+          "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:memberships\",\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\"]",
+        "layer": "navigation",
+        "rel": "ev:memberships",
+        "sourceEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "sourceId": "route.list.f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+        "targetId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b"
+      },
+      {
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.f8ada2bc-f147-53f7-81dc-bab49b236aac\",\"ev:video-services\",\"route.read.f8ada2bc-f147-53f7-81dc-bab49b236aac\"]",
+        "layer": "navigation",
+        "rel": "ev:video-services",
+        "sourceEntityRef": "f8ada2bc-f147-53f7-81dc-bab49b236aac",
+        "sourceId": "route.list.f8ada2bc-f147-53f7-81dc-bab49b236aac",
+        "targetEntityRef": "f8ada2bc-f147-53f7-81dc-bab49b236aac",
+        "targetId": "route.read.f8ada2bc-f147-53f7-81dc-bab49b236aac"
+      }
+    ],
+    "roleLabels": {
+      "13995f1a-e06f-5f09-955f-098486f65417": "个人会员",
+      "4652a63a-89c6-5332-a361-c951013bf257": "会员权益计算器",
+      "5a519521-61de-5f6d-8198-97ac3ef6ab99": "充值确认",
+      "63bc742d-5c24-54f1-b692-6863b5dbce7d": "会员服务商",
+      "acd5f879-abfa-5b3e-a716-fd82f0f42158": "支付通道",
+      "d983f38e-de18-59d6-a8be-6f782be5efcc": "续费订户",
+      "f1006e68-25c2-5860-9d50-03ee5ea4a347": "续费服务商"
+    }
+  },
   "openapi": {
     "components": {
       "examples": {
@@ -12780,5 +15589,5 @@
       "summary": "签署视频会员订阅协议，双方权责自此成立"
     }
   ],
-  "schemaVersion": "12.0"
+  "schemaVersion": "13.0"
 }

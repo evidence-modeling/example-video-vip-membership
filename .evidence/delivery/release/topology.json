@@ -116,5 +116,5 @@
   "modelId": "video-vip-membership",
   "modelName": "在线视频会员订阅与自动续费",
   "modelVersion": "1.0.0",
-  "schemaVersion": "12.0"
+  "schemaVersion": "13.0"
 }

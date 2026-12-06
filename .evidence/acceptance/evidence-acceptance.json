@@ -78419,6 +78419,225 @@
     ],
     "hypermediaFormat": "hal",
     "modelId": "video-vip-membership",
+    "networkCoverage": {
+      "breach": {
+        "covered": 0,
+        "ratio": 1,
+        "total": 0,
+        "uncovered": []
+      },
+      "transition": {
+        "covered": 6,
+        "ratio": 0.15,
+        "total": 40,
+        "uncovered": [
+          {
+            "id": "[\"route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\",\"ev:request-refund\",\"route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\"]",
+            "rel": "ev:request-refund",
+            "sourceId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+            "targetId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+          },
+          {
+            "id": "[\"route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\",\"ev:request-renewal\",\"route.request.1b65ef0a-0844-5c72-be84-93d554094d30\"]",
+            "rel": "ev:request-renewal",
+            "sourceId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+            "targetId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30"
+          },
+          {
+            "id": "[\"route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff\",\"ev:request-stop-renewal\",\"route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\"]",
+            "rel": "ev:request-stop-renewal",
+            "sourceId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+            "targetId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
+          },
+          {
+            "id": "[\"route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\",\"ev:request-refund\",\"route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\"]",
+            "rel": "ev:request-refund",
+            "sourceId": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+            "targetId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+          },
+          {
+            "id": "[\"route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\",\"ev:request-renewal\",\"route.request.1b65ef0a-0844-5c72-be84-93d554094d30\"]",
+            "rel": "ev:request-renewal",
+            "sourceId": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+            "targetId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30"
+          },
+          {
+            "id": "[\"route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff\",\"ev:request-auto-debit\",\"route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd\"]",
+            "rel": "ev:request-auto-debit",
+            "sourceId": "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+            "targetId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd"
+          },
+          {
+            "id": "[\"route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff\",\"ev:request-stop-renewal\",\"route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\"]",
+            "rel": "ev:request-stop-renewal",
+            "sourceId": "route.read.da71f9a0-1572-5ad1-8941-80b3e4507dff",
+            "targetId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
+          },
+          {
+            "id": "[\"route.read.685bbe02-6128-5e1d-bf7a-1ac562607671\",\"ev:request-auto-debit\",\"route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd\"]",
+            "rel": "ev:request-auto-debit",
+            "sourceId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
+            "targetId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd"
+          },
+          {
+            "id": "[\"route.read.685bbe02-6128-5e1d-bf7a-1ac562607671\",\"ev:request-auto-enroll\",\"route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32\"]",
+            "rel": "ev:request-auto-enroll",
+            "sourceId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
+            "targetId": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32"
+          },
+          {
+            "id": "[\"route.read.685bbe02-6128-5e1d-bf7a-1ac562607671\",\"ev:request-stop-renewal\",\"route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\"]",
+            "rel": "ev:request-stop-renewal",
+            "sourceId": "route.read.685bbe02-6128-5e1d-bf7a-1ac562607671",
+            "targetId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
+          },
+          {
+            "id": "[\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:request-activation\",\"route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78\"]",
+            "rel": "ev:request-activation",
+            "sourceId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+            "targetId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78"
+          },
+          {
+            "id": "[\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:request-recharge\",\"route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\"]",
+            "rel": "ev:request-recharge",
+            "sourceId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+            "targetId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
+          },
+          {
+            "id": "[\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:request-refund\",\"route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\"]",
+            "rel": "ev:request-refund",
+            "sourceId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+            "targetId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+          },
+          {
+            "id": "[\"route.read.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:request-renewal\",\"route.request.1b65ef0a-0844-5c72-be84-93d554094d30\"]",
+            "rel": "ev:request-renewal",
+            "sourceId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+            "targetId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30"
+          },
+          {
+            "id": "[\"route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78\",\"ev:confirm-activation\",\"route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\"]",
+            "rel": "ev:confirm-activation",
+            "sourceId": "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+            "targetId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
+          },
+          {
+            "id": "[\"route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd\",\"ev:confirm-auto-debit\",\"route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed\"]",
+            "rel": "ev:confirm-auto-debit",
+            "sourceId": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+            "targetId": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
+          },
+          {
+            "id": "[\"route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32\",\"ev:confirm-auto-enroll\",\"route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff\"]",
+            "rel": "ev:confirm-auto-enroll",
+            "sourceId": "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+            "targetId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff"
+          },
+          {
+            "id": "[\"route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"ev:request-activation\",\"route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78\"]",
+            "rel": "ev:request-activation",
+            "sourceId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+            "targetId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78"
+          },
+          {
+            "id": "[\"route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"ev:request-refund\",\"route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\"]",
+            "rel": "ev:request-refund",
+            "sourceId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+            "targetId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+          },
+          {
+            "id": "[\"route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"ev:request-renewal\",\"route.request.1b65ef0a-0844-5c72-be84-93d554094d30\"]",
+            "rel": "ev:request-renewal",
+            "sourceId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+            "targetId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30"
+          },
+          {
+            "id": "[\"route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\",\"ev:confirm-refund\",\"route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f\"]",
+            "rel": "ev:confirm-refund",
+            "sourceId": "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+            "targetId": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f"
+          },
+          {
+            "id": "[\"route.read.1b65ef0a-0844-5c72-be84-93d554094d30\",\"ev:confirm-renewal\",\"route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f\"]",
+            "rel": "ev:confirm-renewal",
+            "sourceId": "route.read.1b65ef0a-0844-5c72-be84-93d554094d30",
+            "targetId": "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f"
+          },
+          {
+            "id": "[\"route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\",\"ev:confirm-stop-renewal\",\"route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e\"]",
+            "rel": "ev:confirm-stop-renewal",
+            "sourceId": "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+            "targetId": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e"
+          },
+          {
+            "id": "[\"route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78\",\"ev:confirm-activation\",\"route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a\"]",
+            "rel": "ev:confirm-activation",
+            "sourceId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+            "targetId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
+          },
+          {
+            "id": "[\"route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd\",\"ev:confirm-auto-debit\",\"route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed\"]",
+            "rel": "ev:confirm-auto-debit",
+            "sourceId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+            "targetId": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
+          },
+          {
+            "id": "[\"route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32\",\"ev:confirm-auto-enroll\",\"route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff\"]",
+            "rel": "ev:confirm-auto-enroll",
+            "sourceId": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+            "targetId": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff"
+          },
+          {
+            "id": "[\"route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"ev:request-activation\",\"route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78\"]",
+            "rel": "ev:request-activation",
+            "sourceId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+            "targetId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78"
+          },
+          {
+            "id": "[\"route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"ev:request-refund\",\"route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\"]",
+            "rel": "ev:request-refund",
+            "sourceId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+            "targetId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+          },
+          {
+            "id": "[\"route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\",\"ev:request-renewal\",\"route.request.1b65ef0a-0844-5c72-be84-93d554094d30\"]",
+            "rel": "ev:request-renewal",
+            "sourceId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+            "targetId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30"
+          },
+          {
+            "id": "[\"route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7\",\"ev:confirm-refund\",\"route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f\"]",
+            "rel": "ev:confirm-refund",
+            "sourceId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+            "targetId": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f"
+          },
+          {
+            "id": "[\"route.request.1b65ef0a-0844-5c72-be84-93d554094d30\",\"ev:confirm-renewal\",\"route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f\"]",
+            "rel": "ev:confirm-renewal",
+            "sourceId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+            "targetId": "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f"
+          },
+          {
+            "id": "[\"route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67\",\"ev:confirm-stop-renewal\",\"route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e\"]",
+            "rel": "ev:confirm-stop-renewal",
+            "sourceId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+            "targetId": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e"
+          },
+          {
+            "id": "[\"route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671\",\"ev:request-auto-debit\",\"route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd\"]",
+            "rel": "ev:request-auto-debit",
+            "sourceId": "route.sign.685bbe02-6128-5e1d-bf7a-1ac562607671",
+            "targetId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd"
+          },
+          {
+            "id": "[\"route.sign.f753be58-567e-55d6-b7de-2596b50e712b\",\"ev:request-recharge\",\"route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8\"]",
+            "rel": "ev:request-recharge",
+            "sourceId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
+            "targetId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
+          }
+        ]
+      }
+    },
     "stages": [
       {
         "bailOnFailure": true,
