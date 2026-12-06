@@ -1,0 +1,32 @@
+meta {
+  name: cooling-off-refund__neg__purchase-and-activate%23paid__auth-forbidden-role#reject
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{host}}/auto-debit-requests/{{capture_25_6_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: f1006e68-25c2-5860-9d50-03ee5ea4a347
+  x-evidence-asof: {{asOf_7}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,32 @@
+meta {
+  name: purchase-and-activate__neg__debit__input-missing-required-recharge_id#reject
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{host}}/auto-renewals/{{capture_48_2_1}}/auto-debits
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: f1006e68-25c2-5860-9d50-03ee5ea4a347
+  x-evidence-asof: {{asOf_6}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

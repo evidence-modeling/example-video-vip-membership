@@ -1,0 +1,82 @@
+meta {
+  name: purchase-and-activate#terms
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/auto-renewals
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: d983f38e-de18-59d6-a8be-6f782be5efcc
+  x-evidence-asof: {{asOf_2}}
+}
+
+body:json {
+  {
+    "membership_id": "purchase-and-activate-join",
+    "plan_code": "video-monthly"
+  }
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_6_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
+}
+
+vars:post-response {
+  capture_6_2_1: res.body?.id
+  address_6_2: req.getUrl()
+  address_6_2_1: res.body?._links?.["ev:request-auto-enroll"]
+  identity_6_2: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.plan_code: eq "video-monthly"
+  res.body?.signed_at: eq "2026-06-01T08:05:00Z"
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
+  });
+  test("HAL link self", function () {
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("HAL link ev:request-auto-enroll", function () {
+    const value = res.body?._links?.["ev:request-auto-enroll"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-stop-renewal", function () {
+    const value = res.body?._links?.["ev:request-stop-renewal"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("$[\"membership_id\"]", function () {
+    expect(res.body?.membership_id).to.deep.equal(bru.getVar("identity_6_1"));
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

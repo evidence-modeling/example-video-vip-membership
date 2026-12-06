@@ -1,0 +1,32 @@
+meta {
+  name: cooling-off-refund__neg__purchase-and-activate%23activate__auth-forbidden-role#reject
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{host}}/memberships/{{capture_3_1_1}}/activation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 63bc742d-5c24-54f1-b692-6863b5dbce7d
+  x-evidence-asof: {{asOf_8}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}
