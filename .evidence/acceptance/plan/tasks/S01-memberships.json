@@ -265,87 +265,16 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__join__input-missing-required-fee_minor --env test --bail)"
       },
       {
-        "id": "purchase-and-activate__neg__join__input-missing-required-plan_code",
-        "folder": "30-derived-neg/purchase-and-activate__neg__join__input-missing-required-plan_code",
-        "rule": "input.missing_required",
-        "key": "plan_code",
-        "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#join",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__join__input-missing-required-plan_code --env test --bail)"
-      },
-      {
-        "id": "purchase-and-activate__neg__join__input-missing-required-plan_days",
-        "folder": "30-derived-neg/purchase-and-activate__neg__join__input-missing-required-plan_days",
-        "rule": "input.missing_required",
-        "key": "plan_days",
-        "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#join",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__join__input-missing-required-plan_days --env test --bail)"
-      },
-      {
-        "id": "purchase-and-activate__neg__join__input-forbidden-field-id",
-        "folder": "30-derived-neg/purchase-and-activate__neg__join__input-forbidden-field-id",
+        "id": "purchase-and-activate__neg__join__input-forbidden-field-signed_at",
+        "folder": "30-derived-neg/purchase-and-activate__neg__join__input-forbidden-field-signed_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "signed_at",
         "sourceFlowId": "purchase-and-activate",
         "sourceStepRef": "purchase-and-activate#join",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__join__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__join__input-forbidden-field-signed_at --env test --bail)"
       }
     ],
-    "otherDerived": [
-      {
-        "id": "cooling-off-refund__neg__purchase-and-activate%23join__auth-forbidden-role",
-        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523join__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "role.unauthorized",
-        "sourceFlowId": "cooling-off-refund",
-        "sourceStepRef": "purchase-and-activate#join",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523join__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "cooling-off-refund__neg__purchase-and-activate%23join__input-missing-required-fee_minor",
-        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523join__input-missing-required-fee_minor",
-        "rule": "input.missing_required",
-        "key": "fee_minor",
-        "sourceFlowId": "cooling-off-refund",
-        "sourceStepRef": "purchase-and-activate#join",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523join__input-missing-required-fee_minor --env test --bail)"
-      },
-      {
-        "id": "cooling-off-refund__neg__purchase-and-activate%23join__input-missing-required-plan_code",
-        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523join__input-missing-required-plan_code",
-        "rule": "input.missing_required",
-        "key": "plan_code",
-        "sourceFlowId": "cooling-off-refund",
-        "sourceStepRef": "purchase-and-activate#join",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523join__input-missing-required-plan_code --env test --bail)"
-      },
-      {
-        "id": "cooling-off-refund__neg__purchase-and-activate%23join__input-missing-required-plan_days",
-        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523join__input-missing-required-plan_days",
-        "rule": "input.missing_required",
-        "key": "plan_days",
-        "sourceFlowId": "cooling-off-refund",
-        "sourceStepRef": "purchase-and-activate#join",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523join__input-missing-required-plan_days --env test --bail)"
-      },
-      {
-        "id": "cooling-off-refund__neg__purchase-and-activate%23join__input-forbidden-field-id",
-        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523join__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "cooling-off-refund",
-        "sourceStepRef": "purchase-and-activate#join",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523join__input-forbidden-field-id --env test --bail)"
-      }
-    ]
+    "otherDerived": []
   }
 }

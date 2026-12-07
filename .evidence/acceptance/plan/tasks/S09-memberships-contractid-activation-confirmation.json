@@ -239,14 +239,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activated__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "purchase-and-activate__neg__activated__input-forbidden-field-id",
-        "folder": "30-derived-neg/purchase-and-activate__neg__activated__input-forbidden-field-id",
+        "id": "purchase-and-activate__neg__activated__input-forbidden-field-active_from",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activated__input-forbidden-field-active_from",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "active_from",
         "sourceFlowId": "purchase-and-activate",
         "sourceStepRef": "purchase-and-activate#activated",
         "stepCount": 9,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activated__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activated__input-forbidden-field-active_from --env test --bail)"
       },
       {
         "id": "purchase-and-activate__neg__activated__state-duplicate-singleton",
@@ -259,37 +259,6 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activated__state-duplicate-singleton --env test --bail)"
       }
     ],
-    "otherDerived": [
-      {
-        "id": "cooling-off-refund__neg__purchase-and-activate%23activated__auth-forbidden-role",
-        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523activated__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "13995f1a-e06f-5f09-955f-098486f65417",
-        "sourceFlowId": "cooling-off-refund",
-        "sourceStepRef": "purchase-and-activate#activated",
-        "stepCount": 9,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523activated__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "cooling-off-refund__neg__purchase-and-activate%23activated__input-forbidden-field-id",
-        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523activated__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "cooling-off-refund",
-        "sourceStepRef": "purchase-and-activate#activated",
-        "stepCount": 9,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523activated__input-forbidden-field-id --env test --bail)"
-      },
-      {
-        "id": "cooling-off-refund__neg__purchase-and-activate%23activated__state-duplicate-singleton",
-        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523activated__state-duplicate-singleton",
-        "rule": "state.duplicate_singleton",
-        "key": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
-        "sourceFlowId": "cooling-off-refund",
-        "sourceStepRef": "purchase-and-activate#activated",
-        "stepCount": 10,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523activated__state-duplicate-singleton --env test --bail)"
-      }
-    ]
+    "otherDerived": []
   }
 }

@@ -25,12 +25,12 @@ body:json {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_12_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
+  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_9_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
 }
 
 vars:post-response {
-  capture_12_2_1: res.body?.id
-  identity_12_2: res.body?.id
+  capture_9_2_1: res.body?.id
+  identity_9_2: res.body?.id
 }
 
 assert {
@@ -70,7 +70,7 @@ tests {
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("$[\"membership_id\"]", function () {
-    expect(res.body?.membership_id).to.deep.equal(bru.getVar("identity_12_1"));
+    expect(res.body?.membership_id).to.deep.equal(bru.getVar("identity_9_1"));
   });
 }
 

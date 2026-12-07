@@ -235,57 +235,16 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__charge__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "purchase-and-activate__neg__charge__input-forbidden-field-id",
-        "folder": "30-derived-neg/purchase-and-activate__neg__charge__input-forbidden-field-id",
+        "id": "purchase-and-activate__neg__charge__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/purchase-and-activate__neg__charge__input-forbidden-field-expired_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "expired_at",
         "sourceFlowId": "purchase-and-activate",
         "sourceStepRef": "purchase-and-activate#charge",
         "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__charge__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__charge__input-forbidden-field-expired_at --env test --bail)"
       }
     ],
-    "otherDerived": [
-      {
-        "id": "purchase-and-activate__neg__next-charge__auth-forbidden-role",
-        "folder": "30-derived-neg/purchase-and-activate__neg__next-charge__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "13995f1a-e06f-5f09-955f-098486f65417",
-        "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#next-charge",
-        "stepCount": 10,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__next-charge__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "purchase-and-activate__neg__next-charge__input-forbidden-field-id",
-        "folder": "30-derived-neg/purchase-and-activate__neg__next-charge__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#next-charge",
-        "stepCount": 10,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__next-charge__input-forbidden-field-id --env test --bail)"
-      },
-      {
-        "id": "cooling-off-refund__neg__purchase-and-activate%23charge__auth-forbidden-role",
-        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523charge__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "13995f1a-e06f-5f09-955f-098486f65417",
-        "sourceFlowId": "cooling-off-refund",
-        "sourceStepRef": "purchase-and-activate#charge",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523charge__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "cooling-off-refund__neg__purchase-and-activate%23charge__input-forbidden-field-id",
-        "folder": "30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523charge__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "cooling-off-refund",
-        "sourceStepRef": "purchase-and-activate#charge",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__purchase-and-activate%2523charge__input-forbidden-field-id --env test --bail)"
-      }
-    ]
+    "otherDerived": []
   }
 }

@@ -158,14 +158,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__stop__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "cooling-off-refund__neg__stop__input-forbidden-field-id",
-        "folder": "30-derived-neg/cooling-off-refund__neg__stop__input-forbidden-field-id",
+        "id": "cooling-off-refund__neg__stop__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/cooling-off-refund__neg__stop__input-forbidden-field-expired_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "expired_at",
         "sourceFlowId": "cooling-off-refund",
         "sourceStepRef": "cooling-off-refund#stop",
         "stepCount": 10,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__stop__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__stop__input-forbidden-field-expired_at --env test --bail)"
       },
       {
         "id": "cooling-off-refund__neg__stop__state-duplicate-singleton",

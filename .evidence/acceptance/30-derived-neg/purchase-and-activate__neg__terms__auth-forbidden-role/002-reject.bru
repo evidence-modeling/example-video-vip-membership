@@ -25,7 +25,7 @@ body:json {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_8_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
+  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_6_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
 }
 
 assert {
