@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "requestRequestAutoEnroll",
   "tier": "smoke",
   "dependsOn": [
@@ -7,11 +7,11 @@
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "purchase-and-activate",
-    "flowFolder": "00-smoke/flow-001",
+    "flowId": "auto-renewal-enrollment",
+    "flowFolder": "00-smoke/flow-002",
     "stepSeq": 3,
-    "stepRef": "purchase-and-activate#enroll",
-    "bruFile": "00-smoke/flow-001/003-enroll.bru",
+    "stepRef": "auto-renewal-enrollment#enroll",
+    "bruFile": "00-smoke/flow-002/003-enroll.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -108,46 +108,48 @@
       "confirmConfirmationAutoEnroll"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "00-smoke/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-001/001-join.bru",
-      "00-smoke/flow-001/002-terms.bru",
-      "00-smoke/flow-001/003-enroll.bru"
+      "00-smoke/flow-002/001-join.bru",
+      "00-smoke/flow-002/002-terms.bru",
+      "00-smoke/flow-002/003-enroll.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-join.bru 00-smoke/flow-001/002-terms.bru 00-smoke/flow-001/003-enroll.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-join.bru 00-smoke/flow-002/002-terms.bru 00-smoke/flow-002/003-enroll.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "purchase-and-activate__neg__enroll__auth-forbidden-role",
-        "folder": "30-derived-neg/purchase-and-activate__neg__enroll__auth-forbidden-role",
+        "id": "auto-renewal-enrollment__neg__enroll__auth-forbidden-role",
+        "folder": "30-derived-neg/auto-renewal-enrollment__neg__enroll__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-        "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#enroll",
+        "sourceFlowId": "auto-renewal-enrollment",
+        "sourceStepRef": "auto-renewal-enrollment#enroll",
         "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__enroll__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/auto-renewal-enrollment__neg__enroll__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "purchase-and-activate__neg__enroll__input-forbidden-field-expired_at",
-        "folder": "30-derived-neg/purchase-and-activate__neg__enroll__input-forbidden-field-expired_at",
+        "id": "auto-renewal-enrollment__neg__enroll__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/auto-renewal-enrollment__neg__enroll__input-forbidden-field-expired_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
-        "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#enroll",
+        "sourceFlowId": "auto-renewal-enrollment",
+        "sourceStepRef": "auto-renewal-enrollment#enroll",
         "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__enroll__input-forbidden-field-expired_at --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/auto-renewal-enrollment__neg__enroll__input-forbidden-field-expired_at --env test --bail)"
       },
       {
-        "id": "purchase-and-activate__neg__enroll__state-duplicate-singleton",
-        "folder": "30-derived-neg/purchase-and-activate__neg__enroll__state-duplicate-singleton",
+        "id": "auto-renewal-enrollment__neg__enroll__state-duplicate-singleton",
+        "folder": "30-derived-neg/auto-renewal-enrollment__neg__enroll__state-duplicate-singleton",
+        "origin": "derived",
         "rule": "state.duplicate_singleton",
         "key": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
-        "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#enroll",
+        "sourceFlowId": "auto-renewal-enrollment",
+        "sourceStepRef": "auto-renewal-enrollment#enroll",
         "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__enroll__state-duplicate-singleton --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/auto-renewal-enrollment__neg__enroll__state-duplicate-singleton --env test --bail)"
       }
     ],
     "otherDerived": []

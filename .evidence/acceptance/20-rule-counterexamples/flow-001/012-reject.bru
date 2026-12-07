@@ -1,0 +1,40 @@
+meta {
+  name: rule__rule.refund-eligible__excess-refund#reject
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{host}}/memberships/{{capture_6_1_1}}/refund
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 13995f1a-e06f-5f09-955f-098486f65417
+  x-evidence-asof: {{asOf_15}}
+}
+
+body:json {
+  {
+    "recharge_id": "purchase-and-activate-charge",
+    "requested_minor": 3500
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "guard.rejected"
+  res.body?.failedRuleRef: eq "rule.refund-eligible"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_6_5")], ["requested_minor", JSON.parse("3500")]]));
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

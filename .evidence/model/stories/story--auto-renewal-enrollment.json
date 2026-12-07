@@ -1,0 +1,68 @@
+{
+  "type": "story",
+  "id": "auto-renewal-enrollment",
+  "title": "签署并开通自动续费",
+  "kind": "primary",
+  "primaryContextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+  "steps": [
+    {
+      "id": "terms",
+      "sequence": 1,
+      "actorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
+      "activity": "签署",
+      "workObjectRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+      "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+      "asOf": "2026-06-01T08:05:00Z",
+      "basedOn": [
+        "membership-agreement#join"
+      ],
+      "values": {
+        "id": "purchase-and-activate-terms",
+        "membership_id": "purchase-and-activate-join",
+        "plan_code": "video-monthly",
+        "signed_at": "2026-06-01T08:05:00Z"
+      },
+      "narration": "续费订户（订阅用户）与续费服务商（视频服务商）签署《自动续费服务规则》。规则关联同一份《视频会员订阅协议》，适用于其中的月度套餐。"
+    },
+    {
+      "id": "enroll",
+      "sequence": 2,
+      "actorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
+      "activity": "提交",
+      "workObjectRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+      "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+      "asOf": "2026-06-01T08:10:00Z",
+      "basedOn": [
+        "terms"
+      ],
+      "values": {
+        "id": "purchase-and-activate-enroll",
+        "started_at": "2026-06-01T08:10:00Z",
+        "expired_at": "2026-06-02T08:10:00Z"
+      },
+      "narration": "续费订户按《自动续费服务规则》向续费服务商提交《自动续费开通申请》，请求开通自动续费。申请有效至6月2日 08:10（UTC）。"
+    },
+    {
+      "id": "enabled",
+      "sequence": 3,
+      "actorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+      "activity": "出具",
+      "workObjectRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+      "targetActorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
+      "asOf": "2026-06-01T08:15:00Z",
+      "basedOn": [
+        "enroll"
+      ],
+      "values": {
+        "id": "purchase-and-activate-enabled",
+        "confirmed_at": "2026-06-01T08:15:00Z"
+      },
+      "narration": "续费服务商受理《自动续费开通申请》，向续费订户出具《自动续费开通确认》。这份授权自6月1日 08:15（UTC）生效。"
+    }
+  ],
+  "prerequisites": [
+    {
+      "storyId": "membership-agreement"
+    }
+  ]
+}

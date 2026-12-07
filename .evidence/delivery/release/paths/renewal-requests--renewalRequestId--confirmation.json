@@ -15,8 +15,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_confirm_confirmation_renewal_purchase-and-activate_renewed_1": {
-              "$ref": "../components/examples/route_confirm_confirmation_renewal_purchase-and-activate_renewed_1_f57aa0001b60.json"
+            "route_confirm_confirmation_renewal_renew-membership_renewed_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_renewal_renew-membership_renewed_1_8ee2682051ac.json"
             }
           },
           "schema": {
@@ -33,8 +33,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_confirm_confirmation_renewal_purchase-and-activate_renewed_1": {
-                "$ref": "../components/examples/route_confirm_confirmation_renewal_purchase-and-activate_renewed_1_8ee0f9c6034c.json"
+              "route_confirm_confirmation_renewal_renew-membership_renewed_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_renewal_renew-membership_renewed_1_762c1e046aa7.json"
               }
             },
             "schema": {

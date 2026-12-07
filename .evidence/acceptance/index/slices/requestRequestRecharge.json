@@ -1,17 +1,17 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "requestRequestRecharge",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "signContractMembership"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "purchase-and-activate",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 5,
     "stepRef": "purchase-and-activate#charge",
-    "bruFile": "00-smoke/flow-001/005-charge.bru",
+    "bruFile": "10-happy-path/flow-001/005-charge.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -106,22 +106,22 @@
       "requestRequestRenewal"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-001/001-join.bru",
-      "00-smoke/flow-001/002-terms.bru",
-      "00-smoke/flow-001/003-enroll.bru",
-      "00-smoke/flow-001/004-enabled.bru",
-      "00-smoke/flow-001/005-charge.bru"
+      "10-happy-path/flow-001/001-join.bru",
+      "10-happy-path/flow-001/002-terms.bru",
+      "10-happy-path/flow-001/003-enroll.bru",
+      "10-happy-path/flow-001/004-enabled.bru",
+      "10-happy-path/flow-001/005-charge.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-join.bru 00-smoke/flow-001/002-terms.bru 00-smoke/flow-001/003-enroll.bru 00-smoke/flow-001/004-enabled.bru 00-smoke/flow-001/005-charge.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-join.bru 10-happy-path/flow-001/002-terms.bru 10-happy-path/flow-001/003-enroll.bru 10-happy-path/flow-001/004-enabled.bru 10-happy-path/flow-001/005-charge.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "purchase-and-activate__neg__charge__auth-forbidden-role",
         "folder": "30-derived-neg/purchase-and-activate__neg__charge__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "13995f1a-e06f-5f09-955f-098486f65417",
         "sourceFlowId": "purchase-and-activate",
@@ -132,6 +132,7 @@
       {
         "id": "purchase-and-activate__neg__charge__input-forbidden-field-expired_at",
         "folder": "30-derived-neg/purchase-and-activate__neg__charge__input-forbidden-field-expired_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
         "sourceFlowId": "purchase-and-activate",

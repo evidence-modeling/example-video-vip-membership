@@ -1,0 +1,27 @@
+{
+  "type": "story",
+  "id": "membership-agreement",
+  "title": "签署视频会员订阅协议",
+  "kind": "primary",
+  "primaryContextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+  "steps": [
+    {
+      "id": "join",
+      "sequence": 1,
+      "actorRef": "13995f1a-e06f-5f09-955f-098486f65417",
+      "activity": "签署",
+      "workObjectRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+      "targetActorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
+      "asOf": "2026-06-01T08:00:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "purchase-and-activate-join",
+        "plan_days": 30,
+        "fee_minor": 3000,
+        "plan_code": "video-monthly",
+        "signed_at": "2026-06-01T08:00:00Z"
+      },
+      "narration": "个人会员（订阅用户）与会员服务商（视频服务商）签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。"
+    }
+  ]
+}

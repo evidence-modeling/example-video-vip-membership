@@ -16,8 +16,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_request_renewal_purchase-and-activate_renew_1": {
-                "$ref": "../components/examples/route_read_request_renewal_purchase-and-activate_renew_1_07154333ccab.json"
+              "route_read_request_renewal_renew-membership_renew_1": {
+                "$ref": "../components/examples/route_read_request_renewal_renew-membership_renew_1_226fc134efee.json"
               }
             },
             "schema": {

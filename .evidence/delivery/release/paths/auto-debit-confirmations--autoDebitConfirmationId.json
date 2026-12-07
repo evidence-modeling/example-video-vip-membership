@@ -24,11 +24,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_confirmation_auto-debit_purchase-and-activate_next-paid_2": {
-                "$ref": "../components/examples/route_read_confirmation_auto-debit_purchase-and-activate_next-paid_2_07ffb2239941.json"
-              },
               "route_read_confirmation_auto-debit_purchase-and-activate_paid_1": {
                 "$ref": "../components/examples/route_read_confirmation_auto-debit_purchase-and-activate_paid_1_cc5e7cd964f9.json"
+              },
+              "route_read_confirmation_auto-debit_renew-membership_next-paid_2": {
+                "$ref": "../components/examples/route_read_confirmation_auto-debit_renew-membership_next-paid_2_7d6e84af8a6d.json"
               }
             },
             "schema": {

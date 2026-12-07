@@ -1,0 +1,5 @@
+{
+  "description": "续费服务商受理《自动续费开通申请》，向续费订户出具《自动续费开通确认》。这份授权自6月1日 08:15（UTC）生效。",
+  "summary": "auto-renewal-enrollment#enabled",
+  "value": {}
+}

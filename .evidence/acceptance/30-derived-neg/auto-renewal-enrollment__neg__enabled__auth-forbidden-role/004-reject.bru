@@ -1,0 +1,32 @@
+meta {
+  name: auto-renewal-enrollment__neg__enabled__auth-forbidden-role#reject
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/auto-renewals/{{capture_15_2_1}}/auto-enroll/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: d983f38e-de18-59d6-a8be-6f782be5efcc
+  x-evidence-asof: {{asOf_4}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

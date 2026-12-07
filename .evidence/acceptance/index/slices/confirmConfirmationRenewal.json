@@ -1,17 +1,17 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "confirmConfirmationRenewal",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "requestRequestRenewal"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "purchase-and-activate",
-    "flowFolder": "00-smoke/flow-001",
-    "stepSeq": 15,
-    "stepRef": "purchase-and-activate#renewed",
-    "bruFile": "00-smoke/flow-001/015-renewed.bru",
+    "flowId": "renew-membership",
+    "flowFolder": "10-happy-path/flow-002",
+    "stepSeq": 14,
+    "stepRef": "renew-membership#renewed",
+    "bruFile": "10-happy-path/flow-002/014-renewed.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -127,29 +127,61 @@
     "outgoingTemplates": [],
     "targetSlices": []
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-001/001-join.bru",
-      "00-smoke/flow-001/002-terms.bru",
-      "00-smoke/flow-001/003-enroll.bru",
-      "00-smoke/flow-001/004-enabled.bru",
-      "00-smoke/flow-001/005-charge.bru",
-      "00-smoke/flow-001/006-debit.bru",
-      "00-smoke/flow-001/007-paid.bru",
-      "00-smoke/flow-001/008-activate.bru",
-      "00-smoke/flow-001/009-activated.bru",
-      "00-smoke/flow-001/010-next-charge.bru",
-      "00-smoke/flow-001/011-next-debit.bru",
-      "00-smoke/flow-001/012-channel-timeout.bru",
-      "00-smoke/flow-001/013-next-paid.bru",
-      "00-smoke/flow-001/014-renew.bru",
-      "00-smoke/flow-001/015-renewed.bru"
+      "10-happy-path/flow-002/001-join.bru",
+      "10-happy-path/flow-002/002-terms.bru",
+      "10-happy-path/flow-002/003-enroll.bru",
+      "10-happy-path/flow-002/004-enabled.bru",
+      "10-happy-path/flow-002/005-charge.bru",
+      "10-happy-path/flow-002/006-debit.bru",
+      "10-happy-path/flow-002/007-paid.bru",
+      "10-happy-path/flow-002/008-activate.bru",
+      "10-happy-path/flow-002/009-activated.bru",
+      "10-happy-path/flow-002/010-next-charge.bru",
+      "10-happy-path/flow-002/011-next-debit.bru",
+      "10-happy-path/flow-002/012-next-paid.bru",
+      "10-happy-path/flow-002/013-renew.bru",
+      "10-happy-path/flow-002/014-renewed.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-join.bru 00-smoke/flow-001/002-terms.bru 00-smoke/flow-001/003-enroll.bru 00-smoke/flow-001/004-enabled.bru 00-smoke/flow-001/005-charge.bru 00-smoke/flow-001/006-debit.bru 00-smoke/flow-001/007-paid.bru 00-smoke/flow-001/008-activate.bru 00-smoke/flow-001/009-activated.bru 00-smoke/flow-001/010-next-charge.bru 00-smoke/flow-001/011-next-debit.bru 00-smoke/flow-001/012-channel-timeout.bru 00-smoke/flow-001/013-next-paid.bru 00-smoke/flow-001/014-renew.bru 00-smoke/flow-001/015-renewed.bru --env test --bail)",
-    "inPlaceDerived": [],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-join.bru 10-happy-path/flow-002/002-terms.bru 10-happy-path/flow-002/003-enroll.bru 10-happy-path/flow-002/004-enabled.bru 10-happy-path/flow-002/005-charge.bru 10-happy-path/flow-002/006-debit.bru 10-happy-path/flow-002/007-paid.bru 10-happy-path/flow-002/008-activate.bru 10-happy-path/flow-002/009-activated.bru 10-happy-path/flow-002/010-next-charge.bru 10-happy-path/flow-002/011-next-debit.bru 10-happy-path/flow-002/012-next-paid.bru 10-happy-path/flow-002/013-renew.bru 10-happy-path/flow-002/014-renewed.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "renew-membership__neg__renewed__auth-forbidden-role",
+        "folder": "30-derived-neg/renew-membership__neg__renewed__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "13995f1a-e06f-5f09-955f-098486f65417",
+        "sourceFlowId": "renew-membership",
+        "sourceStepRef": "renew-membership#renewed",
+        "stepCount": 14,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/renew-membership__neg__renewed__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "renew-membership__neg__renewed__input-forbidden-field-transaction_id",
+        "folder": "30-derived-neg/renew-membership__neg__renewed__input-forbidden-field-transaction_id",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "transaction_id",
+        "sourceFlowId": "renew-membership",
+        "sourceStepRef": "renew-membership#renewed",
+        "stepCount": 14,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/renew-membership__neg__renewed__input-forbidden-field-transaction_id --env test --bail)"
+      },
+      {
+        "id": "renew-membership__neg__renewed__state-duplicate-singleton",
+        "folder": "30-derived-neg/renew-membership__neg__renewed__state-duplicate-singleton",
+        "origin": "derived",
+        "rule": "state.duplicate_singleton",
+        "key": "4794f9dd-05c3-5239-8538-65b586158f5f",
+        "sourceFlowId": "renew-membership",
+        "sourceStepRef": "renew-membership#renewed",
+        "stepCount": 15,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/renew-membership__neg__renewed__state-duplicate-singleton --env test --bail)"
+      }
+    ],
     "otherDerived": []
   }
 }

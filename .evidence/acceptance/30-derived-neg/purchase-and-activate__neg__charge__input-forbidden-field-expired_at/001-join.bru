@@ -1,5 +1,5 @@
 meta {
-  name: purchase-and-activate#join
+  name: membership-agreement#join
   type: http
   seq: 1
 }
@@ -26,8 +26,8 @@ body:json {
 }
 
 vars:post-response {
-  capture_15_1_1: res.body?.id
-  identity_15_1: res.body?.id
+  capture_19_1_1: res.body?.id
+  identity_19_1: res.body?.id
 }
 
 assert {

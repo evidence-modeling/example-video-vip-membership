@@ -1,17 +1,17 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "confirmConfirmationActivation",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "requestRequestActivation"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "purchase-and-activate",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 9,
     "stepRef": "purchase-and-activate#activated",
-    "bruFile": "00-smoke/flow-001/009-activated.bru",
+    "bruFile": "10-happy-path/flow-001/009-activated.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -120,26 +120,26 @@
       "requestRequestRenewal"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-001/001-join.bru",
-      "00-smoke/flow-001/002-terms.bru",
-      "00-smoke/flow-001/003-enroll.bru",
-      "00-smoke/flow-001/004-enabled.bru",
-      "00-smoke/flow-001/005-charge.bru",
-      "00-smoke/flow-001/006-debit.bru",
-      "00-smoke/flow-001/007-paid.bru",
-      "00-smoke/flow-001/008-activate.bru",
-      "00-smoke/flow-001/009-activated.bru"
+      "10-happy-path/flow-001/001-join.bru",
+      "10-happy-path/flow-001/002-terms.bru",
+      "10-happy-path/flow-001/003-enroll.bru",
+      "10-happy-path/flow-001/004-enabled.bru",
+      "10-happy-path/flow-001/005-charge.bru",
+      "10-happy-path/flow-001/006-debit.bru",
+      "10-happy-path/flow-001/007-paid.bru",
+      "10-happy-path/flow-001/008-activate.bru",
+      "10-happy-path/flow-001/009-activated.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-join.bru 00-smoke/flow-001/002-terms.bru 00-smoke/flow-001/003-enroll.bru 00-smoke/flow-001/004-enabled.bru 00-smoke/flow-001/005-charge.bru 00-smoke/flow-001/006-debit.bru 00-smoke/flow-001/007-paid.bru 00-smoke/flow-001/008-activate.bru 00-smoke/flow-001/009-activated.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-join.bru 10-happy-path/flow-001/002-terms.bru 10-happy-path/flow-001/003-enroll.bru 10-happy-path/flow-001/004-enabled.bru 10-happy-path/flow-001/005-charge.bru 10-happy-path/flow-001/006-debit.bru 10-happy-path/flow-001/007-paid.bru 10-happy-path/flow-001/008-activate.bru 10-happy-path/flow-001/009-activated.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "purchase-and-activate__neg__activated__auth-forbidden-role",
         "folder": "30-derived-neg/purchase-and-activate__neg__activated__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "13995f1a-e06f-5f09-955f-098486f65417",
         "sourceFlowId": "purchase-and-activate",
@@ -150,6 +150,7 @@
       {
         "id": "purchase-and-activate__neg__activated__input-forbidden-field-active_from",
         "folder": "30-derived-neg/purchase-and-activate__neg__activated__input-forbidden-field-active_from",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "active_from",
         "sourceFlowId": "purchase-and-activate",
@@ -160,6 +161,7 @@
       {
         "id": "purchase-and-activate__neg__activated__state-duplicate-singleton",
         "folder": "30-derived-neg/purchase-and-activate__neg__activated__state-duplicate-singleton",
+        "origin": "derived",
         "rule": "state.duplicate_singleton",
         "key": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
         "sourceFlowId": "purchase-and-activate",

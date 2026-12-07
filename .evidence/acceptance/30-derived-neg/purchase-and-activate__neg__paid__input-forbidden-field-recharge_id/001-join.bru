@@ -1,5 +1,5 @@
 meta {
-  name: purchase-and-activate#join
+  name: membership-agreement#join
   type: http
   seq: 1
 }
@@ -26,10 +26,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_21_1_1: res.body?.id
-  address_21_1: req.getUrl()
-  address_21_1_1: res.body?._links?.["ev:request-recharge"]
-  identity_21_1: res.body?.id
+  capture_25_1_1: res.body?.id
+  address_25_1: req.getUrl()
+  address_25_1_1: res.body?._links?.["ev:request-recharge"]
+  identity_25_1: res.body?.id
 }
 
 assert {

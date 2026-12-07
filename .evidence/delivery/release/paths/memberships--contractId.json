@@ -16,8 +16,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_contract_membership_purchase-and-activate_join_1": {
-                "$ref": "../components/examples/route_read_contract_membership_purchase-and-activate_join_1_0f15996edff5.json"
+              "route_read_contract_membership_membership-agreement_join_1": {
+                "$ref": "../components/examples/route_read_contract_membership_membership-agreement_join_1_bfcfdafdd1d6.json"
               }
             },
             "schema": {

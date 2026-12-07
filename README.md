@@ -12,8 +12,8 @@
 | 自动续费 | 续费订户授权后，服务商逐期申请扣款。支付通道以 `role.payment-channel` 回调 `confirmation.auto-debit`，这张回执同时扮演主协议的充值确认。关闭授权后不能再代扣。        |
 
 - **两类 `plays_role` 统一投影**：同一位「订阅用户」在两份协议中分别担任 `个人会员` 与 `续费订户`（`Party → role.party`），画布同时高亮收发双方的 `party_link`；`自动代扣确认` 通过 `plays_role` 扮演主协议的 `充值确认`（`Evidence → role.evidence`），故事与 CLI 报告直接标注 `自动代扣确认（扮演：充值确认）`，首期与二期按因果顺序各自独立闭合对应的《充值申请》，不额外拆分虚拟步骤。
-- `purchase-and-activate` 中，会员选用自动续费，首期扣款 3,000 分。6 月 1 日 10 时（UTC）开通 30 天套餐。6 月 30 日第二期扣款遇到通道超时，返回 HTTP 503，此时尚无扣款回执。重试成功后，服务端根据第二笔流水 `txn-next-period` 签发续期回执，有效期从 7 月 1 日顺延至 7 月 31 日 10 时。
-- `cooling-off-refund` 从首期开通回执 `activated` 分叉。会员先关闭自动续费，再在支付后第 48 小时申请退款。超额申请 3,500 分预期返回 HTTP 422，按实付 3,000 分申请则取得原路退款回执，流水号为 `txn-first-period`。
+- `auto-renewal-enrollment` 提供已授权的前置事实。`purchase-and-activate` 记录首期扣款 3,000 分和 6 月 1 日 10 时（UTC）开通；`renew-membership` 引用首期故事，依据第二笔流水 `txn-next-period` 将权益延长至 7 月 31 日 10 时。支付通道超时的 HTTP 503 在验收层依据能力错误声明自动派生。
+- `cooling-off-refund` 从首期开通回执 `activated` 分叉。会员先关闭自动续费，再在支付后第 48 小时申请退款。按实付 3,000 分申请并取得原路退款回执，流水号为 `txn-first-period`。超额申请 3,500 分返回 HTTP 422，由 `rule.refund-eligible` 的规则反例验证。
 
 ## 产物流转与探索入口
 
@@ -31,4 +31,4 @@ pnpm evidence export --workspace examples/video-vip-membership --verify
 
 ## 在桌面端体验
 
-打开 `examples/video-vip-membership`，按 `Cmd/Ctrl+3` 进入业务流。播放 `purchase-and-activate` 观察第 1、2 步背后的同一「订阅用户」，以及首期和第二期的《自动代扣确认》如何在画布与剧情卡片中标注「扮演《充值确认》」并分别闭合两期《充值申请》；再从首期开通步骤进入 `cooling-off-refund`，查看原路退款的流水号，在充值申请处讨论第二期扣款不足的后果。卡片按当前模型的规则显示，也可以用「和 AI 一起续写异常分支」讨论尚未建模的情况。
+打开 `examples/video-vip-membership`，按 `Cmd/Ctrl+3` 进入业务流。分别播放 `purchase-and-activate` 与 `renew-membership`，查看《自动代扣确认》如何扮演《充值确认》并闭合各自的充值申请。再从首期开通步骤进入 `cooling-off-refund`，核对退款流水号；通道超时与超额退款的拒收用例在交付中心查看。卡片按当前模型的规则显示，也可以用「和 AI 一起续写异常分支」讨论尚未建模的情况。

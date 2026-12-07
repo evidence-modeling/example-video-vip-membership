@@ -1,0 +1,38 @@
+meta {
+  name: renew-membership__neg__renew__input-missing-required-period_number#reject
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{host}}/memberships/{{capture_37_1_1}}/renewals
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 13995f1a-e06f-5f09-955f-098486f65417
+  x-evidence-asof: {{asOf_12}}
+}
+
+body:json {
+  {
+    "recharge_id": "purchase-and-activate-next-charge"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_37_10")]]));
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

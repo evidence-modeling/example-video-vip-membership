@@ -1,0 +1,35 @@
+meta {
+  name: membership-agreement__neg__join__input-missing-required-fee_minor#reject
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/memberships
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 13995f1a-e06f-5f09-955f-098486f65417
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "plan_code": "video-monthly",
+    "plan_days": 30
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

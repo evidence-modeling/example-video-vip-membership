@@ -6,8 +6,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_sign_contract_membership_purchase-and-activate_join_1": {
-              "$ref": "../components/examples/route_sign_contract_membership_purchase-and-activate_join_1_7a284b011cef.json"
+            "route_sign_contract_membership_membership-agreement_join_1": {
+              "$ref": "../components/examples/route_sign_contract_membership_membership-agreement_join_1_fd3fb318f630.json"
             }
           },
           "schema": {
@@ -62,8 +62,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_sign_contract_membership_purchase-and-activate_join_1": {
-                "$ref": "../components/examples/route_sign_contract_membership_purchase-and-activate_join_1_993b516aba4c.json"
+              "route_sign_contract_membership_membership-agreement_join_1": {
+                "$ref": "../components/examples/route_sign_contract_membership_membership-agreement_join_1_26f85e97fea6.json"
               }
             },
             "schema": {

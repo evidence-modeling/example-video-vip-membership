@@ -19,8 +19,8 @@
               "route_read_request_recharge_purchase-and-activate_charge_1": {
                 "$ref": "../components/examples/route_read_request_recharge_purchase-and-activate_charge_1_32917714e45b.json"
               },
-              "route_read_request_recharge_purchase-and-activate_next-charge_2": {
-                "$ref": "../components/examples/route_read_request_recharge_purchase-and-activate_next-charge_2_c78a5d6a5b92.json"
+              "route_read_request_recharge_renew-membership_next-charge_2": {
+                "$ref": "../components/examples/route_read_request_recharge_renew-membership_next-charge_2_1f124345dd85.json"
               }
             },
             "schema": {

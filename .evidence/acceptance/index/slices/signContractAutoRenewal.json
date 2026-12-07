@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "signContractAutoRenewal",
   "tier": "smoke",
   "dependsOn": [
@@ -7,11 +7,11 @@
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "purchase-and-activate",
-    "flowFolder": "00-smoke/flow-001",
+    "flowId": "auto-renewal-enrollment",
+    "flowFolder": "00-smoke/flow-002",
     "stepSeq": 2,
-    "stepRef": "purchase-and-activate#terms",
-    "bruFile": "00-smoke/flow-001/002-terms.bru",
+    "stepRef": "auto-renewal-enrollment#terms",
+    "bruFile": "00-smoke/flow-002/002-terms.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -90,45 +90,47 @@
       "requestRequestStopRenewal"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "00-smoke/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-001/001-join.bru",
-      "00-smoke/flow-001/002-terms.bru"
+      "00-smoke/flow-002/001-join.bru",
+      "00-smoke/flow-002/002-terms.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-join.bru 00-smoke/flow-001/002-terms.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-join.bru 00-smoke/flow-002/002-terms.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "purchase-and-activate__neg__terms__auth-forbidden-role",
-        "folder": "30-derived-neg/purchase-and-activate__neg__terms__auth-forbidden-role",
+        "id": "auto-renewal-enrollment__neg__terms__auth-forbidden-role",
+        "folder": "30-derived-neg/auto-renewal-enrollment__neg__terms__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "role.unauthorized",
-        "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#terms",
+        "sourceFlowId": "auto-renewal-enrollment",
+        "sourceStepRef": "auto-renewal-enrollment#terms",
         "stepCount": 2,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__terms__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/auto-renewal-enrollment__neg__terms__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "purchase-and-activate__neg__terms__input-missing-required-membership_id",
-        "folder": "30-derived-neg/purchase-and-activate__neg__terms__input-missing-required-membership_id",
+        "id": "auto-renewal-enrollment__neg__terms__input-missing-required-membership_id",
+        "folder": "30-derived-neg/auto-renewal-enrollment__neg__terms__input-missing-required-membership_id",
+        "origin": "derived",
         "rule": "input.missing_required",
         "key": "membership_id",
-        "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#terms",
+        "sourceFlowId": "auto-renewal-enrollment",
+        "sourceStepRef": "auto-renewal-enrollment#terms",
         "stepCount": 2,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__terms__input-missing-required-membership_id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/auto-renewal-enrollment__neg__terms__input-missing-required-membership_id --env test --bail)"
       },
       {
-        "id": "purchase-and-activate__neg__terms__input-forbidden-field-signed_at",
-        "folder": "30-derived-neg/purchase-and-activate__neg__terms__input-forbidden-field-signed_at",
+        "id": "auto-renewal-enrollment__neg__terms__input-forbidden-field-signed_at",
+        "folder": "30-derived-neg/auto-renewal-enrollment__neg__terms__input-forbidden-field-signed_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "signed_at",
-        "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#terms",
+        "sourceFlowId": "auto-renewal-enrollment",
+        "sourceStepRef": "auto-renewal-enrollment#terms",
         "stepCount": 2,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__terms__input-forbidden-field-signed_at --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/auto-renewal-enrollment__neg__terms__input-forbidden-field-signed_at --env test --bail)"
       }
     ],
     "otherDerived": []

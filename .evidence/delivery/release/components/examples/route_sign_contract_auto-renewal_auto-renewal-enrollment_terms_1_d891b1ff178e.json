@@ -1,0 +1,8 @@
+{
+  "description": "续费订户（订阅用户）与续费服务商（视频服务商）签署《自动续费服务规则》。规则关联同一份《视频会员订阅协议》，适用于其中的月度套餐。",
+  "summary": "auto-renewal-enrollment#terms",
+  "value": {
+    "membership_id": "purchase-and-activate-join",
+    "plan_code": "video-monthly"
+  }
+}

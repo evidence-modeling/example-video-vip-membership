@@ -6,8 +6,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_sign_contract_auto-renewal_purchase-and-activate_terms_1": {
-              "$ref": "../components/examples/route_sign_contract_auto-renewal_purchase-and-activate_terms_1_20ce720925d5.json"
+            "route_sign_contract_auto-renewal_auto-renewal-enrollment_terms_1": {
+              "$ref": "../components/examples/route_sign_contract_auto-renewal_auto-renewal-enrollment_terms_1_d891b1ff178e.json"
             }
           },
           "schema": {
@@ -37,8 +37,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_sign_contract_auto-renewal_purchase-and-activate_terms_1": {
-                "$ref": "../components/examples/route_sign_contract_auto-renewal_purchase-and-activate_terms_1_87f9811aca71.json"
+              "route_sign_contract_auto-renewal_auto-renewal-enrollment_terms_1": {
+                "$ref": "../components/examples/route_sign_contract_auto-renewal_auto-renewal-enrollment_terms_1_909c3fab929b.json"
               }
             },
             "schema": {

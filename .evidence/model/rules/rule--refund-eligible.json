@@ -18,5 +18,17 @@
     }
   },
   "expression": "request.recharge_id == payment.recharge_id && request.started_at >= payment.confirmed_at && request.started_at <= (payment.confirmed_at + duration(\"168h\")) && request.requested_minor > 0 && request.requested_minor <= payment.paid_minor",
-  "resultType": "bool"
+  "resultType": "bool",
+  "counterexamples": [
+    {
+      "id": "excess-refund",
+      "title": "冷静期退款金额超过原扣款",
+      "storyId": "cooling-off-refund",
+      "atStepId": "cancel",
+      "expectedStatus": 422,
+      "inputs": {
+        "requested_minor": 3500
+      }
+    }
+  ]
 }

@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/auto-renewals/{{capture_17_2_1}}/auto-debits
+  url: {{host}}/auto-renewals/{{capture_21_2_1}}/auto-debits
   body: json
   auth: none
 }
@@ -29,7 +29,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_17_5")]]));
+  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_21_5")]]));
 }
 
 settings {

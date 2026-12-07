@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "paths": {
     "workspaceIndexFile": ".evidence/INDEX.md",
     "acceptanceDir": ".evidence/acceptance",
@@ -16,7 +16,7 @@
     "id": "video-vip-membership",
     "name": "在线视频会员订阅与自动续费",
     "version": "1.0.0",
-    "digest": "sha256:92433f12400ea2d3818f20c7c189107b6765189112625f3b314a86636f70fc8d",
+    "digest": "sha256:1352cbebab1d478f63f47c016efe80331b44e4770345ea60e4884ffcd5b9ba50",
     "hypermediaFormat": "hal",
     "mediaType": "application/hal+json"
   },
@@ -39,10 +39,10 @@
     }
   ],
   "tierCounts": {
-    "smoke": 1,
-    "happy": 1,
-    "authored_negative": 0,
-    "derived_negative": 32
+    "smoke": 2,
+    "happy": 3,
+    "rule_counterexample": 1,
+    "derived_negative": 48
   },
   "contract": {
     "readOnlyPaths": [
@@ -154,12 +154,12 @@
       "method": "POST",
       "path": "/memberships/{contractId}/activation/confirmation",
       "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "requestRequestActivation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9d8deaa5c4a60bd7574eafcbd1f5202698f38b1b9795d649f37226a36ca47895",
+      "digest": "sha256:e05596c90e24c7d20184b2f9d7f41acaf28b4366f2b44099baacfe63a08b8549",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationActivation.json"
     },
     {
@@ -168,12 +168,12 @@
       "method": "POST",
       "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
       "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "requestRequestAutoDebit"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6cd0e0fdf20a5784493f50ecd5caa64102fd15b3b205deb3b2345e3dd46a19d2",
+      "digest": "sha256:1391864c7636d6fb502ba0e8d9baff740866b05ab3f18f435da18eb097affb87",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAutoDebit.json"
     },
     {
@@ -187,7 +187,7 @@
         "requestRequestAutoEnroll"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:49d1bbb35c94cd76bcddf2a21bf9f948cdccd2c3f167a2593687fd738e3d67ba",
+      "digest": "sha256:63bc3c562c9eeca64c73e4006efda5a62a6c400f92a01076c6abe53d27535d52",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAutoEnroll.json"
     },
     {
@@ -201,7 +201,7 @@
         "requestRequestRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c3d156076e6cf00803d0337aa4afa89b6b525dde21779c71b23e987ae2a8a3b6",
+      "digest": "sha256:f771ea74fca35c024adcda30d9e662ed15cc9245d1704566278edc3e1efbd962",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRefund.json"
     },
     {
@@ -210,12 +210,12 @@
       "method": "POST",
       "path": "/renewal-requests/{renewalRequestId}/confirmation",
       "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "requestRequestRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:bd092831ddf333bd64b7af2f11e470ee39ad05bff4f9edf6f08fdcae69c9d49e",
+      "digest": "sha256:a6f25e4457c5aee76ded693ffa0d24536eea49c72970803debf870a793b3d4a2",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRenewal.json"
     },
     {
@@ -229,7 +229,7 @@
         "requestRequestStopRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:00db010c6641d6eb8de75101feda5686bd085850de0b0408546c90af2f542614",
+      "digest": "sha256:5cda2ea734cd3f9ac259368129b8c44a92326063e42ffe2b22b604466725253e",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationStopRenewal.json"
     },
     {
@@ -238,13 +238,13 @@
       "method": "POST",
       "path": "/memberships/{contractId}/activation",
       "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "confirmConfirmationAutoDebit",
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:4cd37985796109fe530ec4195757bec57013849c38096525c66200479f1710ff",
+      "digest": "sha256:eef515154e8344ac51f86ad17a3bb9f7a4dd272137b14c2bd38d12f167d24458",
       "file": ".evidence/acceptance/index/slices/requestRequestActivation.json"
     },
     {
@@ -253,13 +253,13 @@
       "method": "POST",
       "path": "/auto-renewals/{contractId}/auto-debits",
       "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "confirmConfirmationAutoEnroll",
         "requestRequestRecharge"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6063c639f6ce7180429d26559aff6b1fa86d0d86d039de30f543dad0a27ee15d",
+      "digest": "sha256:5ded8a8d588157d9054c613df493ebb5ad91f2152a4234e76c5dda755856dc5e",
       "file": ".evidence/acceptance/index/slices/requestRequestAutoDebit.json"
     },
     {
@@ -273,7 +273,7 @@
         "signContractAutoRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:1f3fd3dfdbad5670d6cc9c714fbbc2f17b87c6995d26f8b844c930c78d7b2516",
+      "digest": "sha256:f223a0a3116423e5e1f19bb4461c440d21bbbc9afd9888ed85a0f5282f455f02",
       "file": ".evidence/acceptance/index/slices/requestRequestAutoEnroll.json"
     },
     {
@@ -282,12 +282,12 @@
       "method": "POST",
       "path": "/memberships/{contractId}/recharges",
       "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:489a0a6cccedc769d0a72eca28a5b82dce8cbf6f1c6442d8e146398be7832766",
+      "digest": "sha256:c48a1343181bb8419b4e53aa4305e2ff7a889d937b3bd5a05821b75ccddf5e62",
       "file": ".evidence/acceptance/index/slices/requestRequestRecharge.json"
     },
     {
@@ -302,7 +302,7 @@
         "confirmConfirmationStopRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:190e3add4f3a35b516dec453b8ffe970414177591d6db27d77e65b1a3c6120d3",
+      "digest": "sha256:e460d39e813e83803593525c3702a99f63affe0dd9896b0fd8f28d561a74de50",
       "file": ".evidence/acceptance/index/slices/requestRequestRefund.json"
     },
     {
@@ -311,13 +311,13 @@
       "method": "POST",
       "path": "/memberships/{contractId}/renewals",
       "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "confirmConfirmationActivation",
         "confirmConfirmationAutoDebit"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:1d087b437ae607c7b82fba87cdb1de4b943863f9e950bf8ef64b5b3b2ca2635c",
+      "digest": "sha256:8ffed3f8573de735e14d9fe57f3f51f3571c6045823396a6641bcc94b7bf8a1b",
       "file": ".evidence/acceptance/index/slices/requestRequestRenewal.json"
     },
     {
@@ -331,7 +331,7 @@
         "confirmConfirmationAutoEnroll"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:89dabb45e5d3111b0a92191ae95ca344c067e1ef66e8ab9a3b790d79984bc034",
+      "digest": "sha256:da6593750ab89cdcb550f7916af2daa8ee4a9fab69664b7a7df873588e3ab096",
       "file": ".evidence/acceptance/index/slices/requestRequestStopRenewal.json"
     },
     {
@@ -345,7 +345,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6b2f6fb1e3640467d7f6bf13c8c91df31ee9d590bf7edec406d69059092ce3a0",
+      "digest": "sha256:1f8e43b426bc781180030dbe0c7d6de9968344bdac4b77546124670bd4b88fe2",
       "file": ".evidence/acceptance/index/slices/signContractAutoRenewal.json"
     },
     {
@@ -357,15 +357,15 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2d6c1586ae9f7bd550f55ffb56028358a385895bc33b0c924a9e2b21ee0c9c70",
+      "digest": "sha256:5cd5b3190fe8adcf28c77ec588f413dcfc23aa0a7c81c747444ea10d06db32bb",
       "file": ".evidence/acceptance/index/slices/signContractMembership.json"
     }
   ],
   "gates": {
     "smoke": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke -r --env test --bail)",
     "happy": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path -r --env test)",
-    "authoredNegative": null,
-    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 10-happy-path 30-derived-neg -r --env test)"
+    "ruleCounterexamples": "(cd .evidence/acceptance && npx @usebruno/cli run 20-rule-counterexamples -r --env test)",
+    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 10-happy-path 20-rule-counterexamples 30-derived-neg -r --env test)"
   },
   "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
   "unexercisedPostRoutes": [],

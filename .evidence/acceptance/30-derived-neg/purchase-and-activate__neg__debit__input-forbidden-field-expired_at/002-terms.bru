@@ -1,5 +1,5 @@
 meta {
-  name: purchase-and-activate#terms
+  name: auto-renewal-enrollment#terms
   type: http
   seq: 2
 }
@@ -25,10 +25,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_19_2_1: res.body?.id
-  address_19_2: req.getUrl()
-  address_19_2_1: res.body?._links?.["ev:request-auto-enroll"]
-  identity_19_2: res.body?.id
+  capture_23_2_1: res.body?.id
+  address_23_2: req.getUrl()
+  address_23_2_1: res.body?._links?.["ev:request-auto-enroll"]
+  identity_23_2: res.body?.id
 }
 
 assert {
@@ -38,7 +38,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_19_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
+  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_23_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
 }
 
 tests {
@@ -72,7 +72,7 @@ tests {
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("$[\"membership_id\"]", function () {
-    expect(res.body?.membership_id).to.deep.equal(bru.getVar("identity_19_1"));
+    expect(res.body?.membership_id).to.deep.equal(bru.getVar("identity_23_1"));
   });
 }
 

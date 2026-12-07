@@ -1,84 +1,24 @@
 {
   "type": "story",
   "id": "purchase-and-activate",
-  "title": "授权自动扣款，开通会员并续订第二期",
+  "title": "首期扣款与会员激活",
   "kind": "primary",
+  "primaryContextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+  "prerequisites": [
+    {
+      "storyId": "auto-renewal-enrollment"
+    }
+  ],
   "steps": [
     {
-      "id": "join",
-      "sequence": 1,
-      "actorRef": "13995f1a-e06f-5f09-955f-098486f65417",
-      "activity": "签署",
-      "workObjectRef": "f753be58-567e-55d6-b7de-2596b50e712b",
-      "targetActorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
-      "asOf": "2026-06-01T08:00:00Z",
-      "basedOn": [],
-      "values": {
-        "id": "purchase-and-activate-join",
-        "plan_days": 30,
-        "fee_minor": 3000,
-        "plan_code": "video-monthly",
-        "signed_at": "2026-06-01T08:00:00Z"
-      },
-      "narration": "个人会员（订阅用户）与会员服务商（视频服务商）签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。"
-    },
-    {
-      "id": "terms",
-      "sequence": 2,
-      "actorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
-      "activity": "签署",
-      "workObjectRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
-      "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-      "asOf": "2026-06-01T08:05:00Z",
-      "basedOn": ["join"],
-      "values": {
-        "id": "purchase-and-activate-terms",
-        "membership_id": "purchase-and-activate-join",
-        "plan_code": "video-monthly",
-        "signed_at": "2026-06-01T08:05:00Z"
-      },
-      "narration": "续费订户（订阅用户）与续费服务商（视频服务商）签署《自动续费服务规则》。规则关联同一份《视频会员订阅协议》，适用于其中的月度套餐。"
-    },
-    {
-      "id": "enroll",
-      "sequence": 3,
-      "actorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
-      "activity": "提交",
-      "workObjectRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
-      "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-      "asOf": "2026-06-01T08:10:00Z",
-      "basedOn": ["terms"],
-      "values": {
-        "id": "purchase-and-activate-enroll",
-        "started_at": "2026-06-01T08:10:00Z",
-        "expired_at": "2026-06-02T08:10:00Z"
-      },
-      "narration": "续费订户按《自动续费服务规则》向续费服务商提交《自动续费开通申请》，请求开通自动续费。申请有效至6月2日 08:10（UTC）。"
-    },
-    {
-      "id": "enabled",
-      "sequence": 4,
-      "actorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-      "activity": "出具",
-      "workObjectRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
-      "targetActorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
-      "asOf": "2026-06-01T08:15:00Z",
-      "basedOn": ["enroll"],
-      "values": {
-        "id": "purchase-and-activate-enabled",
-        "confirmed_at": "2026-06-01T08:15:00Z"
-      },
-      "narration": "续费服务商受理《自动续费开通申请》，向续费订户出具《自动续费开通确认》。这份授权自6月1日 08:15（UTC）生效。"
-    },
-    {
       "id": "charge",
-      "sequence": 5,
+      "sequence": 1,
       "actorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
       "activity": "发出",
       "workObjectRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
       "targetActorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "asOf": "2026-06-01T08:45:00Z",
-      "basedOn": ["join"],
+      "basedOn": ["membership-agreement#join"],
       "values": {
         "id": "purchase-and-activate-charge",
         "started_at": "2026-06-01T08:45:00Z",
@@ -88,13 +28,13 @@
     },
     {
       "id": "debit",
-      "sequence": 6,
+      "sequence": 2,
       "actorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "activity": "提交",
       "workObjectRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
       "targetActorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
       "asOf": "2026-06-01T08:50:00Z",
-      "basedOn": ["enabled", "charge"],
+      "basedOn": ["auto-renewal-enrollment#enabled", "charge"],
       "values": {
         "id": "purchase-and-activate-debit",
         "recharge_id": "purchase-and-activate-charge",
@@ -106,7 +46,7 @@
     },
     {
       "id": "paid",
-      "sequence": 7,
+      "sequence": 3,
       "actorRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
       "activity": "出具",
       "workObjectRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
@@ -124,7 +64,7 @@
     },
     {
       "id": "activate",
-      "sequence": 8,
+      "sequence": 4,
       "actorRef": "13995f1a-e06f-5f09-955f-098486f65417",
       "activity": "提交",
       "workObjectRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
@@ -141,7 +81,7 @@
     },
     {
       "id": "activated",
-      "sequence": 9,
+      "sequence": 5,
       "actorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
       "activity": "出具",
       "workObjectRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
@@ -155,116 +95,6 @@
         "confirmed_at": "2026-06-01T10:00:00Z"
       },
       "narration": "会员服务商按《会员权益开通申请》为个人会员开通观看权益，并出具《会员权益开通回执》。本期权益从6月1日 10:00 至7月1日 10:00（UTC）有效。"
-    },
-    {
-      "id": "next-charge",
-      "sequence": 10,
-      "actorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
-      "activity": "发出",
-      "workObjectRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
-      "targetActorRef": "13995f1a-e06f-5f09-955f-098486f65417",
-      "asOf": "2026-06-30T08:45:00Z",
-      "basedOn": ["join"],
-      "values": {
-        "id": "purchase-and-activate-next-charge",
-        "started_at": "2026-06-30T08:45:00Z",
-        "expired_at": "2026-07-01T08:45:00Z"
-      },
-      "narration": "会员服务商依《视频会员订阅协议》向个人会员发出《充值申请》，请付第二期会员费30元。申请有效至7月1日 08:45（UTC）。"
-    },
-    {
-      "id": "next-debit",
-      "sequence": 11,
-      "actorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-      "activity": "提交",
-      "workObjectRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
-      "targetActorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
-      "asOf": "2026-06-30T08:50:00Z",
-      "basedOn": ["enabled", "next-charge"],
-      "values": {
-        "id": "purchase-and-activate-next-debit",
-        "recharge_id": "purchase-and-activate-next-charge",
-        "authorization_id": "purchase-and-activate-enabled",
-        "started_at": "2026-06-30T08:50:00Z",
-        "expired_at": "2026-07-01T08:50:00Z"
-      },
-      "narration": "续费服务商依据《自动续费开通确认》，就第二期《充值申请》向续费订户提交《自动代扣申请》。这笔扣款申请有效至7月1日 08:50（UTC）。"
-    },
-    {
-      "id": "channel-timeout",
-      "sequence": 12,
-      "actorRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
-      "activity": "扣款",
-      "workObjectRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
-      "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-      "asOf": "2026-06-30T09:00:00Z",
-      "basedOn": ["next-debit"],
-      "values": {
-        "id": "purchase-and-activate-next-paid"
-      },
-      "narration": "支付通道尝试执行第二期自动代扣时超时，本次未取得交易流水，预期不出具代扣确认。",
-      "expectedStatus": 503,
-      "expect": {
-        "capabilityError": {
-          "roleKey": "role.payment-channel",
-          "operation": "execute_auto_debit",
-          "errorCode": "CHANNEL_TIMEOUT"
-        }
-      }
-    },
-    {
-      "id": "next-paid",
-      "sequence": 13,
-      "actorRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
-      "activity": "出具",
-      "workObjectRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
-      "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-      "asOf": "2026-06-30T09:00:00Z",
-      "basedOn": ["next-debit"],
-      "values": {
-        "id": "purchase-and-activate-next-paid",
-        "recharge_id": "purchase-and-activate-next-charge",
-        "paid_minor": 3000,
-        "transaction_id": "txn-next-period",
-        "confirmed_at": "2026-06-30T09:00:00Z"
-      },
-      "narration": "支付通道按第二期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为第二期《充值申请》的《充值确认》，扣款流水为 txn-next-period。"
-    },
-    {
-      "id": "renew",
-      "sequence": 14,
-      "actorRef": "13995f1a-e06f-5f09-955f-098486f65417",
-      "activity": "提交",
-      "workObjectRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
-      "targetActorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
-      "asOf": "2026-06-30T10:00:00Z",
-      "basedOn": ["activated", "next-paid"],
-      "values": {
-        "id": "purchase-and-activate-renew",
-        "recharge_id": "purchase-and-activate-next-charge",
-        "period_number": 2,
-        "started_at": "2026-06-30T10:00:00Z",
-        "expired_at": "2026-07-01T10:00:00Z"
-      },
-      "narration": "个人会员以第二期《自动代扣确认》作为本期《充值确认》，连同首期《会员权益开通回执》一起向会员服务商提交《会员续费申请》。这份第二期续费申请有效至7月1日 10:00（UTC）。"
-    },
-    {
-      "id": "renewed",
-      "sequence": 15,
-      "actorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
-      "activity": "出具",
-      "workObjectRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
-      "targetActorRef": "13995f1a-e06f-5f09-955f-098486f65417",
-      "asOf": "2026-06-30T10:00:00Z",
-      "basedOn": ["renew"],
-      "values": {
-        "id": "purchase-and-activate-renewed",
-        "paid_minor": 3000,
-        "transaction_id": "txn-next-period",
-        "active_until": "2026-07-31T10:00:00Z",
-        "confirmed_at": "2026-06-30T10:00:00Z"
-      },
-      "narration": "会员服务商按第二期《会员续费申请》向个人会员出具《会员续期回执》。回执登记了本期实付的30元，会员有效期延至7月31日 10:00（UTC）。"
     }
   ]
 }
