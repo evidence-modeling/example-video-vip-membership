@@ -1,0 +1,26 @@
+{
+  "description": "续费订户按《自动续费服务规则》向续费服务商提交《自动续费开通申请》，请求开通自动续费。申请有效至6月2日 08:10（UTC）。",
+  "summary": "purchase-and-activate#enroll",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-auto-enroll": {
+        "href": "/auto-renewals/{contractId}/auto-enroll/confirmation",
+        "templated": true
+      },
+      "self": {
+        "href": "/auto-enroll-requests/{autoEnrollRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-06-02T08:10:00Z",
+    "id": "purchase-and-activate-enroll",
+    "started_at": "2026-06-01T08:10:00Z"
+  }
+}

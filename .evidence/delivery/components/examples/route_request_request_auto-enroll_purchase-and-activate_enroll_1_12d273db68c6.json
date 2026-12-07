@@ -1,0 +1,5 @@
+{
+  "description": "续费订户按《自动续费服务规则》向续费服务商提交《自动续费开通申请》，请求开通自动续费。申请有效至6月2日 08:10（UTC）。",
+  "summary": "purchase-and-activate#enroll",
+  "value": {}
+}

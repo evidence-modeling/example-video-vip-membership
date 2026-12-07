@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "confirmConfirmationRenewal",
   "tier": "smoke",
   "dependsOn": [
@@ -14,20 +15,60 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f",
-    "method": "POST",
-    "path": "/renewal-requests/{renewalRequestId}/confirmation",
-    "itemPath": "/renewal-confirmations/{renewalConfirmationId}",
+  "refs": {
+    "post": {
+      "routeId": "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f",
+      "operation": ".evidence/delivery/release/paths/renewal-requests--renewalRequestId--confirmation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_renewal.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.4794f9dd-05c3-5239-8538-65b586158f5f",
+      "operation": ".evidence/delivery/release/paths/renewal-confirmations--renewalConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_renewal.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.renewal-amount",
+        "file": ".evidence/model/rules/rule--renewal-amount.json"
+      },
+      {
+        "id": "rule.renewal-completed",
+        "file": ".evidence/model/rules/rule--renewal-completed.json"
+      },
+      {
+        "id": "rule.renewal-transaction",
+        "file": ".evidence/model/rules/rule--renewal-transaction.json"
+      },
+      {
+        "id": "rule.renewed-until",
+        "file": ".evidence/model/rules/rule--renewed-until.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.1b65ef0a-0844-5c72-be84-93d554094d30"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
     "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
     "purpose": "confirm",
-    "shape": "singleton",
-    "summary": "登记会员续期回执",
     "allowedRoles": [
       "63bc742d-5c24-54f1-b692-6863b5dbce7d"
     ],
-    "callerFields": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -50,89 +91,42 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.4794f9dd-05c3-5239-8538-65b586158f5f",
-    "method": "GET",
-    "path": "/renewal-confirmations/{renewalConfirmationId}",
-    "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
-    "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "1b65ef0a-0844-5c72-be84-93d554094d30"
+        ],
+        "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "1b65ef0a-0844-5c72-be84-93d554094d30",
+      "f753be58-567e-55d6-b7de-2596b50e712b"
+    ],
+    "causalPredecessors": [
+      "1b65ef0a-0844-5c72-be84-93d554094d30",
+      "f753be58-567e-55d6-b7de-2596b50e712b"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "13995f1a-e06f-5f09-955f-098486f65417",
       "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request",
+      "ev:contract"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": true
-    }
+    "outgoingTemplates": [],
+    "targetSlices": []
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "1b65ef0a-0844-5c72-be84-93d554094d30"
-      ],
-      "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "1b65ef0a-0844-5c72-be84-93d554094d30",
-    "f753be58-567e-55d6-b7de-2596b50e712b"
-  ],
-  "causalPredecessors": [
-    "1b65ef0a-0844-5c72-be84-93d554094d30",
-    "f753be58-567e-55d6-b7de-2596b50e712b"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request",
-    "ev:contract"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [],
-  "rules": [
-    {
-      "id": "rule.renewal-amount",
-      "kind": "derivation",
-      "label": "按续订期充值编号提取对应扣款回执的实收金额",
-      "targetAttr": "paid_minor",
-      "expression": "debits.filter(d, d.recharge_id == renewal.recharge_id).map(d, d.paid_minor)[0]"
-    },
-    {
-      "id": "rule.renewal-completed",
-      "kind": "completion",
-      "label": "本次续费须足额支付并延长原有权益",
-      "targetAttr": null,
-      "expression": "payment.confirmed_at <= request.expired_at && payment.paid_minor == plan.fee_minor && payment.active_until > activation.active_until"
-    },
-    {
-      "id": "rule.renewal-transaction",
-      "kind": "derivation",
-      "label": "按续订期充值编号提取对应扣款回执的流水号",
-      "targetAttr": "transaction_id",
-      "expression": "debits.filter(d, d.recharge_id == renewal.recharge_id).map(d, d.transaction_id)[0]"
-    },
-    {
-      "id": "rule.renewed-until",
-      "kind": "derivation",
-      "label": "按首期生效时间、续订期次及每期天数计算新的到期时间",
-      "targetAttr": "active_until",
-      "expression": "activation.active_from + duration(string(renewal.period_number * plan.plan_days * 24) + \"h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

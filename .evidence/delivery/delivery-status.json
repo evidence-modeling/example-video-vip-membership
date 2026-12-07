@@ -1,36 +1,83 @@
 {
-  "aggregateDigest": "36be31017299a4a50fa14c72a5cb8a7a0a1cc650635cf4b5e499b2931f8173ef",
-  "contexts": [
+  "issues": [
     {
-      "contextId": "0b0c1197-d612-5d36-bbc8-e5669f95ac7a",
-      "issues": [],
-      "status": "empty"
+      "category": "design",
+      "code": "API_DEAD_END_REQUEST",
+      "gapKey": "dead-end:route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "location": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "message": "履约请求「充值申请」缺少后续确认或违约处置入口，流程在此处形成死胡同。",
+      "severity": "gap",
+      "targetRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
     },
     {
-      "contextId": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-      "issues": [],
-      "status": "synced"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+      "message": "角色「个人会员」虽有权执行 /memberships/{contractId}/renewals，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "1b65ef0a-0844-5c72-be84-93d554094d30"
     },
     {
-      "contextId": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-      "issues": [],
-      "status": "synced"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+      "message": "角色「个人会员」虽有权执行 /memberships/{contractId}/activation，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78"
     },
     {
-      "contextId": "60102e20-279e-5d7f-a9a5-adafba5e476f",
-      "issues": [],
-      "status": "empty"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+      "message": "角色「支付通道」虽有权执行 /auto-debit-requests/{autoDebitRequestId}/confirmation，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed"
     },
     {
-      "contextId": "b462fada-7881-5baf-86f6-b0b10ac8de85",
-      "issues": [],
-      "status": "empty"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+      "message": "角色「续费订户」虽有权执行 /auto-renewals/{contractId}/stop-renewal，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "message": "角色「会员服务商」虽有权执行 /memberships/{contractId}/recharges，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+      "message": "角色「续费订户」虽有权执行 /auto-renewals/{contractId}/auto-enroll，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+      "message": "角色「个人会员」虽有权执行 /memberships/{contractId}/refund，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+      "message": "角色「续费服务商」虽有权执行 /auto-renewals/{contractId}/auto-debits，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+      "message": "角色「会员服务商」虽有权执行 /memberships/{contractId}/activation/confirmation，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
     }
   ],
   "mode": "draft",
   "modelDigest": "sha256:92433f12400ea2d3818f20c7c189107b6765189112625f3b314a86636f70fc8d",
   "modelId": "video-vip-membership",
   "releaseAuthorized": false,
-  "schemaVersion": 1,
-  "sourceKey": "../model"
+  "schemaVersion": 2,
+  "sourceKey": "../model",
+  "status": "synced"
 }

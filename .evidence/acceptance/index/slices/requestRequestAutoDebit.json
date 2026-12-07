@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "requestRequestAutoDebit",
   "tier": "smoke",
   "dependsOn": [
@@ -15,25 +16,57 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
-    "method": "POST",
-    "path": "/auto-renewals/{contractId}/auto-debits",
-    "itemPath": "/auto-debit-requests/{autoDebitRequestId}",
+  "refs": {
+    "post": {
+      "routeId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+      "operation": ".evidence/delivery/release/paths/auto-renewals--contractId--auto-debits.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_auto-debit.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+      "operation": ".evidence/delivery/release/paths/auto-debit-requests--autoDebitRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_auto-debit.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.debit-authorization",
+        "file": ".evidence/model/rules/rule--debit-authorization.json"
+      },
+      {
+        "id": "rule.debit-authorized",
+        "file": ".evidence/model/rules/rule--debit-authorized.json"
+      },
+      {
+        "id": "rule.request.auto-debit-deadline",
+        "file": ".evidence/model/rules/rule--request-auto-debit-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.cea0eaac-309c-5a8a-bb08-741493d8fffd"
+      ],
+      "variationPointIds": [
+        "vp.capability.4bedbc80-0c2a-5cdd-83ba-79a773c95fbb.5a519521-61de-5f6d-8198-97ac3ef6ab99"
+      ]
+    }
+  },
+  "runtime": {
     "entityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
     "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
     "purpose": "request",
-    "shape": "collection",
-    "summary": "发起自动代扣申请，开启一个有截止时间的履约窗口",
     "allowedRoles": [
       "f1006e68-25c2-5860-9d50-03ee5ea4a347"
-    ],
-    "callerFields": [
-      {
-        "name": "recharge_id",
-        "required": true,
-        "type": "id"
-      }
     ],
     "forbiddenFields": [
       {
@@ -53,96 +86,37 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
-    "method": "GET",
-    "path": "/auto-debit-requests/{autoDebitRequestId}",
-    "entityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
-    "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [
+      "685bbe02-6128-5e1d-bf7a-1ac562607671",
+      "da71f9a0-1572-5ad1-8941-80b3e4507dff"
+    ],
+    "causalPredecessors": [
+      "685bbe02-6128-5e1d-bf7a-1ac562607671",
+      "da71f9a0-1572-5ad1-8941-80b3e4507dff"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "d983f38e-de18-59d6-a8be-6f782be5efcc"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:result",
+      "ev:confirm-auto-debit"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "confirmConfirmationAutoDebit"
+    ]
   },
-  "concurrency": {
-    "shape": "collection"
-  },
-  "lineageRefs": [
-    "685bbe02-6128-5e1d-bf7a-1ac562607671",
-    "da71f9a0-1572-5ad1-8941-80b3e4507dff"
-  ],
-  "causalPredecessors": [
-    "685bbe02-6128-5e1d-bf7a-1ac562607671",
-    "da71f9a0-1572-5ad1-8941-80b3e4507dff"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:contract",
-    "ev:result",
-    "ev:confirm-auto-debit"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
-      "targetRouteId": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
-      "rel": "ev:confirm-auto-debit",
-      "templateKey": "confirm-auto-debit",
-      "title": "登记自动代扣确认",
-      "target": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
-      "targetRouteId": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
-      "rel": "ev:confirm-auto-debit",
-      "templateKey": "confirm-auto-debit",
-      "title": "登记自动代扣确认",
-      "target": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.debit-authorization",
-      "kind": "derivation",
-      "label": "记录本次操作对应的续费授权编号",
-      "targetAttr": "authorization_id",
-      "expression": "authorization.id"
-    },
-    {
-      "id": "rule.debit-authorized",
-      "kind": "precondition",
-      "label": "扣款时授权已经开通且仍然有效",
-      "targetAttr": null,
-      "expression": "debit.started_at >= authorization.confirmed_at && !closures.exists(c, c.authorization_id == authorization.id && c.confirmed_at <= debit.started_at)"
-    },
-    {
-      "id": "rule.request.auto-debit-deadline",
-      "kind": "derivation",
-      "label": "自动代扣申请自发起起 24 小时有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"24h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

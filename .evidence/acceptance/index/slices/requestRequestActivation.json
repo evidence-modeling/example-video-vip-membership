@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "requestRequestActivation",
   "tier": "smoke",
   "dependsOn": [
@@ -15,20 +16,48 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
-    "method": "POST",
-    "path": "/memberships/{contractId}/activation",
-    "itemPath": "/activation-requests/{activationRequestId}",
+  "refs": {
+    "post": {
+      "routeId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+      "operation": ".evidence/delivery/release/paths/memberships--contractId--activation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_activation.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+      "operation": ".evidence/delivery/release/paths/activation-requests--activationRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_activation.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.request.activation-deadline",
+        "file": ".evidence/model/rules/rule--request-activation-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.58ebb49b-dda6-5595-a446-ed3aeea11b78"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
     "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
     "purpose": "request",
-    "shape": "singleton",
-    "summary": "发起会员权益开通申请，开启一个有截止时间的履约窗口",
     "allowedRoles": [
       "13995f1a-e06f-5f09-955f-098486f65417"
     ],
-    "callerFields": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -47,149 +76,102 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78",
-    "method": "GET",
-    "path": "/activation-requests/{activationRequestId}",
-    "entityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
-    "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "f753be58-567e-55d6-b7de-2596b50e712b"
+        ],
+        "entityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "f753be58-567e-55d6-b7de-2596b50e712b"
+    ],
+    "causalPredecessors": [
+      "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "f753be58-567e-55d6-b7de-2596b50e712b"
+    ],
+    "capabilities": [
+      {
+        "label": "核定会员权益期间",
+        "description": "根据订阅套餐和本期开通起算时点核定首期权益截止时间。",
+        "inputs": [
+          {
+            "name": "plan_code",
+            "label": "套餐编码",
+            "valueType": "id",
+            "required": true,
+            "meaning": "套餐编码"
+          },
+          {
+            "name": "plan_days",
+            "label": "套餐天数",
+            "valueType": "int",
+            "required": true,
+            "meaning": "套餐天数"
+          },
+          {
+            "name": "started_at",
+            "label": "开通起算时点",
+            "valueType": "timestamp",
+            "required": true,
+            "meaning": "开通起算时点"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "active_until",
+            "label": "权益截止时间",
+            "valueType": "timestamp",
+            "required": true,
+            "meaning": "权益截止时间"
+          }
+        ],
+        "errors": [
+          {
+            "code": "PLAN_UNAVAILABLE",
+            "label": "套餐不可用",
+            "httpStatus": 422,
+            "retryable": false
+          }
+        ],
+        "idempotency": "natural-key",
+        "operation": "calculate_entitlement_window",
+        "roleRef": "4652a63a-89c6-5332-a361-c951013bf257",
+        "roleKey": "role.entitlement-calculator",
+        "roleKind": "domain",
+        "bindings": [
+          {
+            "attribute": "active_until",
+            "output": "active_until",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "readAllowedRoles": [
       "13995f1a-e06f-5f09-955f-098486f65417",
       "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:result",
+      "ev:confirm-activation"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "confirmConfirmationActivation"
+    ]
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "f753be58-567e-55d6-b7de-2596b50e712b"
-      ],
-      "entityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
-    "f753be58-567e-55d6-b7de-2596b50e712b"
-  ],
-  "causalPredecessors": [
-    "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
-    "f753be58-567e-55d6-b7de-2596b50e712b"
-  ],
-  "capabilities": [
-    {
-      "label": "核定会员权益期间",
-      "description": "根据订阅套餐和本期开通起算时点核定首期权益截止时间。",
-      "inputs": [
-        {
-          "name": "plan_code",
-          "label": "套餐编码",
-          "valueType": "id",
-          "required": true,
-          "meaning": "套餐编码"
-        },
-        {
-          "name": "plan_days",
-          "label": "套餐天数",
-          "valueType": "int",
-          "required": true,
-          "meaning": "套餐天数"
-        },
-        {
-          "name": "started_at",
-          "label": "开通起算时点",
-          "valueType": "timestamp",
-          "required": true,
-          "meaning": "开通起算时点"
-        }
-      ],
-      "outputs": [
-        {
-          "name": "active_until",
-          "label": "权益截止时间",
-          "valueType": "timestamp",
-          "required": true,
-          "meaning": "权益截止时间"
-        }
-      ],
-      "errors": [
-        {
-          "code": "PLAN_UNAVAILABLE",
-          "label": "套餐不可用",
-          "httpStatus": 422,
-          "retryable": false
-        }
-      ],
-      "idempotency": "natural-key",
-      "operation": "calculate_entitlement_window",
-      "roleRef": "4652a63a-89c6-5332-a361-c951013bf257",
-      "roleKey": "role.entitlement-calculator",
-      "roleKind": "domain",
-      "bindings": [
-        {
-          "attribute": "active_until",
-          "output": "active_until",
-          "required": true
-        }
-      ]
-    }
-  ],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:contract",
-    "ev:result",
-    "ev:confirm-activation"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.58ebb49b-dda6-5595-a446-ed3aeea11b78",
-      "targetRouteId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
-      "rel": "ev:confirm-activation",
-      "templateKey": "confirm-activation",
-      "title": "登记会员权益开通回执",
-      "target": "/memberships/{contractId}/activation/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
-      "targetRouteId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
-      "rel": "ev:confirm-activation",
-      "templateKey": "confirm-activation",
-      "title": "登记会员权益开通回执",
-      "target": "/memberships/{contractId}/activation/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.request.activation-deadline",
-      "kind": "derivation",
-      "label": "会员权益开通申请自发起起 24 小时有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"24h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

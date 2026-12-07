@@ -1,0 +1,144 @@
+{
+  "post": {
+    "operationId": "requestRequestRefund",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_request_request_refund_cooling-off-refund_cancel_2": {
+              "$ref": "../components/examples/route_request_request_refund_cooling-off-refund_cancel_2_08c17e32f66e.json"
+            },
+            "route_request_request_refund_cooling-off-refund_excess-refund_1": {
+              "$ref": "../components/examples/route_request_request_refund_cooling-off-refund_excess-refund_1_ffc828dae7a3.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "recharge_id": {
+                "description": "原充值申请编号",
+                "type": "string"
+              },
+              "requested_minor": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "申请退款金额，单位为人民币分"
+              }
+            },
+            "required": [
+              "requested_minor",
+              "recharge_id"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_request_request_refund_cooling-off-refund_cancel_2": {
+                "$ref": "../components/examples/route_request_request_refund_cooling-off-refund_cancel_2_9fcbd30ec6ab.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_refund.json"
+            }
+          }
+        },
+        "description": "发起会员退订退款申请，开启一个有截止时间的履约窗口",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "route_request_request_refund_cooling-off-refund_excess-refund_1": {
+                "$ref": "../components/examples/route_request_request_refund_cooling-off-refund_excess-refund_1_628b8014c17b.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "发起会员退订退款申请，开启一个有截止时间的履约窗口",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

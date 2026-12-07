@@ -1,0 +1,61 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/activation-confirmations/{activationConfirmationId}",
+          "templated": true
+        }
+      },
+      "active_from": "2026-06-01T10:00:00Z",
+      "active_until": "2026-07-01T10:00:00Z",
+      "confirmed_at": "2026-06-01T10:00:00Z",
+      "id": "purchase-and-activate-activated"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "active_from": {
+      "description": "权益起始时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "active_until": {
+      "description": "权益截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "confirmed_at": {
+      "description": "确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "active_from",
+    "active_until",
+    "_links"
+  ],
+  "type": "object"
+}

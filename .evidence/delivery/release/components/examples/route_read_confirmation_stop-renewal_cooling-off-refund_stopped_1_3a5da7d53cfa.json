@@ -1,0 +1,33 @@
+{
+  "description": "续费服务商按《自动续费退订申请》关闭代扣授权，向续费订户出具《自动续费关闭确认》。这份授权的关闭时间为6月3日 08:05（UTC）。",
+  "summary": "cooling-off-refund#stopped",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/auto-renewals/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/stop-renewal-requests/{stopRenewalRequestId}",
+          "name": "request.stop-renewal",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/stop-renewal-confirmations/{stopRenewalConfirmationId}",
+        "templated": true
+      }
+    },
+    "authorization_id": "purchase-and-activate-enabled",
+    "confirmed_at": "2026-06-03T08:05:00Z",
+    "id": "cooling-off-refund-stopped"
+  }
+}

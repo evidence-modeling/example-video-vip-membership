@@ -1,0 +1,22 @@
+{
+  "description": "会员服务商依《视频会员订阅协议》向个人会员发出《充值申请》，请付首期会员费30元。申请有效至6月2日 08:45（UTC）。",
+  "summary": "purchase-and-activate#charge",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/recharges/{rechargeId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-06-02T08:45:00Z",
+    "id": "purchase-and-activate-charge",
+    "started_at": "2026-06-01T08:45:00Z"
+  }
+}

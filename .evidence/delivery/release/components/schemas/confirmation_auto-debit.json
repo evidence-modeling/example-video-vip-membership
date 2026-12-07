@@ -1,0 +1,96 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-06-01T09:00:00Z",
+      "id": "purchase-and-activate-paid",
+      "paid_minor": 3000,
+      "recharge_id": "purchase-and-activate-charge",
+      "transaction_id": "txn-first-period"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-06-30T09:00:00Z",
+      "id": "purchase-and-activate-next-paid",
+      "paid_minor": 3000,
+      "recharge_id": "purchase-and-activate-next-charge",
+      "transaction_id": "txn-next-period"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "confirmed_at": {
+      "description": "确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "paid_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "实际扣款金额（分）",
+      "readOnly": true
+    },
+    "recharge_id": {
+      "description": "已支付的充值申请编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "transaction_id": {
+      "description": "支付通道流水号",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "recharge_id",
+    "transaction_id",
+    "paid_minor",
+    "_links"
+  ],
+  "type": "object"
+}

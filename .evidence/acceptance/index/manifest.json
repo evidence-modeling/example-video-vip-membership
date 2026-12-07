@@ -1,9 +1,13 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "paths": {
     "workspaceIndexFile": ".evidence/INDEX.md",
     "acceptanceDir": ".evidence/acceptance",
     "releaseDir": ".evidence/delivery/release",
+    "openapiEntryFile": ".evidence/delivery/release/openapi.json",
+    "openapiPathsDir": ".evidence/delivery/release/paths",
+    "openapiSchemasDir": ".evidence/delivery/release/components/schemas",
+    "topologyFile": ".evidence/delivery/release/topology.json",
     "rulesDir": ".evidence/model/rules",
     "manifestFile": ".evidence/acceptance/index/manifest.json",
     "triageFile": ".evidence/acceptance/index/triage.json"
@@ -45,7 +49,6 @@
       ".evidence/"
     ],
     "avoidLoadingFullFiles": [
-      ".evidence/delivery/release/projection.json",
       ".evidence/acceptance/evidence-acceptance.json"
     ],
     "requestContextHeaders": {
@@ -134,8 +137,8 @@
       "exactArithmetic": "Use exact integer or decimal arithmetic for monetary and quantity derivations.",
       "monotonicClock": "Evaluate business windows and stamp facts in UTC using RequestContext.asOf. An occurrence cannot precede its causal predecessors.",
       "atomicity": "Commit evidence and the resulting parent requestState together, enforcing any singleton slot atomically. Failed checks and capability calls leave no partial writes.",
-      "contextBoundaries": "Treat domain contexts as read-only. Signing does not write back to the channel. When deployed separately, follow deployment-topology.json without changing public addresses.",
-      "httpCaching": "Follow the GET cacheContract and OpenAPI headers. Never use public caching for role-scoped or state-dependent navigation; authorize before checking If-None-Match.",
+      "contextBoundaries": "Treat domain contexts as read-only. Signing does not write back to the channel. Use topology.json to identify business seams without changing public addresses.",
+      "httpCaching": "Follow the GET operation’s OpenAPI headers. Never use public caching for role-scoped or state-dependent navigation; authorize before checking If-None-Match.",
       "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state within a flow."
     }
   },
@@ -156,7 +159,7 @@
         "requestRequestActivation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f7471f9f19bbe3e96c4e54dd751834c2d8e88c8ae06cd0e1a34852332f29e2df",
+      "digest": "sha256:9d8deaa5c4a60bd7574eafcbd1f5202698f38b1b9795d649f37226a36ca47895",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationActivation.json"
     },
     {
@@ -170,7 +173,7 @@
         "requestRequestAutoDebit"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:475c1ef4277bb19e0057c75a66e24203c0c4483f4f58e972edddab669a5a3008",
+      "digest": "sha256:6cd0e0fdf20a5784493f50ecd5caa64102fd15b3b205deb3b2345e3dd46a19d2",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAutoDebit.json"
     },
     {
@@ -184,7 +187,7 @@
         "requestRequestAutoEnroll"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9ceb17fa5fb6eb640c66907d0f6110ebacbb12a18a2a194b13e67222a31e1237",
+      "digest": "sha256:49d1bbb35c94cd76bcddf2a21bf9f948cdccd2c3f167a2593687fd738e3d67ba",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAutoEnroll.json"
     },
     {
@@ -198,7 +201,7 @@
         "requestRequestRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:efa0834f62096d5e54f6b67a4a7504870d2e841e396730327d53005b8dec7281",
+      "digest": "sha256:c3d156076e6cf00803d0337aa4afa89b6b525dde21779c71b23e987ae2a8a3b6",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRefund.json"
     },
     {
@@ -212,7 +215,7 @@
         "requestRequestRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:09a98822b0feedf113815a2e4980f9d7cecc4233c28e858fe0bd28ad9f30d49e",
+      "digest": "sha256:bd092831ddf333bd64b7af2f11e470ee39ad05bff4f9edf6f08fdcae69c9d49e",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRenewal.json"
     },
     {
@@ -226,7 +229,7 @@
         "requestRequestStopRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c9dc2b05932282659b391d862af586fa73f7b4b89e43ed87bed17b1eadbcf847",
+      "digest": "sha256:00db010c6641d6eb8de75101feda5686bd085850de0b0408546c90af2f542614",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationStopRenewal.json"
     },
     {
@@ -241,7 +244,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:685145bd4d1fe3f4f7616e8f2e5eb64e59cdf608cbe41aa77293a74fedc1c464",
+      "digest": "sha256:4cd37985796109fe530ec4195757bec57013849c38096525c66200479f1710ff",
       "file": ".evidence/acceptance/index/slices/requestRequestActivation.json"
     },
     {
@@ -256,7 +259,7 @@
         "requestRequestRecharge"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:94d06766efdbce788c7c92a478c25e7c8dc370b07e6a916d1292896d7c6f3c6c",
+      "digest": "sha256:6063c639f6ce7180429d26559aff6b1fa86d0d86d039de30f543dad0a27ee15d",
       "file": ".evidence/acceptance/index/slices/requestRequestAutoDebit.json"
     },
     {
@@ -270,7 +273,7 @@
         "signContractAutoRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:fffe284106c2b184695424c61d00a023957449c605efa8311d89d482c6170545",
+      "digest": "sha256:1f3fd3dfdbad5670d6cc9c714fbbc2f17b87c6995d26f8b844c930c78d7b2516",
       "file": ".evidence/acceptance/index/slices/requestRequestAutoEnroll.json"
     },
     {
@@ -284,7 +287,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ae49d1f3536c1b9afbc3435d6fcae7453e01da2005171b348b57c1b39cc315cc",
+      "digest": "sha256:489a0a6cccedc769d0a72eca28a5b82dce8cbf6f1c6442d8e146398be7832766",
       "file": ".evidence/acceptance/index/slices/requestRequestRecharge.json"
     },
     {
@@ -299,7 +302,7 @@
         "confirmConfirmationStopRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b06f7a28963055ee197e8d27a27c202e6dc68eaf2c322ab0e9efc21a179ad33b",
+      "digest": "sha256:190e3add4f3a35b516dec453b8ffe970414177591d6db27d77e65b1a3c6120d3",
       "file": ".evidence/acceptance/index/slices/requestRequestRefund.json"
     },
     {
@@ -314,7 +317,7 @@
         "confirmConfirmationAutoDebit"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:54fb4c0e3379056465b6a64d7129300aa5ee114a450013c6e3f3947505e551aa",
+      "digest": "sha256:1d087b437ae607c7b82fba87cdb1de4b943863f9e950bf8ef64b5b3b2ca2635c",
       "file": ".evidence/acceptance/index/slices/requestRequestRenewal.json"
     },
     {
@@ -328,7 +331,7 @@
         "confirmConfirmationAutoEnroll"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2f68d8dee70bd6e8adcc1649d68013fe6a84e2a8f068e878d9a2e21531832064",
+      "digest": "sha256:89dabb45e5d3111b0a92191ae95ca344c067e1ef66e8ab9a3b790d79984bc034",
       "file": ".evidence/acceptance/index/slices/requestRequestStopRenewal.json"
     },
     {
@@ -342,7 +345,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:05157a60f15cb762aad70d26ea5cd223f18490888e6a0523b690241c0e6d4ba3",
+      "digest": "sha256:6b2f6fb1e3640467d7f6bf13c8c91df31ee9d590bf7edec406d69059092ce3a0",
       "file": ".evidence/acceptance/index/slices/signContractAutoRenewal.json"
     },
     {
@@ -354,7 +357,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:4d82facd65f799fb4079dd6e22b6c02a3de95e35203abe4113a1872e3a673972",
+      "digest": "sha256:2d6c1586ae9f7bd550f55ffb56028358a385895bc33b0c924a9e2b21ee0c9c70",
       "file": ".evidence/acceptance/index/slices/signContractMembership.json"
     }
   ],

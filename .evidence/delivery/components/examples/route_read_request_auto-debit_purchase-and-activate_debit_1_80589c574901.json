@@ -1,0 +1,37 @@
+{
+  "description": "续费服务商依据《自动续费开通确认》，就首期《充值申请》向续费订户提交《自动代扣申请》。这笔扣款申请有效至6月2日 08:50（UTC）。",
+  "summary": "purchase-and-activate#debit",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-auto-debit": {
+        "href": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+        "templated": true
+      },
+      "ev:contract": {
+        "href": "/auto-renewals/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+        "name": "confirmation.auto-debit",
+        "templated": true
+      },
+      "self": {
+        "href": "/auto-debit-requests/{autoDebitRequestId}",
+        "templated": true
+      }
+    },
+    "authorization_id": "purchase-and-activate-enabled",
+    "expired_at": "2026-06-02T08:50:00Z",
+    "id": "purchase-and-activate-debit",
+    "recharge_id": "purchase-and-activate-charge",
+    "started_at": "2026-06-01T08:50:00Z"
+  }
+}

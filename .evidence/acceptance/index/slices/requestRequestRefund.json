@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "requestRequestRefund",
   "tier": "happy",
   "dependsOn": [
@@ -15,30 +16,51 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
-    "method": "POST",
-    "path": "/memberships/{contractId}/refund",
-    "itemPath": "/refund-requests/{refundRequestId}",
+  "refs": {
+    "post": {
+      "routeId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+      "operation": ".evidence/delivery/release/paths/memberships--contractId--refund.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_refund.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+      "operation": ".evidence/delivery/release/paths/refund-requests--refundRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_refund.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.cooling-deadline",
+        "file": ".evidence/model/rules/rule--cooling-deadline.json"
+      },
+      {
+        "id": "rule.refund-eligible",
+        "file": ".evidence/model/rules/rule--refund-eligible.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.ca06bf89-2c7a-54a2-8b26-61c81c5224a7"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
     "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
     "purpose": "request",
-    "shape": "singleton",
-    "summary": "发起会员退订退款申请，开启一个有截止时间的履约窗口",
     "allowedRoles": [
       "13995f1a-e06f-5f09-955f-098486f65417"
-    ],
-    "callerFields": [
-      {
-        "name": "requested_minor",
-        "required": true,
-        "type": "int"
-      },
-      {
-        "name": "recharge_id",
-        "required": true,
-        "type": "id"
-      }
     ],
     "forbiddenFields": [
       {
@@ -54,101 +76,47 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
-    "method": "GET",
-    "path": "/refund-requests/{refundRequestId}",
-    "entityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
-    "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "f753be58-567e-55d6-b7de-2596b50e712b"
+        ],
+        "entityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "f753be58-567e-55d6-b7de-2596b50e712b",
+      "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
+    ],
+    "causalPredecessors": [
+      "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "f753be58-567e-55d6-b7de-2596b50e712b",
+      "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "13995f1a-e06f-5f09-955f-098486f65417",
       "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:result",
+      "ev:confirm-refund"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "confirmConfirmationRefund"
+    ]
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "f753be58-567e-55d6-b7de-2596b50e712b"
-      ],
-      "entityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
-    "f753be58-567e-55d6-b7de-2596b50e712b",
-    "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
-  ],
-  "causalPredecessors": [
-    "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
-    "f753be58-567e-55d6-b7de-2596b50e712b",
-    "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:contract",
-    "ev:result",
-    "ev:confirm-refund"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
-      "targetRouteId": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f",
-      "rel": "ev:confirm-refund",
-      "templateKey": "confirm-refund",
-      "title": "登记原路退款回执",
-      "target": "/memberships/{contractId}/refund/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
-      "targetRouteId": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f",
-      "rel": "ev:confirm-refund",
-      "templateKey": "confirm-refund",
-      "title": "登记原路退款回执",
-      "target": "/memberships/{contractId}/refund/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.cooling-deadline",
-      "kind": "derivation",
-      "label": "冷静期自原支付成功起七天",
-      "targetAttr": "expired_at",
-      "expression": "payment.confirmed_at + duration(\"168h\")"
-    },
-    {
-      "id": "rule.refund-eligible",
-      "kind": "eligibility",
-      "label": "冷静期内的退款申请金额须为正且不超过实付",
-      "targetAttr": null,
-      "expression": "request.recharge_id == payment.recharge_id && request.started_at >= payment.confirmed_at && request.started_at <= (payment.confirmed_at + duration(\"168h\")) && request.requested_minor > 0 && request.requested_minor <= payment.paid_minor"
-    }
-  ],
   "inlineNegativeSteps": [
     {
       "seq": 12,

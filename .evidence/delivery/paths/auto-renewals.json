@@ -1,0 +1,117 @@
+{
+  "post": {
+    "operationId": "signContractAutoRenewal",
+    "parameters": [],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_sign_contract_auto-renewal_purchase-and-activate_terms_1": {
+              "$ref": "../components/examples/route_sign_contract_auto-renewal_purchase-and-activate_terms_1_20ce720925d5.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "membership_id": {
+                "description": "授权续费的会员协议编号",
+                "type": "string"
+              },
+              "plan_code": {
+                "description": "授权续费的套餐编号",
+                "type": "string"
+              }
+            },
+            "required": [
+              "membership_id",
+              "plan_code"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_sign_contract_auto-renewal_purchase-and-activate_terms_1": {
+                "$ref": "../components/examples/route_sign_contract_auto-renewal_purchase-and-activate_terms_1_87f9811aca71.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/contract_auto-renewal.json"
+            }
+          }
+        },
+        "description": "签署自动续费服务规则，双方权责自此成立",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "签署自动续费服务规则，双方权责自此成立",
+    "tags": [
+      "flow:signing"
+    ]
+  }
+}

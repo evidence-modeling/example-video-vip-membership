@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "signContractMembership",
   "tier": "smoke",
   "dependsOn": [],
@@ -12,36 +13,41 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
-    "method": "POST",
-    "path": "/memberships",
-    "itemPath": "/memberships/{contractId}",
+  "refs": {
+    "post": {
+      "routeId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
+      "operation": ".evidence/delivery/release/paths/memberships.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_membership.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
+      "operation": ".evidence/delivery/release/paths/memberships--contractId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_membership.json"
+      ]
+    },
+    "rules": [],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
     "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
     "purpose": "sign",
-    "shape": "collection",
-    "summary": "签署视频会员订阅协议，双方权责自此成立",
     "allowedRoles": [
       "13995f1a-e06f-5f09-955f-098486f65417",
       "63bc742d-5c24-54f1-b692-6863b5dbce7d"
-    ],
-    "callerFields": [
-      {
-        "name": "plan_days",
-        "required": true,
-        "type": "int"
-      },
-      {
-        "name": "fee_minor",
-        "required": true,
-        "type": "int"
-      },
-      {
-        "name": "plan_code",
-        "required": true,
-        "type": "id"
-      }
     ],
     "forbiddenFields": [
       {
@@ -53,185 +59,37 @@
         "reason": "service-time"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
-    "method": "GET",
-    "path": "/memberships/{contractId}",
-    "entityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
-    "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [
+      "e86428e5-8084-5692-a860-5032b2d808a2"
+    ],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
       "13995f1a-e06f-5f09-955f-098486f65417",
       "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request-activation",
+      "ev:request-refund",
+      "ev:request-renewal",
+      "ev:request-recharge"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "requestRequestActivation",
+      "requestRequestRecharge",
+      "requestRequestRefund",
+      "requestRequestRenewal"
+    ]
   },
-  "concurrency": {
-    "shape": "collection"
-  },
-  "lineageRefs": [
-    "e86428e5-8084-5692-a860-5032b2d808a2"
-  ],
-  "causalPredecessors": [],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request-activation",
-    "ev:request-refund",
-    "ev:request-renewal",
-    "ev:request-recharge"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
-      "targetRouteId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
-      "rel": "ev:request-activation",
-      "templateKey": "request-activation",
-      "title": "发起会员权益开通申请，开启一个有截止时间的履约窗口",
-      "target": "/memberships/{contractId}/activation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
-      "targetRouteId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
-      "rel": "ev:request-recharge",
-      "templateKey": "request-recharge",
-      "title": "发起充值申请，开启一个有截止时间的履约窗口",
-      "target": "/memberships/{contractId}/recharges",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
-      "targetRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
-      "rel": "ev:request-refund",
-      "templateKey": "request-refund",
-      "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口",
-      "target": "/memberships/{contractId}/refund",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "requested_minor",
-          "prompt": "申请退款金额",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "recharge_id",
-          "prompt": "原充值申请编号",
-          "required": true
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.f753be58-567e-55d6-b7de-2596b50e712b",
-      "targetRouteId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
-      "rel": "ev:request-renewal",
-      "templateKey": "request-renewal",
-      "title": "发起会员续费申请，开启一个有截止时间的履约窗口",
-      "target": "/memberships/{contractId}/renewals",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "period_number",
-          "prompt": "续订期次",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "recharge_id",
-          "prompt": "续订期充值申请编号",
-          "required": true
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
-      "targetRouteId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
-      "rel": "ev:request-activation",
-      "templateKey": "request-activation",
-      "title": "发起会员权益开通申请，开启一个有截止时间的履约窗口",
-      "target": "/memberships/{contractId}/activation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
-      "targetRouteId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
-      "rel": "ev:request-recharge",
-      "templateKey": "request-recharge",
-      "title": "发起充值申请，开启一个有截止时间的履约窗口",
-      "target": "/memberships/{contractId}/recharges",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
-      "targetRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
-      "rel": "ev:request-refund",
-      "templateKey": "request-refund",
-      "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口",
-      "target": "/memberships/{contractId}/refund",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "requested_minor",
-          "prompt": "申请退款金额",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "recharge_id",
-          "prompt": "原充值申请编号",
-          "required": true
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
-      "targetRouteId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
-      "rel": "ev:request-renewal",
-      "templateKey": "request-renewal",
-      "title": "发起会员续费申请，开启一个有截止时间的履约窗口",
-      "target": "/memberships/{contractId}/renewals",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "period_number",
-          "prompt": "续订期次",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "recharge_id",
-          "prompt": "续订期充值申请编号",
-          "required": true
-        }
-      ],
-      "conditional": false
-    }
-  ],
-  "rules": [],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

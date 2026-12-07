@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "requestRequestRenewal",
   "tier": "smoke",
   "dependsOn": [
@@ -15,30 +16,51 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
-    "method": "POST",
-    "path": "/memberships/{contractId}/renewals",
-    "itemPath": "/renewal-requests/{renewalRequestId}",
+  "refs": {
+    "post": {
+      "routeId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+      "operation": ".evidence/delivery/release/paths/memberships--contractId--renewals.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_renewal.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.1b65ef0a-0844-5c72-be84-93d554094d30",
+      "operation": ".evidence/delivery/release/paths/renewal-requests--renewalRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_renewal.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.renewal-period",
+        "file": ".evidence/model/rules/rule--renewal-period.json"
+      },
+      {
+        "id": "rule.request.renewal-deadline",
+        "file": ".evidence/model/rules/rule--request-renewal-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.1b65ef0a-0844-5c72-be84-93d554094d30"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
     "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
     "purpose": "request",
-    "shape": "collection",
-    "summary": "发起会员续费申请，开启一个有截止时间的履约窗口",
     "allowedRoles": [
       "13995f1a-e06f-5f09-955f-098486f65417"
-    ],
-    "callerFields": [
-      {
-        "name": "period_number",
-        "required": true,
-        "type": "int"
-      },
-      {
-        "name": "recharge_id",
-        "required": true,
-        "type": "id"
-      }
     ],
     "forbiddenFields": [
       {
@@ -54,91 +76,39 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.1b65ef0a-0844-5c72-be84-93d554094d30",
-    "method": "GET",
-    "path": "/renewal-requests/{renewalRequestId}",
-    "entityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
-    "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [
+      "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "f753be58-567e-55d6-b7de-2596b50e712b",
+      "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
+    ],
+    "causalPredecessors": [
+      "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "f753be58-567e-55d6-b7de-2596b50e712b",
+      "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "13995f1a-e06f-5f09-955f-098486f65417",
       "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:result",
+      "ev:confirm-renewal"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "confirmConfirmationRenewal"
+    ]
   },
-  "concurrency": {
-    "shape": "collection"
-  },
-  "lineageRefs": [
-    "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
-    "f753be58-567e-55d6-b7de-2596b50e712b",
-    "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
-  ],
-  "causalPredecessors": [
-    "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
-    "f753be58-567e-55d6-b7de-2596b50e712b",
-    "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:contract",
-    "ev:result",
-    "ev:confirm-renewal"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.1b65ef0a-0844-5c72-be84-93d554094d30",
-      "targetRouteId": "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f",
-      "rel": "ev:confirm-renewal",
-      "templateKey": "confirm-renewal",
-      "title": "登记会员续期回执",
-      "target": "/renewal-requests/{renewalRequestId}/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
-      "targetRouteId": "route.confirm.4794f9dd-05c3-5239-8538-65b586158f5f",
-      "rel": "ev:confirm-renewal",
-      "templateKey": "confirm-renewal",
-      "title": "登记会员续期回执",
-      "target": "/renewal-requests/{renewalRequestId}/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.renewal-period",
-      "kind": "precondition",
-      "label": "从第二期起按同一协议已确认的续费期数顺序续订",
-      "targetAttr": null,
-      "expression": "renewal.period_number == 2 + prior.filter(r, r.confirmed_at < renewal.started_at).size() && debits.exists_one(d, d.recharge_id == renewal.recharge_id && d.confirmed_at <= renewal.started_at)"
-    },
-    {
-      "id": "rule.request.renewal-deadline",
-      "kind": "derivation",
-      "label": "会员续费申请自发起起 24 小时有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"24h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

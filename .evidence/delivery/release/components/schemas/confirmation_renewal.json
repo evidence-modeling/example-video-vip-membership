@@ -1,0 +1,77 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/renewal-confirmations/{renewalConfirmationId}",
+          "templated": true
+        }
+      },
+      "active_until": "2026-07-31T10:00:00Z",
+      "confirmed_at": "2026-06-30T10:00:00Z",
+      "id": "purchase-and-activate-renewed",
+      "paid_minor": 3000,
+      "transaction_id": "txn-next-period"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "active_until": {
+      "description": "续期后的截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "confirmed_at": {
+      "description": "确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "paid_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "续费实收金额，单位为人民币分",
+      "readOnly": true
+    },
+    "transaction_id": {
+      "description": "续费支付流水号",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "transaction_id",
+    "paid_minor",
+    "active_until",
+    "_links"
+  ],
+  "type": "object"
+}

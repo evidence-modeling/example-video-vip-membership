@@ -1,0 +1,8 @@
+{
+  "description": "个人会员凭首期权益开通回执和续费关闭确认，向会员服务商提交《会员退订退款申请》，请求退回首期充值的30元。申请有效至6月8日 09:00（UTC）。",
+  "summary": "cooling-off-refund#cancel",
+  "value": {
+    "recharge_id": "purchase-and-activate-charge",
+    "requested_minor": 3000
+  }
+}

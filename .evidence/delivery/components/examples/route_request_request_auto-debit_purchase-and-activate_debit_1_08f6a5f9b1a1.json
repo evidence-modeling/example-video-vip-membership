@@ -1,0 +1,7 @@
+{
+  "description": "续费服务商依据《自动续费开通确认》，就首期《充值申请》向续费订户提交《自动代扣申请》。这笔扣款申请有效至6月2日 08:50（UTC）。",
+  "summary": "purchase-and-activate#debit",
+  "value": {
+    "recharge_id": "purchase-and-activate-charge"
+  }
+}

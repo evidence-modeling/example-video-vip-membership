@@ -1,0 +1,5 @@
+{
+  "description": "支付通道按首期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为首期《充值申请》的《充值确认》，扣款流水为 txn-first-period。",
+  "summary": "purchase-and-activate#paid",
+  "value": {}
+}

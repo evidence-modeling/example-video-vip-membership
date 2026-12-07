@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "confirmConfirmationAutoDebit",
   "tier": "smoke",
   "dependsOn": [
@@ -14,21 +15,56 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
-    "method": "POST",
-    "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
-    "itemPath": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+  "refs": {
+    "post": {
+      "routeId": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+      "operation": ".evidence/delivery/release/paths/auto-debit-requests--autoDebitRequestId--confirmation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_auto-debit.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+      "operation": ".evidence/delivery/release/paths/auto-debit-confirmations--autoDebitConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_auto-debit.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.debit-recharge",
+        "file": ".evidence/model/rules/rule--debit-recharge.json"
+      },
+      {
+        "id": "rule.fee-completed",
+        "file": ".evidence/model/rules/rule--fee-completed.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "seam.fulfillment.cea0eaac-309c-5a8a-bb08-741493d8fffd"
+      ],
+      "variationPointIds": [
+        "vp.capability.4bedbc80-0c2a-5cdd-83ba-79a773c95fbb.5a519521-61de-5f6d-8198-97ac3ef6ab99"
+      ]
+    }
+  },
+  "runtime": {
     "entityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
     "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
     "purpose": "confirm",
-    "shape": "singleton",
-    "summary": "登记自动代扣确认",
     "allowedRoles": [
       "d983f38e-de18-59d6-a8be-6f782be5efcc",
       "acd5f879-abfa-5b3e-a716-fd82f0f42158"
     ],
-    "callerFields": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -51,150 +87,117 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
-    "method": "GET",
-    "path": "/auto-debit-confirmations/{autoDebitConfirmationId}",
-    "entityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
-    "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "cea0eaac-309c-5a8a-bb08-741493d8fffd"
+        ],
+        "entityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "685bbe02-6128-5e1d-bf7a-1ac562607671",
+      "cea0eaac-309c-5a8a-bb08-741493d8fffd"
+    ],
+    "causalPredecessors": [
+      "685bbe02-6128-5e1d-bf7a-1ac562607671",
+      "cea0eaac-309c-5a8a-bb08-741493d8fffd"
+    ],
+    "capabilities": [
+      {
+        "label": "执行自动代扣",
+        "description": "根据有效授权对本期充值扣款，返回通道流水号和实扣金额。",
+        "inputs": [
+          {
+            "name": "authorization_id",
+            "label": "代扣授权编号",
+            "valueType": "id",
+            "required": true,
+            "meaning": "代扣授权编号"
+          },
+          {
+            "name": "recharge_id",
+            "label": "充值申请编号",
+            "valueType": "id",
+            "required": true,
+            "meaning": "充值申请编号"
+          },
+          {
+            "name": "fee_minor",
+            "label": "套餐费用（分）",
+            "valueType": "int",
+            "required": true,
+            "meaning": "套餐费用（分）"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "transaction_id",
+            "label": "支付通道流水号",
+            "valueType": "id",
+            "required": true,
+            "meaning": "支付通道流水号"
+          },
+          {
+            "name": "paid_minor",
+            "label": "实扣金额（分）",
+            "valueType": "int",
+            "required": true,
+            "meaning": "实扣金额（分）"
+          }
+        ],
+        "errors": [
+          {
+            "code": "INSUFFICIENT_FUNDS",
+            "label": "余额不足",
+            "httpStatus": 422,
+            "retryable": false
+          },
+          {
+            "code": "CHANNEL_TIMEOUT",
+            "label": "支付通道超时",
+            "httpStatus": 503,
+            "retryable": true
+          }
+        ],
+        "idempotency": "idempotency-key",
+        "operation": "execute_auto_debit",
+        "roleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
+        "roleKey": "role.payment-channel",
+        "roleKind": "third_party",
+        "bindings": [
+          {
+            "attribute": "transaction_id",
+            "output": "transaction_id",
+            "required": true
+          },
+          {
+            "attribute": "paid_minor",
+            "output": "paid_minor",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "readAllowedRoles": [
       "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "d983f38e-de18-59d6-a8be-6f782be5efcc"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request",
+      "ev:contract"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": true
-    }
+    "outgoingTemplates": [],
+    "targetSlices": []
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "cea0eaac-309c-5a8a-bb08-741493d8fffd"
-      ],
-      "entityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "685bbe02-6128-5e1d-bf7a-1ac562607671",
-    "cea0eaac-309c-5a8a-bb08-741493d8fffd"
-  ],
-  "causalPredecessors": [
-    "685bbe02-6128-5e1d-bf7a-1ac562607671",
-    "cea0eaac-309c-5a8a-bb08-741493d8fffd"
-  ],
-  "capabilities": [
-    {
-      "label": "执行自动代扣",
-      "description": "根据有效授权对本期充值扣款，返回通道流水号和实扣金额。",
-      "inputs": [
-        {
-          "name": "authorization_id",
-          "label": "代扣授权编号",
-          "valueType": "id",
-          "required": true,
-          "meaning": "代扣授权编号"
-        },
-        {
-          "name": "recharge_id",
-          "label": "充值申请编号",
-          "valueType": "id",
-          "required": true,
-          "meaning": "充值申请编号"
-        },
-        {
-          "name": "fee_minor",
-          "label": "套餐费用（分）",
-          "valueType": "int",
-          "required": true,
-          "meaning": "套餐费用（分）"
-        }
-      ],
-      "outputs": [
-        {
-          "name": "transaction_id",
-          "label": "支付通道流水号",
-          "valueType": "id",
-          "required": true,
-          "meaning": "支付通道流水号"
-        },
-        {
-          "name": "paid_minor",
-          "label": "实扣金额（分）",
-          "valueType": "int",
-          "required": true,
-          "meaning": "实扣金额（分）"
-        }
-      ],
-      "errors": [
-        {
-          "code": "INSUFFICIENT_FUNDS",
-          "label": "余额不足",
-          "httpStatus": 422,
-          "retryable": false
-        },
-        {
-          "code": "CHANNEL_TIMEOUT",
-          "label": "支付通道超时",
-          "httpStatus": 503,
-          "retryable": true
-        }
-      ],
-      "idempotency": "idempotency-key",
-      "operation": "execute_auto_debit",
-      "roleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
-      "roleKey": "role.payment-channel",
-      "roleKind": "third_party",
-      "bindings": [
-        {
-          "attribute": "transaction_id",
-          "output": "transaction_id",
-          "required": true
-        },
-        {
-          "attribute": "paid_minor",
-          "output": "paid_minor",
-          "required": true
-        }
-      ]
-    }
-  ],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request",
-    "ev:contract"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [],
-  "rules": [
-    {
-      "id": "rule.debit-recharge",
-      "kind": "derivation",
-      "label": "扣款回执标明实际支付的充值申请",
-      "targetAttr": "recharge_id",
-      "expression": "debit.recharge_id"
-    },
-    {
-      "id": "rule.fee-completed",
-      "kind": "completion",
-      "label": "充值申请须在窗口内收到足额的对应扣款",
-      "targetAttr": null,
-      "expression": "payment.recharge_id == bill.id && payment.paid_minor == agreement.fee_minor && payment.confirmed_at >= bill.started_at && payment.confirmed_at <= bill.expired_at"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

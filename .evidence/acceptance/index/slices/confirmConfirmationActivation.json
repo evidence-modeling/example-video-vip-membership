@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "confirmConfirmationActivation",
   "tier": "smoke",
   "dependsOn": [
@@ -14,20 +15,52 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
-    "method": "POST",
-    "path": "/memberships/{contractId}/activation/confirmation",
-    "itemPath": "/activation-confirmations/{activationConfirmationId}",
+  "refs": {
+    "post": {
+      "routeId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+      "operation": ".evidence/delivery/release/paths/memberships--contractId--activation--confirmation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_activation.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+      "operation": ".evidence/delivery/release/paths/activation-confirmations--activationConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_activation.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.membership-end",
+        "file": ".evidence/model/rules/rule--membership-end.json"
+      },
+      {
+        "id": "rule.membership-start",
+        "file": ".evidence/model/rules/rule--membership-start.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.58ebb49b-dda6-5595-a446-ed3aeea11b78"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
     "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
     "purpose": "confirm",
-    "shape": "singleton",
-    "summary": "登记会员权益开通回执",
     "allowedRoles": [
       "63bc742d-5c24-54f1-b692-6863b5dbce7d"
     ],
-    "callerFields": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -46,170 +79,47 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
-    "method": "GET",
-    "path": "/activation-confirmations/{activationConfirmationId}",
-    "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
-    "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "f753be58-567e-55d6-b7de-2596b50e712b"
+        ],
+        "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+      "f753be58-567e-55d6-b7de-2596b50e712b"
+    ],
+    "causalPredecessors": [
+      "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+      "f753be58-567e-55d6-b7de-2596b50e712b"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "13995f1a-e06f-5f09-955f-098486f65417",
       "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request",
+      "ev:contract",
+      "ev:request-refund",
+      "ev:request-renewal"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": true
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "requestRequestRefund",
+      "requestRequestRenewal"
+    ]
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "f753be58-567e-55d6-b7de-2596b50e712b"
-      ],
-      "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "58ebb49b-dda6-5595-a446-ed3aeea11b78",
-    "f753be58-567e-55d6-b7de-2596b50e712b"
-  ],
-  "causalPredecessors": [
-    "58ebb49b-dda6-5595-a446-ed3aeea11b78",
-    "f753be58-567e-55d6-b7de-2596b50e712b"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request",
-    "ev:contract",
-    "ev:request-refund",
-    "ev:request-renewal"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
-      "targetRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
-      "rel": "ev:request-refund",
-      "templateKey": "request-refund",
-      "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口",
-      "target": "/memberships/{contractId}/refund",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "requested_minor",
-          "prompt": "申请退款金额",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "recharge_id",
-          "prompt": "原充值申请编号",
-          "required": true
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
-      "targetRouteId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
-      "rel": "ev:request-renewal",
-      "templateKey": "request-renewal",
-      "title": "发起会员续费申请，开启一个有截止时间的履约窗口",
-      "target": "/memberships/{contractId}/renewals",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "period_number",
-          "prompt": "续订期次",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "recharge_id",
-          "prompt": "续订期充值申请编号",
-          "required": true
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
-      "targetRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
-      "rel": "ev:request-refund",
-      "templateKey": "request-refund",
-      "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口",
-      "target": "/memberships/{contractId}/refund",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "requested_minor",
-          "prompt": "申请退款金额",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "recharge_id",
-          "prompt": "原充值申请编号",
-          "required": true
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
-      "targetRouteId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
-      "rel": "ev:request-renewal",
-      "templateKey": "request-renewal",
-      "title": "发起会员续费申请，开启一个有截止时间的履约窗口",
-      "target": "/memberships/{contractId}/renewals",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "period_number",
-          "prompt": "续订期次",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "recharge_id",
-          "prompt": "续订期充值申请编号",
-          "required": true
-        }
-      ],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.membership-end",
-      "kind": "derivation",
-      "label": "沿用开通申请核定的权益截止时间",
-      "targetAttr": "active_until",
-      "expression": "request.active_until"
-    },
-    {
-      "id": "rule.membership-start",
-      "kind": "derivation",
-      "label": "权益在服务商确认开通时生效",
-      "targetAttr": "active_from",
-      "expression": "activation.confirmed_at"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

@@ -1,0 +1,22 @@
+{
+  "description": "续费订户（订阅用户）就《自动续费开通确认》中的授权，向续费服务商（视频服务商）提交《自动续费退订申请》。本次申请要求关闭后续续费，有效至6月4日 08:00（UTC）。",
+  "summary": "cooling-off-refund#stop",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/stop-renewal-requests/{stopRenewalRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-06-04T08:00:00Z",
+    "id": "cooling-off-refund-stop",
+    "started_at": "2026-06-03T08:00:00Z"
+  }
+}

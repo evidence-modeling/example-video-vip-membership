@@ -1,0 +1,30 @@
+{
+  "description": "会员服务商按《会员退订退款申请》，沿首期付款流水退回30元。发给个人会员的《原路退款回执》载明了这笔退款对应的原交易。",
+  "summary": "cooling-off-refund#refund",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:request": [
+        {
+          "href": "/refund-requests/{refundRequestId}",
+          "name": "request.refund",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/refund-confirmations/{refundConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-06-03T10:00:00Z",
+    "id": "cooling-off-refund-refund",
+    "original_transaction_id": "txn-first-period",
+    "refunded_minor": 3000
+  }
+}

@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "confirmConfirmationStopRenewal",
   "tier": "happy",
   "dependsOn": [
@@ -14,20 +15,48 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
-    "method": "POST",
-    "path": "/auto-renewals/{contractId}/stop-renewal/confirmation",
-    "itemPath": "/stop-renewal-confirmations/{stopRenewalConfirmationId}",
+  "refs": {
+    "post": {
+      "routeId": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+      "operation": ".evidence/delivery/release/paths/auto-renewals--contractId--stop-renewal--confirmation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_stop-renewal.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+      "operation": ".evidence/delivery/release/paths/stop-renewal-confirmations--stopRenewalConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_stop-renewal.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.closed-authorization",
+        "file": ".evidence/model/rules/rule--closed-authorization.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
     "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
     "purpose": "confirm",
-    "shape": "singleton",
-    "summary": "登记自动续费关闭确认",
     "allowedRoles": [
       "f1006e68-25c2-5860-9d50-03ee5ea4a347"
     ],
-    "callerFields": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -42,68 +71,42 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
-    "method": "GET",
-    "path": "/stop-renewal-confirmations/{stopRenewalConfirmationId}",
-    "entityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
-    "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "685bbe02-6128-5e1d-bf7a-1ac562607671"
+        ],
+        "entityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "685bbe02-6128-5e1d-bf7a-1ac562607671",
+      "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
+    ],
+    "causalPredecessors": [
+      "685bbe02-6128-5e1d-bf7a-1ac562607671",
+      "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "d983f38e-de18-59d6-a8be-6f782be5efcc"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request",
+      "ev:contract"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": true
-    }
+    "outgoingTemplates": [],
+    "targetSlices": []
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "685bbe02-6128-5e1d-bf7a-1ac562607671"
-      ],
-      "entityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "685bbe02-6128-5e1d-bf7a-1ac562607671",
-    "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
-  ],
-  "causalPredecessors": [
-    "685bbe02-6128-5e1d-bf7a-1ac562607671",
-    "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request",
-    "ev:contract"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [],
-  "rules": [
-    {
-      "id": "rule.closed-authorization",
-      "kind": "derivation",
-      "label": "记录本次操作对应的续费授权编号",
-      "targetAttr": "authorization_id",
-      "expression": "authorization.id"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

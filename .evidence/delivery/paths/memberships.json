@@ -1,0 +1,142 @@
+{
+  "post": {
+    "operationId": "signContractMembership",
+    "parameters": [],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_sign_contract_membership_purchase-and-activate_join_1": {
+              "$ref": "../components/examples/route_sign_contract_membership_purchase-and-activate_join_1_7a284b011cef.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "fee_minor": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "每期会员费，单位为人民币分"
+              },
+              "plan_code": {
+                "description": "所选套餐编号",
+                "type": "string"
+              },
+              "plan_days": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "套餐天数"
+              }
+            },
+            "required": [
+              "plan_days",
+              "fee_minor",
+              "plan_code"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_sign_contract_membership_purchase-and-activate_join_1": {
+                "$ref": "../components/examples/route_sign_contract_membership_purchase-and-activate_join_1_993b516aba4c.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/contract_membership.json"
+            }
+          }
+        },
+        "description": "签署视频会员订阅协议，双方权责自此成立",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "签署视频会员订阅协议，双方权责自此成立",
+    "tags": [
+      "flow:signing"
+    ]
+  }
+}

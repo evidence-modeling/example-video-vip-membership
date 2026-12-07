@@ -1,0 +1,5 @@
+{
+  "description": "续费服务商按《自动续费退订申请》关闭代扣授权，向续费订户出具《自动续费关闭确认》。这份授权的关闭时间为6月3日 08:05（UTC）。",
+  "summary": "cooling-off-refund#stopped",
+  "value": {}
+}
