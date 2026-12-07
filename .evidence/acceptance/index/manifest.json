@@ -39,8 +39,8 @@
     }
   ],
   "tierCounts": {
-    "smoke": 2,
-    "happy": 3,
+    "smoke": 1,
+    "happy": 4,
     "rule_counterexample": 1,
     "derived_negative": 48
   },
@@ -159,7 +159,7 @@
         "requestRequestActivation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e05596c90e24c7d20184b2f9d7f41acaf28b4366f2b44099baacfe63a08b8549",
+      "digest": "sha256:458cf3eef6daf169da0fbc6ab8be76c06071596df5bcbd8a2f120c9f6619ae7a",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationActivation.json"
     },
     {
@@ -173,7 +173,7 @@
         "requestRequestAutoDebit"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:1391864c7636d6fb502ba0e8d9baff740866b05ab3f18f435da18eb097affb87",
+      "digest": "sha256:453c5f8c424b6288cbd32027b8b59c3cc51f39f38247bcd000a2fe670a8bca24",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAutoDebit.json"
     },
     {
@@ -182,12 +182,12 @@
       "method": "POST",
       "path": "/auto-renewals/{contractId}/auto-enroll/confirmation",
       "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "requestRequestAutoEnroll"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:63bc3c562c9eeca64c73e4006efda5a62a6c400f92a01076c6abe53d27535d52",
+      "digest": "sha256:3257951fa041b8620114cc5667ddb92c0e6dae9628cd28f004a2714c2c32d9c8",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAutoEnroll.json"
     },
     {
@@ -201,7 +201,7 @@
         "requestRequestRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f771ea74fca35c024adcda30d9e662ed15cc9245d1704566278edc3e1efbd962",
+      "digest": "sha256:7e9faf9179b06efc01773f66d30d52abec850fcf8cd3d20c0e12254f617d5922",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRefund.json"
     },
     {
@@ -215,7 +215,7 @@
         "requestRequestRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a6f25e4457c5aee76ded693ffa0d24536eea49c72970803debf870a793b3d4a2",
+      "digest": "sha256:942130a4af1773fbbad349bfca93a9d64abdd25a6adf0a24df3a7b56a880236c",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRenewal.json"
     },
     {
@@ -229,7 +229,7 @@
         "requestRequestStopRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5cda2ea734cd3f9ac259368129b8c44a92326063e42ffe2b22b604466725253e",
+      "digest": "sha256:ae0def183fcb276001b4e4f459710227c8b539c331d55b5df71227f8526965a1",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationStopRenewal.json"
     },
     {
@@ -244,7 +244,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:eef515154e8344ac51f86ad17a3bb9f7a4dd272137b14c2bd38d12f167d24458",
+      "digest": "sha256:2ed7ee65bfc2cc9f04854e0adfdfada33ef927415056afcb8d9a34016e01f48f",
       "file": ".evidence/acceptance/index/slices/requestRequestActivation.json"
     },
     {
@@ -259,7 +259,7 @@
         "requestRequestRecharge"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5ded8a8d588157d9054c613df493ebb5ad91f2152a4234e76c5dda755856dc5e",
+      "digest": "sha256:617b0478b3798a0b5e7f8c2a92521c2e4a0b42aa3483a51d850dadd780c29948",
       "file": ".evidence/acceptance/index/slices/requestRequestAutoDebit.json"
     },
     {
@@ -268,12 +268,12 @@
       "method": "POST",
       "path": "/auto-renewals/{contractId}/auto-enroll",
       "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "signContractAutoRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f223a0a3116423e5e1f19bb4461c440d21bbbc9afd9888ed85a0f5282f455f02",
+      "digest": "sha256:30693050cbcbf852c2d418efc099e96e84c75b701cbf4fe633c8ff883f0c0349",
       "file": ".evidence/acceptance/index/slices/requestRequestAutoEnroll.json"
     },
     {
@@ -287,7 +287,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c48a1343181bb8419b4e53aa4305e2ff7a889d937b3bd5a05821b75ccddf5e62",
+      "digest": "sha256:ccfec6f4032b5d70515b357a2c2cb60625a21c6627c57ec9fc29f0f6d2787fae",
       "file": ".evidence/acceptance/index/slices/requestRequestRecharge.json"
     },
     {
@@ -302,7 +302,7 @@
         "confirmConfirmationStopRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e460d39e813e83803593525c3702a99f63affe0dd9896b0fd8f28d561a74de50",
+      "digest": "sha256:1d2b7752ac8a419bdb9e2eda7b5352ee9f5a4c7d941ac0c8dd226799696fa1e6",
       "file": ".evidence/acceptance/index/slices/requestRequestRefund.json"
     },
     {
@@ -317,7 +317,7 @@
         "confirmConfirmationAutoDebit"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:8ffed3f8573de735e14d9fe57f3f51f3571c6045823396a6641bcc94b7bf8a1b",
+      "digest": "sha256:60d57b19a631bef7f839dc0f22adf88803f665709c183ebc325517e0443ceb39",
       "file": ".evidence/acceptance/index/slices/requestRequestRenewal.json"
     },
     {
@@ -331,7 +331,7 @@
         "confirmConfirmationAutoEnroll"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:da6593750ab89cdcb550f7916af2daa8ee4a9fab69664b7a7df873588e3ab096",
+      "digest": "sha256:bcbf840e4a89ed92262f9d7d4bb9ae7689be57f6ae29a565260258837d0a11fd",
       "file": ".evidence/acceptance/index/slices/requestRequestStopRenewal.json"
     },
     {
@@ -340,12 +340,12 @@
       "method": "POST",
       "path": "/auto-renewals",
       "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:1f8e43b426bc781180030dbe0c7d6de9968344bdac4b77546124670bd4b88fe2",
+      "digest": "sha256:d61409653def3c7c18945d9a7ea7608db5d63c230e8883e638d42d162f1b0046",
       "file": ".evidence/acceptance/index/slices/signContractAutoRenewal.json"
     },
     {

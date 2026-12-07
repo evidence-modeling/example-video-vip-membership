@@ -14,7 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: f1006e68-25c2-5860-9d50-03ee5ea4a347
-  x-evidence-asof: {{asOf_14}}
+  x-evidence-asof: {{asOf_10}}
 }
 
 body:json {
@@ -22,7 +22,7 @@ body:json {
 }
 
 vars:post-response {
-  identity_49_11: res.body?.id
+  identity_43_11: res.body?.id
 }
 
 assert {
@@ -31,21 +31,21 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_49_10_1");
+  const value = bru.getVar("address_43_10_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/auto-renewals/{contractId}/stop-renewal/confirmation";
   if (typeof href !== "string" || !href) throw new Error("Missing ev:confirm-stop-renewal target");
   if (templated || value == null) {
-    const parameters = {"contractId":"capture_49_2_1"};
+    const parameters = {"contractId":"capture_43_2_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_49_10");
+  const base = bru.getVar("address_43_10");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -79,7 +79,7 @@ tests {
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
   test("$[\"authorization_id\"]", function () {
-    expect(res.body?.authorization_id).to.deep.equal(bru.getVar("identity_49_4"));
+    expect(res.body?.authorization_id).to.deep.equal(bru.getVar("identity_43_4"));
   });
 }
 

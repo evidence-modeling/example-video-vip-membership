@@ -1,17 +1,17 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "confirmConfirmationAutoEnroll",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "requestRequestAutoEnroll"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "auto-renewal-enrollment",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 4,
     "stepRef": "auto-renewal-enrollment#enabled",
-    "bruFile": "00-smoke/flow-002/004-enabled.bru",
+    "bruFile": "10-happy-path/flow-001/004-enabled.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -105,14 +105,14 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-002/001-join.bru",
-      "00-smoke/flow-002/002-terms.bru",
-      "00-smoke/flow-002/003-enroll.bru",
-      "00-smoke/flow-002/004-enabled.bru"
+      "10-happy-path/flow-001/001-join.bru",
+      "10-happy-path/flow-001/002-terms.bru",
+      "10-happy-path/flow-001/003-enroll.bru",
+      "10-happy-path/flow-001/004-enabled.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-join.bru 00-smoke/flow-002/002-terms.bru 00-smoke/flow-002/003-enroll.bru 00-smoke/flow-002/004-enabled.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-join.bru 10-happy-path/flow-001/002-terms.bru 10-happy-path/flow-001/003-enroll.bru 10-happy-path/flow-001/004-enabled.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "auto-renewal-enrollment__neg__enabled__auth-forbidden-role",

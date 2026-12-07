@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/memberships/{{capture_36_1_1}}/renewals
+  url: {{host}}/memberships/{{capture_46_1_1}}/renewals
   body: json
   auth: none
 }
@@ -14,7 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: 63bc742d-5c24-54f1-b692-6863b5dbce7d
-  x-evidence-asof: {{asOf_12}}
+  x-evidence-asof: {{asOf_16}}
 }
 
 body:json {
@@ -30,7 +30,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["period_number", JSON.parse("2")], ["recharge_id", bru.getVar("identity_36_10")]]));
+  req.setBody(Object.fromEntries([["period_number", JSON.parse("2")], ["recharge_id", bru.getVar("identity_46_10")]]));
 }
 
 settings {

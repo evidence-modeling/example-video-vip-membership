@@ -8,10 +8,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "purchase-and-activate",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "stepSeq": 5,
     "stepRef": "purchase-and-activate#charge",
-    "bruFile": "10-happy-path/flow-001/005-charge.bru",
+    "bruFile": "10-happy-path/flow-002/005-charge.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -108,15 +108,15 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
-      "10-happy-path/flow-001/001-join.bru",
-      "10-happy-path/flow-001/002-terms.bru",
-      "10-happy-path/flow-001/003-enroll.bru",
-      "10-happy-path/flow-001/004-enabled.bru",
-      "10-happy-path/flow-001/005-charge.bru"
+      "10-happy-path/flow-002/001-join.bru",
+      "10-happy-path/flow-002/002-terms.bru",
+      "10-happy-path/flow-002/003-enroll.bru",
+      "10-happy-path/flow-002/004-enabled.bru",
+      "10-happy-path/flow-002/005-charge.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-join.bru 10-happy-path/flow-001/002-terms.bru 10-happy-path/flow-001/003-enroll.bru 10-happy-path/flow-001/004-enabled.bru 10-happy-path/flow-001/005-charge.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-join.bru 10-happy-path/flow-002/002-terms.bru 10-happy-path/flow-002/003-enroll.bru 10-happy-path/flow-002/004-enabled.bru 10-happy-path/flow-002/005-charge.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "purchase-and-activate__neg__charge__auth-forbidden-role",
