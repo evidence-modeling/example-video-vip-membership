@@ -19,8 +19,8 @@
               "route_read_request_auto-debit_purchase-and-activate_debit_1": {
                 "$ref": "../components/examples/route_read_request_auto-debit_purchase-and-activate_debit_1_80589c574901.json"
               },
-              "route_read_request_auto-debit_purchase-and-activate_next-debit_2": {
-                "$ref": "../components/examples/route_read_request_auto-debit_purchase-and-activate_next-debit_2_d459e018ae04.json"
+              "route_read_request_auto-debit_renew-membership_next-debit_2": {
+                "$ref": "../components/examples/route_read_request_auto-debit_renew-membership_next-debit_2_2a6b9a2b4eb6.json"
               }
             },
             "schema": {

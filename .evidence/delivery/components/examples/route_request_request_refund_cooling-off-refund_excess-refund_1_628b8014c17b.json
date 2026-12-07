@@ -1,8 +1,0 @@
-{
-  "description": "个人会员（订阅用户）凭首期权益开通回执和续费关闭确认，尝试向会员服务商（视频服务商）提交《会员退订退款申请》。申请退款35元，超过该笔充值的实付金额，这次申请预期不予受理。",
-  "summary": "cooling-off-refund#excess-refund",
-  "value": {
-    "code": "guard.rejected",
-    "failedRuleRef": "rule.refund-eligible"
-  }
-}

@@ -1,0 +1,31 @@
+{
+  "description": "支付通道按第二期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为第二期《充值申请》的《充值确认》，扣款流水为 txn-next-period。",
+  "summary": "renew-membership#next-paid",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:request": [
+        {
+          "href": "/auto-debit-requests/{autoDebitRequestId}",
+          "name": "request.auto-debit",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-06-30T09:00:00Z",
+    "id": "purchase-and-activate-next-paid",
+    "paid_minor": 3000,
+    "recharge_id": "purchase-and-activate-next-charge",
+    "transaction_id": "txn-next-period"
+  }
+}

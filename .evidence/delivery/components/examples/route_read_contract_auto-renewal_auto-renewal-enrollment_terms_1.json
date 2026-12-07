@@ -1,0 +1,23 @@
+{
+  "description": "续费订户（订阅用户）与续费服务商（视频服务商）签署《自动续费服务规则》。规则关联同一份《视频会员订阅协议》，适用于其中的月度套餐。",
+  "summary": "auto-renewal-enrollment#terms",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/auto-renewals/{contractId}",
+        "templated": true
+      }
+    },
+    "id": "purchase-and-activate-terms",
+    "membership_id": "purchase-and-activate-join",
+    "plan_code": "video-monthly",
+    "signed_at": "2026-06-01T08:05:00Z"
+  }
+}

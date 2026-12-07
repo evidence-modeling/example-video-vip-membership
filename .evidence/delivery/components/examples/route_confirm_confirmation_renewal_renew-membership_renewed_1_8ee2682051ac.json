@@ -1,0 +1,5 @@
+{
+  "description": "会员服务商按第二期《会员续费申请》向个人会员出具《会员续期回执》。回执登记了本期实付的30元，会员有效期延至7月31日 10:00（UTC）。",
+  "summary": "renew-membership#renewed",
+  "value": {}
+}

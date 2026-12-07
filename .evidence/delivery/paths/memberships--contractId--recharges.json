@@ -18,8 +18,8 @@
             "route_request_request_recharge_purchase-and-activate_charge_1": {
               "$ref": "../components/examples/route_request_request_recharge_purchase-and-activate_charge_1_37060c74370e.json"
             },
-            "route_request_request_recharge_purchase-and-activate_next-charge_2": {
-              "$ref": "../components/examples/route_request_request_recharge_purchase-and-activate_next-charge_2_c9b894dc839f.json"
+            "route_request_request_recharge_renew-membership_next-charge_2": {
+              "$ref": "../components/examples/route_request_request_recharge_renew-membership_next-charge_2_15f96d7facd4.json"
             }
           },
           "schema": {
@@ -39,8 +39,8 @@
               "route_request_request_recharge_purchase-and-activate_charge_1": {
                 "$ref": "../components/examples/route_request_request_recharge_purchase-and-activate_charge_1_5fc7d97dd7f2.json"
               },
-              "route_request_request_recharge_purchase-and-activate_next-charge_2": {
-                "$ref": "../components/examples/route_request_request_recharge_purchase-and-activate_next-charge_2_39ad4227d8a5.json"
+              "route_request_request_recharge_renew-membership_next-charge_2": {
+                "$ref": "../components/examples/route_request_request_recharge_renew-membership_next-charge_2_70798ba47d27.json"
               }
             },
             "schema": {

@@ -15,11 +15,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_request_request_refund_cooling-off-refund_cancel_2": {
-              "$ref": "../components/examples/route_request_request_refund_cooling-off-refund_cancel_2_08c17e32f66e.json"
-            },
-            "route_request_request_refund_cooling-off-refund_excess-refund_1": {
-              "$ref": "../components/examples/route_request_request_refund_cooling-off-refund_excess-refund_1_ffc828dae7a3.json"
+            "route_request_request_refund_cooling-off-refund_cancel_1": {
+              "$ref": "../components/examples/route_request_request_refund_cooling-off-refund_cancel_1_7dc68a28a191.json"
             }
           },
           "schema": {
@@ -59,8 +56,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_request_request_refund_cooling-off-refund_cancel_2": {
-                "$ref": "../components/examples/route_request_request_refund_cooling-off-refund_cancel_2_9fcbd30ec6ab.json"
+              "route_request_request_refund_cooling-off-refund_cancel_1": {
+                "$ref": "../components/examples/route_request_request_refund_cooling-off-refund_cancel_1_0e5092e61910.json"
               }
             },
             "schema": {
@@ -123,11 +120,6 @@
       "422": {
         "content": {
           "application/json": {
-            "examples": {
-              "route_request_request_refund_cooling-off-refund_excess-refund_1": {
-                "$ref": "../components/examples/route_request_request_refund_cooling-off-refund_excess-refund_1_628b8014c17b.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/ErrorResponse.json"
             }

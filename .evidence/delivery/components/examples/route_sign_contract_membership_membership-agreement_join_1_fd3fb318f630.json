@@ -1,0 +1,9 @@
+{
+  "description": "个人会员（订阅用户）与会员服务商（视频服务商）签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。",
+  "summary": "membership-agreement#join",
+  "value": {
+    "fee_minor": 3000,
+    "plan_code": "video-monthly",
+    "plan_days": 30
+  }
+}

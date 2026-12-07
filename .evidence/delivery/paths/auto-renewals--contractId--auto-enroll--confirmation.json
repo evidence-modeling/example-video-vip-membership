@@ -15,8 +15,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_confirm_confirmation_auto-enroll_purchase-and-activate_enabled_1": {
-              "$ref": "../components/examples/route_confirm_confirmation_auto-enroll_purchase-and-activate_enabled_1_7167df9e4cb2.json"
+            "route_confirm_confirmation_auto-enroll_auto-renewal-enrollment_enabled_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_auto-enroll_auto-renewal-enrollment_enabled_1_f5ef65d6f014.json"
             }
           },
           "schema": {
@@ -33,8 +33,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_confirm_confirmation_auto-enroll_purchase-and-activate_enabled_1": {
-                "$ref": "../components/examples/route_confirm_confirmation_auto-enroll_purchase-and-activate_enabled_1_2a86e6e5c3a7.json"
+              "route_confirm_confirmation_auto-enroll_auto-renewal-enrollment_enabled_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_auto-enroll_auto-renewal-enrollment_enabled_1_5d9370387ef2.json"
               }
             },
             "schema": {

@@ -1,0 +1,31 @@
+{
+  "description": "会员服务商按第二期《会员续费申请》向个人会员出具《会员续期回执》。回执登记了本期实付的30元，会员有效期延至7月31日 10:00（UTC）。",
+  "summary": "renew-membership#renewed",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:request": [
+        {
+          "href": "/renewal-requests/{renewalRequestId}",
+          "name": "request.renewal",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/renewal-confirmations/{renewalConfirmationId}",
+        "templated": true
+      }
+    },
+    "active_until": "2026-07-31T10:00:00Z",
+    "confirmed_at": "2026-06-30T10:00:00Z",
+    "id": "purchase-and-activate-renewed",
+    "paid_minor": 3000,
+    "transaction_id": "txn-next-period"
+  }
+}

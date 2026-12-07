@@ -1,0 +1,28 @@
+{
+  "description": "个人会员以第二期《自动代扣确认》作为本期《充值确认》，连同首期《会员权益开通回执》一起向会员服务商提交《会员续费申请》。这份第二期续费申请有效至7月1日 10:00（UTC）。",
+  "summary": "renew-membership#renew",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-renewal": {
+        "href": "/renewal-requests/{renewalRequestId}/confirmation",
+        "templated": true
+      },
+      "self": {
+        "href": "/renewal-requests/{renewalRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-07-01T10:00:00Z",
+    "id": "purchase-and-activate-renew",
+    "period_number": 2,
+    "recharge_id": "purchase-and-activate-next-charge",
+    "started_at": "2026-06-30T10:00:00Z"
+  }
+}

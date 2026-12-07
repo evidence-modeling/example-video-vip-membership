@@ -1,5 +1,0 @@
-{
-  "description": "支付通道尝试执行第二期自动代扣时超时，本次未取得交易流水，预期不出具代扣确认。",
-  "summary": "purchase-and-activate#channel-timeout",
-  "value": {}
-}

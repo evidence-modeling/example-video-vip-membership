@@ -16,8 +16,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_contract_auto-renewal_purchase-and-activate_terms_1": {
-                "$ref": "../components/examples/route_read_contract_auto-renewal_purchase-and-activate_terms_1_ba550e43fe4c.json"
+              "route_read_contract_auto-renewal_auto-renewal-enrollment_terms_1": {
+                "$ref": "../components/examples/route_read_contract_auto-renewal_auto-renewal-enrollment_terms_1_232db86b2839.json"
               }
             },
             "schema": {

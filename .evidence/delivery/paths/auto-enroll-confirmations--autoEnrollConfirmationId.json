@@ -24,8 +24,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_confirmation_auto-enroll_purchase-and-activate_enabled_1": {
-                "$ref": "../components/examples/route_read_confirmation_auto-enroll_purchase-and-activate_enabled_1_ea5a83936684.json"
+              "route_read_confirmation_auto-enroll_auto-renewal-enrollment_enabled_1": {
+                "$ref": "../components/examples/route_read_confirmation_auto-enroll_auto-renewal-enrollment_enabled_1_129f3a5ae430.json"
               }
             },
             "schema": {

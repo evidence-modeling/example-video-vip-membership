@@ -18,8 +18,8 @@
             "route_request_request_auto-debit_purchase-and-activate_debit_1": {
               "$ref": "../components/examples/route_request_request_auto-debit_purchase-and-activate_debit_1_08f6a5f9b1a1.json"
             },
-            "route_request_request_auto-debit_purchase-and-activate_next-debit_2": {
-              "$ref": "../components/examples/route_request_request_auto-debit_purchase-and-activate_next-debit_2_dd7770c96bbd.json"
+            "route_request_request_auto-debit_renew-membership_next-debit_2": {
+              "$ref": "../components/examples/route_request_request_auto-debit_renew-membership_next-debit_2_3270de2f32d4.json"
             }
           },
           "schema": {
@@ -47,8 +47,8 @@
               "route_request_request_auto-debit_purchase-and-activate_debit_1": {
                 "$ref": "../components/examples/route_request_request_auto-debit_purchase-and-activate_debit_1_01199afb6f86.json"
               },
-              "route_request_request_auto-debit_purchase-and-activate_next-debit_2": {
-                "$ref": "../components/examples/route_request_request_auto-debit_purchase-and-activate_next-debit_2_f87fc1262384.json"
+              "route_request_request_auto-debit_renew-membership_next-debit_2": {
+                "$ref": "../components/examples/route_request_request_auto-debit_renew-membership_next-debit_2_154dde2d4640.json"
               }
             },
             "schema": {
