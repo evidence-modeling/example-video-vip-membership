@@ -50,12 +50,32 @@
     "method": "GET",
     "path": "/recharges/{rechargeId}",
     "entityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+    "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
     "responseShape": "item",
     "allowedRoles": [
       "13995f1a-e06f-5f09-955f-098486f65417",
       "63bc742d-5c24-54f1-b692-6863b5dbce7d"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": false
+    }
   },
+  "concurrency": {
+    "shape": "collection"
+  },
+  "lineageRefs": [
+    "f753be58-567e-55d6-b7de-2596b50e712b"
+  ],
+  "causalPredecessors": [
+    "f753be58-567e-55d6-b7de-2596b50e712b"
+  ],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",

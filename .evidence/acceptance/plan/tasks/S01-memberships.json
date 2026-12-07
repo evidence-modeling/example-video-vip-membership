@@ -63,12 +63,30 @@
     "method": "GET",
     "path": "/memberships/{contractId}",
     "entityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+    "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
     "responseShape": "item",
     "allowedRoles": [
       "13995f1a-e06f-5f09-955f-098486f65417",
       "63bc742d-5c24-54f1-b692-6863b5dbce7d"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": false
+    }
   },
+  "concurrency": {
+    "shape": "collection"
+  },
+  "lineageRefs": [
+    "e86428e5-8084-5692-a860-5032b2d808a2"
+  ],
+  "causalPredecessors": [],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",

@@ -62,12 +62,46 @@
     "method": "GET",
     "path": "/refund-requests/{refundRequestId}",
     "entityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+    "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
     "responseShape": "item",
     "allowedRoles": [
       "13995f1a-e06f-5f09-955f-098486f65417",
       "63bc742d-5c24-54f1-b692-6863b5dbce7d"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": false
+    }
   },
+  "concurrency": {
+    "shape": "singleton",
+    "uniquenessScope": {
+      "parentEntityRefs": [
+        "f753be58-567e-55d6-b7de-2596b50e712b"
+      ],
+      "entityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+      "conflictStatus": 409,
+      "conflictCode": "state.conflict"
+    },
+    "conflictStatus": 409,
+    "conflictCode": "state.conflict"
+  },
+  "lineageRefs": [
+    "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+    "f753be58-567e-55d6-b7de-2596b50e712b",
+    "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
+  ],
+  "causalPredecessors": [
+    "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+    "f753be58-567e-55d6-b7de-2596b50e712b",
+    "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a"
+  ],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",

@@ -54,12 +54,44 @@
     "method": "GET",
     "path": "/activation-confirmations/{activationConfirmationId}",
     "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+    "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
     "responseShape": "item",
     "allowedRoles": [
       "13995f1a-e06f-5f09-955f-098486f65417",
       "63bc742d-5c24-54f1-b692-6863b5dbce7d"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": true
+    }
   },
+  "concurrency": {
+    "shape": "singleton",
+    "uniquenessScope": {
+      "parentEntityRefs": [
+        "f753be58-567e-55d6-b7de-2596b50e712b"
+      ],
+      "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+      "conflictStatus": 409,
+      "conflictCode": "state.conflict"
+    },
+    "conflictStatus": 409,
+    "conflictCode": "state.conflict"
+  },
+  "lineageRefs": [
+    "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+    "f753be58-567e-55d6-b7de-2596b50e712b"
+  ],
+  "causalPredecessors": [
+    "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+    "f753be58-567e-55d6-b7de-2596b50e712b"
+  ],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",
