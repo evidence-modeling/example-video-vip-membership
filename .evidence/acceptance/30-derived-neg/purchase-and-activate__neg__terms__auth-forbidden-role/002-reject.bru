@@ -24,13 +24,13 @@ body:json {
   }
 }
 
-script:pre-request {
-  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_6_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
-}
-
 assert {
   res.status: eq 403
   res.body?.code: eq "role.forbidden"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_6_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
 }
 
 settings {

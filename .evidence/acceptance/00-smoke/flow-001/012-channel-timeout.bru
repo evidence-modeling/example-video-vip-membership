@@ -21,6 +21,15 @@ body:json {
   {}
 }
 
+assert {
+  res.status: eq 503
+  res.body?.capabilityRef?.errorCode: eq "CHANNEL_TIMEOUT"
+  res.body?.capabilityRef?.operation: eq "execute_auto_debit"
+  res.body?.capabilityRef?.retryable: eq true
+  res.body?.capabilityRef?.roleRef: eq "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+  res.body?.code: eq "capability.rejected"
+}
+
 script:pre-request {
   const value = bru.getVar("address_1_11_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
@@ -45,15 +54,6 @@ script:pre-request {
   else if (href.startsWith("?")) req.setUrl(origin + basePath + href);
   else if (/^[a-z][a-z0-9+.-]*:/i.test(href)) throw new Error("Expected an HTTP(S) link");
   else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
-}
-
-assert {
-  res.status: eq 503
-  res.body?.capabilityRef?.errorCode: eq "CHANNEL_TIMEOUT"
-  res.body?.capabilityRef?.operation: eq "execute_auto_debit"
-  res.body?.capabilityRef?.retryable: eq true
-  res.body?.capabilityRef?.roleRef: eq "acd5f879-abfa-5b3e-a716-fd82f0f42158"
-  res.body?.code: eq "capability.rejected"
 }
 
 settings {
