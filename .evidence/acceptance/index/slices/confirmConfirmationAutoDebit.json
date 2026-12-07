@@ -1,11 +1,10 @@
 {
-  "id": "S07",
-  "kind": "slice",
+  "sliceKey": "confirmConfirmationAutoDebit",
   "tier": "smoke",
-  "title": "Implement POST /auto-debit-requests/{autoDebitRequestId}/confirmation",
   "dependsOn": [
-    "S06"
+    "requestRequestAutoDebit"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "purchase-and-activate",
     "flowFolder": "00-smoke/flow-001",

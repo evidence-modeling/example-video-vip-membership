@@ -1,12 +1,11 @@
 {
-  "id": "S10",
-  "kind": "slice",
+  "sliceKey": "requestRequestRenewal",
   "tier": "smoke",
-  "title": "Implement POST /memberships/{contractId}/renewals",
   "dependsOn": [
-    "S09",
-    "S07"
+    "confirmConfirmationActivation",
+    "confirmConfirmationAutoDebit"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "purchase-and-activate",
     "flowFolder": "00-smoke/flow-001",

@@ -1,11 +1,10 @@
 {
-  "id": "S02",
-  "kind": "slice",
+  "sliceKey": "signContractAutoRenewal",
   "tier": "smoke",
-  "title": "Implement POST /auto-renewals",
   "dependsOn": [
-    "S01"
+    "signContractMembership"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "purchase-and-activate",
     "flowFolder": "00-smoke/flow-001",

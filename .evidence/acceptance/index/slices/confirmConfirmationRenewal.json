@@ -1,11 +1,10 @@
 {
-  "id": "S11",
-  "kind": "slice",
+  "sliceKey": "confirmConfirmationRenewal",
   "tier": "smoke",
-  "title": "Implement POST /renewal-requests/{renewalRequestId}/confirmation",
   "dependsOn": [
-    "S10"
+    "requestRequestRenewal"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "purchase-and-activate",
     "flowFolder": "00-smoke/flow-001",

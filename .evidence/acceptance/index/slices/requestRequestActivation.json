@@ -1,12 +1,11 @@
 {
-  "id": "S08",
-  "kind": "slice",
+  "sliceKey": "requestRequestActivation",
   "tier": "smoke",
-  "title": "Implement POST /memberships/{contractId}/activation",
   "dependsOn": [
-    "S07",
-    "S01"
+    "confirmConfirmationAutoDebit",
+    "signContractMembership"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "purchase-and-activate",
     "flowFolder": "00-smoke/flow-001",

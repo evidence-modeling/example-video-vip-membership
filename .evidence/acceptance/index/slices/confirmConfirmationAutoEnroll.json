@@ -1,11 +1,10 @@
 {
-  "id": "S04",
-  "kind": "slice",
+  "sliceKey": "confirmConfirmationAutoEnroll",
   "tier": "smoke",
-  "title": "Implement POST /auto-renewals/{contractId}/auto-enroll/confirmation",
   "dependsOn": [
-    "S03"
+    "requestRequestAutoEnroll"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "purchase-and-activate",
     "flowFolder": "00-smoke/flow-001",

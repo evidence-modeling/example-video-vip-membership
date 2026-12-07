@@ -1,12 +1,11 @@
 {
-  "id": "S14",
-  "kind": "slice",
+  "sliceKey": "requestRequestRefund",
   "tier": "happy",
-  "title": "Implement POST /memberships/{contractId}/refund",
   "dependsOn": [
-    "S09",
-    "S13"
+    "confirmConfirmationActivation",
+    "confirmConfirmationStopRenewal"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "cooling-off-refund",
     "flowFolder": "10-happy-path/flow-001",

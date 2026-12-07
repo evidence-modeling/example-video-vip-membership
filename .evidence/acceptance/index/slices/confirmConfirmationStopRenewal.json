@@ -1,11 +1,10 @@
 {
-  "id": "S13",
-  "kind": "slice",
+  "sliceKey": "confirmConfirmationStopRenewal",
   "tier": "happy",
-  "title": "Implement POST /auto-renewals/{contractId}/stop-renewal/confirmation",
   "dependsOn": [
-    "S12"
+    "requestRequestStopRenewal"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "cooling-off-refund",
     "flowFolder": "10-happy-path/flow-001",

@@ -1,12 +1,11 @@
 {
-  "id": "S06",
-  "kind": "slice",
+  "sliceKey": "requestRequestAutoDebit",
   "tier": "smoke",
-  "title": "Implement POST /auto-renewals/{contractId}/auto-debits",
   "dependsOn": [
-    "S04",
-    "S05"
+    "confirmConfirmationAutoEnroll",
+    "requestRequestRecharge"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "purchase-and-activate",
     "flowFolder": "00-smoke/flow-001",

@@ -1,30 +1,29 @@
 {
-  "id": "S05",
-  "kind": "slice",
+  "sliceKey": "confirmConfirmationActivation",
   "tier": "smoke",
-  "title": "Implement POST /memberships/{contractId}/recharges",
   "dependsOn": [
-    "S01"
+    "requestRequestActivation"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "purchase-and-activate",
     "flowFolder": "00-smoke/flow-001",
-    "stepSeq": 5,
-    "stepRef": "purchase-and-activate#charge",
-    "bruFile": "00-smoke/flow-001/005-charge.bru",
+    "stepSeq": 9,
+    "stepRef": "purchase-and-activate#activated",
+    "bruFile": "00-smoke/flow-001/009-activated.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
   "postRoute": {
-    "id": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+    "id": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
     "method": "POST",
-    "path": "/memberships/{contractId}/recharges",
-    "itemPath": "/recharges/{rechargeId}",
-    "entityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+    "path": "/memberships/{contractId}/activation/confirmation",
+    "itemPath": "/activation-confirmations/{activationConfirmationId}",
+    "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
     "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
-    "purpose": "request",
-    "shape": "collection",
-    "summary": "发起充值申请，开启一个有截止时间的履约窗口",
+    "purpose": "confirm",
+    "shape": "singleton",
+    "summary": "登记会员权益开通回执",
     "allowedRoles": [
       "63bc742d-5c24-54f1-b692-6863b5dbce7d"
     ],
@@ -35,21 +34,25 @@
         "reason": "service-id"
       },
       {
-        "name": "started_at",
+        "name": "confirmed_at",
         "reason": "service-time"
       },
       {
-        "name": "expired_at",
+        "name": "active_from",
+        "reason": "derived"
+      },
+      {
+        "name": "active_until",
         "reason": "derived"
       }
     ],
     "breachBranch": null
   },
   "getRoute": {
-    "id": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+    "id": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
     "method": "GET",
-    "path": "/recharges/{rechargeId}",
-    "entityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+    "path": "/activation-confirmations/{activationConfirmationId}",
+    "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
     "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
     "responseShape": "item",
     "allowedRoles": [
@@ -63,43 +66,43 @@
         "Authorization",
         "x-evidence-role"
       ],
-      "supportsEtag": false
+      "supportsEtag": true
     }
   },
   "concurrency": {
-    "shape": "collection"
+    "shape": "singleton",
+    "uniquenessScope": {
+      "parentEntityRefs": [
+        "f753be58-567e-55d6-b7de-2596b50e712b"
+      ],
+      "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+      "conflictStatus": 409,
+      "conflictCode": "state.conflict"
+    },
+    "conflictStatus": 409,
+    "conflictCode": "state.conflict"
   },
   "lineageRefs": [
+    "58ebb49b-dda6-5595-a446-ed3aeea11b78",
     "f753be58-567e-55d6-b7de-2596b50e712b"
   ],
   "causalPredecessors": [
+    "58ebb49b-dda6-5595-a446-ed3aeea11b78",
     "f753be58-567e-55d6-b7de-2596b50e712b"
   ],
   "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",
+    "ev:request",
     "ev:contract",
-    "ev:result",
-    "ev:request-activation",
     "ev:request-refund",
     "ev:request-renewal"
   ],
   "outgoingTemplates": [],
   "outgoingAffordances": [
     {
-      "sourceRouteId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
-      "targetRouteId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
-      "rel": "ev:request-activation",
-      "templateKey": "request-activation",
-      "title": "发起会员权益开通申请，开启一个有截止时间的履约窗口",
-      "target": "/memberships/{contractId}/activation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "sourceRouteId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
       "targetRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
       "rel": "ev:request-refund",
       "templateKey": "request-refund",
@@ -122,7 +125,7 @@
       "conditional": false
     },
     {
-      "sourceRouteId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "sourceRouteId": "route.confirm.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
       "targetRouteId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
       "rel": "ev:request-renewal",
       "templateKey": "request-renewal",
@@ -145,18 +148,7 @@
       "conditional": false
     },
     {
-      "sourceRouteId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
-      "targetRouteId": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
-      "rel": "ev:request-activation",
-      "templateKey": "request-activation",
-      "title": "发起会员权益开通申请，开启一个有截止时间的履约窗口",
-      "target": "/memberships/{contractId}/activation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "sourceRouteId": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
       "targetRouteId": "route.request.ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
       "rel": "ev:request-refund",
       "templateKey": "request-refund",
@@ -179,7 +171,7 @@
       "conditional": false
     },
     {
-      "sourceRouteId": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "sourceRouteId": "route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
       "targetRouteId": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
       "rel": "ev:request-renewal",
       "templateKey": "request-renewal",
@@ -204,11 +196,18 @@
   ],
   "rules": [
     {
-      "id": "rule.request.recharge-deadline",
+      "id": "rule.membership-end",
       "kind": "derivation",
-      "label": "充值申请自发起起 24 小时有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"24h\")"
+      "label": "沿用开通申请核定的权益截止时间",
+      "targetAttr": "active_until",
+      "expression": "request.active_until"
+    },
+    {
+      "id": "rule.membership-start",
+      "kind": "derivation",
+      "label": "权益在服务商确认开通时生效",
+      "targetAttr": "active_from",
+      "expression": "activation.confirmed_at"
     }
   ],
   "inlineNegativeSteps": [],
@@ -220,29 +219,43 @@
       "00-smoke/flow-001/002-terms.bru",
       "00-smoke/flow-001/003-enroll.bru",
       "00-smoke/flow-001/004-enabled.bru",
-      "00-smoke/flow-001/005-charge.bru"
+      "00-smoke/flow-001/005-charge.bru",
+      "00-smoke/flow-001/006-debit.bru",
+      "00-smoke/flow-001/007-paid.bru",
+      "00-smoke/flow-001/008-activate.bru",
+      "00-smoke/flow-001/009-activated.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-join.bru 00-smoke/flow-001/002-terms.bru 00-smoke/flow-001/003-enroll.bru 00-smoke/flow-001/004-enabled.bru 00-smoke/flow-001/005-charge.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-join.bru 00-smoke/flow-001/002-terms.bru 00-smoke/flow-001/003-enroll.bru 00-smoke/flow-001/004-enabled.bru 00-smoke/flow-001/005-charge.bru 00-smoke/flow-001/006-debit.bru 00-smoke/flow-001/007-paid.bru 00-smoke/flow-001/008-activate.bru 00-smoke/flow-001/009-activated.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "purchase-and-activate__neg__charge__auth-forbidden-role",
-        "folder": "30-derived-neg/purchase-and-activate__neg__charge__auth-forbidden-role",
+        "id": "purchase-and-activate__neg__activated__auth-forbidden-role",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activated__auth-forbidden-role",
         "rule": "auth.forbidden_role",
         "key": "13995f1a-e06f-5f09-955f-098486f65417",
         "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#charge",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__charge__auth-forbidden-role --env test --bail)"
+        "sourceStepRef": "purchase-and-activate#activated",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activated__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "purchase-and-activate__neg__charge__input-forbidden-field-expired_at",
-        "folder": "30-derived-neg/purchase-and-activate__neg__charge__input-forbidden-field-expired_at",
+        "id": "purchase-and-activate__neg__activated__input-forbidden-field-active_from",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activated__input-forbidden-field-active_from",
         "rule": "input.forbidden_field",
-        "key": "expired_at",
+        "key": "active_from",
         "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#charge",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__charge__input-forbidden-field-expired_at --env test --bail)"
+        "sourceStepRef": "purchase-and-activate#activated",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activated__input-forbidden-field-active_from --env test --bail)"
+      },
+      {
+        "id": "purchase-and-activate__neg__activated__state-duplicate-singleton",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activated__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#activated",
+        "stepCount": 10,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activated__state-duplicate-singleton --env test --bail)"
       }
     ],
     "otherDerived": []
