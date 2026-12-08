@@ -13,9 +13,7 @@
       "workObjectRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
       "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "asOf": "2026-06-01T08:05:00Z",
-      "basedOn": [
-        "membership-agreement#join"
-      ],
+      "basedOn": ["membership-agreement#join"],
       "values": {
         "id": "purchase-and-activate-terms",
         "membership_id": "purchase-and-activate-join",
@@ -32,9 +30,7 @@
       "workObjectRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
       "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
       "asOf": "2026-06-01T08:10:00Z",
-      "basedOn": [
-        "terms"
-      ],
+      "basedOn": ["terms"],
       "values": {
         "id": "purchase-and-activate-enroll",
         "started_at": "2026-06-01T08:10:00Z",
@@ -50,9 +46,7 @@
       "workObjectRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
       "targetActorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
       "asOf": "2026-06-01T08:15:00Z",
-      "basedOn": [
-        "enroll"
-      ],
+      "basedOn": ["enroll"],
       "values": {
         "id": "purchase-and-activate-enabled",
         "confirmed_at": "2026-06-01T08:15:00Z"
