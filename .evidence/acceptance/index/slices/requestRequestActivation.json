@@ -199,6 +199,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activate__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "purchase-and-activate__http__activate__route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78__auth-unauthenticated",
+        "folder": "30-derived-neg/purchase-and-activate__http__activate__route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#activate",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__http__activate__route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "purchase-and-activate__neg__activate__input-forbidden-field-expired_at",
         "folder": "30-derived-neg/purchase-and-activate__neg__activate__input-forbidden-field-expired_at",
         "origin": "derived",

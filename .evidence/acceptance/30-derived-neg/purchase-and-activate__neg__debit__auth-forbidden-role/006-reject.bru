@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/auto-renewals/{{capture_21_2_1}}/auto-debits
+  url: {{host}}/auto-renewals/{{capture_30_2_1}}/auto-debits
   body: json
   auth: none
 }
@@ -14,6 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: d983f38e-de18-59d6-a8be-6f782be5efcc
+  x-evidence-actor: primary
   x-evidence-asof: {{asOf_6}}
 }
 
@@ -29,7 +30,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_21_5")]]));
+  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_30_5")]]));
 }
 
 settings {

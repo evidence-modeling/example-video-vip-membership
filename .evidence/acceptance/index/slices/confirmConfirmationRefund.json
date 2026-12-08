@@ -147,6 +147,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__refund__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "cooling-off-refund__http__refund__route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f__auth-unauthenticated",
+        "folder": "30-derived-neg/cooling-off-refund__http__refund__route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f",
+        "sourceFlowId": "cooling-off-refund",
+        "sourceStepRef": "cooling-off-refund#refund",
+        "stepCount": 13,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__http__refund__route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "cooling-off-refund__neg__refund__input-forbidden-field-original_transaction_id",
         "folder": "30-derived-neg/cooling-off-refund__neg__refund__input-forbidden-field-original_transaction_id",
         "origin": "derived",

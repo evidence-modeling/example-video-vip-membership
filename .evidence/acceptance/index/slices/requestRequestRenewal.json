@@ -141,6 +141,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/renew-membership__neg__renew__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "renew-membership__http__renew__route.request.1b65ef0a-0844-5c72-be84-93d554094d30__auth-unauthenticated",
+        "folder": "30-derived-neg/renew-membership__http__renew__route.request.1b65ef0a-0844-5c72-be84-93d554094d30__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
+        "sourceFlowId": "renew-membership",
+        "sourceStepRef": "renew-membership#renew",
+        "stepCount": 13,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/renew-membership__http__renew__route.request.1b65ef0a-0844-5c72-be84-93d554094d30__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "renew-membership__neg__renew__input-missing-required-period_number",
         "folder": "30-derived-neg/renew-membership__neg__renew__input-missing-required-period_number",
         "origin": "derived",

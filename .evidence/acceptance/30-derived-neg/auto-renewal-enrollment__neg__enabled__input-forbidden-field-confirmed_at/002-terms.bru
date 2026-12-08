@@ -14,6 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: d983f38e-de18-59d6-a8be-6f782be5efcc
+  x-evidence-actor: primary
   x-evidence-asof: {{asOf_2}}
 }
 
@@ -25,10 +26,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_16_2_1: res.body?.id
-  address_16_2: req.getUrl()
-  address_16_2_1: res.body?._links?.["ev:request-auto-enroll"]
-  identity_16_2: res.body?.id
+  capture_23_2_1: res.body?.id
+  address_23_2: req.getUrl()
+  address_23_2_1: res.body?._links?.["ev:request-auto-enroll"]
+  identity_23_2: res.body?.id
 }
 
 assert {
@@ -38,7 +39,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_16_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
+  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_23_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
 }
 
 tests {
@@ -72,7 +73,7 @@ tests {
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("$[\"membership_id\"]", function () {
-    expect(res.body?.membership_id).to.deep.equal(bru.getVar("identity_16_1"));
+    expect(res.body?.membership_id).to.deep.equal(bru.getVar("identity_23_1"));
   });
 }
 

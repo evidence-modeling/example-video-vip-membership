@@ -110,6 +110,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/membership-agreement__neg__join__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "membership-agreement__http__join__route.sign.f753be58-567e-55d6-b7de-2596b50e712b__auth-unauthenticated",
+        "folder": "30-derived-neg/membership-agreement__http__join__route.sign.f753be58-567e-55d6-b7de-2596b50e712b__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.sign.f753be58-567e-55d6-b7de-2596b50e712b",
+        "sourceFlowId": "membership-agreement",
+        "sourceStepRef": "membership-agreement#join",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/membership-agreement__http__join__route.sign.f753be58-567e-55d6-b7de-2596b50e712b__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "membership-agreement__neg__join__input-missing-required-fee_minor",
         "folder": "30-derived-neg/membership-agreement__neg__join__input-missing-required-fee_minor",
         "origin": "derived",

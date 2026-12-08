@@ -130,6 +130,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/auto-renewal-enrollment__neg__enroll__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "auto-renewal-enrollment__http__enroll__route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32__auth-unauthenticated",
+        "folder": "30-derived-neg/auto-renewal-enrollment__http__enroll__route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+        "sourceFlowId": "auto-renewal-enrollment",
+        "sourceStepRef": "auto-renewal-enrollment#enroll",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/auto-renewal-enrollment__http__enroll__route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "auto-renewal-enrollment__neg__enroll__input-forbidden-field-expired_at",
         "folder": "30-derived-neg/auto-renewal-enrollment__neg__enroll__input-forbidden-field-expired_at",
         "origin": "derived",

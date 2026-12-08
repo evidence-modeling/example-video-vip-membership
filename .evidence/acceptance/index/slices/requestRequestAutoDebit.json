@@ -142,6 +142,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__debit__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "purchase-and-activate__http__debit__route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd__auth-unauthenticated",
+        "folder": "30-derived-neg/purchase-and-activate__http__debit__route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "purchase-and-activate#debit",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__http__debit__route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "purchase-and-activate__neg__debit__input-missing-required-recharge_id",
         "folder": "30-derived-neg/purchase-and-activate__neg__debit__input-missing-required-recharge_id",
         "origin": "derived",
