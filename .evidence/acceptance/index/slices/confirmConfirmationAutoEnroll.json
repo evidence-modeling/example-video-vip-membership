@@ -97,7 +97,6 @@
       "ev:contract",
       "ev:request-stop-renewal"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "requestRequestAutoDebit",
       "requestRequestStopRenewal"

@@ -112,7 +112,6 @@
       "ev:result",
       "ev:confirm-refund"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "confirmConfirmationRefund"
     ]

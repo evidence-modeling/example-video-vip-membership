@@ -82,7 +82,6 @@
       "ev:request-renewal",
       "ev:request-recharge"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "requestRequestActivation",
       "requestRequestRecharge",

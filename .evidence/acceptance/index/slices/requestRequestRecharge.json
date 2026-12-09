@@ -99,7 +99,6 @@
       "ev:request-refund",
       "ev:request-renewal"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "requestRequestActivation",
       "requestRequestRefund",

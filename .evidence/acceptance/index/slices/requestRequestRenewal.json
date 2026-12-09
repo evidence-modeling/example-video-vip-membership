@@ -104,7 +104,6 @@
       "ev:result",
       "ev:confirm-renewal"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "confirmConfirmationRenewal"
     ]

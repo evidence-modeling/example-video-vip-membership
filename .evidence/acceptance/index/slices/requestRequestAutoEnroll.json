@@ -103,7 +103,6 @@
       "ev:result",
       "ev:confirm-auto-enroll"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "confirmConfirmationAutoEnroll"
     ]

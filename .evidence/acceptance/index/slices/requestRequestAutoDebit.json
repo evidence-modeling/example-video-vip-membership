@@ -112,7 +112,6 @@
       "ev:result",
       "ev:confirm-auto-debit"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "confirmConfirmationAutoDebit"
     ]

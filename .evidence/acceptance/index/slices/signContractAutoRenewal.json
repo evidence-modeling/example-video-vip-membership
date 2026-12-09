@@ -83,7 +83,6 @@
       "ev:request-stop-renewal",
       "ev:request-auto-debit"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "requestRequestAutoDebit",
       "requestRequestAutoEnroll",
