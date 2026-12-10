@@ -26,10 +26,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_50_2_1: res.body?.id
-  address_50_2: req.getUrl()
-  address_50_2_1: res.body?._links?.["ev:request-auto-enroll"]
-  identity_50_2: res.body?.id
+  capture_51_2_1: res.body?.id
+  address_51_2: req.getUrl()
+  address_51_2_1: res.body?._links?.["ev:request-auto-enroll"]
+  identity_51_2: res.body?.id
 }
 
 assert {
@@ -39,7 +39,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_50_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
+  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_51_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
 }
 
 tests {
@@ -64,6 +64,10 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
+  test("HAL link ev:child-auto-debits", function () {
+    const value = res.body?._links?.["ev:child-auto-debits"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
   test("HAL link ev:request-auto-enroll", function () {
     const value = res.body?._links?.["ev:request-auto-enroll"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
@@ -72,8 +76,11 @@ tests {
     const value = res.body?._links?.["ev:request-stop-renewal"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
+  test("HAL link ev:request-auto-debit is absent", function () {
+    expect(res.body?._links?.["ev:request-auto-debit"]).to.equal(undefined);
+  });
   test("$[\"membership_id\"]", function () {
-    expect(res.body?.membership_id).to.deep.equal(bru.getVar("identity_50_1"));
+    expect(res.body?.membership_id).to.deep.equal(bru.getVar("identity_51_1"));
   });
 }
 

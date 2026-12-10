@@ -14,6 +14,22 @@
         "href": "/renewal-requests/{renewalRequestId}/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/renewal-requests/{renewalRequestId}/confirmation",
+          "name": "confirmation.renewal",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/memberships/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/renewal-confirmations/{renewalConfirmationId}",
+        "name": "confirmation.renewal",
+        "templated": true
+      },
       "self": {
         "href": "/renewal-requests/{renewalRequestId}",
         "templated": true

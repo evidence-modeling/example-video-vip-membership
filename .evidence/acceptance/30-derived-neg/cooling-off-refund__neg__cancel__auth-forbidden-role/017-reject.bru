@@ -1,0 +1,40 @@
+meta {
+  name: cooling-off-refund__neg__cancel__auth-forbidden-role#reject
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{host}}/memberships/{{capture_62_1_1}}/refund
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 63bc742d-5c24-54f1-b692-6863b5dbce7d
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {
+    "recharge_id": "purchase-and-activate-charge",
+    "requested_minor": 3000
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_62_7")], ["requested_minor", JSON.parse("3000")]]));
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

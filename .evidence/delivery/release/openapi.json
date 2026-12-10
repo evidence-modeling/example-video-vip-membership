@@ -43,6 +43,54 @@
       "route_confirm_confirmation_stop-renewal_cooling-off-refund_stopped_1_d2c44cefacb4": {
         "$ref": "./components/examples/route_confirm_confirmation_stop-renewal_cooling-off-refund_stopped_1_d2c44cefacb4.json"
       },
+      "route_ledger_request_auto-debit_purchase-and-activate_debit_1_63f064a3a17c": {
+        "$ref": "./components/examples/route_ledger_request_auto-debit_purchase-and-activate_debit_1_63f064a3a17c.json"
+      },
+      "route_ledger_request_auto-debit_renew-membership_next-debit_2_b9a81bbafddd": {
+        "$ref": "./components/examples/route_ledger_request_auto-debit_renew-membership_next-debit_2_b9a81bbafddd.json"
+      },
+      "route_ledger_request_recharge_purchase-and-activate_charge_1_a4d33abf6c85": {
+        "$ref": "./components/examples/route_ledger_request_recharge_purchase-and-activate_charge_1_a4d33abf6c85.json"
+      },
+      "route_ledger_request_recharge_renew-membership_next-charge_2_8bc35048e025": {
+        "$ref": "./components/examples/route_ledger_request_recharge_renew-membership_next-charge_2_8bc35048e025.json"
+      },
+      "route_ledger_request_renewal_renew-membership_renew_1_5bd968143204": {
+        "$ref": "./components/examples/route_ledger_request_renewal_renew-membership_renew_1_5bd968143204.json"
+      },
+      "route_read-from-contract_auto-renewal_request_auto-enroll_auto-renewal-enrollment_enroll_1_b26124b06882": {
+        "$ref": "./components/examples/route_read-from-contract_auto-renewal_request_auto-enroll_auto-renewal-enrollment_enroll_1_b26124b06882.json"
+      },
+      "route_read-from-contract_auto-renewal_request_stop-renewal_cooling-off-refund_stop_1_fb89efed5888": {
+        "$ref": "./components/examples/route_read-from-contract_auto-renewal_request_stop-renewal_cooling-off-refund_stop_1_fb89efed5888.json"
+      },
+      "route_read-from-contract_membership_request_activation_purchase-and-activate_activate_1_1f535eabf822": {
+        "$ref": "./components/examples/route_read-from-contract_membership_request_activation_purchase-and-activate_activate_1_1f535eabf822.json"
+      },
+      "route_read-from-contract_membership_request_refund_cooling-off-refund_cancel_1_dbd74cfd3a27": {
+        "$ref": "./components/examples/route_read-from-contract_membership_request_refund_cooling-off-refund_cancel_1_dbd74cfd3a27.json"
+      },
+      "route_read-from-request_activation_confirmation_activation_purchase-and-activate_activated_1_ae919212089e": {
+        "$ref": "./components/examples/route_read-from-request_activation_confirmation_activation_purchase-and-activate_activated_1_ae919212089e.json"
+      },
+      "route_read-from-request_auto-debit_confirmation_auto-debit_purchase-and-activate_paid_1_fe56d6e879f3": {
+        "$ref": "./components/examples/route_read-from-request_auto-debit_confirmation_auto-debit_purchase-and-activate_paid_1_fe56d6e879f3.json"
+      },
+      "route_read-from-request_auto-debit_confirmation_auto-debit_renew-membership_next-paid_2_89c0d73d11c7": {
+        "$ref": "./components/examples/route_read-from-request_auto-debit_confirmation_auto-debit_renew-membership_next-paid_2_89c0d73d11c7.json"
+      },
+      "route_read-from-request_auto-enroll_confirmation_auto-enroll_auto-renewal-enrollment_enabled_1_6c84e0f6b3d0": {
+        "$ref": "./components/examples/route_read-from-request_auto-enroll_confirmation_auto-enroll_auto-renewal-enrollment_enabled_1_6c84e0f6b3d0.json"
+      },
+      "route_read-from-request_refund_confirmation_refund_cooling-off-refund_refund_1_42ad1659623e": {
+        "$ref": "./components/examples/route_read-from-request_refund_confirmation_refund_cooling-off-refund_refund_1_42ad1659623e.json"
+      },
+      "route_read-from-request_renewal_confirmation_renewal_renew-membership_renewed_1_a9dec30abc4a": {
+        "$ref": "./components/examples/route_read-from-request_renewal_confirmation_renewal_renew-membership_renewed_1_a9dec30abc4a.json"
+      },
+      "route_read-from-request_stop-renewal_confirmation_stop-renewal_cooling-off-refund_stopped_1_b4b6e3b6e670": {
+        "$ref": "./components/examples/route_read-from-request_stop-renewal_confirmation_stop-renewal_cooling-off-refund_stopped_1_b4b6e3b6e670.json"
+      },
       "route_read_confirmation_activation_purchase-and-activate_activated_1": {
         "$ref": "./components/examples/route_read_confirmation_activation_purchase-and-activate_activated_1.json"
       },
@@ -258,17 +306,35 @@
       "request_auto-debit": {
         "$ref": "./components/schemas/request_auto-debit.json"
       },
+      "request_auto-debitCollection": {
+        "$ref": "./components/schemas/request_auto-debitCollection.json"
+      },
+      "request_auto-debitSummary": {
+        "$ref": "./components/schemas/request_auto-debitSummary.json"
+      },
       "request_auto-enroll": {
         "$ref": "./components/schemas/request_auto-enroll.json"
       },
       "request_recharge": {
         "$ref": "./components/schemas/request_recharge.json"
       },
+      "request_rechargeCollection": {
+        "$ref": "./components/schemas/request_rechargeCollection.json"
+      },
+      "request_rechargeSummary": {
+        "$ref": "./components/schemas/request_rechargeSummary.json"
+      },
       "request_refund": {
         "$ref": "./components/schemas/request_refund.json"
       },
       "request_renewal": {
         "$ref": "./components/schemas/request_renewal.json"
+      },
+      "request_renewalCollection": {
+        "$ref": "./components/schemas/request_renewalCollection.json"
+      },
+      "request_renewalSummary": {
+        "$ref": "./components/schemas/request_renewalSummary.json"
       },
       "request_stop-renewal": {
         "$ref": "./components/schemas/request_stop-renewal.json"

@@ -100,8 +100,9 @@
       "self",
       "curies",
       "ev:contract",
-      "ev:result",
-      "ev:confirm-auto-enroll"
+      "ev:confirm-auto-enroll",
+      "ev:confirmations",
+      "ev:result"
     ],
     "targetSlices": [
       "confirmConfirmationAutoEnroll"

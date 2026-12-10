@@ -79,8 +79,11 @@
     "outgoingLinks": [
       "self",
       "curies",
+      "ev:child-auto-debits",
       "ev:request-auto-enroll",
       "ev:request-stop-renewal",
+      "ev:child-auto-enroll",
+      "ev:child-stop-renewal",
       "ev:request-auto-debit"
     ],
     "targetSlices": [

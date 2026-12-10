@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "auto-renewal-enrollment",
     "flowFolder": "10-happy-path/flow-001",
-    "stepSeq": 4,
+    "stepSeq": 5,
     "stepRef": "auto-renewal-enrollment#enabled",
-    "bruFile": "10-happy-path/flow-001/004-enabled.bru",
+    "bruFile": "10-happy-path/flow-001/005-enabled.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -92,9 +92,9 @@
     "outgoingLinks": [
       "self",
       "curies",
-      "ev:request-auto-debit",
-      "ev:request",
       "ev:contract",
+      "ev:request",
+      "ev:request-auto-debit",
       "ev:request-stop-renewal"
     ],
     "targetSlices": [
@@ -109,9 +109,10 @@
       "10-happy-path/flow-001/001-join.bru",
       "10-happy-path/flow-001/002-terms.bru",
       "10-happy-path/flow-001/003-enroll.bru",
-      "10-happy-path/flow-001/004-enabled.bru"
+      "10-happy-path/flow-001/004-discover.bru",
+      "10-happy-path/flow-001/005-enabled.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-join.bru 10-happy-path/flow-001/002-terms.bru 10-happy-path/flow-001/003-enroll.bru 10-happy-path/flow-001/004-enabled.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-join.bru 10-happy-path/flow-001/002-terms.bru 10-happy-path/flow-001/003-enroll.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-enabled.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "auto-renewal-enrollment__neg__enabled__auth-forbidden-role",
@@ -121,7 +122,7 @@
         "key": "d983f38e-de18-59d6-a8be-6f782be5efcc",
         "sourceFlowId": "auto-renewal-enrollment",
         "sourceStepRef": "auto-renewal-enrollment#enabled",
-        "stepCount": 4,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/auto-renewal-enrollment__neg__enabled__auth-forbidden-role --env test --bail)"
       },
       {
@@ -132,7 +133,7 @@
         "key": "route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff",
         "sourceFlowId": "auto-renewal-enrollment",
         "sourceStepRef": "auto-renewal-enrollment#enabled",
-        "stepCount": 4,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/auto-renewal-enrollment__http__enabled__route.confirm.da71f9a0-1572-5ad1-8941-80b3e4507dff__auth-unauthenticated --env test --bail)"
       },
       {
@@ -143,7 +144,7 @@
         "key": "confirmed_at",
         "sourceFlowId": "auto-renewal-enrollment",
         "sourceStepRef": "auto-renewal-enrollment#enabled",
-        "stepCount": 4,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/auto-renewal-enrollment__neg__enabled__input-forbidden-field-confirmed_at --env test --bail)"
       },
       {
@@ -154,7 +155,7 @@
         "key": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
         "sourceFlowId": "auto-renewal-enrollment",
         "sourceStepRef": "auto-renewal-enrollment#enabled",
-        "stepCount": 5,
+        "stepCount": 6,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/auto-renewal-enrollment__neg__enabled__state-duplicate-singleton --env test --bail)"
       }
     ],

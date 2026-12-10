@@ -1,0 +1,40 @@
+meta {
+  name: renew-membership__neg__renew__auth-forbidden-role#reject
+  type: http
+  seq: 19
+}
+
+post {
+  url: {{host}}/memberships/{{capture_71_1_1}}/renewals
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 63bc742d-5c24-54f1-b692-6863b5dbce7d
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_16}}
+}
+
+body:json {
+  {
+    "period_number": 2,
+    "recharge_id": "purchase-and-activate-next-charge"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["period_number", JSON.parse("2")], ["recharge_id", bru.getVar("identity_71_15")]]));
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

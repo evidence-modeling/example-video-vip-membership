@@ -10,6 +10,22 @@
           "templated": true
         }
       ],
+      "ev:child-activation": {
+        "href": "/memberships/{contractId}/activation",
+        "templated": true
+      },
+      "ev:child-recharges": {
+        "href": "/memberships/{contractId}/recharges",
+        "templated": true
+      },
+      "ev:child-refund": {
+        "href": "/memberships/{contractId}/refund",
+        "templated": true
+      },
+      "ev:child-renewals": {
+        "href": "/memberships/{contractId}/renewals",
+        "templated": true
+      },
       "ev:request-activation": {
         "href": "/memberships/{contractId}/activation",
         "templated": true

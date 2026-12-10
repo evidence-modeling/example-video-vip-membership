@@ -10,6 +10,10 @@
           "templated": true
         }
       ],
+      "ev:contract": {
+        "href": "/auto-renewals/{contractId}",
+        "templated": true
+      },
       "ev:request": [
         {
           "href": "/auto-debit-requests/{autoDebitRequestId}",

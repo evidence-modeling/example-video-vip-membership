@@ -14,6 +14,22 @@
         "href": "/memberships/{contractId}/activation/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/memberships/{contractId}/activation/confirmation",
+          "name": "confirmation.activation",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/memberships/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/activation-confirmations/{activationConfirmationId}",
+        "name": "confirmation.activation",
+        "templated": true
+      },
       "self": {
         "href": "/activation-requests/{activationRequestId}",
         "templated": true

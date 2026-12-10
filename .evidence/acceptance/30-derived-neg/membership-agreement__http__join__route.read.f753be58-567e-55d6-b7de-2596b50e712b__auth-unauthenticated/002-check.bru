@@ -46,6 +46,12 @@ script:pre-request {
   if (originOf(req.getUrl()) !== originOf(bru.getEnvVar("host"))) throw new Error("Unconfigured HTTP origin in navigation");
 }
 
+tests {
+  test("HAL link ev:request-recharge is absent", function () {
+    expect(res.body?._links?.["ev:request-recharge"]).to.equal(undefined);
+  });
+}
+
 settings {
   followRedirects: false
   timeout: 5000

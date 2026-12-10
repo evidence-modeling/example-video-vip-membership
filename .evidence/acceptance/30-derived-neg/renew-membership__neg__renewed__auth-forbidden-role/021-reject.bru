@@ -1,0 +1,33 @@
+meta {
+  name: renew-membership__neg__renewed__auth-forbidden-role#reject
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{host}}/renewal-requests/{{capture_80_19_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 13995f1a-e06f-5f09-955f-098486f65417
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_16}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

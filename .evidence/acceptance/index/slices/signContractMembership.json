@@ -77,10 +77,14 @@
     "outgoingLinks": [
       "self",
       "curies",
+      "ev:child-recharges",
+      "ev:child-renewals",
       "ev:request-activation",
       "ev:request-refund",
       "ev:request-renewal",
-      "ev:request-recharge"
+      "ev:request-recharge",
+      "ev:child-activation",
+      "ev:child-refund"
     ],
     "targetSlices": [
       "requestRequestActivation",

@@ -28,13 +28,13 @@
       "id": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
       "kind": "capability",
       "name": "会员自动续费",
-      "routeCount": 14
+      "routeCount": 20
     },
     {
       "id": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
       "kind": "fulfillment",
       "name": "会员服务协议",
-      "routeCount": 16
+      "routeCount": 23
     }
   ],
   "tierCounts": {
@@ -171,7 +171,7 @@
         "requestRequestActivation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:06634d0dadd2d7327ee3ff46b6c564f6aa9dab8a1852c6e0eb5361cdf797d9b1",
+      "digest": "sha256:14fd917b9d075dfe37401c5928277cb14368a285c85e3abafd2581f3af577cd1",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationActivation.json"
     },
     {
@@ -185,7 +185,7 @@
         "requestRequestAutoDebit"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d3c3fe346f535688e06ebb644ceaf13e625e2b1e3ff641e36e3ce455b5a8e638",
+      "digest": "sha256:9fe3a8f37134138824979ee149c5b470ac7f9fea71b85c3df490951bcd30e437",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAutoDebit.json"
     },
     {
@@ -199,7 +199,7 @@
         "requestRequestAutoEnroll"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5b2071a96066f812aca203c033e065cbc4f002d6c83aba86718050455879822a",
+      "digest": "sha256:0fb51428d620f0f384c3860d23a3c57a34c6bea3e13135a70e4fd49efb40e437",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAutoEnroll.json"
     },
     {
@@ -213,7 +213,7 @@
         "requestRequestRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:8903485b0c2dde87ec6af9b17b27c0cfe73230dd23afb8b7e5bc954395e52bae",
+      "digest": "sha256:3baa476a0d51d56ec951b17fa8ded27eb186b6e102a2aa2f990310538abd4c60",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRefund.json"
     },
     {
@@ -227,7 +227,7 @@
         "requestRequestRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:58fe0cb51044eb79daea304003263580e6bee604ccec2d1c19d92d1c7c3dc6c5",
+      "digest": "sha256:9350f283a9fddd89427aaaf5b617f15c4c1cde7ce5984631b380cda3467b107b",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRenewal.json"
     },
     {
@@ -241,7 +241,7 @@
         "requestRequestStopRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ff4c11bc3ab6d563cf183691cf11cb98251eec97ab282be0345d7f2bd793a1f2",
+      "digest": "sha256:e27bfb12f8f2f48e05f702a6985c054352dabd16cfc910a5c8b3fde5abe822cf",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationStopRenewal.json"
     },
     {
@@ -256,7 +256,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:467654520129f05501168f55620581963f8c4f12c85d627544894a2b161eb3c5",
+      "digest": "sha256:7385dec49136acd313de0364c6c37ec36fe68b5d4f30fe5b9e2e363b4f04efdb",
       "file": ".evidence/acceptance/index/slices/requestRequestActivation.json"
     },
     {
@@ -271,7 +271,7 @@
         "requestRequestRecharge"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a60d5cc4ad56cd3ead1e5821f4d700e33d94ddee0f92209224da69c1564a758f",
+      "digest": "sha256:e1088b38fcb772a8f388684b67429b55a859584a64d6bb44aae92c7562a931c6",
       "file": ".evidence/acceptance/index/slices/requestRequestAutoDebit.json"
     },
     {
@@ -285,7 +285,7 @@
         "signContractAutoRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:64a806c33e4bd8fbb3e295d1f8182f5fd4e43e730d437c1a33ae28aec1ee9299",
+      "digest": "sha256:a3aefec6ae814add7c6a14bb60b5dd1bc9e87e8a52d1207b66f3c1cc90b752e7",
       "file": ".evidence/acceptance/index/slices/requestRequestAutoEnroll.json"
     },
     {
@@ -299,7 +299,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:93fb96af1b92bb8e1a311e1e8ec6bdf0f9a9902d8db71588389b5ca1e4bd4c0b",
+      "digest": "sha256:88c30c7990ffe8e183d145fab1de2f5d64536ef869620f27114e52241e309821",
       "file": ".evidence/acceptance/index/slices/requestRequestRecharge.json"
     },
     {
@@ -311,10 +311,11 @@
       "tier": "happy",
       "dependsOn": [
         "confirmConfirmationActivation",
-        "confirmConfirmationStopRenewal"
+        "confirmConfirmationStopRenewal",
+        "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:8e498ae9d5ba761df6ddc78be7205f42d5c4ee78497406bfc1603d567f0f5af5",
+      "digest": "sha256:618fd196da20c7f835b763bf2118bac22dfd4540b3f99b68b301339146c541e8",
       "file": ".evidence/acceptance/index/slices/requestRequestRefund.json"
     },
     {
@@ -326,10 +327,11 @@
       "tier": "happy",
       "dependsOn": [
         "confirmConfirmationActivation",
-        "confirmConfirmationAutoDebit"
+        "confirmConfirmationAutoDebit",
+        "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:252beeccd1eddf13edb35b815cbd9f9c92aecb9f1aa17e87b1d1e666c80e3306",
+      "digest": "sha256:78239db4476b530c6093f9015669efb55fc4b02d711640063a631a69bebccd0a",
       "file": ".evidence/acceptance/index/slices/requestRequestRenewal.json"
     },
     {
@@ -340,10 +342,11 @@
       "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
       "tier": "happy",
       "dependsOn": [
-        "confirmConfirmationAutoEnroll"
+        "confirmConfirmationAutoEnroll",
+        "signContractAutoRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:47c67884d0c3f4345f3e8aee951f72a340c3a120768e1943f5f0e77698a65a98",
+      "digest": "sha256:617e61d5e8f6aefaaed44550c39cd05164e1e969c4e3fe9bd6f07d4fea408082",
       "file": ".evidence/acceptance/index/slices/requestRequestStopRenewal.json"
     },
     {
@@ -357,7 +360,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:cffed4371f0d1d4720927c527d4f169b9b2c51c2d92ed246daf3a9046ecade9d",
+      "digest": "sha256:a478a85fa6c24d82a816003e80b8897a9813ce64b7f840ad04ff55c43defc939",
       "file": ".evidence/acceptance/index/slices/signContractAutoRenewal.json"
     },
     {
@@ -369,7 +372,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:09bc6aa4d9bbfc3262ee46f1ba5fe7a9dd838ee3c3bacbec3888260d90370ccd",
+      "digest": "sha256:27b98505a340f997525079cb7bd24398435fbdf2e7218109928644a4ffd55b90",
       "file": ".evidence/acceptance/index/slices/signContractMembership.json"
     }
   ],
@@ -382,6 +385,6 @@
   "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
   "unexercisedPostRoutes": [],
   "limitations": [
-    "派生属性 confirmation.auto-debit.recharge_id、confirmation.stop-renewal.authorization_id、request.auto-debit.expired_at、request.auto-debit.authorization_id、request.auto-enroll.expired_at、request.stop-renewal.expired_at、confirmation.activation.active_from、confirmation.activation.active_until、confirmation.refund.original_transaction_id、confirmation.refund.refunded_minor、confirmation.renewal.transaction_id、confirmation.renewal.paid_minor、confirmation.renewal.active_until、request.activation.expired_at、request.recharge.expired_at、request.refund.expired_at、request.renewal.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 confirmation.auto-debit.recharge_id、confirmation.stop-renewal.authorization_id、request.auto-debit.expired_at、request.auto-debit.authorization_id、request.auto-enroll.expired_at、request.stop-renewal.expired_at、confirmation.activation.active_from、confirmation.activation.active_until、confirmation.refund.original_transaction_id、confirmation.refund.refunded_minor、confirmation.renewal.transaction_id、confirmation.renewal.paid_minor、confirmation.renewal.active_until、request.recharge.expired_at、request.renewal.expired_at、request.activation.expired_at、request.refund.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ]
 }

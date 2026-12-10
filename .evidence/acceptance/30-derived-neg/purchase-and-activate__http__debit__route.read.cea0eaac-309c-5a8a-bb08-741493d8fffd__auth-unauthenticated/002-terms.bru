@@ -64,6 +64,10 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
+  test("HAL link ev:child-auto-debits", function () {
+    const value = res.body?._links?.["ev:child-auto-debits"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
   test("HAL link ev:request-auto-enroll", function () {
     const value = res.body?._links?.["ev:request-auto-enroll"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
@@ -71,6 +75,9 @@ tests {
   test("HAL link ev:request-stop-renewal", function () {
     const value = res.body?._links?.["ev:request-stop-renewal"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-auto-debit is absent", function () {
+    expect(res.body?._links?.["ev:request-auto-debit"]).to.equal(undefined);
   });
   test("$[\"membership_id\"]", function () {
     expect(res.body?.membership_id).to.deep.equal(bru.getVar("identity_36_1"));

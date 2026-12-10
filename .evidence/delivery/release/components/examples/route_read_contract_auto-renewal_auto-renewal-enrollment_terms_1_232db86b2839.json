@@ -10,6 +10,18 @@
           "templated": true
         }
       ],
+      "ev:child-auto-debits": {
+        "href": "/auto-renewals/{contractId}/auto-debits",
+        "templated": true
+      },
+      "ev:child-auto-enroll": {
+        "href": "/auto-renewals/{contractId}/auto-enroll",
+        "templated": true
+      },
+      "ev:child-stop-renewal": {
+        "href": "/auto-renewals/{contractId}/stop-renewal",
+        "templated": true
+      },
       "ev:request-auto-debit": {
         "href": "/auto-renewals/{contractId}/auto-debits",
         "templated": true

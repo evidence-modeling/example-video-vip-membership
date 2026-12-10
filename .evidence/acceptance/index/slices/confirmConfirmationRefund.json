@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "cooling-off-refund",
     "flowFolder": "10-happy-path/flow-003",
-    "stepSeq": 13,
+    "stepSeq": 19,
     "stepRef": "cooling-off-refund#refund",
-    "bruFile": "10-happy-path/flow-003/013-refund.bru",
+    "bruFile": "10-happy-path/flow-003/019-refund.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -109,8 +109,8 @@
     "outgoingLinks": [
       "self",
       "curies",
-      "ev:request",
-      "ev:contract"
+      "ev:contract",
+      "ev:request"
     ],
     "targetSlices": []
   },
@@ -121,18 +121,24 @@
       "10-happy-path/flow-003/001-join.bru",
       "10-happy-path/flow-003/002-terms.bru",
       "10-happy-path/flow-003/003-enroll.bru",
-      "10-happy-path/flow-003/004-enabled.bru",
-      "10-happy-path/flow-003/005-charge.bru",
-      "10-happy-path/flow-003/006-debit.bru",
-      "10-happy-path/flow-003/007-paid.bru",
-      "10-happy-path/flow-003/008-activate.bru",
-      "10-happy-path/flow-003/009-activated.bru",
-      "10-happy-path/flow-003/010-stop.bru",
-      "10-happy-path/flow-003/011-stopped.bru",
-      "10-happy-path/flow-003/012-cancel.bru",
-      "10-happy-path/flow-003/013-refund.bru"
+      "10-happy-path/flow-003/004-discover.bru",
+      "10-happy-path/flow-003/005-enabled.bru",
+      "10-happy-path/flow-003/006-discover.bru",
+      "10-happy-path/flow-003/007-charge.bru",
+      "10-happy-path/flow-003/008-debit.bru",
+      "10-happy-path/flow-003/009-paid.bru",
+      "10-happy-path/flow-003/010-charge.bru",
+      "10-happy-path/flow-003/011-activate.bru",
+      "10-happy-path/flow-003/012-discover.bru",
+      "10-happy-path/flow-003/013-activated.bru",
+      "10-happy-path/flow-003/014-stop.bru",
+      "10-happy-path/flow-003/015-discover.bru",
+      "10-happy-path/flow-003/016-stopped.bru",
+      "10-happy-path/flow-003/017-cancel.bru",
+      "10-happy-path/flow-003/018-discover.bru",
+      "10-happy-path/flow-003/019-refund.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-join.bru 10-happy-path/flow-003/002-terms.bru 10-happy-path/flow-003/003-enroll.bru 10-happy-path/flow-003/004-enabled.bru 10-happy-path/flow-003/005-charge.bru 10-happy-path/flow-003/006-debit.bru 10-happy-path/flow-003/007-paid.bru 10-happy-path/flow-003/008-activate.bru 10-happy-path/flow-003/009-activated.bru 10-happy-path/flow-003/010-stop.bru 10-happy-path/flow-003/011-stopped.bru 10-happy-path/flow-003/012-cancel.bru 10-happy-path/flow-003/013-refund.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-join.bru 10-happy-path/flow-003/002-terms.bru 10-happy-path/flow-003/003-enroll.bru 10-happy-path/flow-003/004-discover.bru 10-happy-path/flow-003/005-enabled.bru 10-happy-path/flow-003/006-discover.bru 10-happy-path/flow-003/007-charge.bru 10-happy-path/flow-003/008-debit.bru 10-happy-path/flow-003/009-paid.bru 10-happy-path/flow-003/010-charge.bru 10-happy-path/flow-003/011-activate.bru 10-happy-path/flow-003/012-discover.bru 10-happy-path/flow-003/013-activated.bru 10-happy-path/flow-003/014-stop.bru 10-happy-path/flow-003/015-discover.bru 10-happy-path/flow-003/016-stopped.bru 10-happy-path/flow-003/017-cancel.bru 10-happy-path/flow-003/018-discover.bru 10-happy-path/flow-003/019-refund.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "cooling-off-refund__neg__refund__auth-forbidden-role",
@@ -142,7 +148,7 @@
         "key": "13995f1a-e06f-5f09-955f-098486f65417",
         "sourceFlowId": "cooling-off-refund",
         "sourceStepRef": "cooling-off-refund#refund",
-        "stepCount": 13,
+        "stepCount": 19,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__refund__auth-forbidden-role --env test --bail)"
       },
       {
@@ -153,7 +159,7 @@
         "key": "route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f",
         "sourceFlowId": "cooling-off-refund",
         "sourceStepRef": "cooling-off-refund#refund",
-        "stepCount": 13,
+        "stepCount": 19,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__http__refund__route.confirm.49b445a7-fc01-56f0-b2d6-226a311e953f__auth-unauthenticated --env test --bail)"
       },
       {
@@ -164,7 +170,7 @@
         "key": "original_transaction_id",
         "sourceFlowId": "cooling-off-refund",
         "sourceStepRef": "cooling-off-refund#refund",
-        "stepCount": 13,
+        "stepCount": 19,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__refund__input-forbidden-field-original_transaction_id --env test --bail)"
       },
       {
@@ -175,7 +181,7 @@
         "key": "49b445a7-fc01-56f0-b2d6-226a311e953f",
         "sourceFlowId": "cooling-off-refund",
         "sourceStepRef": "cooling-off-refund#refund",
-        "stepCount": 14,
+        "stepCount": 20,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cooling-off-refund__neg__refund__state-duplicate-singleton --env test --bail)"
       }
     ],

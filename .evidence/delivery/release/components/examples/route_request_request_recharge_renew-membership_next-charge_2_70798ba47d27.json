@@ -10,6 +10,10 @@
           "templated": true
         }
       ],
+      "ev:contract": {
+        "href": "/memberships/{contractId}",
+        "templated": true
+      },
       "ev:request-activation": {
         "href": "/memberships/{contractId}/activation",
         "templated": true
@@ -22,6 +26,13 @@
         "href": "/memberships/{contractId}/renewals",
         "templated": true
       },
+      "ev:result": [
+        {
+          "href": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+          "name": "confirmation.auto-debit",
+          "templated": true
+        }
+      ],
       "self": {
         "href": "/recharges/{rechargeId}",
         "templated": true

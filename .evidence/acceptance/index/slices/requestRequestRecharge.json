@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "purchase-and-activate",
     "flowFolder": "10-happy-path/flow-002",
-    "stepSeq": 5,
+    "stepSeq": 7,
     "stepRef": "purchase-and-activate#charge",
-    "bruFile": "10-happy-path/flow-002/005-charge.bru",
+    "bruFile": "10-happy-path/flow-002/007-charge.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -112,10 +112,12 @@
       "10-happy-path/flow-002/001-join.bru",
       "10-happy-path/flow-002/002-terms.bru",
       "10-happy-path/flow-002/003-enroll.bru",
-      "10-happy-path/flow-002/004-enabled.bru",
-      "10-happy-path/flow-002/005-charge.bru"
+      "10-happy-path/flow-002/004-discover.bru",
+      "10-happy-path/flow-002/005-enabled.bru",
+      "10-happy-path/flow-002/006-discover.bru",
+      "10-happy-path/flow-002/007-charge.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-join.bru 10-happy-path/flow-002/002-terms.bru 10-happy-path/flow-002/003-enroll.bru 10-happy-path/flow-002/004-enabled.bru 10-happy-path/flow-002/005-charge.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-join.bru 10-happy-path/flow-002/002-terms.bru 10-happy-path/flow-002/003-enroll.bru 10-happy-path/flow-002/004-discover.bru 10-happy-path/flow-002/005-enabled.bru 10-happy-path/flow-002/006-discover.bru 10-happy-path/flow-002/007-charge.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "purchase-and-activate__neg__charge__auth-forbidden-role",
@@ -125,7 +127,7 @@
         "key": "13995f1a-e06f-5f09-955f-098486f65417",
         "sourceFlowId": "purchase-and-activate",
         "sourceStepRef": "purchase-and-activate#charge",
-        "stepCount": 5,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__charge__auth-forbidden-role --env test --bail)"
       },
       {
@@ -136,7 +138,7 @@
         "key": "route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
         "sourceFlowId": "purchase-and-activate",
         "sourceStepRef": "purchase-and-activate#charge",
-        "stepCount": 5,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__http__charge__route.request.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8__auth-unauthenticated --env test --bail)"
       },
       {
@@ -147,7 +149,7 @@
         "key": "expired_at",
         "sourceFlowId": "purchase-and-activate",
         "sourceStepRef": "purchase-and-activate#charge",
-        "stepCount": 5,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__charge__input-forbidden-field-expired_at --env test --bail)"
       }
     ],

@@ -1,0 +1,40 @@
+meta {
+  name: purchase-and-activate__neg__debit__input-forbidden-field-expired_at#reject
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{host}}/auto-renewals/{{capture_34_2_1}}/auto-debits
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: f1006e68-25c2-5860-9d50-03ee5ea4a347
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_6}}
+}
+
+body:json {
+  {
+    "expired_at": "forged-value",
+    "recharge_id": "purchase-and-activate-charge"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["expired_at", JSON.parse("\"forged-value\"")], ["recharge_id", bru.getVar("identity_34_7")]]));
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

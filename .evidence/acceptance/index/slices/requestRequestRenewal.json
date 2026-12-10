@@ -4,15 +4,16 @@
   "tier": "happy",
   "dependsOn": [
     "confirmConfirmationActivation",
-    "confirmConfirmationAutoDebit"
+    "confirmConfirmationAutoDebit",
+    "signContractMembership"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "renew-membership",
     "flowFolder": "10-happy-path/flow-004",
-    "stepSeq": 13,
+    "stepSeq": 19,
     "stepRef": "renew-membership#renew",
-    "bruFile": "10-happy-path/flow-004/013-renew.bru",
+    "bruFile": "10-happy-path/flow-004/019-renew.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -101,8 +102,9 @@
       "self",
       "curies",
       "ev:contract",
-      "ev:result",
-      "ev:confirm-renewal"
+      "ev:confirm-renewal",
+      "ev:confirmations",
+      "ev:result"
     ],
     "targetSlices": [
       "confirmConfirmationRenewal"
@@ -115,18 +117,24 @@
       "10-happy-path/flow-004/001-join.bru",
       "10-happy-path/flow-004/002-terms.bru",
       "10-happy-path/flow-004/003-enroll.bru",
-      "10-happy-path/flow-004/004-enabled.bru",
-      "10-happy-path/flow-004/005-charge.bru",
-      "10-happy-path/flow-004/006-debit.bru",
-      "10-happy-path/flow-004/007-paid.bru",
-      "10-happy-path/flow-004/008-activate.bru",
-      "10-happy-path/flow-004/009-activated.bru",
-      "10-happy-path/flow-004/010-next-charge.bru",
-      "10-happy-path/flow-004/011-next-debit.bru",
-      "10-happy-path/flow-004/012-next-paid.bru",
-      "10-happy-path/flow-004/013-renew.bru"
+      "10-happy-path/flow-004/004-discover.bru",
+      "10-happy-path/flow-004/005-enabled.bru",
+      "10-happy-path/flow-004/006-discover.bru",
+      "10-happy-path/flow-004/007-charge.bru",
+      "10-happy-path/flow-004/008-debit.bru",
+      "10-happy-path/flow-004/009-paid.bru",
+      "10-happy-path/flow-004/010-charge.bru",
+      "10-happy-path/flow-004/011-activate.bru",
+      "10-happy-path/flow-004/012-discover.bru",
+      "10-happy-path/flow-004/013-activated.bru",
+      "10-happy-path/flow-004/014-discover.bru",
+      "10-happy-path/flow-004/015-next-charge.bru",
+      "10-happy-path/flow-004/016-next-debit.bru",
+      "10-happy-path/flow-004/017-next-paid.bru",
+      "10-happy-path/flow-004/018-next-charge.bru",
+      "10-happy-path/flow-004/019-renew.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-join.bru 10-happy-path/flow-004/002-terms.bru 10-happy-path/flow-004/003-enroll.bru 10-happy-path/flow-004/004-enabled.bru 10-happy-path/flow-004/005-charge.bru 10-happy-path/flow-004/006-debit.bru 10-happy-path/flow-004/007-paid.bru 10-happy-path/flow-004/008-activate.bru 10-happy-path/flow-004/009-activated.bru 10-happy-path/flow-004/010-next-charge.bru 10-happy-path/flow-004/011-next-debit.bru 10-happy-path/flow-004/012-next-paid.bru 10-happy-path/flow-004/013-renew.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-join.bru 10-happy-path/flow-004/002-terms.bru 10-happy-path/flow-004/003-enroll.bru 10-happy-path/flow-004/004-discover.bru 10-happy-path/flow-004/005-enabled.bru 10-happy-path/flow-004/006-discover.bru 10-happy-path/flow-004/007-charge.bru 10-happy-path/flow-004/008-debit.bru 10-happy-path/flow-004/009-paid.bru 10-happy-path/flow-004/010-charge.bru 10-happy-path/flow-004/011-activate.bru 10-happy-path/flow-004/012-discover.bru 10-happy-path/flow-004/013-activated.bru 10-happy-path/flow-004/014-discover.bru 10-happy-path/flow-004/015-next-charge.bru 10-happy-path/flow-004/016-next-debit.bru 10-happy-path/flow-004/017-next-paid.bru 10-happy-path/flow-004/018-next-charge.bru 10-happy-path/flow-004/019-renew.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "renew-membership__neg__renew__auth-forbidden-role",
@@ -136,7 +144,7 @@
         "key": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
         "sourceFlowId": "renew-membership",
         "sourceStepRef": "renew-membership#renew",
-        "stepCount": 13,
+        "stepCount": 19,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/renew-membership__neg__renew__auth-forbidden-role --env test --bail)"
       },
       {
@@ -147,7 +155,7 @@
         "key": "route.request.1b65ef0a-0844-5c72-be84-93d554094d30",
         "sourceFlowId": "renew-membership",
         "sourceStepRef": "renew-membership#renew",
-        "stepCount": 13,
+        "stepCount": 19,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/renew-membership__http__renew__route.request.1b65ef0a-0844-5c72-be84-93d554094d30__auth-unauthenticated --env test --bail)"
       },
       {
@@ -158,7 +166,7 @@
         "key": "period_number",
         "sourceFlowId": "renew-membership",
         "sourceStepRef": "renew-membership#renew",
-        "stepCount": 13,
+        "stepCount": 19,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/renew-membership__neg__renew__input-missing-required-period_number --env test --bail)"
       },
       {
@@ -169,7 +177,7 @@
         "key": "expired_at",
         "sourceFlowId": "renew-membership",
         "sourceStepRef": "renew-membership#renew",
-        "stepCount": 13,
+        "stepCount": 19,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/renew-membership__neg__renew__input-forbidden-field-expired_at --env test --bail)"
       }
     ],

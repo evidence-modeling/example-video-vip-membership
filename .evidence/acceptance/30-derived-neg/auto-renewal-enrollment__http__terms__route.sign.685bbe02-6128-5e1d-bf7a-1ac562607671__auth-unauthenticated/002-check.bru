@@ -31,6 +31,12 @@ script:pre-request {
   req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_13_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
 }
 
+tests {
+  test("HAL link ev:request-auto-debit is absent", function () {
+    expect(res.body?._links?.["ev:request-auto-debit"]).to.equal(undefined);
+  });
+}
+
 settings {
   followRedirects: false
   timeout: 5000
