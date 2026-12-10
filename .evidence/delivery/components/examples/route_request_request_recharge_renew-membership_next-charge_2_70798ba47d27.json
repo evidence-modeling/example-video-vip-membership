@@ -1,5 +1,5 @@
 {
-  "description": "会员服务商依《视频会员订阅协议》向个人会员发出《充值申请》，请付第二期会员费30元。申请有效至7月1日 08:45（UTC）。",
+  "description": "会员服务商依《视频会员订阅协议》向个人会员发出《充值申请》，请付第二期会员费30元，并以《充值确认》为付款凭据。申请有效至7月1日 08:45（UTC）。",
   "summary": "renew-membership#next-charge",
   "value": {
     "_links": {
@@ -10,6 +10,10 @@
           "templated": true
         }
       ],
+      "ev:contract": {
+        "href": "/memberships/{contractId}",
+        "templated": true
+      },
       "ev:request-activation": {
         "href": "/memberships/{contractId}/activation",
         "templated": true
@@ -22,6 +26,13 @@
         "href": "/memberships/{contractId}/renewals",
         "templated": true
       },
+      "ev:result": [
+        {
+          "href": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+          "name": "confirmation.auto-debit",
+          "templated": true
+        }
+      ],
       "self": {
         "href": "/recharges/{rechargeId}",
         "templated": true

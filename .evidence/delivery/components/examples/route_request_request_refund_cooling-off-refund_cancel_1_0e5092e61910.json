@@ -14,6 +14,22 @@
         "href": "/memberships/{contractId}/refund/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/memberships/{contractId}/refund/confirmation",
+          "name": "confirmation.refund",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/memberships/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/refund-confirmations/{refundConfirmationId}",
+        "name": "confirmation.refund",
+        "templated": true
+      },
       "self": {
         "href": "/refund-requests/{refundRequestId}",
         "templated": true

@@ -14,6 +14,22 @@
         "href": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+          "name": "confirmation.auto-debit",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/auto-renewals/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+        "name": "confirmation.auto-debit",
+        "templated": true
+      },
       "self": {
         "href": "/auto-debit-requests/{autoDebitRequestId}",
         "templated": true

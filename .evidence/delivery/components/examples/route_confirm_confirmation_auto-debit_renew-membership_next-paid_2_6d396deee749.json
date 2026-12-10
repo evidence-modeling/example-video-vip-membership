@@ -1,5 +1,5 @@
 {
-  "description": "支付通道按第二期《自动代扣申请》扣取30元，向续费服务商出具《自动代扣确认》。这张回执作为第二期《充值申请》的《充值确认》，扣款流水为 txn-next-period。",
+  "description": "支付通道按第二期《自动代扣申请》扣取30元，向续费服务商回传《自动代扣确认》。这张回执作为第二期《充值申请》的《充值确认》，扣款流水为 txn-next-period。",
   "summary": "renew-membership#next-paid",
   "value": {
     "_links": {
@@ -10,6 +10,10 @@
           "templated": true
         }
       ],
+      "ev:contract": {
+        "href": "/auto-renewals/{contractId}",
+        "templated": true
+      },
       "ev:request": [
         {
           "href": "/auto-debit-requests/{autoDebitRequestId}",

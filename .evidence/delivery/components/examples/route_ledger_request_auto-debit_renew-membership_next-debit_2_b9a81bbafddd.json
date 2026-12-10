@@ -1,0 +1,44 @@
+{
+  "description": "续费服务商依据《自动续费开通确认》，就第二期《充值申请》向续费订户提交《自动代扣申请》。这笔扣款申请有效至7月1日 08:50（UTC）。",
+  "summary": "renew-membership#next-debit",
+  "value": {
+    "_embedded": {
+      "ev:auto-debits": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/auto-debit-requests/{autoDebitRequestId}",
+              "templated": true
+            }
+          },
+          "authorization_id": "purchase-and-activate-enabled",
+          "expired_at": "2026-07-01T08:50:00Z",
+          "id": "purchase-and-activate-next-debit",
+          "recharge_id": "purchase-and-activate-next-charge",
+          "started_at": "2026-06-30T08:50:00Z"
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/auto-renewals/{contractId}/auto-debits",
+        "templated": true
+      }
+    },
+    "total": 1
+  }
+}
