@@ -1,48 +1,6 @@
 {
   "additionalProperties": false,
   "description": "读取资源详情",
-  "examples": [
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/auto-debit-confirmations/{autoDebitConfirmationId}",
-          "templated": true
-        }
-      },
-      "confirmed_at": "2026-06-01T09:00:00Z",
-      "id": "purchase-and-activate-paid",
-      "paid_minor": 3000,
-      "recharge_id": "purchase-and-activate-charge",
-      "transaction_id": "txn-first-period"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/auto-debit-confirmations/{autoDebitConfirmationId}",
-          "templated": true
-        }
-      },
-      "confirmed_at": "2026-06-30T09:00:00Z",
-      "id": "purchase-and-activate-next-paid",
-      "paid_minor": 3000,
-      "recharge_id": "purchase-and-activate-next-charge",
-      "transaction_id": "txn-next-period"
-    }
-  ],
   "properties": {
     "_links": {
       "$ref": "./HALLinks.json"

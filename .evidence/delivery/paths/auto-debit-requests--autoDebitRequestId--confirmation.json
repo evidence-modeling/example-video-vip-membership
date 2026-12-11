@@ -23,14 +23,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read-from-request_auto-debit_confirmation_auto-debit_purchase-and-activate_paid_1": {
-                "$ref": "../components/examples/route_read-from-request_auto-debit_confirmation_auto-debit_purchase-and-activate_paid_1_fe56d6e879f3.json"
-              },
-              "route_read-from-request_auto-debit_confirmation_auto-debit_renew-membership_next-paid_2": {
-                "$ref": "../components/examples/route_read-from-request_auto-debit_confirmation_auto-debit_renew-membership_next-paid_2_89c0d73d11c7.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_auto-debit.json"
             }
@@ -148,14 +140,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_confirm_confirmation_auto-debit_purchase-and-activate_paid_1": {
-              "$ref": "../components/examples/route_confirm_confirmation_auto-debit_purchase-and-activate_paid_1_25b0adc6949f.json"
-            },
-            "route_confirm_confirmation_auto-debit_renew-membership_next-paid_2": {
-              "$ref": "../components/examples/route_confirm_confirmation_auto-debit_renew-membership_next-paid_2_aca7f8daff63.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {},
@@ -169,14 +153,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_confirm_confirmation_auto-debit_purchase-and-activate_paid_1": {
-                "$ref": "../components/examples/route_confirm_confirmation_auto-debit_purchase-and-activate_paid_1_242094add3eb.json"
-              },
-              "route_confirm_confirmation_auto-debit_renew-membership_next-paid_2": {
-                "$ref": "../components/examples/route_confirm_confirmation_auto-debit_renew-membership_next-paid_2_6d396deee749.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_auto-debit.json"
             }

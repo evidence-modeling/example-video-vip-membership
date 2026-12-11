@@ -15,14 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read_request_recharge_purchase-and-activate_charge_1": {
-                "$ref": "../components/examples/route_read_request_recharge_purchase-and-activate_charge_1_32917714e45b.json"
-              },
-              "route_read_request_recharge_renew-membership_next-charge_2": {
-                "$ref": "../components/examples/route_read_request_recharge_renew-membership_next-charge_2_1f124345dd85.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_recharge.json"
             }

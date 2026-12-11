@@ -15,11 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_ledger_request_renewal_renew-membership_renew_1": {
-                "$ref": "../components/examples/route_ledger_request_renewal_renew-membership_renew_1_5bd968143204.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_renewalCollection.json"
             }
@@ -102,11 +97,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_request_request_renewal_renew-membership_renew_1": {
-              "$ref": "../components/examples/route_request_request_renewal_renew-membership_renew_1_65278b00b5fb.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {
@@ -143,11 +133,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_request_request_renewal_renew-membership_renew_1": {
-                "$ref": "../components/examples/route_request_request_renewal_renew-membership_renew_1_017529e25f74.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_renewal.json"
             }

@@ -15,11 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read-from-contract_membership_request_refund_cooling-off-refund_cancel_1": {
-                "$ref": "../components/examples/route_read-from-contract_membership_request_refund_cooling-off-refund_cancel_1_dbd74cfd3a27.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_refund.json"
             }
@@ -102,11 +97,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_request_request_refund_cooling-off-refund_cancel_1": {
-              "$ref": "../components/examples/route_request_request_refund_cooling-off-refund_cancel_1_7dc68a28a191.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {
@@ -143,11 +133,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_request_request_refund_cooling-off-refund_cancel_1": {
-                "$ref": "../components/examples/route_request_request_refund_cooling-off-refund_cancel_1_0e5092e61910.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_refund.json"
             }

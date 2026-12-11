@@ -23,11 +23,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read_confirmation_refund_cooling-off-refund_refund_1": {
-                "$ref": "../components/examples/route_read_confirmation_refund_cooling-off-refund_refund_1_c8a267b93042.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_refund.json"
             }

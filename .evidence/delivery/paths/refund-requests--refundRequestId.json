@@ -15,11 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read_request_refund_cooling-off-refund_cancel_1": {
-                "$ref": "../components/examples/route_read_request_refund_cooling-off-refund_cancel_1_21834ee289e4.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_refund.json"
             }

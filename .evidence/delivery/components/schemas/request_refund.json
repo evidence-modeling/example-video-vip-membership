@@ -1,28 +1,6 @@
 {
   "additionalProperties": false,
   "description": "读取资源详情",
-  "examples": [
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/refund-requests/{refundRequestId}",
-          "templated": true
-        }
-      },
-      "expired_at": "2026-06-08T09:00:00Z",
-      "id": "cooling-off-refund-cancel",
-      "recharge_id": "purchase-and-activate-charge",
-      "requested_minor": 3000,
-      "started_at": "2026-06-03T09:00:00Z"
-    }
-  ],
   "properties": {
     "_links": {
       "$ref": "./HALLinks.json"

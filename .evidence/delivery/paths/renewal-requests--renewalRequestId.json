@@ -15,11 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read_request_renewal_renew-membership_renew_1": {
-                "$ref": "../components/examples/route_read_request_renewal_renew-membership_renew_1_226fc134efee.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_renewal.json"
             }

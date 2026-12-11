@@ -74,10 +74,9 @@
     }
   ],
   "mode": "draft",
-  "modelDigest": "sha256:5fa92911500ca72e2d298d7ced8ae2c65927a872240036676b8a15bb3a42523b",
+  "modelDigest": "sha256:5d171cb64ba0ba7558e8dd62cfb5d4b647cf7cfa149e78de9141d6ca1d2ff075",
   "modelId": "video-vip-membership",
   "releaseAuthorized": false,
-  "schemaVersion": 2,
   "sourceKey": "../model",
   "status": "synced"
 }
