@@ -1,0 +1,33 @@
+meta {
+  name: renew-membership__neg__renewal-core%23renewed__state-duplicate-singleton#reject
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{host}}/renewal-requests/{{capture_63_19_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 63bc742d-5c24-54f1-b692-6863b5dbce7d
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_12}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,59 @@
+{
+  "type": "story",
+  "kind": "breach_branch",
+  "primaryContextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+  "id": "cooling-off-refund-core",
+  "title": "冷静期会员退款",
+  "steps": [
+    {
+      "id": "cancel",
+      "sequence": 1,
+      "actorRef": "13995f1a-e06f-5f09-955f-098486f65417",
+      "activity": "提交",
+      "workObjectRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+      "targetActorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
+      "asOf": "2026-06-03T09:00:00Z",
+      "basedOn": [
+        "activation-core#activated",
+        "stop-auto-renewal#stopped"
+      ],
+      "values": {
+        "id": "cooling-off-refund-cancel",
+        "requested_minor": 3000,
+        "started_at": "2026-06-03T09:00:00Z",
+        "expired_at": "2026-06-08T09:00:00Z",
+        "recharge_id": "purchase-and-activate-charge"
+      },
+      "narration": "个人会员凭首期权益开通回执和续费关闭确认，向会员服务商提交《会员退订退款申请》，请求退回首期充值的30元。申请有效至6月8日 09:00（UTC）。"
+    },
+    {
+      "id": "refund",
+      "sequence": 2,
+      "actorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
+      "activity": "出具",
+      "workObjectRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
+      "targetActorRef": "13995f1a-e06f-5f09-955f-098486f65417",
+      "asOf": "2026-06-03T10:00:00Z",
+      "basedOn": [
+        "cancel"
+      ],
+      "values": {
+        "id": "cooling-off-refund-refund",
+        "original_transaction_id": "txn-first-period",
+        "refunded_minor": 3000,
+        "confirmed_at": "2026-06-03T10:00:00Z"
+      },
+      "narration": "会员服务商按《会员退订退款申请》，沿首期付款流水退回30元。发给个人会员的《原路退款回执》载明了这笔退款对应的原交易。"
+    }
+  ],
+  "forkedFrom": {
+    "storyId": "activation-core",
+    "stepId": "activated",
+    "reason": "会员在支付后七天内选择退订"
+  },
+  "prerequisites": [
+    {
+      "storyId": "stop-auto-renewal"
+    }
+  ]
+}

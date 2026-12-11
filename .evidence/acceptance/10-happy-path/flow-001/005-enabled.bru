@@ -23,6 +23,8 @@ body:json {
 }
 
 vars:post-response {
+  address_2_5: req.getUrl()
+  address_2_5_1: res.body?._links?.["ev:request-auto-debit"]
   identity_2_5: res.body?.id
 }
 

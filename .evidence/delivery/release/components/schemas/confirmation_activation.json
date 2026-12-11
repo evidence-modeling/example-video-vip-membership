@@ -1,27 +1,6 @@
 {
   "additionalProperties": false,
   "description": "读取资源详情",
-  "examples": [
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/activation-confirmations/{activationConfirmationId}",
-          "templated": true
-        }
-      },
-      "active_from": "2026-06-01T10:00:00Z",
-      "active_until": "2026-07-01T10:00:00Z",
-      "confirmed_at": "2026-06-01T10:00:00Z",
-      "id": "purchase-and-activate-activated"
-    }
-  ],
   "properties": {
     "_links": {
       "$ref": "./HALLinks.json"

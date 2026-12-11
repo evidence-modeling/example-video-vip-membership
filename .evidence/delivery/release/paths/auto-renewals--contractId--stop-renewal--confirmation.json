@@ -23,11 +23,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read-from-request_stop-renewal_confirmation_stop-renewal_cooling-off-refund_stopped_1": {
-                "$ref": "../components/examples/route_read-from-request_stop-renewal_confirmation_stop-renewal_cooling-off-refund_stopped_1_b4b6e3b6e670.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_stop-renewal.json"
             }
@@ -145,11 +140,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_confirm_confirmation_stop-renewal_cooling-off-refund_stopped_1": {
-              "$ref": "../components/examples/route_confirm_confirmation_stop-renewal_cooling-off-refund_stopped_1_d2c44cefacb4.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {},
@@ -163,11 +153,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_confirm_confirmation_stop-renewal_cooling-off-refund_stopped_1": {
-                "$ref": "../components/examples/route_confirm_confirmation_stop-renewal_cooling-off-refund_stopped_1_4362a2ff1429.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_stop-renewal.json"
             }

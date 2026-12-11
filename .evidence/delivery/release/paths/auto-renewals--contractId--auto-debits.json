@@ -15,14 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_ledger_request_auto-debit_purchase-and-activate_debit_1": {
-                "$ref": "../components/examples/route_ledger_request_auto-debit_purchase-and-activate_debit_1_63f064a3a17c.json"
-              },
-              "route_ledger_request_auto-debit_renew-membership_next-debit_2": {
-                "$ref": "../components/examples/route_ledger_request_auto-debit_renew-membership_next-debit_2_b9a81bbafddd.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_auto-debitCollection.json"
             }
@@ -105,14 +97,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_request_request_auto-debit_purchase-and-activate_debit_1": {
-              "$ref": "../components/examples/route_request_request_auto-debit_purchase-and-activate_debit_1_08f6a5f9b1a1.json"
-            },
-            "route_request_request_auto-debit_renew-membership_next-debit_2": {
-              "$ref": "../components/examples/route_request_request_auto-debit_renew-membership_next-debit_2_3270de2f32d4.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {
@@ -134,14 +118,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_request_request_auto-debit_purchase-and-activate_debit_1": {
-                "$ref": "../components/examples/route_request_request_auto-debit_purchase-and-activate_debit_1_01199afb6f86.json"
-              },
-              "route_request_request_auto-debit_renew-membership_next-debit_2": {
-                "$ref": "../components/examples/route_request_request_auto-debit_renew-membership_next-debit_2_154dde2d4640.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_auto-debit.json"
             }

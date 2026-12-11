@@ -31,6 +31,7 @@ vars:post-response {
   address_3_1: req.getUrl()
   address_3_1_1: res.getHeader("location")
   address_3_1_2: res.body?._links?.["ev:request-activation"]
+  address_3_1_3: res.body?._links?.["ev:request-renewal"]
   identity_3_1: res.body?.id
 }
 

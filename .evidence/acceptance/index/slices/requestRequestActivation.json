@@ -9,10 +9,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "purchase-and-activate",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 11,
-    "stepRef": "purchase-and-activate#activate",
-    "bruFile": "10-happy-path/flow-002/011-activate.bru",
+    "stepRef": "activation-core#activate",
+    "bruFile": "10-happy-path/flow-001/011-activate.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -174,32 +174,32 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "10-happy-path/flow-002/001-join.bru",
-      "10-happy-path/flow-002/002-terms.bru",
-      "10-happy-path/flow-002/003-enroll.bru",
-      "10-happy-path/flow-002/004-discover.bru",
-      "10-happy-path/flow-002/005-enabled.bru",
-      "10-happy-path/flow-002/006-discover.bru",
-      "10-happy-path/flow-002/007-charge.bru",
-      "10-happy-path/flow-002/008-debit.bru",
-      "10-happy-path/flow-002/009-paid.bru",
-      "10-happy-path/flow-002/010-charge.bru",
-      "10-happy-path/flow-002/011-activate.bru"
+      "10-happy-path/flow-001/001-join.bru",
+      "10-happy-path/flow-001/002-terms.bru",
+      "10-happy-path/flow-001/003-enroll.bru",
+      "10-happy-path/flow-001/004-discover.bru",
+      "10-happy-path/flow-001/005-enabled.bru",
+      "10-happy-path/flow-001/006-discover.bru",
+      "10-happy-path/flow-001/007-charge.bru",
+      "10-happy-path/flow-001/008-debit.bru",
+      "10-happy-path/flow-001/009-paid.bru",
+      "10-happy-path/flow-001/010-charge.bru",
+      "10-happy-path/flow-001/011-activate.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-join.bru 10-happy-path/flow-002/002-terms.bru 10-happy-path/flow-002/003-enroll.bru 10-happy-path/flow-002/004-discover.bru 10-happy-path/flow-002/005-enabled.bru 10-happy-path/flow-002/006-discover.bru 10-happy-path/flow-002/007-charge.bru 10-happy-path/flow-002/008-debit.bru 10-happy-path/flow-002/009-paid.bru 10-happy-path/flow-002/010-charge.bru 10-happy-path/flow-002/011-activate.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-join.bru 10-happy-path/flow-001/002-terms.bru 10-happy-path/flow-001/003-enroll.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-enabled.bru 10-happy-path/flow-001/006-discover.bru 10-happy-path/flow-001/007-charge.bru 10-happy-path/flow-001/008-debit.bru 10-happy-path/flow-001/009-paid.bru 10-happy-path/flow-001/010-charge.bru 10-happy-path/flow-001/011-activate.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "purchase-and-activate__neg__activate__auth-forbidden-role",
-        "folder": "30-derived-neg/purchase-and-activate__neg__activate__auth-forbidden-role",
+        "id": "purchase-and-activate__neg__activation-core%23activate__auth-forbidden-role",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activation-core%2523activate__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
         "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#activate",
+        "sourceStepRef": "activation-core#activate",
         "stepCount": 11,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activate__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activation-core%2523activate__auth-forbidden-role --env test --bail)"
       },
       {
         "id": "purchase-and-activate__http__activate__route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78__auth-unauthenticated",
@@ -208,42 +208,42 @@
         "rule": "auth.unauthenticated",
         "key": "route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78",
         "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#activate",
+        "sourceStepRef": "activation-core#activate",
         "stepCount": 11,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__http__activate__route.request.58ebb49b-dda6-5595-a446-ed3aeea11b78__auth-unauthenticated --env test --bail)"
       },
       {
-        "id": "purchase-and-activate__neg__activate__input-forbidden-field-expired_at",
-        "folder": "30-derived-neg/purchase-and-activate__neg__activate__input-forbidden-field-expired_at",
+        "id": "purchase-and-activate__neg__activation-core%23activate__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activation-core%2523activate__input-forbidden-field-expired_at",
         "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
         "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#activate",
+        "sourceStepRef": "activation-core#activate",
         "stepCount": 11,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activate__input-forbidden-field-expired_at --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activation-core%2523activate__input-forbidden-field-expired_at --env test --bail)"
       },
       {
-        "id": "purchase-and-activate__neg__activate__capability-error-role.entitlement-calculator.calculate_entitlement_window.PLAN_UNAVAILABLE",
-        "folder": "30-derived-neg/purchase-and-activate__neg__activate__capability-error-role.entitlement-calculator.calculate_entitlement_window.PLAN_UNAVAILABLE",
+        "id": "purchase-and-activate__neg__activation-core%23activate__capability-error-role.entitlement-calculator.calculate_entitlement_window.PLAN_UNAVAILABLE",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activation-core%2523activate__capability-error-role.entitlement-calculator.calculate_entitlement_window.PLAN_UNAVAILABLE",
         "origin": "derived",
         "rule": "capability.error",
         "key": "role.entitlement-calculator.calculate_entitlement_window.PLAN_UNAVAILABLE",
         "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#activate",
+        "sourceStepRef": "activation-core#activate",
         "stepCount": 11,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activate__capability-error-role.entitlement-calculator.calculate_entitlement_window.PLAN_UNAVAILABLE --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activation-core%2523activate__capability-error-role.entitlement-calculator.calculate_entitlement_window.PLAN_UNAVAILABLE --env test --bail)"
       },
       {
-        "id": "purchase-and-activate__neg__activate__state-duplicate-singleton",
-        "folder": "30-derived-neg/purchase-and-activate__neg__activate__state-duplicate-singleton",
+        "id": "purchase-and-activate__neg__activation-core%23activate__state-duplicate-singleton",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activation-core%2523activate__state-duplicate-singleton",
         "origin": "derived",
         "rule": "state.duplicate_singleton",
         "key": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
         "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#activate",
+        "sourceStepRef": "activation-core#activate",
         "stepCount": 12,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activate__state-duplicate-singleton --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activation-core%2523activate__state-duplicate-singleton --env test --bail)"
       }
     ],
     "otherDerived": []

@@ -8,10 +8,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "purchase-and-activate",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 9,
-    "stepRef": "purchase-and-activate#paid",
-    "bruFile": "10-happy-path/flow-002/009-paid.bru",
+    "stepRef": "activation-core/@debit-proof/first-auto-debit#paid",
+    "bruFile": "10-happy-path/flow-001/009-paid.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -199,30 +199,30 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "10-happy-path/flow-002/001-join.bru",
-      "10-happy-path/flow-002/002-terms.bru",
-      "10-happy-path/flow-002/003-enroll.bru",
-      "10-happy-path/flow-002/004-discover.bru",
-      "10-happy-path/flow-002/005-enabled.bru",
-      "10-happy-path/flow-002/006-discover.bru",
-      "10-happy-path/flow-002/007-charge.bru",
-      "10-happy-path/flow-002/008-debit.bru",
-      "10-happy-path/flow-002/009-paid.bru"
+      "10-happy-path/flow-001/001-join.bru",
+      "10-happy-path/flow-001/002-terms.bru",
+      "10-happy-path/flow-001/003-enroll.bru",
+      "10-happy-path/flow-001/004-discover.bru",
+      "10-happy-path/flow-001/005-enabled.bru",
+      "10-happy-path/flow-001/006-discover.bru",
+      "10-happy-path/flow-001/007-charge.bru",
+      "10-happy-path/flow-001/008-debit.bru",
+      "10-happy-path/flow-001/009-paid.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-join.bru 10-happy-path/flow-002/002-terms.bru 10-happy-path/flow-002/003-enroll.bru 10-happy-path/flow-002/004-discover.bru 10-happy-path/flow-002/005-enabled.bru 10-happy-path/flow-002/006-discover.bru 10-happy-path/flow-002/007-charge.bru 10-happy-path/flow-002/008-debit.bru 10-happy-path/flow-002/009-paid.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-join.bru 10-happy-path/flow-001/002-terms.bru 10-happy-path/flow-001/003-enroll.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-enabled.bru 10-happy-path/flow-001/006-discover.bru 10-happy-path/flow-001/007-charge.bru 10-happy-path/flow-001/008-debit.bru 10-happy-path/flow-001/009-paid.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "purchase-and-activate__neg__paid__auth-forbidden-role",
-        "folder": "30-derived-neg/purchase-and-activate__neg__paid__auth-forbidden-role",
+        "id": "purchase-and-activate__neg__activation-core%2F%40debit-proof%2Ffirst-auto-debit%23paid__auth-forbidden-role",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activation-core%252F%2540debit-proof%252Ffirst-auto-debit%2523paid__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
         "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#paid",
+        "sourceStepRef": "activation-core/@debit-proof/first-auto-debit#paid",
         "stepCount": 9,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__paid__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activation-core%252F%2540debit-proof%252Ffirst-auto-debit%2523paid__auth-forbidden-role --env test --bail)"
       },
       {
         "id": "purchase-and-activate__http__paid__route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed__auth-unauthenticated",
@@ -231,53 +231,53 @@
         "rule": "auth.unauthenticated",
         "key": "route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
         "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#paid",
+        "sourceStepRef": "activation-core/@debit-proof/first-auto-debit#paid",
         "stepCount": 9,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__http__paid__route.confirm.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed__auth-unauthenticated --env test --bail)"
       },
       {
-        "id": "purchase-and-activate__neg__paid__input-forbidden-field-recharge_id",
-        "folder": "30-derived-neg/purchase-and-activate__neg__paid__input-forbidden-field-recharge_id",
+        "id": "purchase-and-activate__neg__activation-core%2F%40debit-proof%2Ffirst-auto-debit%23paid__input-forbidden-field-recharge_id",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activation-core%252F%2540debit-proof%252Ffirst-auto-debit%2523paid__input-forbidden-field-recharge_id",
         "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "recharge_id",
         "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#paid",
+        "sourceStepRef": "activation-core/@debit-proof/first-auto-debit#paid",
         "stepCount": 9,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__paid__input-forbidden-field-recharge_id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activation-core%252F%2540debit-proof%252Ffirst-auto-debit%2523paid__input-forbidden-field-recharge_id --env test --bail)"
       },
       {
-        "id": "purchase-and-activate__neg__paid__capability-error-role.payment-channel.execute_auto_debit.CHANNEL_TIMEOUT",
-        "folder": "30-derived-neg/purchase-and-activate__neg__paid__capability-error-role.payment-channel.execute_auto_debit.CHANNEL_TIMEOUT",
+        "id": "purchase-and-activate__neg__activation-core%2F%40debit-proof%2Ffirst-auto-debit%23paid__capability-error-role.payment-channel.execute_auto_debit.CHANNEL_TIMEOUT",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activation-core%252F%2540debit-proof%252Ffirst-auto-debit%2523paid__capability-error-role.payment-channel.execute_auto_debit.CHANNEL_TIMEOUT",
         "origin": "derived",
         "rule": "capability.error",
         "key": "role.payment-channel.execute_auto_debit.CHANNEL_TIMEOUT",
         "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#paid",
+        "sourceStepRef": "activation-core/@debit-proof/first-auto-debit#paid",
         "stepCount": 9,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__paid__capability-error-role.payment-channel.execute_auto_debit.CHANNEL_TIMEOUT --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activation-core%252F%2540debit-proof%252Ffirst-auto-debit%2523paid__capability-error-role.payment-channel.execute_auto_debit.CHANNEL_TIMEOUT --env test --bail)"
       },
       {
-        "id": "purchase-and-activate__neg__paid__capability-error-role.payment-channel.execute_auto_debit.INSUFFICIENT_FUNDS",
-        "folder": "30-derived-neg/purchase-and-activate__neg__paid__capability-error-role.payment-channel.execute_auto_debit.INSUFFICIENT_FUNDS",
+        "id": "purchase-and-activate__neg__activation-core%2F%40debit-proof%2Ffirst-auto-debit%23paid__capability-error-role.payment-channel.execute_auto_debit.INSUFFICIENT_FUNDS",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activation-core%252F%2540debit-proof%252Ffirst-auto-debit%2523paid__capability-error-role.payment-channel.execute_auto_debit.INSUFFICIENT_FUNDS",
         "origin": "derived",
         "rule": "capability.error",
         "key": "role.payment-channel.execute_auto_debit.INSUFFICIENT_FUNDS",
         "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#paid",
+        "sourceStepRef": "activation-core/@debit-proof/first-auto-debit#paid",
         "stepCount": 9,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__paid__capability-error-role.payment-channel.execute_auto_debit.INSUFFICIENT_FUNDS --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activation-core%252F%2540debit-proof%252Ffirst-auto-debit%2523paid__capability-error-role.payment-channel.execute_auto_debit.INSUFFICIENT_FUNDS --env test --bail)"
       },
       {
-        "id": "purchase-and-activate__neg__paid__state-duplicate-singleton",
-        "folder": "30-derived-neg/purchase-and-activate__neg__paid__state-duplicate-singleton",
+        "id": "purchase-and-activate__neg__activation-core%2F%40debit-proof%2Ffirst-auto-debit%23paid__state-duplicate-singleton",
+        "folder": "30-derived-neg/purchase-and-activate__neg__activation-core%252F%2540debit-proof%252Ffirst-auto-debit%2523paid__state-duplicate-singleton",
         "origin": "derived",
         "rule": "state.duplicate_singleton",
         "key": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
         "sourceFlowId": "purchase-and-activate",
-        "sourceStepRef": "purchase-and-activate#paid",
+        "sourceStepRef": "activation-core/@debit-proof/first-auto-debit#paid",
         "stepCount": 10,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__paid__state-duplicate-singleton --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__neg__activation-core%252F%2540debit-proof%252Ffirst-auto-debit%2523paid__state-duplicate-singleton --env test --bail)"
       }
     ],
     "otherDerived": []

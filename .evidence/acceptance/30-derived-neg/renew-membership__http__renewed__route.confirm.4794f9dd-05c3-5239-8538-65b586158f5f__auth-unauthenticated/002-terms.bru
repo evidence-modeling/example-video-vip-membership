@@ -26,10 +26,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_81_2_1: res.body?.id
-  address_81_2: req.getUrl()
-  address_81_2_1: res.body?._links?.["ev:request-auto-enroll"]
-  identity_81_2: res.body?.id
+  capture_60_2_1: res.body?.id
+  address_60_2: req.getUrl()
+  address_60_2_1: res.body?._links?.["ev:request-auto-enroll"]
+  identity_60_2: res.body?.id
 }
 
 assert {
@@ -39,7 +39,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_81_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
+  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_60_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
 }
 
 tests {
@@ -80,7 +80,7 @@ tests {
     expect(res.body?._links?.["ev:request-auto-debit"]).to.equal(undefined);
   });
   test("$[\"membership_id\"]", function () {
-    expect(res.body?.membership_id).to.deep.equal(bru.getVar("identity_81_1"));
+    expect(res.body?.membership_id).to.deep.equal(bru.getVar("identity_60_1"));
   });
 }
 

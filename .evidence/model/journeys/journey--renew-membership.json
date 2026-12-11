@@ -1,0 +1,26 @@
+{
+  "type": "journey",
+  "id": "renew-membership",
+  "title": "会员自动续期",
+  "rootStoryId": "renewal-core",
+  "roleBindings": [
+    {
+      "slotStepRef": "activation-core#debit-proof",
+      "providerStoryId": "first-auto-debit",
+      "returnStepId": "paid",
+      "inputBindings": {
+        "recharge": "charge",
+        "authorization": "auto-renewal-enrollment#enabled"
+      }
+    },
+    {
+      "slotStepRef": "renewal-core#debit-proof",
+      "providerStoryId": "next-auto-debit",
+      "returnStepId": "next-paid",
+      "inputBindings": {
+        "recharge": "next-charge",
+        "authorization": "auto-renewal-enrollment#enabled"
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 meta {
-  name: cooling-off-refund#stopped#discover
+  name: stop-auto-renewal#stopped#discover
   type: http
   seq: 15
 }
@@ -15,12 +15,12 @@ headers {
   Content-Type: application/json
   x-evidence-role: f1006e68-25c2-5860-9d50-03ee5ea4a347
   x-evidence-actor: primary
-  x-evidence-asof: {{asOf_10}}
+  x-evidence-asof: {{asOf_14}}
 }
 
 vars:post-response {
-  address_60_15: req.getUrl()
-  address_60_15_1: res.body?._links?.["ev:confirm-stop-renewal"]
+  address_70_15: req.getUrl()
+  address_70_15_1: res.body?._links?.["ev:confirm-stop-renewal"]
 }
 
 assert {
@@ -29,19 +29,19 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_60_14_1");
+  const value = bru.getVar("address_70_14_1");
   const templated = false;
   let href = value;
   if (typeof href !== "string" || !href) throw new Error("Missing Location target");
   if (templated) {
-    const parameters = {"stopRenewalRequestId":"capture_60_14_1"};
+    const parameters = {"stopRenewalRequestId":"capture_70_14_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_60_14");
+  const base = bru.getVar("address_70_14");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);

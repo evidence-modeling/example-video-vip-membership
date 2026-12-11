@@ -1,0 +1,86 @@
+{
+  "type": "story",
+  "kind": "primary",
+  "primaryContextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+  "id": "renewal-core",
+  "title": "会员次期充值和续期",
+  "steps": [
+    {
+      "id": "next-charge",
+      "sequence": 1,
+      "actorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
+      "activity": "发出",
+      "workObjectRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "targetActorRef": "13995f1a-e06f-5f09-955f-098486f65417",
+      "asOf": "2026-06-30T08:45:00Z",
+      "basedOn": [
+        "membership-agreement#join"
+      ],
+      "values": {
+        "id": "purchase-and-activate-next-charge",
+        "started_at": "2026-06-30T08:45:00Z",
+        "expired_at": "2026-07-01T08:45:00Z"
+      },
+      "narration": "会员服务商依《视频会员订阅协议》向个人会员发出《充值申请》，请付第二期会员费30元，并以《充值确认》为付款凭据。申请有效至7月1日 08:45（UTC）。"
+    },
+    {
+      "id": "debit-proof",
+      "sequence": 2,
+      "actorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+      "activity": "取得",
+      "workObjectRef": "5a519521-61de-5f6d-8198-97ac3ef6ab99",
+      "asOf": "2026-06-30T09:00:00Z",
+      "basedOn": [
+        "next-charge",
+        "auto-renewal-enrollment#enabled"
+      ],
+      "values": {}
+    },
+    {
+      "id": "renew",
+      "sequence": 3,
+      "actorRef": "13995f1a-e06f-5f09-955f-098486f65417",
+      "activity": "提交",
+      "workObjectRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+      "targetActorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
+      "asOf": "2026-06-30T10:00:00Z",
+      "basedOn": [
+        "activation-core#activated",
+        "debit-proof"
+      ],
+      "values": {
+        "id": "purchase-and-activate-renew",
+        "recharge_id": "purchase-and-activate-next-charge",
+        "period_number": 2,
+        "started_at": "2026-06-30T10:00:00Z",
+        "expired_at": "2026-07-01T10:00:00Z"
+      },
+      "narration": "个人会员以第二期《自动代扣确认》作为本期《充值确认》，连同首期《会员权益开通回执》一起向会员服务商提交《会员续费申请》。这份第二期续费申请有效至7月1日 10:00（UTC）。"
+    },
+    {
+      "id": "renewed",
+      "sequence": 4,
+      "actorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
+      "activity": "出具",
+      "workObjectRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+      "targetActorRef": "13995f1a-e06f-5f09-955f-098486f65417",
+      "asOf": "2026-06-30T10:00:00Z",
+      "basedOn": [
+        "renew"
+      ],
+      "values": {
+        "id": "purchase-and-activate-renewed",
+        "paid_minor": 3000,
+        "transaction_id": "txn-next-period",
+        "active_until": "2026-07-31T10:00:00Z",
+        "confirmed_at": "2026-06-30T10:00:00Z"
+      },
+      "narration": "会员服务商按第二期《会员续费申请》向个人会员出具《会员续期回执》。回执登记了本期实付的30元，会员有效期延至7月31日 10:00（UTC）。"
+    }
+  ],
+  "prerequisites": [
+    {
+      "storyId": "activation-core"
+    }
+  ]
+}

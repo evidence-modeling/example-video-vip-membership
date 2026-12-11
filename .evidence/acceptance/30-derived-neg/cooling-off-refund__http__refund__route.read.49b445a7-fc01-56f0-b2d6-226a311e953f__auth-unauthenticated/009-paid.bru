@@ -1,11 +1,11 @@
 meta {
-  name: purchase-and-activate#paid
+  name: activation-core/@debit-proof/first-auto-debit#paid
   type: http
   seq: 9
 }
 
 post {
-  url: {{host}}/auto-debit-requests/{{capture_77_8_1}}/confirmation
+  url: {{host}}/auto-debit-requests/{{capture_83_8_1}}/confirmation
   body: json
   auth: none
 }
@@ -23,7 +23,7 @@ body:json {
 }
 
 vars:post-response {
-  identity_77_9: res.body?.id
+  identity_83_9: res.body?.id
 }
 
 assert {
@@ -64,7 +64,7 @@ tests {
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("$[\"recharge_id\"]", function () {
-    expect(res.body?.recharge_id).to.deep.equal(bru.getVar("identity_77_7"));
+    expect(res.body?.recharge_id).to.deep.equal(bru.getVar("identity_83_7"));
   });
 }
 

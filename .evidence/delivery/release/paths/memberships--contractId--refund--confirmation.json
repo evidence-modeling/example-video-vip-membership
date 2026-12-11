@@ -23,11 +23,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read-from-request_refund_confirmation_refund_cooling-off-refund_refund_1": {
-                "$ref": "../components/examples/route_read-from-request_refund_confirmation_refund_cooling-off-refund_refund_1_42ad1659623e.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_refund.json"
             }
@@ -145,11 +140,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_confirm_confirmation_refund_cooling-off-refund_refund_1": {
-              "$ref": "../components/examples/route_confirm_confirmation_refund_cooling-off-refund_refund_1_9a6dbfb10a2d.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {},
@@ -163,11 +153,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_confirm_confirmation_refund_cooling-off-refund_refund_1": {
-                "$ref": "../components/examples/route_confirm_confirmation_refund_cooling-off-refund_refund_1_781085939ae9.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_refund.json"
             }

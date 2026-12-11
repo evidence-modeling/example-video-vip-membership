@@ -1,0 +1,35 @@
+meta {
+  name: cooling-off-refund__neg__cooling-off-refund-core%23cancel__input-missing-required-recharge_id#reject
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{host}}/memberships/{{capture_75_1_1}}/refund
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 13995f1a-e06f-5f09-955f-098486f65417
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_15}}
+}
+
+body:json {
+  {
+    "requested_minor": 3000
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,51 @@
+{
+  "type": "story",
+  "kind": "primary",
+  "primaryContextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+  "id": "stop-auto-renewal",
+  "title": "关闭自动续费",
+  "steps": [
+    {
+      "id": "stop",
+      "sequence": 1,
+      "actorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
+      "activity": "提交",
+      "workObjectRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+      "targetActorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+      "asOf": "2026-06-03T08:00:00Z",
+      "basedOn": [
+        "auto-renewal-enrollment#enabled"
+      ],
+      "values": {
+        "id": "cooling-off-refund-stop",
+        "started_at": "2026-06-03T08:00:00Z",
+        "expired_at": "2026-06-04T08:00:00Z"
+      },
+      "narration": "续费订户（订阅用户）就《自动续费开通确认》中的授权，向续费服务商（视频服务商）提交《自动续费退订申请》。本次申请要求关闭后续续费，有效至6月4日 08:00（UTC）。"
+    },
+    {
+      "id": "stopped",
+      "sequence": 2,
+      "actorRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
+      "activity": "出具",
+      "workObjectRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+      "targetActorRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
+      "asOf": "2026-06-03T08:05:00Z",
+      "basedOn": [
+        "stop"
+      ],
+      "values": {
+        "id": "cooling-off-refund-stopped",
+        "authorization_id": "purchase-and-activate-enabled",
+        "confirmed_at": "2026-06-03T08:05:00Z"
+      },
+      "narration": "续费服务商按《自动续费退订申请》关闭代扣授权，向续费订户出具《自动续费关闭确认》。这份授权的关闭时间为6月3日 08:05（UTC）。"
+    }
+  ],
+  "prerequisites": [
+    {
+      "storyId": "activation-core",
+      "stepId": "activated"
+    }
+  ]
+}

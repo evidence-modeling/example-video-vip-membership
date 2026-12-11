@@ -15,11 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read_request_activation_purchase-and-activate_activate_1": {
-                "$ref": "../components/examples/route_read_request_activation_purchase-and-activate_activate_1_05ef95d0a5c8.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_activation.json"
             }

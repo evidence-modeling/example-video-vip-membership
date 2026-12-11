@@ -1,0 +1,17 @@
+{
+  "type": "journey",
+  "id": "cooling-off-refund",
+  "title": "关闭续费并处理冷静期退款",
+  "rootStoryId": "cooling-off-refund-core",
+  "roleBindings": [
+    {
+      "slotStepRef": "activation-core#debit-proof",
+      "providerStoryId": "first-auto-debit",
+      "returnStepId": "paid",
+      "inputBindings": {
+        "recharge": "charge",
+        "authorization": "auto-renewal-enrollment#enabled"
+      }
+    }
+  ]
+}

@@ -1,44 +1,6 @@
 {
   "additionalProperties": false,
   "description": "读取资源详情",
-  "examples": [
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/recharges/{rechargeId}",
-          "templated": true
-        }
-      },
-      "expired_at": "2026-06-02T08:45:00Z",
-      "id": "purchase-and-activate-charge",
-      "started_at": "2026-06-01T08:45:00Z"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/recharges/{rechargeId}",
-          "templated": true
-        }
-      },
-      "expired_at": "2026-07-01T08:45:00Z",
-      "id": "purchase-and-activate-next-charge",
-      "started_at": "2026-06-30T08:45:00Z"
-    }
-  ],
   "properties": {
     "_links": {
       "$ref": "./HALLinks.json"

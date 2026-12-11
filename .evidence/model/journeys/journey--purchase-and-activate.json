@@ -1,0 +1,17 @@
+{
+  "type": "journey",
+  "id": "purchase-and-activate",
+  "title": "首期订购与权益开通",
+  "rootStoryId": "activation-core",
+  "roleBindings": [
+    {
+      "slotStepRef": "activation-core#debit-proof",
+      "providerStoryId": "first-auto-debit",
+      "returnStepId": "paid",
+      "inputBindings": {
+        "recharge": "charge",
+        "authorization": "auto-renewal-enrollment#enabled"
+      }
+    }
+  ]
+}

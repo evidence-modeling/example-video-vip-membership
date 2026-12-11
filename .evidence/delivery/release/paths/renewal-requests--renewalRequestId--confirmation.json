@@ -23,11 +23,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read-from-request_renewal_confirmation_renewal_renew-membership_renewed_1": {
-                "$ref": "../components/examples/route_read-from-request_renewal_confirmation_renewal_renew-membership_renewed_1_a9dec30abc4a.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_renewal.json"
             }
@@ -145,11 +140,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_confirm_confirmation_renewal_renew-membership_renewed_1": {
-              "$ref": "../components/examples/route_confirm_confirmation_renewal_renew-membership_renewed_1_8ee2682051ac.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {},
@@ -163,11 +153,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_confirm_confirmation_renewal_renew-membership_renewed_1": {
-                "$ref": "../components/examples/route_confirm_confirmation_renewal_renew-membership_renewed_1_762c1e046aa7.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_renewal.json"
             }

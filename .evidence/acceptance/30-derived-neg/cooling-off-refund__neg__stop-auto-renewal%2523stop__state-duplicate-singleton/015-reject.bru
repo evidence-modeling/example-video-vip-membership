@@ -1,0 +1,33 @@
+meta {
+  name: cooling-off-refund__neg__stop-auto-renewal%23stop__state-duplicate-singleton#reject
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{host}}/auto-renewals/{{capture_68_2_1}}/stop-renewal
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: d983f38e-de18-59d6-a8be-6f782be5efcc
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_13}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}
