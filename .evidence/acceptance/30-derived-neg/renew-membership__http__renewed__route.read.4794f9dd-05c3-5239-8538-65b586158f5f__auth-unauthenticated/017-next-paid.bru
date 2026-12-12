@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/auto-debit-requests/{{capture_62_16_1}}/confirmation
+  url: {{host}}/auto-debit-requests/{{capture_83_16_1}}/confirmation
   body: json
   auth: none
 }
@@ -14,7 +14,7 @@ headers {
   Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_7ffd135da6d4990f}}
-  x-evidence-asof: {{asOf_11}}
+  x-evidence-asof: {{asOf_15}}
 }
 
 body:json {
@@ -22,7 +22,7 @@ body:json {
 }
 
 vars:post-response {
-  identity_62_17: res.body?.id
+  identity_83_17: res.body?.id
 }
 
 assert {
@@ -63,7 +63,7 @@ tests {
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("$[\"recharge_id\"]", function () {
-    expect(res.body?.recharge_id).to.deep.equal(bru.getVar("identity_62_15"));
+    expect(res.body?.recharge_id).to.deep.equal(bru.getVar("identity_83_15"));
   });
 }
 

@@ -14,7 +14,7 @@
   "model": {
     "id": "video-vip-membership",
     "name": "在线视频会员订阅与自动续费",
-    "digest": "sha256:5d171cb64ba0ba7558e8dd62cfb5d4b647cf7cfa149e78de9141d6ca1d2ff075",
+    "digest": "sha256:5897e74065dc9bc5ed3a95505fe5ed2ff835bf371ea66b14209ecee388c20792",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -177,7 +177,7 @@
         "requestRequestActivation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d07fc7e742bdf348b0d5d44a3ea8f6de73c369d23e7014e5cf228428d9214cfe",
+      "digest": "sha256:6fd162a86e4aed0be0a1f1353debf63660ffa64028e0383585c5d3e5dbf7fe7c",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationActivation.json"
     },
     {
@@ -219,7 +219,7 @@
         "requestRequestRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:766ee8f1a81d6954acf68e5cc6c8f7985720738a710a0e8276158f866e3a4781",
+      "digest": "sha256:3dd8399c28bf5922c7f58916ac76a12652f2f55fab2ee05f3ba98c1abf0ceed5",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRefund.json"
     },
     {
@@ -233,7 +233,7 @@
         "requestRequestRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:86d0550dbddee29312cd44745bd82ee2d3b70d750121670064810ad3de61f9ae",
+      "digest": "sha256:d45e9953764d65c32ba2e3b6cbda53b8825de78c59b245d77762cf5ff73c2a02",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRenewal.json"
     },
     {
@@ -247,7 +247,7 @@
         "requestRequestStopRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c883b8fd9769683f1c3dcb0026eb83e6962ea454f492a98df7f3a16dbc960060",
+      "digest": "sha256:0ff49c5b6480e4ac2d8b5bd47c8edf761e028ba9e96cc46f0ad143f7aff07bc3",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationStopRenewal.json"
     },
     {
@@ -321,7 +321,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d99fa819a5a25640c887cde843b40382e513b867b63adf65326eaa7849438e83",
+      "digest": "sha256:7eb646516ef760a04f5eaffb30379297980c380207e78955185e888e90d37a1b",
       "file": ".evidence/acceptance/index/slices/requestRequestRefund.json"
     },
     {
@@ -337,7 +337,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7bb78fd93a6a9892b859ba3f4a7c79347820e10aefc6a125a1d75827e5c70eab",
+      "digest": "sha256:be7b9cfc9fa409ad5ea39c36e9f9d4dc2ab1400085be468b0844153aab67a08d",
       "file": ".evidence/acceptance/index/slices/requestRequestRenewal.json"
     },
     {
@@ -352,7 +352,7 @@
         "signContractAutoRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2afc2ef31fcd246feb10f74f1ca9cfdfa65e859e7ed2ed234777af4eeccc33f1",
+      "digest": "sha256:b68ecc30fe3f50877051da2bbb5524b45c80c1af9c86111bce0a030aa1467df0",
       "file": ".evidence/acceptance/index/slices/requestRequestStopRenewal.json"
     },
     {

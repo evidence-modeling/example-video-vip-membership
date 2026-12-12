@@ -6,7 +6,7 @@
 
 - **会员服务协议**
   - 会员首期充值和权益开通 \(activation\-core\)
-    - 冷静期会员退款 \(cooling\-off\-refund\-core\) ← activation\-core\#activated
+  - 冷静期会员退款 \(cooling\-off\-refund\-core\)
   - 签署视频会员订阅协议 \(membership\-agreement\)
   - 会员次期充值和续期 \(renewal\-core\)
 - **会员自动续费**
@@ -15,7 +15,7 @@
   - 次期自动扣款 \(next\-auto\-debit\)
   - 关闭自动续费 \(stop\-auto\-renewal\)
 - **端到端旅程（Journeys）**
-  - 关闭续费并处理冷静期退款 \(cooling\-off\-refund\) ← activation\-core\#activated
+  - 关闭续费并处理冷静期退款 \(cooling\-off\-refund\)
   - 首期订购与权益开通 \(purchase\-and\-activate\)
   - 会员自动续期 \(renew\-membership\)
 
