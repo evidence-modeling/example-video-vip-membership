@@ -32,29 +32,30 @@
     },
     "fee_minor": {
       "description": "每期会员费，单位为人民币分",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
+      "title": "每期会员费",
       "type": "integer"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "plan_code": {
       "description": "所选套餐编号",
+      "title": "所选套餐编号",
       "type": "string"
     },
     "plan_days": {
       "description": "套餐天数",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
+      "title": "套餐天数",
       "type": "integer"
     },
     "signed_at": {
       "description": "签订时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "签订时间",
       "type": "string"
     }
   },

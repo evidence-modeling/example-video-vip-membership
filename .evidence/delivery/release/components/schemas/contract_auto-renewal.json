@@ -32,20 +32,24 @@
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "membership_id": {
       "description": "授权续费的会员协议编号",
+      "title": "授权续费的会员协议编号",
       "type": "string"
     },
     "plan_code": {
       "description": "授权续费的套餐编号",
+      "title": "授权续费的套餐编号",
       "type": "string"
     },
     "signed_at": {
       "description": "签订时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "签订时间",
       "type": "string"
     }
   },

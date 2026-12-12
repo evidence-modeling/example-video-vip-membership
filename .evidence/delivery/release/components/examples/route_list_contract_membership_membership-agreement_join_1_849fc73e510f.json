@@ -24,7 +24,6 @@
           "fee_minor": 3000,
           "id": "purchase-and-activate-join",
           "plan_code": "video-monthly",
-          "plan_days": 30,
           "signed_at": "2026-06-01T08:00:00Z"
         }
       ]

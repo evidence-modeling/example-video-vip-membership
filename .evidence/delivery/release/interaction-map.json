@@ -1,0 +1,1944 @@
+{
+  "modelId": "video-vip-membership",
+  "problems": [
+    {
+      "category": "not_found",
+      "code": "route.missing"
+    },
+    {
+      "category": "transient_error",
+      "code": "route.methodNotAllowed"
+    },
+    {
+      "category": "field_validation",
+      "code": "request.malformed"
+    },
+    {
+      "category": "transient_error",
+      "code": "request.notAcceptable"
+    },
+    {
+      "category": "state_conflict",
+      "code": "request.preconditionFailed"
+    },
+    {
+      "category": "auth_required",
+      "code": "auth.unauthenticated"
+    },
+    {
+      "category": "permission_denied",
+      "code": "role.forbidden"
+    },
+    {
+      "category": "not_found",
+      "code": "resource.missing"
+    },
+    {
+      "category": "field_validation",
+      "code": "input.invalid"
+    },
+    {
+      "category": "field_validation",
+      "code": "input.forbiddenField"
+    },
+    {
+      "category": "business_rule",
+      "code": "guard.rejected"
+    },
+    {
+      "category": "business_rule",
+      "code": "invariant.violated"
+    },
+    {
+      "category": "business_rule",
+      "code": "derivation.failed"
+    },
+    {
+      "category": "state_conflict",
+      "code": "state.conflict"
+    },
+    {
+      "category": "state_conflict",
+      "code": "idempotency.conflict"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.missingProvider"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.rejected"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.contractViolation"
+    },
+    {
+      "category": "transient_error",
+      "code": "internal.error"
+    }
+  ],
+  "resources": [
+    {
+      "entityKey": "confirmation.auto-debit",
+      "entityRef": "89f27bf7-47a6-595b-b50a-8ece8b1cc9ed",
+      "initialState": "recorded",
+      "label": "自动代扣确认",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAutoRenewal",
+              "path": "/auto-renewals/{contractId}",
+              "targetResource": "contract.auto-renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestAutoDebit",
+              "path": "/auto-debit-requests/{autoDebitRequestId}",
+              "targetResource": "request.auto-debit",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.auto-enroll",
+      "entityRef": "da71f9a0-1572-5ad1-8941-80b3e4507dff",
+      "initialState": "recorded",
+      "label": "自动续费开通确认",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-auto-debit / requestRequestAutoDebit\n  recorded : ev:request-stop-renewal / requestRequestStopRenewal",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-auto-debit",
+              "method": "POST",
+              "operationId": "requestRequestAutoDebit",
+              "path": "/auto-renewals/{contractId}/auto-debits",
+              "targetResource": "request.auto-debit",
+              "targetState": "open",
+              "title": "发起自动代扣申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-stop-renewal",
+              "method": "POST",
+              "operationId": "requestRequestStopRenewal",
+              "path": "/auto-renewals/{contractId}/stop-renewal",
+              "targetResource": "request.stop-renewal",
+              "targetState": "open",
+              "title": "发起自动续费退订申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAutoRenewal",
+              "path": "/auto-renewals/{contractId}",
+              "targetResource": "contract.auto-renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestAutoEnroll",
+              "path": "/auto-enroll-requests/{autoEnrollRequestId}",
+              "targetResource": "request.auto-enroll",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.stop-renewal",
+      "entityRef": "2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
+      "initialState": "recorded",
+      "label": "自动续费关闭确认",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAutoRenewal",
+              "path": "/auto-renewals/{contractId}",
+              "targetResource": "contract.auto-renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestStopRenewal",
+              "path": "/stop-renewal-requests/{stopRenewalRequestId}",
+              "targetResource": "request.stop-renewal",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.auto-debit",
+      "entityRef": "cea0eaac-309c-5a8a-bb08-741493d8fffd",
+      "initialState": "open",
+      "label": "自动代扣申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open : ev:confirm-auto-debit / confirmConfirmationAutoDebit\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-auto-debit",
+              "method": "POST",
+              "operationId": "confirmConfirmationAutoDebit",
+              "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+              "targetResource": "confirmation.auto-debit",
+              "targetState": "recorded",
+              "title": "登记自动代扣确认"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.auto-debitConfirmationAutoDebit",
+              "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+              "targetResource": "confirmation.auto-debit",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAutoRenewal",
+              "path": "/auto-renewals/{contractId}",
+              "targetResource": "contract.auto-renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAutoDebit",
+              "path": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+              "targetResource": "confirmation.auto-debit",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.auto-debitConfirmationAutoDebit",
+              "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+              "targetResource": "confirmation.auto-debit",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAutoRenewal",
+              "path": "/auto-renewals/{contractId}",
+              "targetResource": "contract.auto-renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAutoDebit",
+              "path": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+              "targetResource": "confirmation.auto-debit",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.auto-debitConfirmationAutoDebit",
+              "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+              "targetResource": "confirmation.auto-debit",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAutoRenewal",
+              "path": "/auto-renewals/{contractId}",
+              "targetResource": "contract.auto-renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAutoDebit",
+              "path": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+              "targetResource": "confirmation.auto-debit",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "contract.auto-renewal",
+      "entityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+      "initialState": "recorded",
+      "label": "自动续费服务规则",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-auto-debit / requestRequestAutoDebit\n  recorded : ev:request-auto-enroll / requestRequestAutoEnroll\n  recorded : ev:request-stop-renewal / requestRequestStopRenewal",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-auto-debit",
+              "method": "POST",
+              "operationId": "requestRequestAutoDebit",
+              "path": "/auto-renewals/{contractId}/auto-debits",
+              "targetResource": "request.auto-debit",
+              "targetState": "open",
+              "title": "发起自动代扣申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-auto-enroll",
+              "method": "POST",
+              "operationId": "requestRequestAutoEnroll",
+              "path": "/auto-renewals/{contractId}/auto-enroll",
+              "targetResource": "request.auto-enroll",
+              "targetState": "open",
+              "title": "发起自动续费开通申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-stop-renewal",
+              "method": "POST",
+              "operationId": "requestRequestStopRenewal",
+              "path": "/auto-renewals/{contractId}/stop-renewal",
+              "targetResource": "request.stop-renewal",
+              "targetState": "open",
+              "title": "发起自动续费退订申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:child-auto-debits",
+              "method": "GET",
+              "operationId": "ledgerRequestAutoDebit",
+              "path": "/auto-renewals/{contractId}/auto-debits",
+              "targetResource": "request.auto-debit",
+              "title": "读取资源集合"
+            },
+            {
+              "halRel": "ev:child-auto-enroll",
+              "method": "GET",
+              "operationId": "read-from-contract.auto-renewalRequestAutoEnroll",
+              "path": "/auto-renewals/{contractId}/auto-enroll",
+              "targetResource": "request.auto-enroll",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-stop-renewal",
+              "method": "GET",
+              "operationId": "read-from-contract.auto-renewalRequestStopRenewal",
+              "path": "/auto-renewals/{contractId}/stop-renewal",
+              "targetResource": "request.stop-renewal",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.auto-enroll",
+      "entityRef": "b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
+      "initialState": "open",
+      "label": "自动续费开通申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open : ev:confirm-auto-enroll / confirmConfirmationAutoEnroll\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-auto-enroll",
+              "method": "POST",
+              "operationId": "confirmConfirmationAutoEnroll",
+              "path": "/auto-renewals/{contractId}/auto-enroll/confirmation",
+              "targetResource": "confirmation.auto-enroll",
+              "targetState": "recorded",
+              "title": "登记自动续费开通确认"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.auto-enrollConfirmationAutoEnroll",
+              "path": "/auto-renewals/{contractId}/auto-enroll/confirmation",
+              "targetResource": "confirmation.auto-enroll",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAutoRenewal",
+              "path": "/auto-renewals/{contractId}",
+              "targetResource": "contract.auto-renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAutoEnroll",
+              "path": "/auto-enroll-confirmations/{autoEnrollConfirmationId}",
+              "targetResource": "confirmation.auto-enroll",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.auto-enrollConfirmationAutoEnroll",
+              "path": "/auto-renewals/{contractId}/auto-enroll/confirmation",
+              "targetResource": "confirmation.auto-enroll",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAutoRenewal",
+              "path": "/auto-renewals/{contractId}",
+              "targetResource": "contract.auto-renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAutoEnroll",
+              "path": "/auto-enroll-confirmations/{autoEnrollConfirmationId}",
+              "targetResource": "confirmation.auto-enroll",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.auto-enrollConfirmationAutoEnroll",
+              "path": "/auto-renewals/{contractId}/auto-enroll/confirmation",
+              "targetResource": "confirmation.auto-enroll",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAutoRenewal",
+              "path": "/auto-renewals/{contractId}",
+              "targetResource": "contract.auto-renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAutoEnroll",
+              "path": "/auto-enroll-confirmations/{autoEnrollConfirmationId}",
+              "targetResource": "confirmation.auto-enroll",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.stop-renewal",
+      "entityRef": "9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
+      "initialState": "open",
+      "label": "自动续费退订申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open : ev:confirm-stop-renewal / confirmConfirmationStopRenewal\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-stop-renewal",
+              "method": "POST",
+              "operationId": "confirmConfirmationStopRenewal",
+              "path": "/auto-renewals/{contractId}/stop-renewal/confirmation",
+              "targetResource": "confirmation.stop-renewal",
+              "targetState": "recorded",
+              "title": "登记自动续费关闭确认"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.stop-renewalConfirmationStopRenewal",
+              "path": "/auto-renewals/{contractId}/stop-renewal/confirmation",
+              "targetResource": "confirmation.stop-renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAutoRenewal",
+              "path": "/auto-renewals/{contractId}",
+              "targetResource": "contract.auto-renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationStopRenewal",
+              "path": "/stop-renewal-confirmations/{stopRenewalConfirmationId}",
+              "targetResource": "confirmation.stop-renewal",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.stop-renewalConfirmationStopRenewal",
+              "path": "/auto-renewals/{contractId}/stop-renewal/confirmation",
+              "targetResource": "confirmation.stop-renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAutoRenewal",
+              "path": "/auto-renewals/{contractId}",
+              "targetResource": "contract.auto-renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationStopRenewal",
+              "path": "/stop-renewal-confirmations/{stopRenewalConfirmationId}",
+              "targetResource": "confirmation.stop-renewal",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.stop-renewalConfirmationStopRenewal",
+              "path": "/auto-renewals/{contractId}/stop-renewal/confirmation",
+              "targetResource": "confirmation.stop-renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAutoRenewal",
+              "path": "/auto-renewals/{contractId}",
+              "targetResource": "contract.auto-renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationStopRenewal",
+              "path": "/stop-renewal-confirmations/{stopRenewalConfirmationId}",
+              "targetResource": "confirmation.stop-renewal",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.activation",
+      "entityRef": "f8bc07c9-813d-5e2a-af79-fffabd4cbd3a",
+      "initialState": "recorded",
+      "label": "会员权益开通回执",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-refund / requestRequestRefund\n  recorded : ev:request-renewal / requestRequestRenewal",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-refund",
+              "method": "POST",
+              "operationId": "requestRequestRefund",
+              "path": "/memberships/{contractId}/refund",
+              "targetResource": "request.refund",
+              "targetState": "open",
+              "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-renewal",
+              "method": "POST",
+              "operationId": "requestRequestRenewal",
+              "path": "/memberships/{contractId}/renewals",
+              "targetResource": "request.renewal",
+              "targetState": "open",
+              "title": "发起会员续费申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractMembership",
+              "path": "/memberships/{contractId}",
+              "targetResource": "contract.membership",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestActivation",
+              "path": "/activation-requests/{activationRequestId}",
+              "targetResource": "request.activation",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.refund",
+      "entityRef": "49b445a7-fc01-56f0-b2d6-226a311e953f",
+      "initialState": "recorded",
+      "label": "原路退款回执",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractMembership",
+              "path": "/memberships/{contractId}",
+              "targetResource": "contract.membership",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestRefund",
+              "path": "/refund-requests/{refundRequestId}",
+              "targetResource": "request.refund",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.renewal",
+      "entityRef": "4794f9dd-05c3-5239-8538-65b586158f5f",
+      "initialState": "recorded",
+      "label": "会员续期回执",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractMembership",
+              "path": "/memberships/{contractId}",
+              "targetResource": "contract.membership",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestRenewal",
+              "path": "/renewal-requests/{renewalRequestId}",
+              "targetResource": "request.renewal",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.recharge",
+      "entityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "initialState": "open",
+      "label": "充值申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationAutoDebit\n  open : ev:request-activation / requestRequestActivation\n  open : ev:request-refund / requestRequestRefund\n  open : ev:request-renewal / requestRequestRenewal\n  completed : ev:request-activation / requestRequestActivation\n  completed : ev:request-refund / requestRequestRefund\n  completed : ev:request-renewal / requestRequestRenewal\n  breached : ev:request-activation / requestRequestActivation\n  breached : ev:request-refund / requestRequestRefund\n  breached : ev:request-renewal / requestRequestRenewal\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-activation",
+              "method": "POST",
+              "operationId": "requestRequestActivation",
+              "path": "/memberships/{contractId}/activation",
+              "targetResource": "request.activation",
+              "targetState": "open",
+              "title": "发起会员权益开通申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-refund",
+              "method": "POST",
+              "operationId": "requestRequestRefund",
+              "path": "/memberships/{contractId}/refund",
+              "targetResource": "request.refund",
+              "targetState": "open",
+              "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-renewal",
+              "method": "POST",
+              "operationId": "requestRequestRenewal",
+              "path": "/memberships/{contractId}/renewals",
+              "targetResource": "request.renewal",
+              "targetState": "open",
+              "title": "发起会员续费申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractMembership",
+              "path": "/memberships/{contractId}",
+              "targetResource": "contract.membership",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAutoDebit",
+              "path": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+              "targetResource": "confirmation.auto-debit",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:request-activation",
+              "method": "POST",
+              "operationId": "requestRequestActivation",
+              "path": "/memberships/{contractId}/activation",
+              "targetResource": "request.activation",
+              "targetState": "open",
+              "title": "发起会员权益开通申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-refund",
+              "method": "POST",
+              "operationId": "requestRequestRefund",
+              "path": "/memberships/{contractId}/refund",
+              "targetResource": "request.refund",
+              "targetState": "open",
+              "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-renewal",
+              "method": "POST",
+              "operationId": "requestRequestRenewal",
+              "path": "/memberships/{contractId}/renewals",
+              "targetResource": "request.renewal",
+              "targetState": "open",
+              "title": "发起会员续费申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractMembership",
+              "path": "/memberships/{contractId}",
+              "targetResource": "contract.membership",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAutoDebit",
+              "path": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+              "targetResource": "confirmation.auto-debit",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:request-activation",
+              "method": "POST",
+              "operationId": "requestRequestActivation",
+              "path": "/memberships/{contractId}/activation",
+              "targetResource": "request.activation",
+              "targetState": "open",
+              "title": "发起会员权益开通申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-refund",
+              "method": "POST",
+              "operationId": "requestRequestRefund",
+              "path": "/memberships/{contractId}/refund",
+              "targetResource": "request.refund",
+              "targetState": "open",
+              "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-renewal",
+              "method": "POST",
+              "operationId": "requestRequestRenewal",
+              "path": "/memberships/{contractId}/renewals",
+              "targetResource": "request.renewal",
+              "targetState": "open",
+              "title": "发起会员续费申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractMembership",
+              "path": "/memberships/{contractId}",
+              "targetResource": "contract.membership",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAutoDebit",
+              "path": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+              "targetResource": "confirmation.auto-debit",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationAutoDebit"
+          ],
+          "requestRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+          "ruleRef": "rule.fee-completed",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "request.renewal",
+      "entityRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+      "initialState": "open",
+      "label": "会员续费申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationRenewal\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-renewal",
+              "method": "POST",
+              "operationId": "confirmConfirmationRenewal",
+              "path": "/renewal-requests/{renewalRequestId}/confirmation",
+              "targetResource": "confirmation.renewal",
+              "targetState": "recorded",
+              "title": "登记会员续期回执",
+              "transitions": [
+                {
+                  "ruleRef": "rule.renewal-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.renewalConfirmationRenewal",
+              "path": "/renewal-requests/{renewalRequestId}/confirmation",
+              "targetResource": "confirmation.renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractMembership",
+              "path": "/memberships/{contractId}",
+              "targetResource": "contract.membership",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationRenewal",
+              "path": "/renewal-confirmations/{renewalConfirmationId}",
+              "targetResource": "confirmation.renewal",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.renewalConfirmationRenewal",
+              "path": "/renewal-requests/{renewalRequestId}/confirmation",
+              "targetResource": "confirmation.renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractMembership",
+              "path": "/memberships/{contractId}",
+              "targetResource": "contract.membership",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationRenewal",
+              "path": "/renewal-confirmations/{renewalConfirmationId}",
+              "targetResource": "confirmation.renewal",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.renewalConfirmationRenewal",
+              "path": "/renewal-requests/{renewalRequestId}/confirmation",
+              "targetResource": "confirmation.renewal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractMembership",
+              "path": "/memberships/{contractId}",
+              "targetResource": "contract.membership",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationRenewal",
+              "path": "/renewal-confirmations/{renewalConfirmationId}",
+              "targetResource": "confirmation.renewal",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationRenewal"
+          ],
+          "requestRef": "1b65ef0a-0844-5c72-be84-93d554094d30",
+          "ruleRef": "rule.renewal-completed",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "contract.membership",
+      "entityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+      "initialState": "recorded",
+      "label": "视频会员订阅协议",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-activation / requestRequestActivation\n  recorded : ev:request-recharge / requestRequestRecharge\n  recorded : ev:request-refund / requestRequestRefund\n  recorded : ev:request-renewal / requestRequestRenewal",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-activation",
+              "method": "POST",
+              "operationId": "requestRequestActivation",
+              "path": "/memberships/{contractId}/activation",
+              "targetResource": "request.activation",
+              "targetState": "open",
+              "title": "发起会员权益开通申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-recharge",
+              "method": "POST",
+              "operationId": "requestRequestRecharge",
+              "path": "/memberships/{contractId}/recharges",
+              "targetResource": "request.recharge",
+              "targetState": "open",
+              "title": "发起充值申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-refund",
+              "method": "POST",
+              "operationId": "requestRequestRefund",
+              "path": "/memberships/{contractId}/refund",
+              "targetResource": "request.refund",
+              "targetState": "open",
+              "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-renewal",
+              "method": "POST",
+              "operationId": "requestRequestRenewal",
+              "path": "/memberships/{contractId}/renewals",
+              "targetResource": "request.renewal",
+              "targetState": "open",
+              "title": "发起会员续费申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:child-activation",
+              "method": "GET",
+              "operationId": "read-from-contract.membershipRequestActivation",
+              "path": "/memberships/{contractId}/activation",
+              "targetResource": "request.activation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-recharges",
+              "method": "GET",
+              "operationId": "ledgerRequestRecharge",
+              "path": "/memberships/{contractId}/recharges",
+              "targetResource": "request.recharge",
+              "title": "读取资源集合"
+            },
+            {
+              "halRel": "ev:child-refund",
+              "method": "GET",
+              "operationId": "read-from-contract.membershipRequestRefund",
+              "path": "/memberships/{contractId}/refund",
+              "targetResource": "request.refund",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-renewals",
+              "method": "GET",
+              "operationId": "ledgerRequestRenewal",
+              "path": "/memberships/{contractId}/renewals",
+              "targetResource": "request.renewal",
+              "title": "读取资源集合"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.activation",
+      "entityRef": "58ebb49b-dda6-5595-a446-ed3aeea11b78",
+      "initialState": "open",
+      "label": "会员权益开通申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open : ev:confirm-activation / confirmConfirmationActivation\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-activation",
+              "method": "POST",
+              "operationId": "confirmConfirmationActivation",
+              "path": "/memberships/{contractId}/activation/confirmation",
+              "targetResource": "confirmation.activation",
+              "targetState": "recorded",
+              "title": "登记会员权益开通回执"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.activationConfirmationActivation",
+              "path": "/memberships/{contractId}/activation/confirmation",
+              "targetResource": "confirmation.activation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractMembership",
+              "path": "/memberships/{contractId}",
+              "targetResource": "contract.membership",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationActivation",
+              "path": "/activation-confirmations/{activationConfirmationId}",
+              "targetResource": "confirmation.activation",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.activationConfirmationActivation",
+              "path": "/memberships/{contractId}/activation/confirmation",
+              "targetResource": "confirmation.activation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractMembership",
+              "path": "/memberships/{contractId}",
+              "targetResource": "contract.membership",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationActivation",
+              "path": "/activation-confirmations/{activationConfirmationId}",
+              "targetResource": "confirmation.activation",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.activationConfirmationActivation",
+              "path": "/memberships/{contractId}/activation/confirmation",
+              "targetResource": "confirmation.activation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractMembership",
+              "path": "/memberships/{contractId}",
+              "targetResource": "contract.membership",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationActivation",
+              "path": "/activation-confirmations/{activationConfirmationId}",
+              "targetResource": "confirmation.activation",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.refund",
+      "entityRef": "ca06bf89-2c7a-54a2-8b26-61c81c5224a7",
+      "initialState": "open",
+      "label": "会员退订退款申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open : ev:confirm-refund / confirmConfirmationRefund\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-refund",
+              "method": "POST",
+              "operationId": "confirmConfirmationRefund",
+              "path": "/memberships/{contractId}/refund/confirmation",
+              "targetResource": "confirmation.refund",
+              "targetState": "recorded",
+              "title": "登记原路退款回执"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.refundConfirmationRefund",
+              "path": "/memberships/{contractId}/refund/confirmation",
+              "targetResource": "confirmation.refund",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractMembership",
+              "path": "/memberships/{contractId}",
+              "targetResource": "contract.membership",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationRefund",
+              "path": "/refund-confirmations/{refundConfirmationId}",
+              "targetResource": "confirmation.refund",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.refundConfirmationRefund",
+              "path": "/memberships/{contractId}/refund/confirmation",
+              "targetResource": "confirmation.refund",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractMembership",
+              "path": "/memberships/{contractId}",
+              "targetResource": "contract.membership",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationRefund",
+              "path": "/refund-confirmations/{refundConfirmationId}",
+              "targetResource": "confirmation.refund",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.refundConfirmationRefund",
+              "path": "/memberships/{contractId}/refund/confirmation",
+              "targetResource": "confirmation.refund",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractMembership",
+              "path": "/memberships/{contractId}",
+              "targetResource": "contract.membership",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationRefund",
+              "path": "/refund-confirmations/{refundConfirmationId}",
+              "targetResource": "confirmation.refund",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": []
+    }
+  ],
+  "roles": [
+    {
+      "entryRels": [
+        "ev:memberships",
+        "ev:sign-membership"
+      ],
+      "label": "个人会员",
+      "operations": [
+        {
+          "halRel": "ev:child-recharges",
+          "method": "GET",
+          "operationId": "ledgerRequestRecharge",
+          "path": "/memberships/{contractId}/recharges",
+          "resource": "request.recharge"
+        },
+        {
+          "halRel": "ev:child-renewals",
+          "method": "GET",
+          "operationId": "ledgerRequestRenewal",
+          "path": "/memberships/{contractId}/renewals",
+          "resource": "request.renewal"
+        },
+        {
+          "halRel": "ev:memberships",
+          "method": "GET",
+          "operationId": "listContractMembership",
+          "path": "/memberships",
+          "resource": "contract.membership"
+        },
+        {
+          "halRel": "ev:child-activation",
+          "method": "GET",
+          "operationId": "read-from-contract.membershipRequestActivation",
+          "path": "/memberships/{contractId}/activation",
+          "resource": "request.activation"
+        },
+        {
+          "halRel": "ev:child-refund",
+          "method": "GET",
+          "operationId": "read-from-contract.membershipRequestRefund",
+          "path": "/memberships/{contractId}/refund",
+          "resource": "request.refund"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.activationConfirmationActivation",
+          "path": "/memberships/{contractId}/activation/confirmation",
+          "resource": "confirmation.activation"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.refundConfirmationRefund",
+          "path": "/memberships/{contractId}/refund/confirmation",
+          "resource": "confirmation.refund"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.renewalConfirmationRenewal",
+          "path": "/renewal-requests/{renewalRequestId}/confirmation",
+          "resource": "confirmation.renewal"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationActivation",
+          "path": "/activation-confirmations/{activationConfirmationId}",
+          "resource": "confirmation.activation"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationRefund",
+          "path": "/refund-confirmations/{refundConfirmationId}",
+          "resource": "confirmation.refund"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationRenewal",
+          "path": "/renewal-confirmations/{renewalConfirmationId}",
+          "resource": "confirmation.renewal"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractMembership",
+          "path": "/memberships/{contractId}",
+          "resource": "contract.membership"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestActivation",
+          "path": "/activation-requests/{activationRequestId}",
+          "resource": "request.activation"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readRequestRecharge",
+          "path": "/recharges/{rechargeId}",
+          "resource": "request.recharge"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestRefund",
+          "path": "/refund-requests/{refundRequestId}",
+          "resource": "request.refund"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestRenewal",
+          "path": "/renewal-requests/{renewalRequestId}",
+          "resource": "request.renewal"
+        },
+        {
+          "halRel": "ev:request-activation",
+          "method": "POST",
+          "operationId": "requestRequestActivation",
+          "path": "/memberships/{contractId}/activation",
+          "resource": "request.activation"
+        },
+        {
+          "halRel": "ev:request-refund",
+          "method": "POST",
+          "operationId": "requestRequestRefund",
+          "path": "/memberships/{contractId}/refund",
+          "resource": "request.refund"
+        },
+        {
+          "halRel": "ev:request-renewal",
+          "method": "POST",
+          "operationId": "requestRequestRenewal",
+          "path": "/memberships/{contractId}/renewals",
+          "resource": "request.renewal"
+        },
+        {
+          "halRel": "ev:sign-membership",
+          "method": "POST",
+          "operationId": "signContractMembership",
+          "path": "/memberships",
+          "resource": "contract.membership"
+        }
+      ],
+      "resources": [
+        "confirmation.activation",
+        "confirmation.refund",
+        "confirmation.renewal",
+        "contract.membership",
+        "request.activation",
+        "request.recharge",
+        "request.refund",
+        "request.renewal"
+      ],
+      "roleRef": "13995f1a-e06f-5f09-955f-098486f65417"
+    },
+    {
+      "entryRels": [
+        "ev:memberships",
+        "ev:sign-membership"
+      ],
+      "label": "会员服务商",
+      "operations": [
+        {
+          "halRel": "ev:confirm-activation",
+          "method": "POST",
+          "operationId": "confirmConfirmationActivation",
+          "path": "/memberships/{contractId}/activation/confirmation",
+          "resource": "confirmation.activation"
+        },
+        {
+          "halRel": "ev:confirm-refund",
+          "method": "POST",
+          "operationId": "confirmConfirmationRefund",
+          "path": "/memberships/{contractId}/refund/confirmation",
+          "resource": "confirmation.refund"
+        },
+        {
+          "halRel": "ev:confirm-renewal",
+          "method": "POST",
+          "operationId": "confirmConfirmationRenewal",
+          "path": "/renewal-requests/{renewalRequestId}/confirmation",
+          "resource": "confirmation.renewal"
+        },
+        {
+          "halRel": "ev:child-recharges",
+          "method": "GET",
+          "operationId": "ledgerRequestRecharge",
+          "path": "/memberships/{contractId}/recharges",
+          "resource": "request.recharge"
+        },
+        {
+          "halRel": "ev:child-renewals",
+          "method": "GET",
+          "operationId": "ledgerRequestRenewal",
+          "path": "/memberships/{contractId}/renewals",
+          "resource": "request.renewal"
+        },
+        {
+          "halRel": "ev:memberships",
+          "method": "GET",
+          "operationId": "listContractMembership",
+          "path": "/memberships",
+          "resource": "contract.membership"
+        },
+        {
+          "halRel": "ev:child-activation",
+          "method": "GET",
+          "operationId": "read-from-contract.membershipRequestActivation",
+          "path": "/memberships/{contractId}/activation",
+          "resource": "request.activation"
+        },
+        {
+          "halRel": "ev:child-refund",
+          "method": "GET",
+          "operationId": "read-from-contract.membershipRequestRefund",
+          "path": "/memberships/{contractId}/refund",
+          "resource": "request.refund"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.activationConfirmationActivation",
+          "path": "/memberships/{contractId}/activation/confirmation",
+          "resource": "confirmation.activation"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.refundConfirmationRefund",
+          "path": "/memberships/{contractId}/refund/confirmation",
+          "resource": "confirmation.refund"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.renewalConfirmationRenewal",
+          "path": "/renewal-requests/{renewalRequestId}/confirmation",
+          "resource": "confirmation.renewal"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationActivation",
+          "path": "/activation-confirmations/{activationConfirmationId}",
+          "resource": "confirmation.activation"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationRefund",
+          "path": "/refund-confirmations/{refundConfirmationId}",
+          "resource": "confirmation.refund"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationRenewal",
+          "path": "/renewal-confirmations/{renewalConfirmationId}",
+          "resource": "confirmation.renewal"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractMembership",
+          "path": "/memberships/{contractId}",
+          "resource": "contract.membership"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestActivation",
+          "path": "/activation-requests/{activationRequestId}",
+          "resource": "request.activation"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readRequestRecharge",
+          "path": "/recharges/{rechargeId}",
+          "resource": "request.recharge"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestRefund",
+          "path": "/refund-requests/{refundRequestId}",
+          "resource": "request.refund"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestRenewal",
+          "path": "/renewal-requests/{renewalRequestId}",
+          "resource": "request.renewal"
+        },
+        {
+          "halRel": "ev:request-recharge",
+          "method": "POST",
+          "operationId": "requestRequestRecharge",
+          "path": "/memberships/{contractId}/recharges",
+          "resource": "request.recharge"
+        },
+        {
+          "halRel": "ev:sign-membership",
+          "method": "POST",
+          "operationId": "signContractMembership",
+          "path": "/memberships",
+          "resource": "contract.membership"
+        }
+      ],
+      "resources": [
+        "confirmation.activation",
+        "confirmation.refund",
+        "confirmation.renewal",
+        "contract.membership",
+        "request.activation",
+        "request.recharge",
+        "request.refund",
+        "request.renewal"
+      ],
+      "roleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+    },
+    {
+      "entryRels": [],
+      "label": "支付通道",
+      "operations": [
+        {
+          "halRel": "ev:confirm-auto-debit",
+          "method": "POST",
+          "operationId": "confirmConfirmationAutoDebit",
+          "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+          "resource": "confirmation.auto-debit"
+        }
+      ],
+      "resources": [
+        "confirmation.auto-debit"
+      ],
+      "roleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+    },
+    {
+      "entryRels": [
+        "ev:auto-renewals",
+        "ev:sign-auto-renewal"
+      ],
+      "label": "续费订户",
+      "operations": [
+        {
+          "halRel": "ev:confirm-auto-debit",
+          "method": "POST",
+          "operationId": "confirmConfirmationAutoDebit",
+          "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+          "resource": "confirmation.auto-debit"
+        },
+        {
+          "halRel": "ev:child-auto-debits",
+          "method": "GET",
+          "operationId": "ledgerRequestAutoDebit",
+          "path": "/auto-renewals/{contractId}/auto-debits",
+          "resource": "request.auto-debit"
+        },
+        {
+          "halRel": "ev:auto-renewals",
+          "method": "GET",
+          "operationId": "listContractAutoRenewal",
+          "path": "/auto-renewals",
+          "resource": "contract.auto-renewal"
+        },
+        {
+          "halRel": "ev:child-auto-enroll",
+          "method": "GET",
+          "operationId": "read-from-contract.auto-renewalRequestAutoEnroll",
+          "path": "/auto-renewals/{contractId}/auto-enroll",
+          "resource": "request.auto-enroll"
+        },
+        {
+          "halRel": "ev:child-stop-renewal",
+          "method": "GET",
+          "operationId": "read-from-contract.auto-renewalRequestStopRenewal",
+          "path": "/auto-renewals/{contractId}/stop-renewal",
+          "resource": "request.stop-renewal"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.auto-debitConfirmationAutoDebit",
+          "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+          "resource": "confirmation.auto-debit"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.auto-enrollConfirmationAutoEnroll",
+          "path": "/auto-renewals/{contractId}/auto-enroll/confirmation",
+          "resource": "confirmation.auto-enroll"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.stop-renewalConfirmationStopRenewal",
+          "path": "/auto-renewals/{contractId}/stop-renewal/confirmation",
+          "resource": "confirmation.stop-renewal"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationAutoDebit",
+          "path": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+          "resource": "confirmation.auto-debit"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationAutoEnroll",
+          "path": "/auto-enroll-confirmations/{autoEnrollConfirmationId}",
+          "resource": "confirmation.auto-enroll"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationStopRenewal",
+          "path": "/stop-renewal-confirmations/{stopRenewalConfirmationId}",
+          "resource": "confirmation.stop-renewal"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractAutoRenewal",
+          "path": "/auto-renewals/{contractId}",
+          "resource": "contract.auto-renewal"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestAutoDebit",
+          "path": "/auto-debit-requests/{autoDebitRequestId}",
+          "resource": "request.auto-debit"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestAutoEnroll",
+          "path": "/auto-enroll-requests/{autoEnrollRequestId}",
+          "resource": "request.auto-enroll"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestStopRenewal",
+          "path": "/stop-renewal-requests/{stopRenewalRequestId}",
+          "resource": "request.stop-renewal"
+        },
+        {
+          "halRel": "ev:request-auto-enroll",
+          "method": "POST",
+          "operationId": "requestRequestAutoEnroll",
+          "path": "/auto-renewals/{contractId}/auto-enroll",
+          "resource": "request.auto-enroll"
+        },
+        {
+          "halRel": "ev:request-stop-renewal",
+          "method": "POST",
+          "operationId": "requestRequestStopRenewal",
+          "path": "/auto-renewals/{contractId}/stop-renewal",
+          "resource": "request.stop-renewal"
+        },
+        {
+          "halRel": "ev:sign-auto-renewal",
+          "method": "POST",
+          "operationId": "signContractAutoRenewal",
+          "path": "/auto-renewals",
+          "resource": "contract.auto-renewal"
+        }
+      ],
+      "resources": [
+        "confirmation.auto-debit",
+        "confirmation.auto-enroll",
+        "confirmation.stop-renewal",
+        "contract.auto-renewal",
+        "request.auto-debit",
+        "request.auto-enroll",
+        "request.stop-renewal"
+      ],
+      "roleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc"
+    },
+    {
+      "entryRels": [
+        "ev:auto-renewals",
+        "ev:sign-auto-renewal"
+      ],
+      "label": "续费服务商",
+      "operations": [
+        {
+          "halRel": "ev:confirm-auto-enroll",
+          "method": "POST",
+          "operationId": "confirmConfirmationAutoEnroll",
+          "path": "/auto-renewals/{contractId}/auto-enroll/confirmation",
+          "resource": "confirmation.auto-enroll"
+        },
+        {
+          "halRel": "ev:confirm-stop-renewal",
+          "method": "POST",
+          "operationId": "confirmConfirmationStopRenewal",
+          "path": "/auto-renewals/{contractId}/stop-renewal/confirmation",
+          "resource": "confirmation.stop-renewal"
+        },
+        {
+          "halRel": "ev:child-auto-debits",
+          "method": "GET",
+          "operationId": "ledgerRequestAutoDebit",
+          "path": "/auto-renewals/{contractId}/auto-debits",
+          "resource": "request.auto-debit"
+        },
+        {
+          "halRel": "ev:auto-renewals",
+          "method": "GET",
+          "operationId": "listContractAutoRenewal",
+          "path": "/auto-renewals",
+          "resource": "contract.auto-renewal"
+        },
+        {
+          "halRel": "ev:child-auto-enroll",
+          "method": "GET",
+          "operationId": "read-from-contract.auto-renewalRequestAutoEnroll",
+          "path": "/auto-renewals/{contractId}/auto-enroll",
+          "resource": "request.auto-enroll"
+        },
+        {
+          "halRel": "ev:child-stop-renewal",
+          "method": "GET",
+          "operationId": "read-from-contract.auto-renewalRequestStopRenewal",
+          "path": "/auto-renewals/{contractId}/stop-renewal",
+          "resource": "request.stop-renewal"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.auto-debitConfirmationAutoDebit",
+          "path": "/auto-debit-requests/{autoDebitRequestId}/confirmation",
+          "resource": "confirmation.auto-debit"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.auto-enrollConfirmationAutoEnroll",
+          "path": "/auto-renewals/{contractId}/auto-enroll/confirmation",
+          "resource": "confirmation.auto-enroll"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.stop-renewalConfirmationStopRenewal",
+          "path": "/auto-renewals/{contractId}/stop-renewal/confirmation",
+          "resource": "confirmation.stop-renewal"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationAutoDebit",
+          "path": "/auto-debit-confirmations/{autoDebitConfirmationId}",
+          "resource": "confirmation.auto-debit"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationAutoEnroll",
+          "path": "/auto-enroll-confirmations/{autoEnrollConfirmationId}",
+          "resource": "confirmation.auto-enroll"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationStopRenewal",
+          "path": "/stop-renewal-confirmations/{stopRenewalConfirmationId}",
+          "resource": "confirmation.stop-renewal"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractAutoRenewal",
+          "path": "/auto-renewals/{contractId}",
+          "resource": "contract.auto-renewal"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestAutoDebit",
+          "path": "/auto-debit-requests/{autoDebitRequestId}",
+          "resource": "request.auto-debit"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestAutoEnroll",
+          "path": "/auto-enroll-requests/{autoEnrollRequestId}",
+          "resource": "request.auto-enroll"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestStopRenewal",
+          "path": "/stop-renewal-requests/{stopRenewalRequestId}",
+          "resource": "request.stop-renewal"
+        },
+        {
+          "halRel": "ev:request-auto-debit",
+          "method": "POST",
+          "operationId": "requestRequestAutoDebit",
+          "path": "/auto-renewals/{contractId}/auto-debits",
+          "resource": "request.auto-debit"
+        },
+        {
+          "halRel": "ev:sign-auto-renewal",
+          "method": "POST",
+          "operationId": "signContractAutoRenewal",
+          "path": "/auto-renewals",
+          "resource": "contract.auto-renewal"
+        }
+      ],
+      "resources": [
+        "confirmation.auto-debit",
+        "confirmation.auto-enroll",
+        "confirmation.stop-renewal",
+        "contract.auto-renewal",
+        "request.auto-debit",
+        "request.auto-enroll",
+        "request.stop-renewal"
+      ],
+      "roleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+    }
+  ]
+}

@@ -8,36 +8,43 @@
     "authorization_id": {
       "description": "已开通的续费授权编号",
       "readOnly": true,
+      "title": "已开通的续费授权编号",
       "type": "string"
     },
     "expired_at": {
       "description": "截止时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "截止时间",
       "type": "string"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "recharge_id": {
       "description": "本次扣款对应的充值申请编号",
+      "title": "本次扣款对应的充值申请编号",
       "type": "string"
     },
     "requestState": {
+      "description": "履约请求当前所处的业务状态",
       "enum": [
         "open",
         "completed",
         "breached"
       ],
       "readOnly": true,
+      "title": "履约请求状态",
       "type": "string"
     },
     "started_at": {
       "description": "发起时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "发起时间",
       "type": "string"
     }
   },

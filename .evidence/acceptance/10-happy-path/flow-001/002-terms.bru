@@ -29,6 +29,7 @@ vars:post-response {
   address_2_2: req.getUrl()
   address_2_2_1: res.body?._links?.["ev:request-auto-enroll"]
   identity_2_2: res.body?.id
+  collection_2_2: req.getUrl()
 }
 
 assert {

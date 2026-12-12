@@ -9,23 +9,27 @@
       "description": "权益起始时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "权益起始时间",
       "type": "string"
     },
     "active_until": {
       "description": "权益截止时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "权益截止时间",
       "type": "string"
     },
     "confirmed_at": {
       "description": "确认时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "确认时间",
       "type": "string"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     }
   },

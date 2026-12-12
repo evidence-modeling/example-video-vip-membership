@@ -173,12 +173,13 @@
             "properties": {
               "recharge_id": {
                 "description": "原充值申请编号",
+                "title": "原充值申请编号",
                 "type": "string"
               },
               "requested_minor": {
                 "description": "申请退款金额，单位为人民币分",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "minimum": 1,
+                "title": "申请退款金额",
                 "type": "integer"
               }
             },

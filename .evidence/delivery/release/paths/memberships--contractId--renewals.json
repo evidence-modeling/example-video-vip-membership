@@ -211,12 +211,12 @@
             "properties": {
               "period_number": {
                 "description": "续订期次",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "续订期次",
                 "type": "integer"
               },
               "recharge_id": {
                 "description": "续订期充值申请编号",
+                "title": "续订期充值申请编号",
                 "type": "string"
               }
             },

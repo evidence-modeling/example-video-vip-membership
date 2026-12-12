@@ -204,10 +204,12 @@
             "properties": {
               "membership_id": {
                 "description": "授权续费的会员协议编号",
+                "title": "授权续费的会员协议编号",
                 "type": "string"
               },
               "plan_code": {
                 "description": "授权续费的套餐编号",
+                "title": "授权续费的套餐编号",
                 "type": "string"
               }
             },

@@ -211,6 +211,7 @@
             "properties": {
               "recharge_id": {
                 "description": "本次扣款对应的充值申请编号",
+                "title": "本次扣款对应的充值申请编号",
                 "type": "string"
               }
             },

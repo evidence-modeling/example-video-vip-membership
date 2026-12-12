@@ -28,7 +28,7 @@ body:json {
 vars:post-response {
   capture_68_1_1: res.body?.id
   address_68_1: req.getUrl()
-  address_68_1_1: res.getHeader("location")
+  address_68_1_1: res.headers.location
   address_68_1_2: res.body?._links?.["ev:request-activation"]
   identity_68_1: res.body?.id
 }

@@ -204,18 +204,17 @@
             "properties": {
               "fee_minor": {
                 "description": "每期会员费，单位为人民币分",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "每期会员费",
                 "type": "integer"
               },
               "plan_code": {
                 "description": "所选套餐编号",
+                "title": "所选套餐编号",
                 "type": "string"
               },
               "plan_days": {
                 "description": "套餐天数",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "套餐天数",
                 "type": "integer"
               }
             },
