@@ -19,9 +19,9 @@
       "routeId": "route.request.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
       "operation": ".evidence/delivery/release/paths/auto-renewals--contractId--auto-enroll.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_auto-enroll.json"
       ]
     },
@@ -29,9 +29,9 @@
       "routeId": "route.read.b30e9ad4-4c8d-552f-81b1-4924aeea7e32",
       "operation": ".evidence/delivery/release/paths/auto-enroll-requests--autoEnrollRequestId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_auto-enroll.json"
       ]
     },

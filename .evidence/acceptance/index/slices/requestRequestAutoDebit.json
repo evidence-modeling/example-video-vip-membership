@@ -20,9 +20,9 @@
       "routeId": "route.request.cea0eaac-309c-5a8a-bb08-741493d8fffd",
       "operation": ".evidence/delivery/release/paths/auto-renewals--contractId--auto-debits.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_auto-debit.json"
       ]
     },
@@ -30,9 +30,9 @@
       "routeId": "route.read.cea0eaac-309c-5a8a-bb08-741493d8fffd",
       "operation": ".evidence/delivery/release/paths/auto-debit-requests--autoDebitRequestId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_auto-debit.json"
       ]
     },

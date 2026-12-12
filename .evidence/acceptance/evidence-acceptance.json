@@ -24,8 +24,9 @@
         "apiKeyHeader": "X-API-Key",
         "publicReadContexts": [],
         "roleHeader": "x-evidence-role",
-        "scheme": "header"
-      }
+        "scheme": "bearer"
+      },
+      "curieHrefTemplate": "https://evidence.local/rels/{rel}"
     },
     "flows": [
       {
@@ -65,6 +66,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -124,6 +126,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -173,6 +176,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -263,7 +267,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -343,6 +348,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -353,7 +359,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -547,7 +554,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -643,7 +651,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -742,6 +751,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -791,6 +801,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -881,7 +892,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -961,6 +973,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -971,7 +984,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1165,7 +1179,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1261,7 +1276,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1343,6 +1359,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-activation",
               "ev:child-recharges",
               "ev:child-renewals",
@@ -1354,7 +1371,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1548,7 +1566,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1641,7 +1660,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1731,7 +1751,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -1782,6 +1803,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -1831,6 +1853,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -1921,7 +1944,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2019,6 +2043,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -2068,6 +2093,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -2158,7 +2184,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2238,6 +2265,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -2248,7 +2276,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2442,7 +2471,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2538,7 +2568,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2671,7 +2702,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2805,7 +2837,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -2907,6 +2940,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -2956,6 +2990,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -3046,7 +3081,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -3126,6 +3162,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -3136,7 +3173,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -3330,7 +3368,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -3426,7 +3465,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -3559,7 +3599,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -3615,7 +3656,8 @@
             "asOf": "2026-06-03T09:00:00Z",
             "assertions": {
               "$.code": "guard.rejected",
-              "$.failedRuleRef": "rule.refund-eligible"
+              "$.failedRuleRef": "rule.refund-eligible",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -3665,7 +3707,8 @@
             "actingRoleRef": "role.unauthorized",
             "asOf": "2026-06-01T08:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -3709,7 +3752,10 @@
           {
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T08:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [],
@@ -3757,7 +3803,10 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T08:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/fee_minor",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -3801,7 +3850,10 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T08:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/signed_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -3876,6 +3928,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -3896,7 +3949,8 @@
             "actingRoleRef": "role.unauthorized",
             "asOf": "2026-06-01T08:05:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -3969,6 +4023,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -3988,7 +4043,10 @@
           {
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T08:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
@@ -4011,7 +4069,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -4070,6 +4129,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -4089,7 +4149,10 @@
           {
             "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-01T08:05:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
@@ -4167,6 +4230,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -4187,7 +4251,10 @@
             "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-01T08:05:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/membership_id",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -4261,6 +4328,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -4281,7 +4349,10 @@
             "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-01T08:05:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/signed_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -4357,6 +4428,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -4406,6 +4478,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -4424,7 +4497,8 @@
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-01T08:10:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -4498,6 +4572,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -4547,6 +4622,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -4564,7 +4640,10 @@
           {
             "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-01T08:10:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
@@ -4642,6 +4721,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -4691,6 +4771,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -4708,7 +4789,10 @@
           {
             "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-01T08:05:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
@@ -4731,7 +4815,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -4790,6 +4875,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -4839,6 +4925,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -4857,7 +4944,10 @@
             "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-01T08:10:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -4933,6 +5023,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -4982,6 +5073,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -5043,7 +5135,10 @@
           {
             "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-01T08:10:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
@@ -5066,7 +5161,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -5125,6 +5221,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -5174,6 +5271,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -5236,7 +5334,8 @@
             "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-01T08:10:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -5310,6 +5409,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -5359,6 +5459,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -5449,7 +5550,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -5463,7 +5565,8 @@
             "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-01T08:15:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -5538,6 +5641,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -5587,6 +5691,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -5677,7 +5782,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -5690,7 +5796,10 @@
           {
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-01T08:15:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
@@ -5769,6 +5878,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -5818,6 +5928,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -5908,7 +6019,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -5922,7 +6034,10 @@
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-01T08:15:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/confirmed_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -5999,6 +6114,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -6048,6 +6164,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -6138,7 +6255,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -6195,7 +6313,10 @@
           {
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-01T08:15:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
@@ -6218,7 +6339,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -6277,6 +6399,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -6326,6 +6449,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -6416,7 +6540,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -6474,7 +6599,8 @@
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-01T08:15:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -6549,6 +6675,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -6598,6 +6725,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -6688,7 +6816,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -6768,6 +6897,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -6778,7 +6908,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -6792,7 +6923,8 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T08:45:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -6867,6 +6999,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -6916,6 +7049,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -7006,7 +7140,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -7086,6 +7221,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -7096,7 +7232,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -7109,7 +7246,10 @@
           {
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-01T08:45:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
@@ -7190,6 +7330,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -7239,6 +7380,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -7329,7 +7471,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -7409,6 +7552,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -7419,7 +7563,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -7433,7 +7578,10 @@
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-01T08:45:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -7510,6 +7658,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -7559,6 +7708,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -7649,7 +7799,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -7729,6 +7880,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -7739,7 +7891,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -7800,7 +7953,8 @@
             "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-01T08:50:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -7877,6 +8031,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -7926,6 +8081,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -8016,7 +8172,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8096,6 +8253,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -8106,7 +8264,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8166,7 +8325,10 @@
           {
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-01T08:45:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
@@ -8191,7 +8353,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8250,6 +8413,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -8299,6 +8463,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -8389,7 +8554,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8469,6 +8635,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -8479,7 +8646,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8539,7 +8707,10 @@
           {
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-01T08:50:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
@@ -8620,6 +8791,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -8669,6 +8841,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -8759,7 +8932,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8839,6 +9013,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -8849,7 +9024,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -8910,7 +9086,10 @@
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-01T08:50:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/recharge_id",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -8985,6 +9164,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -9034,6 +9214,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -9124,7 +9305,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -9204,6 +9386,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -9214,7 +9397,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -9275,7 +9459,10 @@
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-01T08:50:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -9353,6 +9540,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -9402,6 +9590,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -9492,7 +9681,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -9572,6 +9762,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -9582,7 +9773,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -9692,7 +9884,8 @@
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-01T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "capabilityResults": {
               "role.payment-channel.execute_auto_debit": {
@@ -9775,6 +9968,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -9824,6 +10018,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -9914,7 +10109,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -9994,6 +10190,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -10004,7 +10201,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10113,7 +10311,10 @@
           {
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-01T08:50:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
@@ -10136,7 +10337,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10195,6 +10397,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -10244,6 +10447,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -10334,7 +10538,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10414,6 +10619,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -10424,7 +10630,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10533,7 +10740,10 @@
           {
             "actingRoleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
             "asOf": "2026-06-01T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "capabilityResults": {
               "role.payment-channel.execute_auto_debit": {
                 "ok": true,
@@ -10616,6 +10826,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -10665,6 +10876,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -10755,7 +10967,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10835,6 +11048,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -10845,7 +11059,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -10955,7 +11170,10 @@
             "actingRoleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
             "asOf": "2026-06-01T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/recharge_id",
+              "$.status": 422
             },
             "capabilityResults": {
               "role.payment-channel.execute_auto_debit": {
@@ -11040,6 +11258,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -11089,6 +11308,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -11179,7 +11399,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -11259,6 +11480,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -11269,7 +11491,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -11383,7 +11606,8 @@
               "$.capabilityRef.operation": "execute_auto_debit",
               "$.capabilityRef.retryable": true,
               "$.capabilityRef.roleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
-              "$.code": "capability.rejected"
+              "$.code": "capability.rejected",
+              "$.status": 503
             },
             "capabilityResults": {
               "role.payment-channel.execute_auto_debit": {
@@ -11463,6 +11687,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -11512,6 +11737,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -11602,7 +11828,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -11682,6 +11909,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -11692,7 +11920,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -11806,7 +12035,8 @@
               "$.capabilityRef.operation": "execute_auto_debit",
               "$.capabilityRef.retryable": false,
               "$.capabilityRef.roleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
-              "$.code": "capability.rejected"
+              "$.code": "capability.rejected",
+              "$.status": 422
             },
             "capabilityResults": {
               "role.payment-channel.execute_auto_debit": {
@@ -11886,6 +12116,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -11935,6 +12166,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -12025,7 +12257,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12105,6 +12338,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -12115,7 +12349,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12274,7 +12509,10 @@
           {
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-01T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "capabilityResults": {
               "role.payment-channel.execute_auto_debit": {
                 "ok": true,
@@ -12303,7 +12541,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12362,6 +12601,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -12411,6 +12651,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -12501,7 +12742,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12581,6 +12823,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -12591,7 +12834,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -12751,7 +12995,8 @@
             "actingRoleRef": "acd5f879-abfa-5b3e-a716-fd82f0f42158",
             "asOf": "2026-06-01T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "capabilityResults": {
               "role.payment-channel.execute_auto_debit": {
@@ -12834,6 +13079,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -12883,6 +13129,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -12973,7 +13220,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13053,6 +13301,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -13063,7 +13312,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13257,7 +13507,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13271,7 +13522,8 @@
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-01T10:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "capabilityResults": {
               "role.entitlement-calculator.calculate_entitlement_window": {
@@ -13354,6 +13606,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -13403,6 +13656,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -13493,7 +13747,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13573,6 +13828,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -13583,7 +13839,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13777,7 +14034,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -13790,7 +14048,10 @@
           {
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "capabilityResults": {
               "role.entitlement-calculator.calculate_entitlement_window": {
                 "ok": true,
@@ -13877,6 +14138,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -13926,6 +14188,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -14016,7 +14279,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14096,6 +14360,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -14106,7 +14371,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14300,7 +14566,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14314,7 +14581,10 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T10:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "capabilityResults": {
               "role.entitlement-calculator.calculate_entitlement_window": {
@@ -14399,6 +14669,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -14448,6 +14719,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -14538,7 +14810,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14618,6 +14891,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -14628,7 +14902,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14822,7 +15097,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -14840,7 +15116,8 @@
               "$.capabilityRef.operation": "calculate_entitlement_window",
               "$.capabilityRef.retryable": false,
               "$.capabilityRef.roleRef": "4652a63a-89c6-5332-a361-c951013bf257",
-              "$.code": "capability.rejected"
+              "$.code": "capability.rejected",
+              "$.status": 422
             },
             "capabilityResults": {
               "role.entitlement-calculator.calculate_entitlement_window": {
@@ -14921,6 +15198,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -14970,6 +15248,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -15060,7 +15339,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15140,6 +15420,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -15150,7 +15431,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15344,7 +15626,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15411,7 +15694,10 @@
           {
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "capabilityResults": {
               "role.entitlement-calculator.calculate_entitlement_window": {
                 "ok": true,
@@ -15442,7 +15728,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15501,6 +15788,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -15550,6 +15838,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -15640,7 +15929,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15720,6 +16010,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -15730,7 +16021,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15924,7 +16216,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -15992,7 +16285,8 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T10:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "capabilityResults": {
               "role.entitlement-calculator.calculate_entitlement_window": {
@@ -16075,6 +16369,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -16124,6 +16419,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -16214,7 +16510,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -16294,6 +16591,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -16304,7 +16602,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -16498,7 +16797,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -16594,7 +16894,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -16608,7 +16909,8 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-01T10:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -16683,6 +16985,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -16732,6 +17035,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -16822,7 +17126,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -16902,6 +17207,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -16912,7 +17218,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17106,7 +17413,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17202,7 +17510,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17215,7 +17524,10 @@
           {
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-01T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
@@ -17295,6 +17607,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -17344,6 +17657,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -17434,7 +17748,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17514,6 +17829,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -17524,7 +17840,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17718,7 +18035,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17814,7 +18132,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -17828,7 +18147,10 @@
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-01T10:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/active_from",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -17905,6 +18227,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -17954,6 +18277,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -18044,7 +18368,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18124,6 +18449,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -18134,7 +18460,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18328,7 +18655,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18424,7 +18752,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18483,7 +18812,10 @@
           {
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-01T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
@@ -18507,7 +18839,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18566,6 +18899,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -18615,6 +18949,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -18705,7 +19040,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18785,6 +19121,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -18795,7 +19132,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -18989,7 +19327,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19085,7 +19424,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19145,7 +19485,8 @@
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-01T10:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -19220,6 +19561,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -19269,6 +19611,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -19359,7 +19702,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19439,6 +19783,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -19449,7 +19794,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19643,7 +19989,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19739,7 +20086,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -19821,6 +20169,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-activation",
               "ev:child-recharges",
               "ev:child-renewals",
@@ -19832,7 +20181,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20026,7 +20376,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20040,7 +20391,8 @@
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-30T10:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -20119,6 +20471,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -20168,6 +20521,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -20258,7 +20612,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20338,6 +20693,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -20348,7 +20704,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20542,7 +20899,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20638,7 +20996,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20720,6 +21079,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-activation",
               "ev:child-recharges",
               "ev:child-renewals",
@@ -20731,7 +21091,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20925,7 +21286,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -20938,7 +21300,10 @@
           {
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-30T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
@@ -21021,6 +21386,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -21070,6 +21436,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -21160,7 +21527,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21240,6 +21608,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -21250,7 +21619,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21444,7 +21814,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21540,7 +21911,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21622,6 +21994,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-activation",
               "ev:child-recharges",
               "ev:child-renewals",
@@ -21633,7 +22006,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21827,7 +22201,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -21841,7 +22216,10 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-30T10:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/period_number",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -21919,6 +22297,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -21968,6 +22347,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -22058,7 +22438,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22138,6 +22519,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -22148,7 +22530,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22342,7 +22725,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22438,7 +22822,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22520,6 +22905,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-activation",
               "ev:child-recharges",
               "ev:child-renewals",
@@ -22531,7 +22917,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22725,7 +23112,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -22739,7 +23127,10 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-30T10:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -22819,6 +23210,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -22868,6 +23260,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -22958,7 +23351,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23038,6 +23432,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -23048,7 +23443,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23242,7 +23638,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23338,7 +23735,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23420,6 +23818,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-activation",
               "ev:child-recharges",
               "ev:child-renewals",
@@ -23431,7 +23830,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23625,7 +24025,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23689,7 +24090,10 @@
           {
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-30T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
@@ -23712,7 +24116,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23771,6 +24176,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -23820,6 +24226,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -23910,7 +24317,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -23990,6 +24398,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -24000,7 +24409,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24194,7 +24604,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24290,7 +24701,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24372,6 +24784,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-activation",
               "ev:child-recharges",
               "ev:child-renewals",
@@ -24383,7 +24796,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24577,7 +24991,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24670,7 +25085,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24684,7 +25100,8 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-30T10:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -24759,6 +25176,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -24808,6 +25226,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -24898,7 +25317,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -24978,6 +25398,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -24988,7 +25409,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25182,7 +25604,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25278,7 +25701,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25360,6 +25784,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-activation",
               "ev:child-recharges",
               "ev:child-renewals",
@@ -25371,7 +25796,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25565,7 +25991,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25658,7 +26085,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25671,7 +26099,10 @@
           {
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-30T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
@@ -25747,6 +26178,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -25796,6 +26228,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -25886,7 +26319,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -25966,6 +26400,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -25976,7 +26411,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26170,7 +26606,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26266,7 +26703,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26348,6 +26786,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-activation",
               "ev:child-recharges",
               "ev:child-renewals",
@@ -26359,7 +26798,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26553,7 +26993,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26646,7 +27087,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26660,7 +27102,10 @@
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-30T10:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/transaction_id",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -26737,6 +27182,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -26786,6 +27232,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -26876,7 +27323,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -26956,6 +27404,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -26966,7 +27415,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27160,7 +27610,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27256,7 +27707,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27338,6 +27790,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-activation",
               "ev:child-recharges",
               "ev:child-renewals",
@@ -27349,7 +27802,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27543,7 +27997,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27636,7 +28091,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27692,7 +28148,10 @@
           {
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-30T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
@@ -27712,7 +28171,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27771,6 +28231,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -27820,6 +28281,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -27910,7 +28372,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -27990,6 +28453,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -28000,7 +28464,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28194,7 +28659,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28290,7 +28756,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28372,6 +28839,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-activation",
               "ev:child-recharges",
               "ev:child-renewals",
@@ -28383,7 +28851,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28577,7 +29046,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28670,7 +29140,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -28727,7 +29198,8 @@
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-30T10:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -28802,6 +29274,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -28851,6 +29324,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -28941,7 +29415,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29021,6 +29496,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -29031,7 +29507,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29225,7 +29702,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29321,7 +29799,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29381,7 +29860,8 @@
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-03T08:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -29456,6 +29936,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -29505,6 +29986,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -29595,7 +30077,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29675,6 +30158,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -29685,7 +30169,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29879,7 +30364,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -29975,7 +30461,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30034,7 +30521,10 @@
           {
             "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-03T08:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
@@ -30113,6 +30603,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -30162,6 +30653,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -30252,7 +30744,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30332,6 +30825,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -30342,7 +30836,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30536,7 +31031,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30632,7 +31128,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30692,7 +31189,10 @@
             "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-03T08:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -30769,6 +31269,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -30818,6 +31319,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -30908,7 +31410,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -30988,6 +31491,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -30998,7 +31502,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31192,7 +31697,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31288,7 +31794,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31392,7 +31899,10 @@
           {
             "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-03T08:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
@@ -31415,7 +31925,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31474,6 +31985,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -31523,6 +32035,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -31613,7 +32126,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31693,6 +32207,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -31703,7 +32218,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31897,7 +32413,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -31993,7 +32510,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32098,7 +32616,8 @@
             "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-03T08:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -32173,6 +32692,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -32222,6 +32742,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -32312,7 +32833,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32392,6 +32914,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -32402,7 +32925,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32596,7 +33120,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32692,7 +33217,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32825,7 +33351,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -32839,7 +33366,8 @@
             "actingRoleRef": "d983f38e-de18-59d6-a8be-6f782be5efcc",
             "asOf": "2026-06-03T08:05:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -32914,6 +33442,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -32963,6 +33492,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -33053,7 +33583,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -33133,6 +33664,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -33143,7 +33675,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -33337,7 +33870,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -33433,7 +33967,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -33566,7 +34101,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -33579,7 +34115,10 @@
           {
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-03T08:05:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
@@ -33655,6 +34194,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -33704,6 +34244,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -33794,7 +34335,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -33874,6 +34416,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -33884,7 +34427,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -34078,7 +34622,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -34174,7 +34719,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -34307,7 +34853,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -34321,7 +34868,10 @@
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-03T08:05:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/authorization_id",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -34398,6 +34948,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -34447,6 +34998,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -34537,7 +35089,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -34617,6 +35170,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -34627,7 +35181,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -34821,7 +35376,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -34917,7 +35473,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -35050,7 +35607,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -35105,7 +35663,8 @@
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-03T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -35184,6 +35743,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -35233,6 +35793,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -35323,7 +35884,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -35403,6 +35965,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -35413,7 +35976,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -35607,7 +36171,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -35703,7 +36268,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -35836,7 +36402,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -35890,7 +36457,10 @@
           {
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
@@ -35973,6 +36543,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -36022,6 +36593,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -36112,7 +36684,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -36192,6 +36765,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -36202,7 +36776,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -36396,7 +36971,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -36492,7 +37068,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -36625,7 +37202,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -36679,7 +37257,10 @@
           {
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-03T08:05:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
             "dependencies": [
@@ -36699,7 +37280,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -36758,6 +37340,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -36807,6 +37390,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -36897,7 +37481,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -36977,6 +37562,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -36987,7 +37573,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -37181,7 +37768,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -37277,7 +37865,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -37410,7 +37999,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -37465,7 +38055,10 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/recharge_id",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -37543,6 +38136,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -37592,6 +38186,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -37682,7 +38277,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -37762,6 +38358,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -37772,7 +38369,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -37966,7 +38564,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -38062,7 +38661,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -38195,7 +38795,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -38250,7 +38851,10 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -38330,6 +38934,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -38379,6 +38984,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -38469,7 +39075,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -38549,6 +39156,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -38559,7 +39167,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -38753,7 +39362,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -38849,7 +39459,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -38982,7 +39593,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -39037,7 +39649,8 @@
             "actingRoleRef": "f1006e68-25c2-5860-9d50-03ee5ea4a347",
             "asOf": "2026-06-03T08:05:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
@@ -39112,6 +39725,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -39161,6 +39775,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -39251,7 +39866,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -39331,6 +39947,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -39341,7 +39958,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -39535,7 +40153,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -39631,7 +40250,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -39764,7 +40384,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -39869,7 +40490,10 @@
           {
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
@@ -39892,7 +40516,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -39951,6 +40576,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -40000,6 +40626,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -40090,7 +40717,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -40170,6 +40798,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -40180,7 +40809,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -40374,7 +41004,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -40470,7 +41101,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -40603,7 +41235,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -40709,7 +41342,8 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-03T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -40788,6 +41422,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -40837,6 +41472,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -40927,7 +41563,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -41007,6 +41644,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -41017,7 +41655,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -41211,7 +41850,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -41307,7 +41947,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -41440,7 +42081,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -41574,7 +42216,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -41588,7 +42231,8 @@
             "actingRoleRef": "13995f1a-e06f-5f09-955f-098486f65417",
             "asOf": "2026-06-03T10:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -41663,6 +42307,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -41712,6 +42357,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -41802,7 +42448,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -41882,6 +42529,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -41892,7 +42540,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -42086,7 +42735,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -42182,7 +42832,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -42315,7 +42966,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -42449,7 +43101,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -42462,7 +43115,10 @@
           {
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-03T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
@@ -42538,6 +43194,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -42587,6 +43244,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -42677,7 +43335,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -42757,6 +43416,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -42767,7 +43427,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -42961,7 +43622,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -43057,7 +43719,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -43190,7 +43853,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -43324,7 +43988,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -43338,7 +44003,10 @@
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-03T10:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/original_transaction_id",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -43415,6 +44083,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -43464,6 +44133,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -43554,7 +44224,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -43634,6 +44305,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -43644,7 +44316,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -43838,7 +44511,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -43934,7 +44608,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -44067,7 +44742,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -44201,7 +44877,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -44256,7 +44933,10 @@
           {
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-03T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
             "dependencies": [
@@ -44276,7 +44956,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": true,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -44335,6 +45016,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-activation",
@@ -44384,6 +45066,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-auto-debits",
               "ev:request-auto-enroll",
               "ev:request-stop-renewal"
@@ -44474,7 +45157,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -44554,6 +45238,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-recharges",
               "ev:child-renewals",
               "ev:request-recharge"
@@ -44564,7 +45249,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -44758,7 +45444,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -44854,7 +45541,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -44987,7 +45675,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -45121,7 +45810,8 @@
                 "cacheControl": "private, no-cache",
                 "supportsEtag": false,
                 "vary": [
-                  "Accept"
+                  "Accept",
+                  "Authorization"
                 ]
               },
               "method": "GET",
@@ -45177,7 +45867,8 @@
             "actingRoleRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
             "asOf": "2026-06-03T10:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
@@ -45493,6 +46184,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -45535,6 +46229,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -45635,6 +46335,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -45678,6 +46381,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -45704,19 +46413,11 @@
             "type": "string"
           },
           "paid_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
             "description": "实际扣款金额（分）",
-            "readOnly": true
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "readOnly": true,
+            "type": "integer"
           },
           "recharge_id": {
             "description": "已支付的充值申请编号",
@@ -45791,6 +46492,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -45833,6 +46537,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -45919,6 +46629,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -45962,6 +46675,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -45993,19 +46712,11 @@
             "type": "string"
           },
           "refunded_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
             "description": "实际退款金额，单位为人民币分",
-            "readOnly": true
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "readOnly": true,
+            "type": "integer"
           }
         },
         "required": [
@@ -46069,6 +46780,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -46112,6 +46826,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -46144,19 +46864,11 @@
             "type": "string"
           },
           "paid_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
             "description": "续费实收金额，单位为人民币分",
-            "readOnly": true
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "readOnly": true,
+            "type": "integer"
           },
           "transaction_id": {
             "description": "续费支付流水号",
@@ -46226,6 +46938,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -46268,6 +46983,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -46360,6 +47081,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -46402,6 +47126,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -46498,6 +47228,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -46541,6 +47274,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -46556,18 +47295,10 @@
             "$ref": "#/components/schemas/HALLinks"
           },
           "fee_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "每期会员费，单位为人民币分"
+            "description": "每期会员费，单位为人民币分",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           },
           "id": {
             "description": "凭证编号",
@@ -46579,18 +47310,10 @@
             "type": "string"
           },
           "plan_days": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "套餐天数"
+            "description": "套餐天数",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           },
           "signed_at": {
             "description": "签订时间",
@@ -46661,6 +47384,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -46703,6 +47429,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -46812,6 +47544,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -46854,6 +47589,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -46967,6 +47708,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -47009,6 +47753,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -47111,6 +47861,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -47153,6 +47906,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -47255,6 +48014,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -47298,6 +48060,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -47337,18 +48105,10 @@
             "type": "string"
           },
           "requested_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "申请退款金额，单位为人民币分"
+            "description": "申请退款金额，单位为人民币分",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           },
           "started_at": {
             "description": "发起时间",
@@ -47419,6 +48179,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -47462,6 +48225,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -47488,18 +48257,10 @@
             "type": "string"
           },
           "period_number": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "续订期次"
+            "description": "续订期次",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           },
           "recharge_id": {
             "description": "续订期充值申请编号",
@@ -47583,6 +48344,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -47625,6 +48389,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },

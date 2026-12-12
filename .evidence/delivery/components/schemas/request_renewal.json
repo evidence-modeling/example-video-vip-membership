@@ -17,18 +17,10 @@
       "type": "string"
     },
     "period_number": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "续订期次"
+      "description": "续订期次",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "recharge_id": {
       "description": "续订期充值申请编号",

@@ -14,6 +14,9 @@
         "self": {
           "href": "/memberships/{contractId}",
           "templated": true
+        },
+        "start": {
+          "href": "/"
         }
       },
       "fee_minor": 3000,
@@ -28,18 +31,10 @@
       "$ref": "./HALLinks.json"
     },
     "fee_minor": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "每期会员费，单位为人民币分"
+      "description": "每期会员费，单位为人民币分",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "id": {
       "description": "凭证编号",
@@ -51,18 +46,10 @@
       "type": "string"
     },
     "plan_days": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "套餐天数"
+      "description": "套餐天数",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "signed_at": {
       "description": "签订时间",

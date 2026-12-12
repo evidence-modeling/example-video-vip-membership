@@ -3,120 +3,148 @@
   "modelId": "video-vip-membership",
   "outputs": {
     "components/examples/route_confirm_confirmation_auto-enroll_auto-renewal-enrollment_enabled_1_5d9370387ef2.json": {
-      "bytes": 1178,
-      "sha256": "d1c516a0dead6c07aac2f3aaa2edff5e513b23ea17dda03803e7bb7b6b8433db"
+      "bytes": 1410,
+      "sha256": "9e5bb5fdfb5711a56a9bfe825fb150e53436053b3fae7406e1ad252524ee1845"
     },
     "components/examples/route_confirm_confirmation_auto-enroll_auto-renewal-enrollment_enabled_1_f5ef65d6f014.json": {
       "bytes": 242,
       "sha256": "bfb1a1b39bde0bb4cbd1fb06f8df6adbdfdb79d8528a765364c7418db2f954e8"
     },
+    "components/examples/route_list_contract_auto-renewal_auto-renewal-enrollment_terms_1_176d2211620a.json": {
+      "bytes": 1555,
+      "sha256": "f196be86bd3f707919ddcd910643bb80376201df6b9cc1656af4061d45cab3c4"
+    },
+    "components/examples/route_list_contract_membership_membership-agreement_join_1_849fc73e510f.json": {
+      "bytes": 1514,
+      "sha256": "a55351e3862875460ac64b28fbfc5a0cdfd383bfe1710aa241c6a0abfdd0cabe"
+    },
     "components/examples/route_read-from-contract_auto-renewal_request_auto-enroll_auto-renewal-enrollment_enroll_1_b26124b06882.json": {
-      "bytes": 1298,
-      "sha256": "37366a1f113675dcc7d7a61103fbc7be8153a546ce979ea13680696e962ce3e0"
+      "bytes": 1395,
+      "sha256": "64dcde9fe4096155c0cd2f989e5084dba6811dcaa6b65d2ea02ef6b0d0fd71fe"
     },
     "components/examples/route_read-from-request_auto-enroll_confirmation_auto-enroll_auto-renewal-enrollment_enabled_1_6c84e0f6b3d0.json": {
-      "bytes": 1178,
-      "sha256": "d1c516a0dead6c07aac2f3aaa2edff5e513b23ea17dda03803e7bb7b6b8433db"
+      "bytes": 1410,
+      "sha256": "9e5bb5fdfb5711a56a9bfe825fb150e53436053b3fae7406e1ad252524ee1845"
     },
     "components/examples/route_read_confirmation_auto-enroll_auto-renewal-enrollment_enabled_1.json": {
-      "bytes": 631,
-      "sha256": "0a3b1c1ef5a2d77e962daaadf81d42cc4c1a9e2b419cdd4621da6556b4f1763a"
+      "bytes": 677,
+      "sha256": "b167ee7ef1e0e66c521928b442f023f4d79ee7874e4745ca4cbf7e3ee41c02c9"
     },
     "components/examples/route_read_confirmation_auto-enroll_auto-renewal-enrollment_enabled_1_129f3a5ae430.json": {
-      "bytes": 1178,
-      "sha256": "d1c516a0dead6c07aac2f3aaa2edff5e513b23ea17dda03803e7bb7b6b8433db"
+      "bytes": 1410,
+      "sha256": "9e5bb5fdfb5711a56a9bfe825fb150e53436053b3fae7406e1ad252524ee1845"
     },
     "components/examples/route_read_contract_auto-renewal_auto-renewal-enrollment_terms_1.json": {
-      "bytes": 723,
-      "sha256": "425c20a5d529d51d120fe88086aeea1b33952a6e3cc378be12b0fd5605c0c516"
+      "bytes": 769,
+      "sha256": "e83bb356ee3ba5cdab602babc9bd8c42fac4a30136e60f9af86500462e4be71a"
     },
     "components/examples/route_read_contract_auto-renewal_auto-renewal-enrollment_terms_1_232db86b2839.json": {
-      "bytes": 1488,
-      "sha256": "7c2b591db2866e0cbb3b77deab4583836ef5d685af18e15e92f240f7b16e3453"
+      "bytes": 1880,
+      "sha256": "1803fd369d88aa16fb8f2ef12fbf3ac7b341e0f04050be19d5a676fe158d00a2"
     },
     "components/examples/route_read_contract_membership_membership-agreement_join_1.json": {
-      "bytes": 686,
-      "sha256": "9a170fa9c8ac4f263e76a9f8dc9084e31ceed50efa9f8337338d07674279342a"
+      "bytes": 732,
+      "sha256": "203941854a608a022f8f0416722b82e762c0b346e88934eb7bc439179e906ac6"
     },
     "components/examples/route_read_contract_membership_membership-agreement_join_1_bfcfdafdd1d6.json": {
-      "bytes": 1640,
-      "sha256": "80fd50bf6316818a09115ff106f2acb36c310bdfa17d73ac9f6a75c04757c880"
+      "bytes": 2114,
+      "sha256": "acb2d8766a205cf52bd155162feefa28b2dbbbcb5963bd31c73fe809765243f4"
     },
     "components/examples/route_read_request_auto-enroll_auto-renewal-enrollment_enroll_1.json": {
-      "bytes": 674,
-      "sha256": "848283162eb48b934cf1321a738ac02383dc20cfc8e0698e24a0462807298e94"
+      "bytes": 720,
+      "sha256": "ec9595687f1ed695a193e2b783ce94165b45949a5c307ff38aa737bf1835a0d6"
     },
     "components/examples/route_read_request_auto-enroll_auto-renewal-enrollment_enroll_1_d37846e815b3.json": {
-      "bytes": 1298,
-      "sha256": "37366a1f113675dcc7d7a61103fbc7be8153a546ce979ea13680696e962ce3e0"
+      "bytes": 1395,
+      "sha256": "64dcde9fe4096155c0cd2f989e5084dba6811dcaa6b65d2ea02ef6b0d0fd71fe"
     },
     "components/examples/route_request_request_auto-enroll_auto-renewal-enrollment_enroll_1_79a7c561a3c0.json": {
-      "bytes": 1298,
-      "sha256": "37366a1f113675dcc7d7a61103fbc7be8153a546ce979ea13680696e962ce3e0"
+      "bytes": 1395,
+      "sha256": "64dcde9fe4096155c0cd2f989e5084dba6811dcaa6b65d2ea02ef6b0d0fd71fe"
     },
     "components/examples/route_request_request_auto-enroll_auto-renewal-enrollment_enroll_1_98b0b6a9bd19.json": {
       "bytes": 256,
       "sha256": "5281426f21e4817babcaaf2ab3cffbd5c7a2948a28c372f66c4883aa04845fb7"
     },
     "components/examples/route_sign_contract_auto-renewal_auto-renewal-enrollment_terms_1_909c3fab929b.json": {
-      "bytes": 1488,
-      "sha256": "7c2b591db2866e0cbb3b77deab4583836ef5d685af18e15e92f240f7b16e3453"
+      "bytes": 1880,
+      "sha256": "1803fd369d88aa16fb8f2ef12fbf3ac7b341e0f04050be19d5a676fe158d00a2"
     },
     "components/examples/route_sign_contract_auto-renewal_auto-renewal-enrollment_terms_1_d891b1ff178e.json": {
       "bytes": 367,
       "sha256": "103b586065a3ef16b52d05f2b89d6c91a09f099b561c6a43ae9892dc72c797c1"
     },
     "components/examples/route_sign_contract_membership_membership-agreement_join_1_26f85e97fea6.json": {
-      "bytes": 1640,
-      "sha256": "80fd50bf6316818a09115ff106f2acb36c310bdfa17d73ac9f6a75c04757c880"
+      "bytes": 2114,
+      "sha256": "acb2d8766a205cf52bd155162feefa28b2dbbbcb5963bd31c73fe809765243f4"
     },
     "components/examples/route_sign_contract_membership_membership-agreement_join_1_fd3fb318f630.json": {
       "bytes": 333,
       "sha256": "6847e66c345bc11fdd17ac74ceeff2b32396d4c14affc74cc6505f17f01ef832"
     },
-    "components/schemas/ErrorResponse.json": {
-      "bytes": 719,
-      "sha256": "4b61f7af7d8e9689479bd3400ab6e386556b7e97bf28b7eeaf45c5d6763058bc"
+    "components/schemas/ApiRoot.json": {
+      "bytes": 2230,
+      "sha256": "9f24e7c7f9a19e6a9b60fdf10bc3a2a8a1c12cc5fee32505704444dfb965806d"
     },
     "components/schemas/HALLink.json": {
       "bytes": 483,
       "sha256": "b649666745d1e541b17a58bfdf029c6424602bfd11ad877d064ba21ae7419856"
     },
     "components/schemas/HALLinks.json": {
-      "bytes": 1171,
-      "sha256": "d956ff89c0c1dcf0684e82a8bf32b0a84b1cb594d8201e09aef0608608302825"
+      "bytes": 1336,
+      "sha256": "09e792ee69c4c1645cc8fd707b185532439b39bd592cda9212472314cdc76bdc"
+    },
+    "components/schemas/ProblemDetails.json": {
+      "bytes": 4013,
+      "sha256": "44d4de3854bc6190974d8ef5977bc69d57f1c69960ddb1f799335b768ad22374"
     },
     "components/schemas/confirmation_activation.json": {
       "bytes": 815,
       "sha256": "3d619766853aa34bc56ae1a37d21e24557a81df9b6230a353dd7a5b9cd2bfcf5"
     },
     "components/schemas/confirmation_auto-debit.json": {
-      "bytes": 1143,
-      "sha256": "c61d41017c550835579e42a796746ea225066634fd838e1ff8d555b88a8aa8ff"
+      "bytes": 992,
+      "sha256": "958e625e5579b68cfdde753eea7455f74acbf965b7fdaea88c51267779085a04"
     },
     "components/schemas/confirmation_auto-enroll.json": {
-      "bytes": 930,
-      "sha256": "d4aad2fe35c7d58cf0f67a47a4c27c332df643c4c11c8bc5eb922ea7d041409f"
+      "bytes": 982,
+      "sha256": "73de8c0d0853ca79469ec4e807b52ee786e52c537d94c63d54fcb7abfd5eb3dd"
     },
     "components/schemas/confirmation_refund.json": {
-      "bytes": 1032,
-      "sha256": "3c34145d69b34cd791d370600922596307f2a1ec7f74bf1ae5d75942770f01e8"
+      "bytes": 881,
+      "sha256": "753994bef17172f7f6c01dac25824941542a01af5d4c5a71f24e5b330945c118"
     },
     "components/schemas/confirmation_renewal.json": {
-      "bytes": 1183,
-      "sha256": "7cc26a4069818472bce7ce74424e8f13d8d309f1d38c3ef42842337371eaba1e"
+      "bytes": 1032,
+      "sha256": "deac00b03c593d67c403c65b2c22980590a6e1f899582ea72d1e04c3bf75f6c9"
     },
     "components/schemas/confirmation_stop-renewal.json": {
       "bytes": 640,
       "sha256": "4461dcbb5371d838283136fb122fac7bcd3bc3f70414e99b69b6f1eef476f3b1"
     },
     "components/schemas/contract_auto-renewal.json": {
-      "bytes": 1232,
-      "sha256": "6fcaa01984d4387dd2500da72d0cc37847481c7c90e82010d80c09e6d056e0de"
+      "bytes": 1284,
+      "sha256": "1591af97436983b37cf84bdee30344c8f2e53893a7bd4a859eebc2011554dcb8"
+    },
+    "components/schemas/contract_auto-renewalCollection.json": {
+      "bytes": 3517,
+      "sha256": "8c0d80ad4294de3fb82932835644017f0027569f962d950c073eb63cdb25646b"
+    },
+    "components/schemas/contract_auto-renewalSummary.json": {
+      "bytes": 669,
+      "sha256": "56f4d0d69d0ce5d4acae11797f3773fea7e591e550138eb4033cd022025008de"
     },
     "components/schemas/contract_membership.json": {
-      "bytes": 1762,
-      "sha256": "ebdb61da7288cef283fdbf0db922201123dd5f1ce14e2d0eb63ea65a661bd966"
+      "bytes": 1512,
+      "sha256": "be8ee94cb57056988b22e85c7ffa2f06b9f3d8be1913114e1209f87a0ecf0e27"
+    },
+    "components/schemas/contract_membershipCollection.json": {
+      "bytes": 3511,
+      "sha256": "438b091d52c6163c467fc3383ba80a330d19f464719500bdad82dd875c6f29a9"
+    },
+    "components/schemas/contract_membershipSummary.json": {
+      "bytes": 871,
+      "sha256": "c9a627adc29758fd6ad9f38eedfb4123d7029dc58dc22062fe4d6010fde053d3"
     },
     "components/schemas/request_activation.json": {
       "bytes": 960,
@@ -127,172 +155,176 @@
       "sha256": "056ba47ff0348c417f5b63bb38728343c50b5ab82eebfc336a971fa0fde351c9"
     },
     "components/schemas/request_auto-debitCollection.json": {
-      "bytes": 587,
-      "sha256": "f948ca3c9a831d3557c9708759016c7fb83f4c7781bf984f2fe2b60a828019a4"
+      "bytes": 3510,
+      "sha256": "0d915c5eccb66f0121a00af53aeb42f6ef8c70a79a1e3bd1e9a14f13d67f14af"
     },
     "components/schemas/request_auto-debitSummary.json": {
       "bytes": 1010,
       "sha256": "c636938053c743d91210402fbeef2ded859bffa6f14ee00da0b3d43f1859d39c"
     },
     "components/schemas/request_auto-enroll.json": {
-      "bytes": 1272,
-      "sha256": "546271f17113eafbb0bb4c41358b04fee749a3b49729ef5c76581ef6c8acc749"
+      "bytes": 1324,
+      "sha256": "6d87172a451b97574d7d47c442a95718137620e21d6dc07ef5e4f4613897a5e5"
     },
     "components/schemas/request_recharge.json": {
       "bytes": 792,
       "sha256": "ed7fd86fa5499fb49f358a4db1f128c563c0401a47a61a3d47d991f39f8d3597"
     },
     "components/schemas/request_rechargeCollection.json": {
-      "bytes": 581,
-      "sha256": "c04b55df7af9ac0151bea0de24b5d39465ff9b046064c3e15eeaaee650b25b28"
+      "bytes": 3504,
+      "sha256": "8e186ec247e9c32a4cd7a931ce4207025ccc534ecaca87c802fca4422c6ee81a"
     },
     "components/schemas/request_rechargeSummary.json": {
       "bytes": 717,
       "sha256": "a6445a6576cdb4895b3db07aae0ea5d907452fc3a67d98fc13f9bdc408579a25"
     },
     "components/schemas/request_refund.json": {
-      "bytes": 1276,
-      "sha256": "ab3b0178110ecc7a5a5598f1e1b39f2d2a8135d78b155ccff70a45ec43efef93"
+      "bytes": 1125,
+      "sha256": "befc8b4fe74ff9f1f3565bceee73151f9e4eddf905d85859ebbcf141883fb593"
     },
     "components/schemas/request_renewal.json": {
-      "bytes": 1248,
-      "sha256": "9eb57d4d110c5141c7a8f203e0ac0838aa993a7274d94ac5242f59e7f53f68a5"
+      "bytes": 1097,
+      "sha256": "5da96fc3601b77abc98935513d4a1371de2e0226325a79504c103dd9fd611c32"
     },
     "components/schemas/request_renewalCollection.json": {
-      "bytes": 578,
-      "sha256": "8e57c536eca57c65547e0cef57d7ec1a5ac74cb2cf3ae8f99b36b368cdc6fc56"
+      "bytes": 3501,
+      "sha256": "dc86adf1efb5b400447479f48c4447b295f16767c9a8301cee70aa32fe659db6"
     },
     "components/schemas/request_renewalSummary.json": {
-      "bytes": 1152,
-      "sha256": "c0a887d60b1d168776be1a794ae14230a61eeb4345540d028d49413e031cb046"
+      "bytes": 1001,
+      "sha256": "50541834166a5f4f89d66429895a9e08a6c79c7bf3e0375149cf2257ddfcd0cb"
     },
     "components/schemas/request_stop-renewal.json": {
       "bytes": 792,
       "sha256": "ed7fd86fa5499fb49f358a4db1f128c563c0401a47a61a3d47d991f39f8d3597"
     },
     "openapi.json": {
-      "bytes": 12059,
-      "sha256": "bd4e3b645ed496f0acf22fb0c91f037852f715412119e6ebc16557b551fe387f"
+      "bytes": 12425,
+      "sha256": "484433e517a655dc847d06193b884cd0bdfbad34eb3f99e34dec4473bec96b6b"
     },
     "paths/activation-confirmations--activationConfirmationId.json": {
-      "bytes": 3306,
-      "sha256": "80949946d3623530870837e0847d00962d58b92414840647fa3dac90bd4916dd"
+      "bytes": 6259,
+      "sha256": "5f10b59d43926d136d174e4f4ab138cf23db58397a2c0f5e571c690e20e999cc"
     },
     "paths/activation-requests--activationRequestId.json": {
-      "bytes": 2020,
-      "sha256": "541ce818337d0f85dfb101d91e8a84ddfdf9c20516fc80a44de0682bcb729812"
+      "bytes": 3880,
+      "sha256": "d4491c426703a22f53b62c81c364ffeef7faabd45dd31585847e20c990ffc4d1"
     },
     "paths/auto-debit-confirmations--autoDebitConfirmationId.json": {
-      "bytes": 3304,
-      "sha256": "21feb25206d8174366756e1ebbe5bec24caf82f4014ff386dcd1dcafdef1966b"
+      "bytes": 6257,
+      "sha256": "2511d11b15469ae85be078d4e6c1b5c1e2f869150bb685fea5c73db802435d6e"
     },
     "paths/auto-debit-requests--autoDebitRequestId--confirmation.json": {
-      "bytes": 6658,
-      "sha256": "4d20ff6980755170c8a45304932f7d00cba53fb3cef56dfabbb437183d06b96b"
+      "bytes": 12616,
+      "sha256": "c0db57b1d758a31296b0dc4cfb021fc83f023b21808c255289435b1fcb42cb8a"
     },
     "paths/auto-debit-requests--autoDebitRequestId.json": {
-      "bytes": 2018,
-      "sha256": "e4cd53582c519f9bcac00d1c992a0fde335f0fe22392c7b6ffa20d8e679700b4"
+      "bytes": 3878,
+      "sha256": "8a9fc821c6ce5c9e808161555a5e67be1c446ab93d5719973773fc7e1b9b6e50"
     },
     "paths/auto-enroll-confirmations--autoEnrollConfirmationId.json": {
-      "bytes": 3590,
-      "sha256": "4720780cec55cb87183795d0b022cde94f60e5aea704f8071d439dfd98287e73"
+      "bytes": 6543,
+      "sha256": "5033edf8617832d9a65fd5a53d11e3ba926e885522743e16d776702c1a6d343d"
     },
     "paths/auto-enroll-requests--autoEnrollRequestId.json": {
-      "bytes": 2292,
-      "sha256": "d60e670abae91e81513bfdf714cac03d5cbaa487a4d463ce415a59b81a362410"
+      "bytes": 4152,
+      "sha256": "79df0dc9c1acc59c07e6c175432e1e333a319b312feb93e2e63d58cd72821af1"
     },
     "paths/auto-renewals--contractId--auto-debits.json": {
-      "bytes": 5135,
-      "sha256": "72ea6d6116ccd200c0e659723418abdb4a4c79387acdd231194b8aa5e4038850"
+      "bytes": 10385,
+      "sha256": "5704f90899aa10c16fb6a710575b214c14b5ea11580ba4ceb7ff671f68488d7f"
     },
     "paths/auto-renewals--contractId--auto-enroll--confirmation.json": {
-      "bytes": 7030,
-      "sha256": "b6148fc7f3543a1d5d240bd39e34a016169b8a235a332dba2611c738157e951a"
+      "bytes": 12524,
+      "sha256": "0526f322653184e2881d51d96401b276ef959f20d6753e01244c954875706d76"
     },
     "paths/auto-renewals--contractId--auto-enroll.json": {
-      "bytes": 5799,
-      "sha256": "9ac124d708ba070be7b45752bd092d5a1b84cfbc1ad7ebaff9101c7ed061f7b4"
+      "bytes": 10200,
+      "sha256": "f77a567f4a78a4a9a2a5f6fb0323f2ba4d7950e4da8d6d0f75cc91e6a47ab752"
     },
     "paths/auto-renewals--contractId--stop-renewal--confirmation.json": {
-      "bytes": 6134,
-      "sha256": "d05ff3c27c8555e372d9c475bf74c8c5d0ff215504b9409a421adf61e3692815"
+      "bytes": 11628,
+      "sha256": "02023b1a33bf17bda8bc563487256a6ae141ab097741ec2b93b32903c74a16e6"
     },
     "paths/auto-renewals--contractId--stop-renewal.json": {
-      "bytes": 4934,
-      "sha256": "2b306b9f088dead80429c92fb78558ac05cf730546b75b2bf37eb5f634eea1f1"
+      "bytes": 9335,
+      "sha256": "1aafcd88c8522bd990405ffad63d484faf99d48d872b6b5f9f918202f7d81be1"
     },
     "paths/auto-renewals--contractId.json": {
-      "bytes": 2289,
-      "sha256": "938041bd573652a0e952c95c13dc34aff20ed1fa49381b0701cc12989564d23f"
+      "bytes": 4149,
+      "sha256": "d87b7c694abfe13a1b3267e6b8036e8253ea65cbd42be9cfd1e65a14bae82741"
     },
     "paths/auto-renewals.json": {
-      "bytes": 3637,
-      "sha256": "d10f935dcb3af92900417114f19f37693f49bb10cb4d0dac36dd90abde30c734"
+      "bytes": 11043,
+      "sha256": "81e22a1dbba066099102fad84394cb1c24cb5652c8725190a44ab690f01aea6c"
     },
     "paths/memberships--contractId--activation--confirmation.json": {
-      "bytes": 6126,
-      "sha256": "9a1dfe8974daf9b952b4f048b32eb7950fefb813deab93439407d20705604002"
+      "bytes": 11620,
+      "sha256": "ffde511ffc1631a353d8f9ca65f7da383543ff17145f9a34ab1935195696c7e7"
     },
     "paths/memberships--contractId--activation.json": {
-      "bytes": 5456,
-      "sha256": "77e73efb62d8b5462fbb937e1a6dc1b70512132968a0edcba24b2b804ea9893d"
+      "bytes": 10321,
+      "sha256": "0df3d42aa5bdfc245d18da5393c1f826048886743f75b8498fe13be22064f5c8"
     },
     "paths/memberships--contractId--recharges.json": {
-      "bytes": 4881,
-      "sha256": "d6f0433ffb7da2c203830b897f36b6bca36cd4c8ffd824912930ed2ec1687a3b"
+      "bytes": 10131,
+      "sha256": "0ea1aeb589226d1711d22872eeb0897a2bbedd172d673341f45f93605501d8bd"
     },
     "paths/memberships--contractId--refund--confirmation.json": {
-      "bytes": 6094,
-      "sha256": "ae024e027ef2eb7339a0f80557b5eade0b1b6e93d45901fc2cccfead0809f6c8"
+      "bytes": 11588,
+      "sha256": "c50d224e41706349e8c163b2df2012497245e84e75bf38dcbe9235434ae2ffcb"
     },
     "paths/memberships--contractId--refund.json": {
-      "bytes": 5646,
-      "sha256": "cb382a19e2110a4ca1023df16a89fe058b663e48d21bf1b8ad2d6f250194b561"
+      "bytes": 9816,
+      "sha256": "81136ad9278c615c5dbbbd63030588ad320d867e5ccbf1c46c9feccb11c01653"
     },
     "paths/memberships--contractId--renewals.json": {
-      "bytes": 5597,
-      "sha256": "c1c63abf2e3d06e862a76db7d2d08d6a0cffca01cc5f6173c4823e7b15406ebc"
+      "bytes": 10616,
+      "sha256": "64f2197468f5e947ba79a2f524ec67fd8f9068eada2ef8e027ff5fd75f23b73f"
     },
     "paths/memberships--contractId.json": {
-      "bytes": 2274,
-      "sha256": "0b8d617fa3e81db8d5f0e08bfff9fb851217821cf3d60f6c37fd4fa2fed40f80"
+      "bytes": 4134,
+      "sha256": "8c03142c9135e8603044c2dcc6494b85d498f29002b4336942f4a83475224519"
     },
     "paths/memberships.json": {
-      "bytes": 4398,
-      "sha256": "b049873c59c36bb98bd5e99b1dcf15ebd8c52522e4baf1d9d6b4b17d7e4f16f3"
+      "bytes": 11327,
+      "sha256": "30a5d15314955a9a0936c29722de81ac467320386be1935f6e6590b26094e23a"
     },
     "paths/recharges--rechargeId.json": {
-      "bytes": 2007,
-      "sha256": "85b35be6aa5c7934dc6c7a06f00923bf37c297bf6998a701cc5fcdd824167b43"
+      "bytes": 3867,
+      "sha256": "9a8bf1fae1bdb1eab59449c331805177dea91192588fef0d35930b7164ae710c"
     },
     "paths/refund-confirmations--refundConfirmationId.json": {
-      "bytes": 3294,
-      "sha256": "585d0f5ae28e9c383cdd2757e9dbf6ad8e0920d01ef6c00a57f9463563e5a9fd"
+      "bytes": 6247,
+      "sha256": "10c3448118a457e421f0de838955697369b5d72e1d031e8f52291713fd4cf6df"
     },
     "paths/refund-requests--refundRequestId.json": {
-      "bytes": 2008,
-      "sha256": "3194505473ead12956e7e7996b7a037ef309cde2bb9ceaf49eeb37496de978b0"
+      "bytes": 3868,
+      "sha256": "9d352396c53b0d28344b295eb95ec0c11e3bee4d4962504cf6c7c03bcf14cc7d"
     },
     "paths/renewal-confirmations--renewalConfirmationId.json": {
-      "bytes": 3297,
-      "sha256": "d059b82e454aa94df15afbdc7c42bde8317d32cb6e9cf3c9e960fe37a6b4cf84"
+      "bytes": 6250,
+      "sha256": "c0341440e048c8ef10518f8b722e9befcc05b03c259c7200a4b471e3f405432c"
     },
     "paths/renewal-requests--renewalRequestId--confirmation.json": {
-      "bytes": 6111,
-      "sha256": "1022bdd8cb639f4bf8713f91f3e6df18f94b3ac6c23d173020a6485c56ecb9da"
+      "bytes": 11605,
+      "sha256": "5f39e852d32dc17042d7cd7d4537d3ee49c6674a8bdc9e914cd4d397f180f299"
     },
     "paths/renewal-requests--renewalRequestId.json": {
-      "bytes": 2011,
-      "sha256": "36628b912046f9f5ee7aae7f415b1cca54fc53a5a37985d7744d9a6d52a5fcd6"
+      "bytes": 3871,
+      "sha256": "af933002ac4a442ff3e2faecd0402c688ac268dd533eb1ded37ead2dc8d49092"
+    },
+    "paths/root-8a5edab28263.json": {
+      "bytes": 3398,
+      "sha256": "68ebf34e94fbf1146aeec84fb05a3f840319e4fe1cb398c5112e0b59b34201b3"
     },
     "paths/stop-renewal-confirmations--stopRenewalConfirmationId.json": {
-      "bytes": 3310,
-      "sha256": "bbcb52cb1520671b92a9291e702594088205c356ca5862ab28d4d1d7258f90e3"
+      "bytes": 6263,
+      "sha256": "70d1a67823849fee64b6d96c643cc5e32380cb90e54fc8728a59cad77a4673e0"
     },
     "paths/stop-renewal-requests--stopRenewalRequestId.json": {
-      "bytes": 2024,
-      "sha256": "9976c95b173a3e9bfa87cf4229b65bf1886df051f326dfd72cdab469974c9477"
+      "bytes": 3884,
+      "sha256": "4df032bcd244df737496941b6b747b7ffa55f9672302baa255e9f2ed2d5c3265"
     }
   }
 }

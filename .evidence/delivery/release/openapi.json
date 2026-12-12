@@ -7,6 +7,12 @@
       "route_confirm_confirmation_auto-enroll_auto-renewal-enrollment_enabled_1_f5ef65d6f014": {
         "$ref": "./components/examples/route_confirm_confirmation_auto-enroll_auto-renewal-enrollment_enabled_1_f5ef65d6f014.json"
       },
+      "route_list_contract_auto-renewal_auto-renewal-enrollment_terms_1_176d2211620a": {
+        "$ref": "./components/examples/route_list_contract_auto-renewal_auto-renewal-enrollment_terms_1_176d2211620a.json"
+      },
+      "route_list_contract_membership_membership-agreement_join_1_849fc73e510f": {
+        "$ref": "./components/examples/route_list_contract_membership_membership-agreement_join_1_849fc73e510f.json"
+      },
       "route_read-from-contract_auto-renewal_request_auto-enroll_auto-renewal-enrollment_enroll_1_b26124b06882": {
         "$ref": "./components/examples/route_read-from-contract_auto-renewal_request_auto-enroll_auto-renewal-enrollment_enroll_1_b26124b06882.json"
       },
@@ -57,14 +63,17 @@
       }
     },
     "schemas": {
-      "ErrorResponse": {
-        "$ref": "./components/schemas/ErrorResponse.json"
+      "ApiRoot": {
+        "$ref": "./components/schemas/ApiRoot.json"
       },
       "HALLink": {
         "$ref": "./components/schemas/HALLink.json"
       },
       "HALLinks": {
         "$ref": "./components/schemas/HALLinks.json"
+      },
+      "ProblemDetails": {
+        "$ref": "./components/schemas/ProblemDetails.json"
       },
       "confirmation_activation": {
         "$ref": "./components/schemas/confirmation_activation.json"
@@ -87,8 +96,20 @@
       "contract_auto-renewal": {
         "$ref": "./components/schemas/contract_auto-renewal.json"
       },
+      "contract_auto-renewalCollection": {
+        "$ref": "./components/schemas/contract_auto-renewalCollection.json"
+      },
+      "contract_auto-renewalSummary": {
+        "$ref": "./components/schemas/contract_auto-renewalSummary.json"
+      },
       "contract_membership": {
         "$ref": "./components/schemas/contract_membership.json"
+      },
+      "contract_membershipCollection": {
+        "$ref": "./components/schemas/contract_membershipCollection.json"
+      },
+      "contract_membershipSummary": {
+        "$ref": "./components/schemas/contract_membershipSummary.json"
       },
       "request_activation": {
         "$ref": "./components/schemas/request_activation.json"
@@ -131,17 +152,9 @@
       }
     },
     "securitySchemes": {
-      "ActorHeader": {
-        "description": "Subject asserted by a trusted gateway or test fixture.",
-        "in": "header",
-        "name": "x-evidence-actor",
-        "type": "apiKey"
-      },
-      "RoleHeader": {
-        "description": "Role asserted by a trusted gateway or test fixture.",
-        "in": "header",
-        "name": "x-evidence-role",
-        "type": "apiKey"
+      "BearerAuth": {
+        "scheme": "bearer",
+        "type": "http"
       }
     }
   },
@@ -152,6 +165,9 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/": {
+      "$ref": "./paths/root-8a5edab28263.json"
+    },
     "/activation-confirmations/{activationConfirmationId}": {
       "$ref": "./paths/activation-confirmations--activationConfirmationId.json"
     },
@@ -246,33 +262,15 @@
   "tags": [
     {
       "description": "签署契约，确立双方权责。",
-      "name": "flow:signing",
-      "x-displayName": "契约签署"
+      "name": "flow:signing"
     },
     {
       "description": "发起履约请求与登记确认凭证。",
-      "name": "flow:fulfillment",
-      "x-displayName": "正常履约"
+      "name": "flow:fulfillment"
     },
     {
       "description": "读取凭证与领域资源详情、集合及关联台账。",
-      "name": "flow:queries",
-      "x-displayName": "台账与详情查询"
-    }
-  ],
-  "x-tagGroups": [
-    {
-      "name": "正常业务流（Primary Flow）",
-      "tags": [
-        "flow:signing",
-        "flow:fulfillment"
-      ]
-    },
-    {
-      "name": "查询与台账（Queries）",
-      "tags": [
-        "flow:queries"
-      ]
+      "name": "flow:queries"
     }
   ]
 }

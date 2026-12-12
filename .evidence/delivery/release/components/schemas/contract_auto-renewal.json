@@ -14,6 +14,9 @@
         "self": {
           "href": "/auto-renewals/{contractId}",
           "templated": true
+        },
+        "start": {
+          "href": "/"
         }
       },
       "id": "purchase-and-activate-terms",

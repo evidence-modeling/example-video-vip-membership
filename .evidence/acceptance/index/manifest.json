@@ -26,13 +26,13 @@
       "id": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
       "kind": "capability",
       "name": "会员自动续费",
-      "routeCount": 20
+      "routeCount": 21
     },
     {
       "id": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
       "kind": "fulfillment",
       "name": "会员服务协议",
-      "routeCount": 23
+      "routeCount": 24
     }
   ],
   "tierCounts": {
@@ -49,10 +49,9 @@
       ".evidence/acceptance/evidence-acceptance.json"
     ],
     "requestContextHeaders": {
-      "scheme": "header",
+      "scheme": "bearer",
       "auth": [
-        "x-evidence-role",
-        "x-evidence-actor"
+        "Authorization"
       ],
       "asOf": "x-evidence-asof"
     },
@@ -63,6 +62,18 @@
       "concurrency.singleton_race"
     ],
     "credentials": "Set the auth_* secret variables locally in Bruno (never commit credentials). Use evidence test with EVIDENCE_ACCEPTANCE_AUTH_PROFILES for the full suite.",
+    "problemDetails": {
+      "mediaType": "application/problem+json",
+      "fields": [
+        "type",
+        "title",
+        "status",
+        "detail",
+        "instance",
+        "code"
+      ],
+      "fieldErrors": "errors[].pointer"
+    },
     "pipelineOrder": [
       {
         "step": 1,
@@ -77,22 +88,19 @@
           401,
           403
         ],
-        "code": "role.forbidden",
-        "error": "role.forbidden"
+        "code": "role.forbidden"
       },
       {
         "step": 3,
         "check": "forbidden_fields",
         "status": 422,
-        "code": "input.forbiddenField",
-        "error": "INVALID_INPUT"
+        "code": "input.forbiddenField"
       },
       {
         "step": 4,
         "check": "schema_validation",
         "status": 422,
-        "code": "input.invalid",
-        "error": "INVALID_INPUT"
+        "code": "input.invalid"
       },
       {
         "step": 5,
@@ -137,7 +145,7 @@
         "Use the declared media type for successful representations; always emit _links.self and _links.curies.",
         "On 201/202, publish the concrete itemPath in Location; the decoded leaf of Location and _links.self.href must equal the generated body.id.",
         "Emit modeled structural links and select available actions using resource state, caller role and asOf.",
-        "Emit POST actions as _links[rel] with href and templated: true when the URI requires bindings.",
+        "Emit available POST actions as _links[rel] with href and title. Set templated to true for URI templates.",
         "On 202, Location addresses the request item; its GET exposes ev:result when the result becomes available."
       ]
     },
@@ -169,7 +177,7 @@
         "requestRequestActivation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:44c86ed89a075b6665c4a0f724e2c1cf719c25d1bd83783cffc8ed4a2d68577d",
+      "digest": "sha256:62a4613b2e6fc660d255b031a0b3304adbc63eee18ae855b7f0e29b66d156ab2",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationActivation.json"
     },
     {
@@ -183,7 +191,7 @@
         "requestRequestAutoDebit"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:616d45d672179925811b8c3e08ea3efe67757d54cb2c2208e4d6cf82c92b38f5",
+      "digest": "sha256:6dc7d36883c3cdba6b04265e2a094ec8d29f4c2fc51d625d9f0e85d6891d7391",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAutoDebit.json"
     },
     {
@@ -197,7 +205,7 @@
         "requestRequestAutoEnroll"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:42817a5130d8c675aaa770a4799423d0a2d435d5882e022709e674b19cb6ed6c",
+      "digest": "sha256:7d526f6159cc0c8c55b696d1a488fee4839dacd8490d27395ab916bb2c607bf8",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAutoEnroll.json"
     },
     {
@@ -211,7 +219,7 @@
         "requestRequestRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7204f4e9323362f917bd0eb5219f609f1b2d500b6dbe7c859261bfa1f0583abb",
+      "digest": "sha256:cafcb0d66dadda473cd5f5c381b76d672449944dcf9106bdbb80f3fde42d2e4d",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRefund.json"
     },
     {
@@ -225,7 +233,7 @@
         "requestRequestRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2fb18408a9c26c4e20f6e9b9bc5b0b488d4157f3b160b6a206252e55cd505571",
+      "digest": "sha256:a8eb80472c9d2913b400181681e4187da2c230f57e3ddb302db76de04bb0d0ac",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRenewal.json"
     },
     {
@@ -239,7 +247,7 @@
         "requestRequestStopRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:bffdfbb721cc627a90577355628338f01c26866eb3c099c7675cb91dd628ab12",
+      "digest": "sha256:fa1191b6c8fe10784c69137102d3309bade6c00d4c5825627ad5b41546a0192e",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationStopRenewal.json"
     },
     {
@@ -254,7 +262,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:3df3d2eab40008202c0255f8ea710e3d0a52ffde65dda9d0e9e7d9147069d39f",
+      "digest": "sha256:488958a3d4346dd6b69010e3c2ab25fe56b01e1d4fe01d4b806c82facbbdcee4",
       "file": ".evidence/acceptance/index/slices/requestRequestActivation.json"
     },
     {
@@ -269,7 +277,7 @@
         "requestRequestRecharge"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:692d07b4a9a30c525652eddee45bdef6d52a2d1a775077b14a0d20dd314d2fc1",
+      "digest": "sha256:69254cba4eb0690461aef1a8ea56b10e01d2141fff00aa89d6f4ece04ff3d648",
       "file": ".evidence/acceptance/index/slices/requestRequestAutoDebit.json"
     },
     {
@@ -283,7 +291,7 @@
         "signContractAutoRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:20650f10c8324849d138c18dcc8827d6714c2a3e5184723b87b9fbe4008f85f4",
+      "digest": "sha256:85feb0285c0992be9f22db9a66b19b0b153a16533640fe6c68270af69eea23f2",
       "file": ".evidence/acceptance/index/slices/requestRequestAutoEnroll.json"
     },
     {
@@ -297,7 +305,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:68bfb8242b9680067f855541da9332b58f9c5616cbe7f35a8cde754c24badd22",
+      "digest": "sha256:cec56a8b3f22fda76303ff6841d8a0a05bdc642d15fdd7ff04ffe004a60682b1",
       "file": ".evidence/acceptance/index/slices/requestRequestRecharge.json"
     },
     {
@@ -313,7 +321,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5db93f5130e4c327ec7074815e5a42c05e1ddd02957be809a729e38d205ca41e",
+      "digest": "sha256:af778a2555cc1d47b042869d014dcaad0740de0e0ee536ba0d0c49b7a0dee00e",
       "file": ".evidence/acceptance/index/slices/requestRequestRefund.json"
     },
     {
@@ -329,7 +337,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:898f31813aed3aa86af01678922d5525f12113c09ef3d804f73bf04f805a5b89",
+      "digest": "sha256:dad6a4795fb529fdb188d0aa505f12f3d1320c85fbed0b26c789ef5d3f1252d4",
       "file": ".evidence/acceptance/index/slices/requestRequestRenewal.json"
     },
     {
@@ -344,7 +352,7 @@
         "signContractAutoRenewal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:54344f1c370a0567c5119de0d53071c154896605bf6924940296250b2ba52922",
+      "digest": "sha256:01e7bb521cafc9de5b11a70492b3099c267a5f803046db47797abb162d7f5406",
       "file": ".evidence/acceptance/index/slices/requestRequestStopRenewal.json"
     },
     {
@@ -358,7 +366,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f65f484e63fbe5f78cdca26dc6ad1914f8e11eafa1859f425dd012b94568cd86",
+      "digest": "sha256:c3c8783f4119a0012c11d371f25d395ad0d2079bdb10ab0fa572d7a7879170c5",
       "file": ".evidence/acceptance/index/slices/signContractAutoRenewal.json"
     },
     {
@@ -370,7 +378,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a4d76e40bff1f61afd0061f25d49b316c3fe40c57aece4c3c1a70948b90921ef",
+      "digest": "sha256:5350c500fee9c596152fd3309f54762bf7a78b2e8affea6aa1c1715d5453939b",
       "file": ".evidence/acceptance/index/slices/signContractMembership.json"
     }
   ],

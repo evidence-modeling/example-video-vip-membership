@@ -19,9 +19,9 @@
       "routeId": "route.confirm.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
       "operation": ".evidence/delivery/release/paths/auto-renewals--contractId--stop-renewal--confirmation.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/confirmation_stop-renewal.json"
       ]
     },
@@ -29,9 +29,9 @@
       "routeId": "route.read.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e",
       "operation": ".evidence/delivery/release/paths/stop-renewal-confirmations--stopRenewalConfirmationId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/confirmation_stop-renewal.json"
       ]
     },

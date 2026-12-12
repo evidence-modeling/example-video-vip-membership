@@ -12,7 +12,8 @@
       ],
       "ev:confirm-auto-enroll": {
         "href": "/auto-renewals/{contractId}/auto-enroll/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记自动续费开通确认"
       },
       "ev:confirmations": [
         {
@@ -33,6 +34,9 @@
       "self": {
         "href": "/auto-enroll-requests/{autoEnrollRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-06-02T08:10:00Z",

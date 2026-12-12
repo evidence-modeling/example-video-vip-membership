@@ -11,10 +11,9 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/json
+  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
-  x-evidence-role: d983f38e-de18-59d6-a8be-6f782be5efcc
-  x-evidence-actor: primary
+  Authorization: Bearer {{auth_primary_95fd3a1b8f915f14}}
   x-evidence-asof: {{asOf_2}}
 }
 
@@ -64,6 +63,10 @@ tests {
   test("HAL link curies", function () {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("HAL link collection", function () {
+    const value = res.body?._links?.["collection"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("HAL link ev:child-auto-debits", function () {
     const value = res.body?._links?.["ev:child-auto-debits"];

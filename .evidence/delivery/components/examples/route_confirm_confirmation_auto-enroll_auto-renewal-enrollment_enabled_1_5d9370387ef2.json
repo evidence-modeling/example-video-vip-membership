@@ -23,15 +23,20 @@
       ],
       "ev:request-auto-debit": {
         "href": "/auto-renewals/{contractId}/auto-debits",
-        "templated": true
+        "templated": true,
+        "title": "发起自动代扣申请，开启一个有截止时间的履约窗口"
       },
       "ev:request-stop-renewal": {
         "href": "/auto-renewals/{contractId}/stop-renewal",
-        "templated": true
+        "templated": true,
+        "title": "发起自动续费退订申请，开启一个有截止时间的履约窗口"
       },
       "self": {
         "href": "/auto-enroll-confirmations/{autoEnrollConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "confirmed_at": "2026-06-01T08:15:00Z",

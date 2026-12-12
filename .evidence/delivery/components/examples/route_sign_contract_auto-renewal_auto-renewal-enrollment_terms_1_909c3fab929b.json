@@ -3,6 +3,9 @@
   "summary": "auto-renewal-enrollment#terms",
   "value": {
     "_links": {
+      "collection": {
+        "href": "/auto-renewals"
+      },
       "curies": [
         {
           "href": "https://evidence.local/rels/{rel}",
@@ -24,19 +27,25 @@
       },
       "ev:request-auto-debit": {
         "href": "/auto-renewals/{contractId}/auto-debits",
-        "templated": true
+        "templated": true,
+        "title": "发起自动代扣申请，开启一个有截止时间的履约窗口"
       },
       "ev:request-auto-enroll": {
         "href": "/auto-renewals/{contractId}/auto-enroll",
-        "templated": true
+        "templated": true,
+        "title": "发起自动续费开通申请，开启一个有截止时间的履约窗口"
       },
       "ev:request-stop-renewal": {
         "href": "/auto-renewals/{contractId}/stop-renewal",
-        "templated": true
+        "templated": true,
+        "title": "发起自动续费退订申请，开启一个有截止时间的履约窗口"
       },
       "self": {
         "href": "/auto-renewals/{contractId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "id": "purchase-and-activate-terms",

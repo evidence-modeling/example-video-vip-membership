@@ -3,6 +3,9 @@
   "summary": "membership-agreement#join",
   "value": {
     "_links": {
+      "collection": {
+        "href": "/memberships"
+      },
       "curies": [
         {
           "href": "https://evidence.local/rels/{rel}",
@@ -28,23 +31,30 @@
       },
       "ev:request-activation": {
         "href": "/memberships/{contractId}/activation",
-        "templated": true
+        "templated": true,
+        "title": "发起会员权益开通申请，开启一个有截止时间的履约窗口"
       },
       "ev:request-recharge": {
         "href": "/memberships/{contractId}/recharges",
-        "templated": true
+        "templated": true,
+        "title": "发起充值申请，开启一个有截止时间的履约窗口"
       },
       "ev:request-refund": {
         "href": "/memberships/{contractId}/refund",
-        "templated": true
+        "templated": true,
+        "title": "发起会员退订退款申请，开启一个有截止时间的履约窗口"
       },
       "ev:request-renewal": {
         "href": "/memberships/{contractId}/renewals",
-        "templated": true
+        "templated": true,
+        "title": "发起会员续费申请，开启一个有截止时间的履约窗口"
       },
       "self": {
         "href": "/memberships/{contractId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "fee_minor": 3000,

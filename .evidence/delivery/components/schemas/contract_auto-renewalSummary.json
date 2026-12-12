@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "membership_id": {
+      "description": "授权续费的会员协议编号",
+      "type": "string"
+    },
+    "plan_code": {
+      "description": "授权续费的套餐编号",
+      "type": "string"
+    },
+    "signed_at": {
+      "description": "签订时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "_links",
+    "id",
+    "membership_id",
+    "plan_code"
+  ],
+  "type": "object"
+}

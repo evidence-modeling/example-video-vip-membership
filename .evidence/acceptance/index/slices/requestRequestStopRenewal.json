@@ -20,9 +20,9 @@
       "routeId": "route.request.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
       "operation": ".evidence/delivery/release/paths/auto-renewals--contractId--stop-renewal.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_stop-renewal.json"
       ]
     },
@@ -30,9 +30,9 @@
       "routeId": "route.read.9b8bf291-50de-5cb9-8b5a-48fbf88e8a67",
       "operation": ".evidence/delivery/release/paths/stop-renewal-requests--stopRenewalRequestId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_stop-renewal.json"
       ]
     },

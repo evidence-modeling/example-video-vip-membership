@@ -11,10 +11,9 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/json
+  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
-  x-evidence-role: 13995f1a-e06f-5f09-955f-098486f65417
-  x-evidence-actor: primary
+  Authorization: Bearer {{auth_primary_73c124a3c9ee0343}}
   x-evidence-asof: {{asOf_12}}
 }
 
@@ -29,10 +28,19 @@ body:json {
 assert {
   res.status: eq 422
   res.body?.code: eq "input.forbiddenField"
+  res.body?.errors?.[0]?.code: eq "input.forbiddenField"
+  res.body?.errors?.[0]?.pointer: eq "/expired_at"
+  res.body?.status: eq 422
 }
 
 script:pre-request {
   req.setBody(Object.fromEntries([["expired_at", JSON.parse("\"forged-value\"")], ["period_number", JSON.parse("2")], ["recharge_id", bru.getVar("identity_57_15")]]));
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
 }
 
 settings {
