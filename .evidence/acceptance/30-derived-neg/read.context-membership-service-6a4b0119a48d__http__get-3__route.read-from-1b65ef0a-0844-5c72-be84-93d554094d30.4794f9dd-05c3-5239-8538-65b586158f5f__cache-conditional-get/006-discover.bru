@@ -1,0 +1,39 @@
+meta {
+  name: activation-core#charge#discover
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_ecd38601e36de04f}}
+  x-evidence-asof: {{asOf_5}}
+}
+
+vars:post-response {
+  address_100_6: req.getUrl()
+  address_100_6_1: res.body?._links?.["ev:request-recharge"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_100_1", "address_100_1_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","collection","ev:child-recharges","ev:child-renewals","ev:request-recharge"],"forbidden":["ev:request-activation","ev:request-refund","ev:request-renewal"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

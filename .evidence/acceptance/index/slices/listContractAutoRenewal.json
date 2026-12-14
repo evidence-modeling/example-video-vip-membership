@@ -1,0 +1,91 @@
+{
+  "activatedByStories": [
+    "read.context-auto-renewal-858ad8d901eb"
+  ],
+  "sliceKey": "listContractAutoRenewal",
+  "tier": "happy",
+  "dependsOn": [
+    "signContractAutoRenewal"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.context-auto-renewal-858ad8d901eb",
+    "flowFolder": "10-happy-path/flow-011",
+    "stepSeq": 6,
+    "stepRef": "read.context-auto-renewal-858ad8d901eb#get-1",
+    "bruFile": "10-happy-path/flow-011/006-get-1.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.list.685bbe02-6128-5e1d-bf7a-1ac562607671",
+      "operation": ".evidence/delivery/release/paths/auto-renewals.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/contract_auto-renewalCollection.json",
+        ".evidence/delivery/release/components/schemas/contract_auto-renewalSummary.json"
+      ]
+    },
+    "rules": [],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "685bbe02-6128-5e1d-bf7a-1ac562607671",
+    "contextRef": "42eeb3c9-671f-57ec-8d84-75873a4801bb",
+    "purpose": "read",
+    "allowedRoles": [
+      "d983f38e-de18-59d6-a8be-6f782be5efcc",
+      "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "signed_at",
+        "reason": "service-time"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "d983f38e-de18-59d6-a8be-6f782be5efcc",
+      "f1006e68-25c2-5860-9d50-03ee5ea4a347"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self"
+    ],
+    "targetSlices": []
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-011",
+    "prefixFiles": [
+      "10-happy-path/flow-011/001-join.bru",
+      "10-happy-path/flow-011/002-terms.bru",
+      "10-happy-path/flow-011/003-enroll.bru",
+      "10-happy-path/flow-011/004-discover.bru",
+      "10-happy-path/flow-011/005-enabled.bru",
+      "10-happy-path/flow-011/006-get-1.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-011/001-join.bru 10-happy-path/flow-011/002-terms.bru 10-happy-path/flow-011/003-enroll.bru 10-happy-path/flow-011/004-discover.bru 10-happy-path/flow-011/005-enabled.bru 10-happy-path/flow-011/006-get-1.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": []
+  }
+}

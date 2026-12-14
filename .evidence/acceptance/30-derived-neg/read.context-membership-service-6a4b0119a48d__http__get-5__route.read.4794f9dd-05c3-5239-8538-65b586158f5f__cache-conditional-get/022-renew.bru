@@ -1,0 +1,35 @@
+meta {
+  name: renewal-core#renewed#completed-renewal-core#renew
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_ecd38601e36de04f}}
+  x-evidence-asof: {{asOf_16}}
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "completed"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_101_19", "address_101_19_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:confirmations","ev:contract","ev:result"],"forbidden":["ev:confirm-renewal"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

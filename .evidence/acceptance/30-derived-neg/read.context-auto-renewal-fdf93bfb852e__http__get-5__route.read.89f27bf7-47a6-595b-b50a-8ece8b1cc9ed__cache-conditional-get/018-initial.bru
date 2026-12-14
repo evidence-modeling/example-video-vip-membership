@@ -1,0 +1,34 @@
+meta {
+  name: read.context-auto-renewal-fdf93bfb852e__http__get-5__route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed__cache-conditional-get#check#initial
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{host}}/auto-debit-confirmations/{{capture_93_9_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_f0d9419db7fdfc6c}}
+  x-evidence-asof: {{asOf_8}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

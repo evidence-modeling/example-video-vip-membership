@@ -1,4 +1,7 @@
 {
+  "activatedByStories": [
+    "renewal-core"
+  ],
   "sliceKey": "requestRequestRenewal",
   "tier": "happy",
   "dependsOn": [
@@ -106,7 +109,11 @@
       "ev:result"
     ],
     "targetSlices": [
-      "confirmConfirmationRenewal"
+      "confirmConfirmationRenewal",
+      "read-from-request.renewalConfirmationRenewal",
+      "readConfirmationRenewal",
+      "readContractMembership",
+      "readRequestRenewal"
     ]
   },
   "bruno": {

@@ -1,0 +1,46 @@
+{
+  "type": "read_story",
+  "id": "read.context-membership-service-227907902490",
+  "title": "查阅签署视频会员订阅协议 · 会员服务协议",
+  "origin": "ai_derived",
+  "primaryContextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+  "prerequisites": [
+    {
+      "storyId": "membership-agreement"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "13995f1a-e06f-5f09-955f-098486f65417",
+      "targetEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "membership-agreement#join"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
+      "targetEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "membership-agreement#join"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "13995f1a-e06f-5f09-955f-098486f65417",
+      "targetEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "membership-agreement#join"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "63bc742d-5c24-54f1-b692-6863b5dbce7d",
+      "targetEntityRef": "f753be58-567e-55d6-b7de-2596b50e712b",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "membership-agreement#join"
+    }
+  ]
+}

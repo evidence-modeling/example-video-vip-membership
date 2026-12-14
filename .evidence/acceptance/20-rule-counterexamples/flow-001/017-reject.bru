@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/memberships/{{capture_6_1_1}}/refund
+  url: {{host}}/memberships/{{capture_13_1_1}}/refund
   body: json
   auth: none
 }
@@ -31,7 +31,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_6_7")], ["requested_minor", JSON.parse("3500")]]));
+  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_13_7")], ["requested_minor", JSON.parse("3500")]]));
 }
 
 tests {

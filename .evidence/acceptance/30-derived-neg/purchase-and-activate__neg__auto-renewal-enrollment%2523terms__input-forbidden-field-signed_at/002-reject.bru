@@ -33,7 +33,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_15_1")], ["plan_code", JSON.parse("\"video-monthly\"")], ["signed_at", JSON.parse("\"forged-value\"")]]));
+  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_22_1")], ["plan_code", JSON.parse("\"video-monthly\"")], ["signed_at", JSON.parse("\"forged-value\"")]]));
 }
 
 tests {

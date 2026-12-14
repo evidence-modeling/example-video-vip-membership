@@ -1,0 +1,31 @@
+meta {
+  name: read.context-membership-service-fdf93bfb852e__http__get-5__route.read-from-58ebb49b-dda6-5595-a446-ed3aeea11b78.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a__cache-conditional-get#check
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{host}}/memberships/{{capture_94_1_1}}/activation/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_73c124a3c9ee0343}}
+  x-evidence-asof: {{asOf_8}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

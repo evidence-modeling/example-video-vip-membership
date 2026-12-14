@@ -1,4 +1,7 @@
 {
+  "activatedByStories": [
+    "membership-agreement"
+  ],
   "sliceKey": "signContractMembership",
   "tier": "smoke",
   "dependsOn": [],
@@ -87,6 +90,12 @@
       "ev:child-refund"
     ],
     "targetSlices": [
+      "ledgerRequestRecharge",
+      "ledgerRequestRenewal",
+      "listContractMembership",
+      "read-from-contract.membershipRequestActivation",
+      "read-from-contract.membershipRequestRefund",
+      "readContractMembership",
       "requestRequestActivation",
       "requestRequestRecharge",
       "requestRequestRefund",

@@ -21,9 +21,9 @@ body:json {
 }
 
 vars:post-response {
-  address_54_5: req.getUrl()
-  address_54_5_1: res.body?._links?.["ev:request-auto-debit"]
-  identity_54_5: res.body?.id
+  address_61_5: req.getUrl()
+  address_61_5_1: res.body?._links?.["ev:request-auto-debit"]
+  identity_61_5: res.body?.id
 }
 
 assert {
@@ -32,7 +32,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_54_4", "address_54_4_1", "ev:confirm-auto-enroll", null, {"contractId":"capture_54_2_1"});
+  globalThis.followEvidenceLink("address_61_4", "address_61_4_1", "ev:confirm-auto-enroll", null, {"contractId":"capture_61_2_1"});
 }
 
 tests {

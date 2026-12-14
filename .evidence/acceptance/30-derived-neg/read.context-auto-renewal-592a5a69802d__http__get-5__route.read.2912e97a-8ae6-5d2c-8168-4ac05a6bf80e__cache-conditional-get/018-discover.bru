@@ -1,0 +1,40 @@
+meta {
+  name: cooling-off-refund-core#refund#discover
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_ecd38601e36de04f}}
+  x-evidence-asof: {{asOf_12}}
+}
+
+vars:post-response {
+  address_98_18: req.getUrl()
+  address_98_18_1: res.body?._links?.["ev:confirm-refund"]
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "open"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_98_17", "address_98_17_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:confirm-refund"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

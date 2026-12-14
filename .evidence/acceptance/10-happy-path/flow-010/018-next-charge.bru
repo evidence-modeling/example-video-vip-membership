@@ -1,0 +1,35 @@
+meta {
+  name: renewal-core/@debit-proof/next-auto-debit#next-paid#completed-renewal-core#next-charge
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_ecd38601e36de04f}}
+  x-evidence-asof: {{asOf_15}}
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "completed"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_11_15", "address_11_15_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:result"],"forbidden":["ev:request-activation","ev:request-refund","ev:request-renewal"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

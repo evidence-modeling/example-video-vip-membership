@@ -1,4 +1,7 @@
 {
+  "activatedByStories": [
+    "activation-core"
+  ],
   "sliceKey": "confirmConfirmationActivation",
   "tier": "happy",
   "dependsOn": [
@@ -114,6 +117,9 @@
       "ev:request-renewal"
     ],
     "targetSlices": [
+      "readConfirmationActivation",
+      "readContractMembership",
+      "readRequestActivation",
       "requestRequestRefund",
       "requestRequestRenewal"
     ]

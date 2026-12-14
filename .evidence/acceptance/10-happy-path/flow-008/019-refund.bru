@@ -1,0 +1,45 @@
+meta {
+  name: cooling-off-refund-core#refund
+  type: http
+  seq: 19
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_ecd38601e36de04f}}
+  x-evidence-asof: {{asOf_12}}
+}
+
+body:json {
+  {}
+}
+
+vars:post-response {
+  identity_9_19: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.confirmed_at: eq "2026-06-03T10:00:00Z"
+  res.body?.original_transaction_id: eq "txn-first-period"
+  res.body?.refunded_minor: eq 3000
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_9_18", "address_9_18_1", "ev:confirm-refund", null, {"contractId":"capture_9_1_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract","ev:request"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

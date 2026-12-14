@@ -1,4 +1,7 @@
 {
+  "activatedByStories": [
+    "auto-renewal-enrollment"
+  ],
   "sliceKey": "confirmConfirmationAutoEnroll",
   "tier": "happy",
   "dependsOn": [
@@ -83,8 +86,8 @@
     ],
     "capabilities": [],
     "readAllowedRoles": [
-      "f1006e68-25c2-5860-9d50-03ee5ea4a347",
-      "d983f38e-de18-59d6-a8be-6f782be5efcc"
+      "d983f38e-de18-59d6-a8be-6f782be5efcc",
+      "f1006e68-25c2-5860-9d50-03ee5ea4a347"
     ]
   },
   "navigation": {
@@ -97,6 +100,9 @@
       "ev:request-stop-renewal"
     ],
     "targetSlices": [
+      "readConfirmationAutoEnroll",
+      "readContractAutoRenewal",
+      "readRequestAutoEnroll",
       "requestRequestAutoDebit",
       "requestRequestStopRenewal"
     ]

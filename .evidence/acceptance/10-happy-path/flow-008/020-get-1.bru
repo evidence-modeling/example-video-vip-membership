@@ -1,0 +1,30 @@
+meta {
+  name: read.context-auto-renewal-592a5a69802d#get-1
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{host}}/auto-renewals/{{capture_9_2_1}}/stop-renewal
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_f0d9419db7fdfc6c}}
+  x-evidence-asof: {{asOf_12}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

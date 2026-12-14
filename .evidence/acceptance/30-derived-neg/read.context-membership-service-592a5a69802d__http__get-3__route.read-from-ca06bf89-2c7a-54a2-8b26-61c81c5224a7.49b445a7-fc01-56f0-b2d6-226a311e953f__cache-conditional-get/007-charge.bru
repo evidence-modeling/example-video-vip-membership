@@ -1,0 +1,47 @@
+meta {
+  name: activation-core#charge
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_ecd38601e36de04f}}
+  x-evidence-asof: {{asOf_5}}
+}
+
+body:json {
+  {}
+}
+
+vars:post-response {
+  capture_97_7_1: res.body?.id
+  address_97_7: req.getUrl()
+  address_97_7_1: res.headers.location
+  identity_97_7: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.expired_at: eq "2026-06-02T08:45:00Z"
+  res.body?.started_at: eq "2026-06-01T08:45:00Z"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_97_6", "address_97_6_1", "ev:request-recharge", null, {"contractId":"capture_97_1_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract"],"forbidden":["ev:request-activation","ev:request-refund","ev:request-renewal"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,4 +1,7 @@
 {
+  "activatedByStories": [
+    "cooling-off-refund-core"
+  ],
   "sliceKey": "requestRequestRefund",
   "tier": "happy",
   "dependsOn": [
@@ -114,7 +117,11 @@
       "ev:result"
     ],
     "targetSlices": [
-      "confirmConfirmationRefund"
+      "confirmConfirmationRefund",
+      "read-from-request.refundConfirmationRefund",
+      "readConfirmationRefund",
+      "readContractMembership",
+      "readRequestRefund"
     ]
   },
   "bruno": {

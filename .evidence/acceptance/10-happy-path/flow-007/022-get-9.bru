@@ -1,0 +1,30 @@
+meta {
+  name: read.context-membership-service-fdf93bfb852e#get-9
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{host}}/activation-requests/{{capture_8_11_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_73c124a3c9ee0343}}
+  x-evidence-asof: {{asOf_8}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

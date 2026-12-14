@@ -1,0 +1,34 @@
+meta {
+  name: read.context-auto-renewal-592a5a69802d__http__get-3__route.read-from-9b8bf291-50de-5cb9-8b5a-48fbf88e8a67.2912e97a-8ae6-5d2c-8168-4ac05a6bf80e__cache-conditional-get#check#initial
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{host}}/auto-renewals/{{capture_96_2_1}}/stop-renewal/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_f0d9419db7fdfc6c}}
+  x-evidence-asof: {{asOf_12}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

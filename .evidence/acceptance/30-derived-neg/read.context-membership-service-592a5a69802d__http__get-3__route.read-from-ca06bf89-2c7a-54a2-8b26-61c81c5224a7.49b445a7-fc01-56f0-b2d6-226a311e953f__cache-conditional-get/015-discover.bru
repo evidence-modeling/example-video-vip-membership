@@ -1,0 +1,40 @@
+meta {
+  name: stop-auto-renewal#stopped#discover
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_f0d9419db7fdfc6c}}
+  x-evidence-asof: {{asOf_10}}
+}
+
+vars:post-response {
+  address_97_15: req.getUrl()
+  address_97_15_1: res.body?._links?.["ev:confirm-stop-renewal"]
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "open"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_97_14", "address_97_14_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:confirm-stop-renewal"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

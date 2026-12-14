@@ -29,8 +29,8 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["period_number", JSON.parse("2")], ["recharge_id", bru.getVar("identity_73_15")]]));
-  globalThis.followEvidenceLink("address_73_1", "address_73_1_3", "ev:request-renewal", null, {"contractId":"capture_73_1_1"});
+  req.setBody(Object.fromEntries([["period_number", JSON.parse("2")], ["recharge_id", bru.getVar("identity_80_15")]]));
+  globalThis.followEvidenceLink("address_80_1", "address_80_1_3", "ev:request-renewal", null, {"contractId":"capture_80_1_1"});
 }
 
 tests {

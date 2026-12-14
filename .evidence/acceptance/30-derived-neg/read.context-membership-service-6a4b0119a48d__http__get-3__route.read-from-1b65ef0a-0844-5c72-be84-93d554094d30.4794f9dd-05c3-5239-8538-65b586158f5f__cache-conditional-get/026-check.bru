@@ -1,0 +1,31 @@
+meta {
+  name: read.context-membership-service-6a4b0119a48d__http__get-3__route.read-from-1b65ef0a-0844-5c72-be84-93d554094d30.4794f9dd-05c3-5239-8538-65b586158f5f__cache-conditional-get#check
+  type: http
+  seq: 26
+}
+
+get {
+  url: {{host}}/renewal-requests/{{capture_100_19_1}}/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_73c124a3c9ee0343}}
+  x-evidence-asof: {{asOf_16}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

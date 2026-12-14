@@ -1,0 +1,51 @@
+meta {
+  name: activation-core/@debit-proof/first-auto-debit#debit
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_f0d9419db7fdfc6c}}
+  x-evidence-asof: {{asOf_6}}
+}
+
+body:json {
+  {
+    "recharge_id": "purchase-and-activate-charge"
+  }
+}
+
+vars:post-response {
+  capture_10_8_1: res.body?.id
+  identity_10_8: res.body?.id
+  collection_10_8: req.getUrl()
+}
+
+assert {
+  res.status: eq 201
+  res.body?.expired_at: eq "2026-06-02T08:50:00Z"
+  res.body?.started_at: eq "2026-06-01T08:50:00Z"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_10_7")]]));
+  globalThis.followEvidenceLink("address_10_5", "address_10_5_1", "ev:request-auto-debit", null, {"contractId":"capture_10_2_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract"],"forbidden":["ev:confirm-auto-debit"],"curieHref":"https://evidence.local/rels/{rel}"});
+  evidenceChecks.value("$[\"authorization_id\"]", () => res.body?.authorization_id, () => bru.getVar("identity_10_5"), true);
+  evidenceChecks.value("$[\"recharge_id\"]", () => res.body?.recharge_id, () => bru.getVar("identity_10_7"), true);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

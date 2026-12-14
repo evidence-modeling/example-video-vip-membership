@@ -1,0 +1,146 @@
+{
+  "activatedByStories": [
+    "read.context-membership-service-fdf93bfb852e"
+  ],
+  "sliceKey": "readRequestRecharge",
+  "tier": "happy",
+  "dependsOn": [
+    "confirmConfirmationAutoDebit",
+    "requestRequestRecharge"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.context-membership-service-fdf93bfb852e",
+    "flowFolder": "10-happy-path/flow-007",
+    "stepSeq": 24,
+    "stepRef": "read.context-membership-service-fdf93bfb852e#get-11",
+    "bruFile": "10-happy-path/flow-007/024-get-11.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "operation": ".evidence/delivery/release/paths/recharges--rechargeId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/request_recharge.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.request.recharge-deadline",
+        "file": ".evidence/model/rules/rule--request-recharge-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
+      ],
+      "variationPointIds": [
+        "vp.capability.4bedbc80-0c2a-5cdd-83ba-79a773c95fbb.5a519521-61de-5f6d-8198-97ac3ef6ab99"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+    "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+    "purpose": "read",
+    "allowedRoles": [
+      "13995f1a-e06f-5f09-955f-098486f65417",
+      "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "13995f1a-e06f-5f09-955f-098486f65417",
+      "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:result",
+      "ev:request-activation",
+      "ev:request-refund",
+      "ev:request-renewal"
+    ],
+    "targetSlices": [
+      "readConfirmationAutoDebit",
+      "readContractMembership",
+      "requestRequestActivation",
+      "requestRequestRefund",
+      "requestRequestRenewal"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-007",
+    "prefixFiles": [
+      "10-happy-path/flow-007/001-join.bru",
+      "10-happy-path/flow-007/002-terms.bru",
+      "10-happy-path/flow-007/003-enroll.bru",
+      "10-happy-path/flow-007/004-discover.bru",
+      "10-happy-path/flow-007/005-enabled.bru",
+      "10-happy-path/flow-007/006-discover.bru",
+      "10-happy-path/flow-007/007-charge.bru",
+      "10-happy-path/flow-007/008-debit.bru",
+      "10-happy-path/flow-007/009-paid.bru",
+      "10-happy-path/flow-007/010-charge.bru",
+      "10-happy-path/flow-007/011-activate.bru",
+      "10-happy-path/flow-007/012-discover.bru",
+      "10-happy-path/flow-007/013-activated.bru",
+      "10-happy-path/flow-007/014-get-1.bru",
+      "10-happy-path/flow-007/015-get-2.bru",
+      "10-happy-path/flow-007/016-get-3.bru",
+      "10-happy-path/flow-007/017-get-4.bru",
+      "10-happy-path/flow-007/018-get-5.bru",
+      "10-happy-path/flow-007/019-get-6.bru",
+      "10-happy-path/flow-007/020-get-7.bru",
+      "10-happy-path/flow-007/021-get-8.bru",
+      "10-happy-path/flow-007/022-get-9.bru",
+      "10-happy-path/flow-007/023-get-10.bru",
+      "10-happy-path/flow-007/024-get-11.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-join.bru 10-happy-path/flow-007/002-terms.bru 10-happy-path/flow-007/003-enroll.bru 10-happy-path/flow-007/004-discover.bru 10-happy-path/flow-007/005-enabled.bru 10-happy-path/flow-007/006-discover.bru 10-happy-path/flow-007/007-charge.bru 10-happy-path/flow-007/008-debit.bru 10-happy-path/flow-007/009-paid.bru 10-happy-path/flow-007/010-charge.bru 10-happy-path/flow-007/011-activate.bru 10-happy-path/flow-007/012-discover.bru 10-happy-path/flow-007/013-activated.bru 10-happy-path/flow-007/014-get-1.bru 10-happy-path/flow-007/015-get-2.bru 10-happy-path/flow-007/016-get-3.bru 10-happy-path/flow-007/017-get-4.bru 10-happy-path/flow-007/018-get-5.bru 10-happy-path/flow-007/019-get-6.bru 10-happy-path/flow-007/020-get-7.bru 10-happy-path/flow-007/021-get-8.bru 10-happy-path/flow-007/022-get-9.bru 10-happy-path/flow-007/023-get-10.bru 10-happy-path/flow-007/024-get-11.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": [
+      {
+        "id": "purchase-and-activate__http__charge__route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8__auth-unauthenticated",
+        "folder": "30-derived-neg/purchase-and-activate__http__charge__route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+        "sourceFlowId": "purchase-and-activate",
+        "sourceStepRef": "activation-core#charge",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/purchase-and-activate__http__charge__route.read.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8__auth-unauthenticated --env test --bail)"
+      }
+    ]
+  }
+}

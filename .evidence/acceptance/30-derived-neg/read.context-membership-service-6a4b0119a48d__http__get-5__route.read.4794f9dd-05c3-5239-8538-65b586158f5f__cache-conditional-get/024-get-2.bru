@@ -1,0 +1,30 @@
+meta {
+  name: read.context-membership-service-6a4b0119a48d#get-2
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{host}}/memberships/{{capture_101_1_1}}/renewals
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_ecd38601e36de04f}}
+  x-evidence-asof: {{asOf_16}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

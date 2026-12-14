@@ -1,4 +1,8 @@
 {
+  "activatedByStories": [
+    "activation-core",
+    "renewal-core"
+  ],
   "sliceKey": "requestRequestRecharge",
   "tier": "happy",
   "dependsOn": [
@@ -99,6 +103,9 @@
       "ev:request-renewal"
     ],
     "targetSlices": [
+      "readConfirmationAutoDebit",
+      "readContractMembership",
+      "readRequestRecharge",
       "requestRequestActivation",
       "requestRequestRefund",
       "requestRequestRenewal"

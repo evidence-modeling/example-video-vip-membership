@@ -17,8 +17,8 @@ headers {
 }
 
 vars:post-response {
-  address_36_6: req.getUrl()
-  address_36_6_1: res.body?._links?.["ev:request-recharge"]
+  address_43_6: req.getUrl()
+  address_43_6_1: res.body?._links?.["ev:request-recharge"]
 }
 
 assert {
@@ -26,7 +26,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_36_1", "address_36_1_1", null);
+  globalThis.followEvidenceLink("address_43_1", "address_43_1_1", null);
 }
 
 tests {

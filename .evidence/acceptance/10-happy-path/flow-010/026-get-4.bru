@@ -1,0 +1,30 @@
+meta {
+  name: read.context-membership-service-6a4b0119a48d#get-4
+  type: http
+  seq: 26
+}
+
+get {
+  url: {{host}}/renewal-requests/{{capture_11_19_1}}/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_ecd38601e36de04f}}
+  x-evidence-asof: {{asOf_16}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

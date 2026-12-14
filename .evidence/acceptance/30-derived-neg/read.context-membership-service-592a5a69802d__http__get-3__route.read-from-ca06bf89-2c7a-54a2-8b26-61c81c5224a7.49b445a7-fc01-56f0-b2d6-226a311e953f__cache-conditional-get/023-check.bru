@@ -1,0 +1,31 @@
+meta {
+  name: read.context-membership-service-592a5a69802d__http__get-3__route.read-from-ca06bf89-2c7a-54a2-8b26-61c81c5224a7.49b445a7-fc01-56f0-b2d6-226a311e953f__cache-conditional-get#check
+  type: http
+  seq: 23
+}
+
+get {
+  url: {{host}}/memberships/{{capture_97_1_1}}/refund/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_73c124a3c9ee0343}}
+  x-evidence-asof: {{asOf_12}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

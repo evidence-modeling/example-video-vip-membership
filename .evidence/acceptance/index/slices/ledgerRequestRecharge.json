@@ -1,0 +1,112 @@
+{
+  "activatedByStories": [
+    "read.context-membership-service-fdf93bfb852e"
+  ],
+  "sliceKey": "ledgerRequestRecharge",
+  "tier": "happy",
+  "dependsOn": [
+    "signContractMembership"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.context-membership-service-fdf93bfb852e",
+    "flowFolder": "10-happy-path/flow-007",
+    "stepSeq": 14,
+    "stepRef": "read.context-membership-service-fdf93bfb852e#get-1",
+    "bruFile": "10-happy-path/flow-007/014-get-1.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.ledger.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+      "operation": ".evidence/delivery/release/paths/memberships--contractId--recharges.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/request_rechargeCollection.json",
+        ".evidence/delivery/release/components/schemas/request_rechargeSummary.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.request.recharge-deadline",
+        "file": ".evidence/model/rules/rule--request-recharge-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.9e14a0e1-fc58-5680-839b-bee1cb5ef3f8"
+      ],
+      "variationPointIds": [
+        "vp.capability.4bedbc80-0c2a-5cdd-83ba-79a773c95fbb.5a519521-61de-5f6d-8198-97ac3ef6ab99"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "9e14a0e1-fc58-5680-839b-bee1cb5ef3f8",
+    "contextRef": "4bedbc80-0c2a-5cdd-83ba-79a773c95fbb",
+    "purpose": "read",
+    "allowedRoles": [
+      "13995f1a-e06f-5f09-955f-098486f65417",
+      "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "13995f1a-e06f-5f09-955f-098486f65417",
+      "63bc742d-5c24-54f1-b692-6863b5dbce7d"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self"
+    ],
+    "targetSlices": []
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-007",
+    "prefixFiles": [
+      "10-happy-path/flow-007/001-join.bru",
+      "10-happy-path/flow-007/002-terms.bru",
+      "10-happy-path/flow-007/003-enroll.bru",
+      "10-happy-path/flow-007/004-discover.bru",
+      "10-happy-path/flow-007/005-enabled.bru",
+      "10-happy-path/flow-007/006-discover.bru",
+      "10-happy-path/flow-007/007-charge.bru",
+      "10-happy-path/flow-007/008-debit.bru",
+      "10-happy-path/flow-007/009-paid.bru",
+      "10-happy-path/flow-007/010-charge.bru",
+      "10-happy-path/flow-007/011-activate.bru",
+      "10-happy-path/flow-007/012-discover.bru",
+      "10-happy-path/flow-007/013-activated.bru",
+      "10-happy-path/flow-007/014-get-1.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-join.bru 10-happy-path/flow-007/002-terms.bru 10-happy-path/flow-007/003-enroll.bru 10-happy-path/flow-007/004-discover.bru 10-happy-path/flow-007/005-enabled.bru 10-happy-path/flow-007/006-discover.bru 10-happy-path/flow-007/007-charge.bru 10-happy-path/flow-007/008-debit.bru 10-happy-path/flow-007/009-paid.bru 10-happy-path/flow-007/010-charge.bru 10-happy-path/flow-007/011-activate.bru 10-happy-path/flow-007/012-discover.bru 10-happy-path/flow-007/013-activated.bru 10-happy-path/flow-007/014-get-1.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": []
+  }
+}

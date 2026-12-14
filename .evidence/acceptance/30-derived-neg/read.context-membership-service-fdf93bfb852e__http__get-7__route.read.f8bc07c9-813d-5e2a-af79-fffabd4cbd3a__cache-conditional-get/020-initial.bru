@@ -1,0 +1,34 @@
+meta {
+  name: read.context-membership-service-fdf93bfb852e__http__get-7__route.read.f8bc07c9-813d-5e2a-af79-fffabd4cbd3a__cache-conditional-get#check#initial
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{host}}/activation-confirmations/{{capture_95_13_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_73c124a3c9ee0343}}
+  x-evidence-asof: {{asOf_8}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

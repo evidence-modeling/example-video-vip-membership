@@ -28,8 +28,8 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_32_7")]]));
-  globalThis.followEvidenceLink("address_32_5", "address_32_5_1", "ev:request-auto-debit", null, {"contractId":"capture_32_2_1"});
+  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_39_7")]]));
+  globalThis.followEvidenceLink("address_39_5", "address_39_5_1", "ev:request-auto-debit", null, {"contractId":"capture_39_2_1"});
 }
 
 tests {

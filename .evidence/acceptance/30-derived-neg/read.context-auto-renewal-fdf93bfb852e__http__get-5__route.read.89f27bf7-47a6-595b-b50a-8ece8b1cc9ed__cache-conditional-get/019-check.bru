@@ -1,0 +1,31 @@
+meta {
+  name: read.context-auto-renewal-fdf93bfb852e__http__get-5__route.read.89f27bf7-47a6-595b-b50a-8ece8b1cc9ed__cache-conditional-get#check
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{host}}/auto-debit-confirmations/{{capture_93_9_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_f0d9419db7fdfc6c}}
+  x-evidence-asof: {{asOf_8}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,31 @@
+meta {
+  name: read.context-auto-renewal-858ad8d901eb__http__get-5__route.read-from-b30e9ad4-4c8d-552f-81b1-4924aeea7e32.da71f9a0-1572-5ad1-8941-80b3e4507dff__cache-conditional-get#check
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{host}}/auto-renewals/{{capture_102_2_1}}/auto-enroll/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_f0d9419db7fdfc6c}}
+  x-evidence-asof: {{asOf_4}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/auto-renewals/{{capture_34_2_1}}/auto-debits
+  url: {{host}}/auto-renewals/{{capture_41_2_1}}/auto-debits
   body: json
   auth: none
 }
@@ -32,7 +32,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["expired_at", JSON.parse("\"forged-value\"")], ["recharge_id", bru.getVar("identity_34_7")]]));
+  req.setBody(Object.fromEntries([["expired_at", JSON.parse("\"forged-value\"")], ["recharge_id", bru.getVar("identity_41_7")]]));
 }
 
 tests {

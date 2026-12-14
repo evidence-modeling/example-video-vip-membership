@@ -24,10 +24,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_72_17_1: res.body?.id
-  address_72_17: req.getUrl()
-  address_72_17_1: res.headers.location
-  identity_72_17: res.body?.id
+  capture_79_17_1: res.body?.id
+  address_79_17: req.getUrl()
+  address_79_17_1: res.headers.location
+  identity_79_17: res.body?.id
 }
 
 assert {
@@ -38,13 +38,13 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_72_7")], ["requested_minor", JSON.parse("3000")]]));
-  globalThis.followEvidenceLink("address_72_1", "address_72_1_3", "ev:request-refund", null, {"contractId":"capture_72_1_1"});
+  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_79_7")], ["requested_minor", JSON.parse("3000")]]));
+  globalThis.followEvidenceLink("address_79_1", "address_79_1_3", "ev:request-refund", null, {"contractId":"capture_79_1_1"});
 }
 
 tests {
   evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract"],"forbidden":["ev:confirm-refund"],"curieHref":"https://evidence.local/rels/{rel}"});
-  evidenceChecks.value("$[\"recharge_id\"]", () => res.body?.recharge_id, () => bru.getVar("identity_72_7"), true);
+  evidenceChecks.value("$[\"recharge_id\"]", () => res.body?.recharge_id, () => bru.getVar("identity_79_7"), true);
 }
 
 settings {

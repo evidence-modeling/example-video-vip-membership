@@ -1,4 +1,7 @@
 {
+  "activatedByStories": [
+    "activation-core"
+  ],
   "sliceKey": "requestRequestActivation",
   "tier": "happy",
   "dependsOn": [
@@ -168,7 +171,11 @@
       "ev:result"
     ],
     "targetSlices": [
-      "confirmConfirmationActivation"
+      "confirmConfirmationActivation",
+      "read-from-request.activationConfirmationActivation",
+      "readConfirmationActivation",
+      "readContractMembership",
+      "readRequestActivation"
     ]
   },
   "bruno": {
