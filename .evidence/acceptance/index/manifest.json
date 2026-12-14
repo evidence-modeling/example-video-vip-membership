@@ -31,7 +31,7 @@
   "model": {
     "id": "video-vip-membership",
     "name": "在线视频会员订阅与自动续费",
-    "digest": "sha256:64cb322700b902ebb0690c592d1d6185383f93d7b2f0224c198be2c72ae8d25b",
+    "digest": "sha256:04c138157729b1bbd265c6e7aea14dced73eee2b491e1d106dcebc5f8dcd4058",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -436,7 +436,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:00ec0d692b9cbac5f1b90860e89b3836950f8578cbd70cab51142e81801229c0",
+      "digest": "sha256:9ac587dad7fa016882cd39b828ce96884ac5de5c5ad44ad0120cb24f6c7cea83",
       "file": ".evidence/acceptance/index/slices/read-from-contract.membershipRequestRefund.json"
     },
     {
@@ -761,7 +761,7 @@
         "requestRequestRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:65c7ccc506050e1d054c3583034feb96c88af5a423b53dfdfd8087ee05c3c5ff",
+      "digest": "sha256:73fadca33bb5c10b25e9cc3ccdd6112f121e532d672d54c8863c380041bbe28d",
       "file": ".evidence/acceptance/index/slices/readRequestRefund.json"
     },
     {
@@ -887,7 +887,7 @@
         "signContractMembership"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f17f518ce7a9f1e29b693f7a528470747101c6d58fd3ef39152a773a251210ad",
+      "digest": "sha256:7428eeb6ed11fab91546ca6f526a5462f6165f8327e1c6fbef676454c76c47b4",
       "file": ".evidence/acceptance/index/slices/requestRequestRefund.json"
     },
     {

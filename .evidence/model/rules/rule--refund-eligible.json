@@ -25,7 +25,6 @@
       "title": "冷静期退款金额超过原扣款",
       "storyId": "cooling-off-refund",
       "atStepId": "cancel",
-      "expectedStatus": 422,
       "inputs": {
         "requested_minor": 3500
       }

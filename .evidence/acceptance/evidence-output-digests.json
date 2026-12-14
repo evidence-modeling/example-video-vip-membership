@@ -1518,7 +1518,7 @@
   "collection.bru": "5218032511bb43a76fa41f0e19da1de085cde4888d52674ad5bc81a924f834b0",
   "environments/test.bru": "d911f98d4ab7945bee69a1306f1287e5670b321c878434f7a34518cd01399726",
   "evidence-acceptance.json": "f507711fd73823f675eb55fa805fd5c5906908fa75e8979907cbab74467d8d02",
-  "index/manifest.json": "d444dfaf564accdfd7934357f9a01ac9c3c2abb9a1d3a13d165cdee76458a08b",
+  "index/manifest.json": "2220b43cc3f51ba2e6632776494dddfe1ced09e9ce5cab186aa0e7778094992b",
   "index/slices/confirmConfirmationActivation.json": "636e8b11124dbc6cc9b00aa1c62b50563c7aad678b7819d2090ee94bcf76cdfb",
   "index/slices/confirmConfirmationAutoDebit.json": "d6aae7be87d0da1f8107f764e8eeac023ea37ef13690a5bd2c9d1db72e70f8f1",
   "index/slices/confirmConfirmationAutoEnroll.json": "f944a73bf4614307c05399bef6ac8acef38525eabeb26830ae74b33f6584ecd0",
