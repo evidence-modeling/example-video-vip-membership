@@ -18,8 +18,7 @@
         "id": "purchase-and-activate-join",
         "plan_days": 30,
         "fee_minor": 3000,
-        "plan_code": "video-monthly",
-        "signed_at": "2026-06-01T08:00:00Z"
+        "plan_code": "video-monthly"
       },
       "narration": "个人会员（订阅用户）与会员服务商（视频服务商）签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。"
     }

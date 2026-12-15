@@ -17,8 +17,7 @@
       "values": {
         "id": "purchase-and-activate-terms",
         "membership_id": "purchase-and-activate-join",
-        "plan_code": "video-monthly",
-        "signed_at": "2026-06-01T08:05:00Z"
+        "plan_code": "video-monthly"
       },
       "narration": "续费订户（订阅用户）与续费服务商（视频服务商）签署《自动续费服务规则》。规则关联同一份《视频会员订阅协议》，适用于其中的月度套餐。"
     },
@@ -32,9 +31,7 @@
       "asOf": "2026-06-01T08:10:00Z",
       "basedOn": ["terms"],
       "values": {
-        "id": "purchase-and-activate-enroll",
-        "started_at": "2026-06-01T08:10:00Z",
-        "expired_at": "2026-06-02T08:10:00Z"
+        "id": "purchase-and-activate-enroll"
       },
       "narration": "续费订户按《自动续费服务规则》向续费服务商提交《自动续费开通申请》，请求开通自动续费。申请有效至6月2日 08:10（UTC）。"
     },
@@ -48,8 +45,7 @@
       "asOf": "2026-06-01T08:15:00Z",
       "basedOn": ["enroll"],
       "values": {
-        "id": "purchase-and-activate-enabled",
-        "confirmed_at": "2026-06-01T08:15:00Z"
+        "id": "purchase-and-activate-enabled"
       },
       "narration": "续费服务商受理《自动续费开通申请》，向续费订户出具《自动续费开通确认》。这份授权自6月1日 08:15（UTC）生效。"
     }
