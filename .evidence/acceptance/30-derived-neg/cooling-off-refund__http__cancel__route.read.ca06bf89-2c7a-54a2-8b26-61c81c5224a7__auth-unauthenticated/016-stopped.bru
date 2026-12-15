@@ -21,7 +21,7 @@ body:json {
 }
 
 vars:post-response {
-  identity_75_16: res.body?.id
+  identity_76_16: res.body?.id
 }
 
 assert {
@@ -30,12 +30,12 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_75_15", "address_75_15_1", "ev:confirm-stop-renewal", null, {"contractId":"capture_75_2_1"});
+  globalThis.followEvidenceLink("address_76_15", "address_76_15_1", "ev:confirm-stop-renewal", null, {"contractId":"capture_76_2_1"});
 }
 
 tests {
   evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract","ev:request"],"curieHref":"https://evidence.local/rels/{rel}"});
-  evidenceChecks.value("$[\"authorization_id\"]", () => res.body?.authorization_id, () => bru.getVar("identity_75_5"), true);
+  evidenceChecks.value("$[\"authorization_id\"]", () => res.body?.authorization_id, () => bru.getVar("identity_76_5"), true);
 }
 
 settings {

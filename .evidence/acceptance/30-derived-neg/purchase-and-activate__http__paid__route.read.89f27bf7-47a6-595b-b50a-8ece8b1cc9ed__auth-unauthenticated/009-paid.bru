@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/auto-debit-requests/{{capture_48_8_1}}/confirmation
+  url: {{host}}/auto-debit-requests/{{capture_49_8_1}}/confirmation
   body: json
   auth: none
 }
@@ -21,9 +21,9 @@ body:json {
 }
 
 vars:post-response {
-  address_48_9: req.getUrl()
-  address_48_9_1: res.headers.location
-  identity_48_9: res.body?.id
+  address_49_9: req.getUrl()
+  address_49_9_1: res.headers.location
+  identity_49_9: res.body?.id
 }
 
 assert {
@@ -35,7 +35,7 @@ assert {
 
 tests {
   evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract","ev:request"],"curieHref":"https://evidence.local/rels/{rel}"});
-  evidenceChecks.value("$[\"recharge_id\"]", () => res.body?.recharge_id, () => bru.getVar("identity_48_7"), true);
+  evidenceChecks.value("$[\"recharge_id\"]", () => res.body?.recharge_id, () => bru.getVar("identity_49_7"), true);
 }
 
 settings {

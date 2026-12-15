@@ -29,8 +29,8 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_70_7")], ["requested_minor", JSON.parse("3000")]]));
-  globalThis.followEvidenceLink("address_70_1", "address_70_1_3", "ev:request-refund", null, {"contractId":"capture_70_1_1"});
+  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_71_7")], ["requested_minor", JSON.parse("3000")]]));
+  globalThis.followEvidenceLink("address_71_1", "address_71_1_3", "ev:request-refund", null, {"contractId":"capture_71_1_1"});
 }
 
 tests {

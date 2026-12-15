@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/memberships/{{capture_81_1_1}}/renewals
+  url: {{host}}/memberships/{{capture_82_1_1}}/renewals
   body: json
   auth: none
 }
@@ -31,7 +31,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_81_15")]]));
+  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_82_15")]]));
 }
 
 tests {

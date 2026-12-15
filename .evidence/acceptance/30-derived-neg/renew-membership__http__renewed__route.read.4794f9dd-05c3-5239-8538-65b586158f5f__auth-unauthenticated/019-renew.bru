@@ -24,10 +24,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_90_19_1: res.body?.id
-  address_90_19: req.getUrl()
-  address_90_19_1: res.headers.location
-  identity_90_19: res.body?.id
+  capture_91_19_1: res.body?.id
+  address_91_19: req.getUrl()
+  address_91_19_1: res.headers.location
+  identity_91_19: res.body?.id
 }
 
 assert {
@@ -38,13 +38,13 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["period_number", JSON.parse("2")], ["recharge_id", bru.getVar("identity_90_15")]]));
-  globalThis.followEvidenceLink("address_90_1", "address_90_1_3", "ev:request-renewal", null, {"contractId":"capture_90_1_1"});
+  req.setBody(Object.fromEntries([["period_number", JSON.parse("2")], ["recharge_id", bru.getVar("identity_91_15")]]));
+  globalThis.followEvidenceLink("address_91_1", "address_91_1_3", "ev:request-renewal", null, {"contractId":"capture_91_1_1"});
 }
 
 tests {
   evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract"],"forbidden":["ev:confirm-renewal"],"curieHref":"https://evidence.local/rels/{rel}"});
-  evidenceChecks.value("$[\"recharge_id\"]", () => res.body?.recharge_id, () => bru.getVar("identity_90_15"), true);
+  evidenceChecks.value("$[\"recharge_id\"]", () => res.body?.recharge_id, () => bru.getVar("identity_91_15"), true);
 }
 
 settings {

@@ -21,10 +21,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_73_14_1: res.body?.id
-  address_73_14: req.getUrl()
-  address_73_14_1: res.headers.location
-  identity_73_14: res.body?.id
+  capture_74_14_1: res.body?.id
+  address_74_14: req.getUrl()
+  address_74_14_1: res.headers.location
+  identity_74_14: res.body?.id
 }
 
 assert {
@@ -34,7 +34,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_73_2", "address_73_2_2", "ev:request-stop-renewal", null, {"contractId":"capture_73_2_1"});
+  globalThis.followEvidenceLink("address_74_2", "address_74_2_2", "ev:request-stop-renewal", null, {"contractId":"capture_74_2_1"});
 }
 
 tests {

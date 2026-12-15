@@ -24,10 +24,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_59_2_1: res.body?.id
-  address_59_2: req.getUrl()
-  address_59_2_1: res.body?._links?.["ev:request-auto-enroll"]
-  identity_59_2: res.body?.id
+  capture_60_2_1: res.body?.id
+  address_60_2: req.getUrl()
+  address_60_2_1: res.body?._links?.["ev:request-auto-enroll"]
+  identity_60_2: res.body?.id
 }
 
 assert {
@@ -37,12 +37,12 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_59_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
+  req.setBody(Object.fromEntries([["membership_id", bru.getVar("identity_60_1")], ["plan_code", JSON.parse("\"video-monthly\"")]]));
 }
 
 tests {
   evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","collection","ev:child-auto-debits","ev:request-auto-enroll","ev:request-stop-renewal"],"forbidden":["ev:request-auto-debit"],"curieHref":"https://evidence.local/rels/{rel}"});
-  evidenceChecks.value("$[\"membership_id\"]", () => res.body?.membership_id, () => bru.getVar("identity_59_1"), true);
+  evidenceChecks.value("$[\"membership_id\"]", () => res.body?.membership_id, () => bru.getVar("identity_60_1"), true);
 }
 
 settings {

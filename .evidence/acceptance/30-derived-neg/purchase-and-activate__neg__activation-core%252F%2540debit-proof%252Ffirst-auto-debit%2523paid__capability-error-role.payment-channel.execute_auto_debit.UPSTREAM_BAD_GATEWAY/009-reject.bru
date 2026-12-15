@@ -1,0 +1,40 @@
+meta {
+  name: purchase-and-activate__neg__activation-core%2F%40debit-proof%2Ffirst-auto-debit%23paid__capability-error-role.payment-channel.execute_auto_debit.UPSTREAM_BAD_GATEWAY#reject
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{host}}/auto-debit-requests/{{capture_48_8_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_7ffd135da6d4990f}}
+  x-evidence-asof: {{asOf_7}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 502
+  res.body?.capabilityRef?.errorCode: eq "UPSTREAM_BAD_GATEWAY"
+  res.body?.capabilityRef?.operation: eq "execute_auto_debit"
+  res.body?.capabilityRef?.retryable: eq true
+  res.body?.capabilityRef?.roleRef: eq "acd5f879-abfa-5b3e-a716-fd82f0f42158"
+  res.body?.code: eq "capability.rejected"
+  res.body?.status: eq 502
+}
+
+tests {
+  evidenceChecks.response(502);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

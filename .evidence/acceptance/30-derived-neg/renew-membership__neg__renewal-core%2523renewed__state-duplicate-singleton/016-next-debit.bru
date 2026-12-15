@@ -23,8 +23,8 @@ body:json {
 }
 
 vars:post-response {
-  capture_91_16_1: res.body?.id
-  identity_91_16: res.body?.id
+  capture_92_16_1: res.body?.id
+  identity_92_16: res.body?.id
 }
 
 assert {
@@ -34,14 +34,14 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_91_15")]]));
-  globalThis.followEvidenceLink("address_91_5", "address_91_5_1", "ev:request-auto-debit", null, {"contractId":"capture_91_2_1"});
+  req.setBody(Object.fromEntries([["recharge_id", bru.getVar("identity_92_15")]]));
+  globalThis.followEvidenceLink("address_92_5", "address_92_5_1", "ev:request-auto-debit", null, {"contractId":"capture_92_2_1"});
 }
 
 tests {
   evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract"],"forbidden":["ev:confirm-auto-debit"],"curieHref":"https://evidence.local/rels/{rel}"});
-  evidenceChecks.value("$[\"authorization_id\"]", () => res.body?.authorization_id, () => bru.getVar("identity_91_5"), true);
-  evidenceChecks.value("$[\"recharge_id\"]", () => res.body?.recharge_id, () => bru.getVar("identity_91_15"), true);
+  evidenceChecks.value("$[\"authorization_id\"]", () => res.body?.authorization_id, () => bru.getVar("identity_92_5"), true);
+  evidenceChecks.value("$[\"recharge_id\"]", () => res.body?.recharge_id, () => bru.getVar("identity_92_15"), true);
 }
 
 settings {
