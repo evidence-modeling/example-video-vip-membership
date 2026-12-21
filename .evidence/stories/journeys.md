@@ -43,19 +43,19 @@ flowchart TD
 
 | 步骤 | 上下文与故事 | 步骤引用 | 执行方与凭证 | operationId 与 HAL rel |
 | --- | --- | --- | --- | --- |
-| <a id="journey-cooling-off-refund-step-1"></a>1 | 会员服务协议 · [签署视频会员订阅协议](story.md#story-membership-agreement) | `membership-agreement#join` | 个人会员 · 视频会员订阅协议 | [`signContractMembership`](../delivery/release/paths/memberships.json#/post) · `ev:sign-membership` |
-| <a id="journey-cooling-off-refund-step-2"></a>2 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#terms` | 续费订户 · 自动续费服务规则 | [`signContractAutoRenewal`](../delivery/release/paths/auto-renewals.json#/post) · `ev:sign-auto-renewal` |
-| <a id="journey-cooling-off-refund-step-3"></a>3 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#enroll` | 续费订户 · 自动续费开通申请 | [`requestRequestAutoEnroll`](../delivery/release/paths/auto-renewals--contractId--auto-enroll.json#/post) · `ev:request-auto-enroll` |
-| <a id="journey-cooling-off-refund-step-4"></a>4 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#enabled` | 续费服务商 · 自动续费开通确认 | [`confirmConfirmationAutoEnroll`](../delivery/release/paths/auto-renewals--contractId--auto-enroll--confirmation.json#/post) · `ev:confirm-auto-enroll` |
-| <a id="journey-cooling-off-refund-step-5"></a>5 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#charge` | 会员服务商 · 充值申请 | [`requestRequestRecharge`](../delivery/release/paths/memberships--contractId--recharges.json#/post) · `ev:request-recharge` |
-| <a id="journey-cooling-off-refund-step-6"></a>6 | 会员自动续费 · [首期自动扣款](story.md#story-first-auto-debit) | `activation-core/@debit-proof/first-auto-debit#debit` | 续费服务商 · 自动代扣申请 | [`requestRequestAutoDebit`](../delivery/release/paths/auto-renewals--contractId--auto-debits.json#/post) · `ev:request-auto-debit` |
-| <a id="journey-cooling-off-refund-step-7"></a>7 | 会员自动续费 · [首期自动扣款](story.md#story-first-auto-debit) | `activation-core/@debit-proof/first-auto-debit#paid` | 支付通道 · 自动代扣确认 | [`confirmConfirmationAutoDebit`](../delivery/release/paths/auto-debit-requests--autoDebitRequestId--confirmation.json#/post) · `ev:confirm-auto-debit` |
-| <a id="journey-cooling-off-refund-step-8"></a>8 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#activate` | 个人会员 · 会员权益开通申请 | [`requestRequestActivation`](../delivery/release/paths/memberships--contractId--activation.json#/post) · `ev:request-activation` |
-| <a id="journey-cooling-off-refund-step-9"></a>9 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#activated` | 会员服务商 · 会员权益开通回执 | [`confirmConfirmationActivation`](../delivery/release/paths/memberships--contractId--activation--confirmation.json#/post) · `ev:confirm-activation` |
-| <a id="journey-cooling-off-refund-step-10"></a>10 | 会员自动续费 · [关闭自动续费](story.md#story-stop-auto-renewal) | `stop-auto-renewal#stop` | 续费订户 · 自动续费退订申请 | [`requestRequestStopRenewal`](../delivery/release/paths/auto-renewals--contractId--stop-renewal.json#/post) · `ev:request-stop-renewal` |
-| <a id="journey-cooling-off-refund-step-11"></a>11 | 会员自动续费 · [关闭自动续费](story.md#story-stop-auto-renewal) | `stop-auto-renewal#stopped` | 续费服务商 · 自动续费关闭确认 | [`confirmConfirmationStopRenewal`](../delivery/release/paths/auto-renewals--contractId--stop-renewal--confirmation.json#/post) · `ev:confirm-stop-renewal` |
-| <a id="journey-cooling-off-refund-step-12"></a>12 | 会员服务协议 · [冷静期会员退款](story.md#story-cooling-off-refund-core) | `cooling-off-refund-core#cancel` | 个人会员 · 会员退订退款申请 | [`requestRequestRefund`](../delivery/release/paths/memberships--contractId--refund.json#/post) · `ev:request-refund` |
-| <a id="journey-cooling-off-refund-step-13"></a>13 | 会员服务协议 · [冷静期会员退款](story.md#story-cooling-off-refund-core) | `cooling-off-refund-core#refund` | 会员服务商 · 原路退款回执 | [`confirmConfirmationRefund`](../delivery/release/paths/memberships--contractId--refund--confirmation.json#/post) · `ev:confirm-refund` |
+| <a id="journey-cooling-off-refund-step-1"></a>1 | 会员服务协议 · [签署视频会员订阅协议](story.md#story-membership-agreement) | `membership-agreement#join` | 个人会员 · 视频会员订阅协议 | [`signContractMembership`](../delivery/release/openapi.json#/paths/~1memberships/post) · `ev:sign-membership` |
+| <a id="journey-cooling-off-refund-step-2"></a>2 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#terms` | 续费订户 · 自动续费服务规则 | [`signContractAutoRenewal`](../delivery/release/openapi.json#/paths/~1auto-renewals/post) · `ev:sign-auto-renewal` |
+| <a id="journey-cooling-off-refund-step-3"></a>3 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#enroll` | 续费订户 · 自动续费开通申请 | [`requestRequestAutoEnroll`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-enroll/post) · `ev:request-auto-enroll` |
+| <a id="journey-cooling-off-refund-step-4"></a>4 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#enabled` | 续费服务商 · 自动续费开通确认 | [`confirmConfirmationAutoEnroll`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-enroll~1confirmation/post) · `ev:confirm-auto-enroll` |
+| <a id="journey-cooling-off-refund-step-5"></a>5 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#charge` | 会员服务商 · 充值申请 | [`requestRequestRecharge`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1recharges/post) · `ev:request-recharge` |
+| <a id="journey-cooling-off-refund-step-6"></a>6 | 会员自动续费 · [首期自动扣款](story.md#story-first-auto-debit) | `activation-core/@debit-proof/first-auto-debit#debit` | 续费服务商 · 自动代扣申请 | [`requestRequestAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-debits/post) · `ev:request-auto-debit` |
+| <a id="journey-cooling-off-refund-step-7"></a>7 | 会员自动续费 · [首期自动扣款](story.md#story-first-auto-debit) | `activation-core/@debit-proof/first-auto-debit#paid` | 支付通道 · 自动代扣确认 | [`confirmConfirmationAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-debit-requests~1%7BautoDebitRequestId%7D~1confirmation/post) · `ev:confirm-auto-debit` |
+| <a id="journey-cooling-off-refund-step-8"></a>8 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#activate` | 个人会员 · 会员权益开通申请 | [`requestRequestActivation`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1activation/post) · `ev:request-activation` |
+| <a id="journey-cooling-off-refund-step-9"></a>9 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#activated` | 会员服务商 · 会员权益开通回执 | [`confirmConfirmationActivation`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1activation~1confirmation/post) · `ev:confirm-activation` |
+| <a id="journey-cooling-off-refund-step-10"></a>10 | 会员自动续费 · [关闭自动续费](story.md#story-stop-auto-renewal) | `stop-auto-renewal#stop` | 续费订户 · 自动续费退订申请 | [`requestRequestStopRenewal`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1stop-renewal/post) · `ev:request-stop-renewal` |
+| <a id="journey-cooling-off-refund-step-11"></a>11 | 会员自动续费 · [关闭自动续费](story.md#story-stop-auto-renewal) | `stop-auto-renewal#stopped` | 续费服务商 · 自动续费关闭确认 | [`confirmConfirmationStopRenewal`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1stop-renewal~1confirmation/post) · `ev:confirm-stop-renewal` |
+| <a id="journey-cooling-off-refund-step-12"></a>12 | 会员服务协议 · [冷静期会员退款](story.md#story-cooling-off-refund-core) | `cooling-off-refund-core#cancel` | 个人会员 · 会员退订退款申请 | [`requestRequestRefund`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1refund/post) · `ev:request-refund` |
+| <a id="journey-cooling-off-refund-step-13"></a>13 | 会员服务协议 · [冷静期会员退款](story.md#story-cooling-off-refund-core) | `cooling-off-refund-core#refund` | 会员服务商 · 原路退款回执 | [`confirmConfirmationRefund`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1refund~1confirmation/post) · `ev:confirm-refund` |
 
 #### 端到端分幕总览
 
@@ -75,7 +75,7 @@ flowchart TD
 
 2026年6月1日 08:00 UTC · 个人会员（订阅用户） → 会员服务商（视频服务商）
 
-[`signContractMembership`](../delivery/release/paths/memberships.json#/post) · `ev:sign-membership`
+[`signContractMembership`](../delivery/release/openapi.json#/paths/~1memberships/post) · `ev:sign-membership`
 
 个人会员（订阅用户）与会员服务商（视频服务商）签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。
 
@@ -97,7 +97,7 @@ flowchart TD
 
 2026年6月1日 08:05 UTC · 续费订户（订阅用户） → 续费服务商（视频服务商）
 
-[`signContractAutoRenewal`](../delivery/release/paths/auto-renewals.json#/post) · `ev:sign-auto-renewal`
+[`signContractAutoRenewal`](../delivery/release/openapi.json#/paths/~1auto-renewals/post) · `ev:sign-auto-renewal`
 
 - **承接第 1 幕第 1 步**：个人会员签署《视频会员订阅协议》
 
@@ -115,7 +115,7 @@ flowchart TD
 
 2026年6月1日 08:10 UTC · 续费订户（订阅用户） → 续费服务商（视频服务商）
 
-[`requestRequestAutoEnroll`](../delivery/release/paths/auto-renewals--contractId--auto-enroll.json#/post) · `ev:request-auto-enroll`
+[`requestRequestAutoEnroll`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-enroll/post) · `ev:request-auto-enroll`
 
 - **承接第 2 幕第 1 步**：续费订户签署《自动续费服务规则》
 
@@ -132,7 +132,7 @@ flowchart TD
 
 2026年6月1日 08:15 UTC · 续费服务商（视频服务商） → 续费订户（订阅用户）
 
-[`confirmConfirmationAutoEnroll`](../delivery/release/paths/auto-renewals--contractId--auto-enroll--confirmation.json#/post) · `ev:confirm-auto-enroll`
+[`confirmConfirmationAutoEnroll`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-enroll~1confirmation/post) · `ev:confirm-auto-enroll`
 
 - **承接第 2 幕第 2 步**：续费订户提交《自动续费开通申请》
 
@@ -153,7 +153,7 @@ flowchart TD
 
 2026年6月1日 08:45 UTC · 会员服务商（视频服务商） → 个人会员（订阅用户）
 
-[`requestRequestRecharge`](../delivery/release/paths/memberships--contractId--recharges.json#/post) · `ev:request-recharge`
+[`requestRequestRecharge`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1recharges/post) · `ev:request-recharge`
 
 - **承接第 1 幕第 1 步**：个人会员签署《视频会员订阅协议》
 
@@ -170,7 +170,7 @@ flowchart TD
 
 2026年6月1日 10:00 UTC · 个人会员（订阅用户） → 会员服务商（视频服务商）
 
-[`requestRequestActivation`](../delivery/release/paths/memberships--contractId--activation.json#/post) · `ev:request-activation`
+[`requestRequestActivation`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1activation/post) · `ev:request-activation`
 
 - **承接第 4 幕第 2 步**：支付通道出具《自动代扣确认》
 
@@ -188,7 +188,7 @@ flowchart TD
 
 2026年6月1日 10:00 UTC · 会员服务商（视频服务商） → 个人会员（订阅用户）
 
-[`confirmConfirmationActivation`](../delivery/release/paths/memberships--contractId--activation--confirmation.json#/post) · `ev:confirm-activation`
+[`confirmConfirmationActivation`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1activation~1confirmation/post) · `ev:confirm-activation`
 
 - **承接第 3 幕第 2 步**：个人会员提交《会员权益开通申请》
 
@@ -211,7 +211,7 @@ flowchart TD
 
 2026年6月1日 08:50 UTC · 续费服务商（视频服务商） → 续费订户（订阅用户）
 
-[`requestRequestAutoDebit`](../delivery/release/paths/auto-renewals--contractId--auto-debits.json#/post) · `ev:request-auto-debit`
+[`requestRequestAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-debits/post) · `ev:request-auto-debit`
 
 - **承接第 2 幕第 3 步**：续费服务商出具《自动续费开通确认》
 - **承接第 3 幕第 1 步**：会员服务商发出《充值申请》
@@ -233,7 +233,7 @@ flowchart TD
 
 2026年6月1日 09:00 UTC · 支付通道 → 续费服务商（视频服务商）
 
-[`confirmConfirmationAutoDebit`](../delivery/release/paths/auto-debit-requests--autoDebitRequestId--confirmation.json#/post) · `ev:confirm-auto-debit`
+[`confirmConfirmationAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-debit-requests~1%7BautoDebitRequestId%7D~1confirmation/post) · `ev:confirm-auto-debit`
 
 - **承接第 4 幕第 1 步**：续费服务商提交《自动代扣申请》
 
@@ -257,7 +257,7 @@ flowchart TD
 
 2026年6月3日 08:00 UTC · 续费订户（订阅用户） → 续费服务商（视频服务商）
 
-[`requestRequestStopRenewal`](../delivery/release/paths/auto-renewals--contractId--stop-renewal.json#/post) · `ev:request-stop-renewal`
+[`requestRequestStopRenewal`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1stop-renewal/post) · `ev:request-stop-renewal`
 
 - **承接第 2 幕第 3 步**：续费服务商出具《自动续费开通确认》
 
@@ -274,7 +274,7 @@ flowchart TD
 
 2026年6月3日 08:05 UTC · 续费服务商（视频服务商） → 续费订户（订阅用户）
 
-[`confirmConfirmationStopRenewal`](../delivery/release/paths/auto-renewals--contractId--stop-renewal--confirmation.json#/post) · `ev:confirm-stop-renewal`
+[`confirmConfirmationStopRenewal`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1stop-renewal~1confirmation/post) · `ev:confirm-stop-renewal`
 
 - **承接第 5 幕第 1 步**：续费订户提交《自动续费退订申请》
 
@@ -296,7 +296,7 @@ flowchart TD
 
 2026年6月3日 09:00 UTC · 个人会员（订阅用户） → 会员服务商（视频服务商）
 
-[`requestRequestRefund`](../delivery/release/paths/memberships--contractId--refund.json#/post) · `ev:request-refund`
+[`requestRequestRefund`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1refund/post) · `ev:request-refund`
 
 - **承接第 3 幕第 3 步**：会员服务商出具《会员权益开通回执》
 - **承接第 5 幕第 2 步**：续费服务商出具《自动续费关闭确认》
@@ -316,7 +316,7 @@ flowchart TD
 
 2026年6月3日 10:00 UTC · 会员服务商（视频服务商） → 个人会员（订阅用户）
 
-[`confirmConfirmationRefund`](../delivery/release/paths/memberships--contractId--refund--confirmation.json#/post) · `ev:confirm-refund`
+[`confirmConfirmationRefund`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1refund~1confirmation/post) · `ev:confirm-refund`
 
 - **承接第 6 幕第 1 步**：个人会员提交《会员退订退款申请》
 
@@ -361,15 +361,15 @@ flowchart TD
 
 | 步骤 | 上下文与故事 | 步骤引用 | 执行方与凭证 | operationId 与 HAL rel |
 | --- | --- | --- | --- | --- |
-| <a id="journey-purchase-and-activate-step-1"></a>1 | 会员服务协议 · [签署视频会员订阅协议](story.md#story-membership-agreement) | `membership-agreement#join` | 个人会员 · 视频会员订阅协议 | [`signContractMembership`](../delivery/release/paths/memberships.json#/post) · `ev:sign-membership` |
-| <a id="journey-purchase-and-activate-step-2"></a>2 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#terms` | 续费订户 · 自动续费服务规则 | [`signContractAutoRenewal`](../delivery/release/paths/auto-renewals.json#/post) · `ev:sign-auto-renewal` |
-| <a id="journey-purchase-and-activate-step-3"></a>3 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#enroll` | 续费订户 · 自动续费开通申请 | [`requestRequestAutoEnroll`](../delivery/release/paths/auto-renewals--contractId--auto-enroll.json#/post) · `ev:request-auto-enroll` |
-| <a id="journey-purchase-and-activate-step-4"></a>4 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#enabled` | 续费服务商 · 自动续费开通确认 | [`confirmConfirmationAutoEnroll`](../delivery/release/paths/auto-renewals--contractId--auto-enroll--confirmation.json#/post) · `ev:confirm-auto-enroll` |
-| <a id="journey-purchase-and-activate-step-5"></a>5 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#charge` | 会员服务商 · 充值申请 | [`requestRequestRecharge`](../delivery/release/paths/memberships--contractId--recharges.json#/post) · `ev:request-recharge` |
-| <a id="journey-purchase-and-activate-step-6"></a>6 | 会员自动续费 · [首期自动扣款](story.md#story-first-auto-debit) | `activation-core/@debit-proof/first-auto-debit#debit` | 续费服务商 · 自动代扣申请 | [`requestRequestAutoDebit`](../delivery/release/paths/auto-renewals--contractId--auto-debits.json#/post) · `ev:request-auto-debit` |
-| <a id="journey-purchase-and-activate-step-7"></a>7 | 会员自动续费 · [首期自动扣款](story.md#story-first-auto-debit) | `activation-core/@debit-proof/first-auto-debit#paid` | 支付通道 · 自动代扣确认 | [`confirmConfirmationAutoDebit`](../delivery/release/paths/auto-debit-requests--autoDebitRequestId--confirmation.json#/post) · `ev:confirm-auto-debit` |
-| <a id="journey-purchase-and-activate-step-8"></a>8 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#activate` | 个人会员 · 会员权益开通申请 | [`requestRequestActivation`](../delivery/release/paths/memberships--contractId--activation.json#/post) · `ev:request-activation` |
-| <a id="journey-purchase-and-activate-step-9"></a>9 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#activated` | 会员服务商 · 会员权益开通回执 | [`confirmConfirmationActivation`](../delivery/release/paths/memberships--contractId--activation--confirmation.json#/post) · `ev:confirm-activation` |
+| <a id="journey-purchase-and-activate-step-1"></a>1 | 会员服务协议 · [签署视频会员订阅协议](story.md#story-membership-agreement) | `membership-agreement#join` | 个人会员 · 视频会员订阅协议 | [`signContractMembership`](../delivery/release/openapi.json#/paths/~1memberships/post) · `ev:sign-membership` |
+| <a id="journey-purchase-and-activate-step-2"></a>2 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#terms` | 续费订户 · 自动续费服务规则 | [`signContractAutoRenewal`](../delivery/release/openapi.json#/paths/~1auto-renewals/post) · `ev:sign-auto-renewal` |
+| <a id="journey-purchase-and-activate-step-3"></a>3 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#enroll` | 续费订户 · 自动续费开通申请 | [`requestRequestAutoEnroll`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-enroll/post) · `ev:request-auto-enroll` |
+| <a id="journey-purchase-and-activate-step-4"></a>4 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#enabled` | 续费服务商 · 自动续费开通确认 | [`confirmConfirmationAutoEnroll`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-enroll~1confirmation/post) · `ev:confirm-auto-enroll` |
+| <a id="journey-purchase-and-activate-step-5"></a>5 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#charge` | 会员服务商 · 充值申请 | [`requestRequestRecharge`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1recharges/post) · `ev:request-recharge` |
+| <a id="journey-purchase-and-activate-step-6"></a>6 | 会员自动续费 · [首期自动扣款](story.md#story-first-auto-debit) | `activation-core/@debit-proof/first-auto-debit#debit` | 续费服务商 · 自动代扣申请 | [`requestRequestAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-debits/post) · `ev:request-auto-debit` |
+| <a id="journey-purchase-and-activate-step-7"></a>7 | 会员自动续费 · [首期自动扣款](story.md#story-first-auto-debit) | `activation-core/@debit-proof/first-auto-debit#paid` | 支付通道 · 自动代扣确认 | [`confirmConfirmationAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-debit-requests~1%7BautoDebitRequestId%7D~1confirmation/post) · `ev:confirm-auto-debit` |
+| <a id="journey-purchase-and-activate-step-8"></a>8 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#activate` | 个人会员 · 会员权益开通申请 | [`requestRequestActivation`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1activation/post) · `ev:request-activation` |
+| <a id="journey-purchase-and-activate-step-9"></a>9 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#activated` | 会员服务商 · 会员权益开通回执 | [`confirmConfirmationActivation`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1activation~1confirmation/post) · `ev:confirm-activation` |
 
 #### 端到端分幕总览
 
@@ -387,7 +387,7 @@ flowchart TD
 
 2026年6月1日 08:00 UTC · 个人会员（订阅用户） → 会员服务商（视频服务商）
 
-[`signContractMembership`](../delivery/release/paths/memberships.json#/post) · `ev:sign-membership`
+[`signContractMembership`](../delivery/release/openapi.json#/paths/~1memberships/post) · `ev:sign-membership`
 
 个人会员（订阅用户）与会员服务商（视频服务商）签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。
 
@@ -409,7 +409,7 @@ flowchart TD
 
 2026年6月1日 08:05 UTC · 续费订户（订阅用户） → 续费服务商（视频服务商）
 
-[`signContractAutoRenewal`](../delivery/release/paths/auto-renewals.json#/post) · `ev:sign-auto-renewal`
+[`signContractAutoRenewal`](../delivery/release/openapi.json#/paths/~1auto-renewals/post) · `ev:sign-auto-renewal`
 
 - **承接第 1 幕第 1 步**：个人会员签署《视频会员订阅协议》
 
@@ -427,7 +427,7 @@ flowchart TD
 
 2026年6月1日 08:10 UTC · 续费订户（订阅用户） → 续费服务商（视频服务商）
 
-[`requestRequestAutoEnroll`](../delivery/release/paths/auto-renewals--contractId--auto-enroll.json#/post) · `ev:request-auto-enroll`
+[`requestRequestAutoEnroll`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-enroll/post) · `ev:request-auto-enroll`
 
 - **承接第 2 幕第 1 步**：续费订户签署《自动续费服务规则》
 
@@ -444,7 +444,7 @@ flowchart TD
 
 2026年6月1日 08:15 UTC · 续费服务商（视频服务商） → 续费订户（订阅用户）
 
-[`confirmConfirmationAutoEnroll`](../delivery/release/paths/auto-renewals--contractId--auto-enroll--confirmation.json#/post) · `ev:confirm-auto-enroll`
+[`confirmConfirmationAutoEnroll`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-enroll~1confirmation/post) · `ev:confirm-auto-enroll`
 
 - **承接第 2 幕第 2 步**：续费订户提交《自动续费开通申请》
 
@@ -465,7 +465,7 @@ flowchart TD
 
 2026年6月1日 08:45 UTC · 会员服务商（视频服务商） → 个人会员（订阅用户）
 
-[`requestRequestRecharge`](../delivery/release/paths/memberships--contractId--recharges.json#/post) · `ev:request-recharge`
+[`requestRequestRecharge`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1recharges/post) · `ev:request-recharge`
 
 - **承接第 1 幕第 1 步**：个人会员签署《视频会员订阅协议》
 
@@ -482,7 +482,7 @@ flowchart TD
 
 2026年6月1日 10:00 UTC · 个人会员（订阅用户） → 会员服务商（视频服务商）
 
-[`requestRequestActivation`](../delivery/release/paths/memberships--contractId--activation.json#/post) · `ev:request-activation`
+[`requestRequestActivation`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1activation/post) · `ev:request-activation`
 
 - **承接第 4 幕第 2 步**：支付通道出具《自动代扣确认》
 
@@ -500,7 +500,7 @@ flowchart TD
 
 2026年6月1日 10:00 UTC · 会员服务商（视频服务商） → 个人会员（订阅用户）
 
-[`confirmConfirmationActivation`](../delivery/release/paths/memberships--contractId--activation--confirmation.json#/post) · `ev:confirm-activation`
+[`confirmConfirmationActivation`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1activation~1confirmation/post) · `ev:confirm-activation`
 
 - **承接第 3 幕第 2 步**：个人会员提交《会员权益开通申请》
 
@@ -521,7 +521,7 @@ flowchart TD
 
 2026年6月1日 08:50 UTC · 续费服务商（视频服务商） → 续费订户（订阅用户）
 
-[`requestRequestAutoDebit`](../delivery/release/paths/auto-renewals--contractId--auto-debits.json#/post) · `ev:request-auto-debit`
+[`requestRequestAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-debits/post) · `ev:request-auto-debit`
 
 - **承接第 2 幕第 3 步**：续费服务商出具《自动续费开通确认》
 - **承接第 3 幕第 1 步**：会员服务商发出《充值申请》
@@ -543,7 +543,7 @@ flowchart TD
 
 2026年6月1日 09:00 UTC · 支付通道 → 续费服务商（视频服务商）
 
-[`confirmConfirmationAutoDebit`](../delivery/release/paths/auto-debit-requests--autoDebitRequestId--confirmation.json#/post) · `ev:confirm-auto-debit`
+[`confirmConfirmationAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-debit-requests~1%7BautoDebitRequestId%7D~1confirmation/post) · `ev:confirm-auto-debit`
 
 - **承接第 4 幕第 1 步**：续费服务商提交《自动代扣申请》
 
@@ -602,20 +602,20 @@ flowchart TD
 
 | 步骤 | 上下文与故事 | 步骤引用 | 执行方与凭证 | operationId 与 HAL rel |
 | --- | --- | --- | --- | --- |
-| <a id="journey-renew-membership-step-1"></a>1 | 会员服务协议 · [签署视频会员订阅协议](story.md#story-membership-agreement) | `membership-agreement#join` | 个人会员 · 视频会员订阅协议 | [`signContractMembership`](../delivery/release/paths/memberships.json#/post) · `ev:sign-membership` |
-| <a id="journey-renew-membership-step-2"></a>2 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#terms` | 续费订户 · 自动续费服务规则 | [`signContractAutoRenewal`](../delivery/release/paths/auto-renewals.json#/post) · `ev:sign-auto-renewal` |
-| <a id="journey-renew-membership-step-3"></a>3 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#enroll` | 续费订户 · 自动续费开通申请 | [`requestRequestAutoEnroll`](../delivery/release/paths/auto-renewals--contractId--auto-enroll.json#/post) · `ev:request-auto-enroll` |
-| <a id="journey-renew-membership-step-4"></a>4 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#enabled` | 续费服务商 · 自动续费开通确认 | [`confirmConfirmationAutoEnroll`](../delivery/release/paths/auto-renewals--contractId--auto-enroll--confirmation.json#/post) · `ev:confirm-auto-enroll` |
-| <a id="journey-renew-membership-step-5"></a>5 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#charge` | 会员服务商 · 充值申请 | [`requestRequestRecharge`](../delivery/release/paths/memberships--contractId--recharges.json#/post) · `ev:request-recharge` |
-| <a id="journey-renew-membership-step-6"></a>6 | 会员自动续费 · [首期自动扣款](story.md#story-first-auto-debit) | `activation-core/@debit-proof/first-auto-debit#debit` | 续费服务商 · 自动代扣申请 | [`requestRequestAutoDebit`](../delivery/release/paths/auto-renewals--contractId--auto-debits.json#/post) · `ev:request-auto-debit` |
-| <a id="journey-renew-membership-step-7"></a>7 | 会员自动续费 · [首期自动扣款](story.md#story-first-auto-debit) | `activation-core/@debit-proof/first-auto-debit#paid` | 支付通道 · 自动代扣确认 | [`confirmConfirmationAutoDebit`](../delivery/release/paths/auto-debit-requests--autoDebitRequestId--confirmation.json#/post) · `ev:confirm-auto-debit` |
-| <a id="journey-renew-membership-step-8"></a>8 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#activate` | 个人会员 · 会员权益开通申请 | [`requestRequestActivation`](../delivery/release/paths/memberships--contractId--activation.json#/post) · `ev:request-activation` |
-| <a id="journey-renew-membership-step-9"></a>9 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#activated` | 会员服务商 · 会员权益开通回执 | [`confirmConfirmationActivation`](../delivery/release/paths/memberships--contractId--activation--confirmation.json#/post) · `ev:confirm-activation` |
-| <a id="journey-renew-membership-step-10"></a>10 | 会员服务协议 · [会员次期充值和续期](story.md#story-renewal-core) | `renewal-core#next-charge` | 会员服务商 · 充值申请 | [`requestRequestRecharge`](../delivery/release/paths/memberships--contractId--recharges.json#/post) · `ev:request-recharge` |
-| <a id="journey-renew-membership-step-11"></a>11 | 会员自动续费 · [次期自动扣款](story.md#story-next-auto-debit) | `renewal-core/@debit-proof/next-auto-debit#next-debit` | 续费服务商 · 自动代扣申请 | [`requestRequestAutoDebit`](../delivery/release/paths/auto-renewals--contractId--auto-debits.json#/post) · `ev:request-auto-debit` |
-| <a id="journey-renew-membership-step-12"></a>12 | 会员自动续费 · [次期自动扣款](story.md#story-next-auto-debit) | `renewal-core/@debit-proof/next-auto-debit#next-paid` | 支付通道 · 自动代扣确认 | [`confirmConfirmationAutoDebit`](../delivery/release/paths/auto-debit-requests--autoDebitRequestId--confirmation.json#/post) · `ev:confirm-auto-debit` |
-| <a id="journey-renew-membership-step-13"></a>13 | 会员服务协议 · [会员次期充值和续期](story.md#story-renewal-core) | `renewal-core#renew` | 个人会员 · 会员续费申请 | [`requestRequestRenewal`](../delivery/release/paths/memberships--contractId--renewals.json#/post) · `ev:request-renewal` |
-| <a id="journey-renew-membership-step-14"></a>14 | 会员服务协议 · [会员次期充值和续期](story.md#story-renewal-core) | `renewal-core#renewed` | 会员服务商 · 会员续期回执 | [`confirmConfirmationRenewal`](../delivery/release/paths/renewal-requests--renewalRequestId--confirmation.json#/post) · `ev:confirm-renewal` |
+| <a id="journey-renew-membership-step-1"></a>1 | 会员服务协议 · [签署视频会员订阅协议](story.md#story-membership-agreement) | `membership-agreement#join` | 个人会员 · 视频会员订阅协议 | [`signContractMembership`](../delivery/release/openapi.json#/paths/~1memberships/post) · `ev:sign-membership` |
+| <a id="journey-renew-membership-step-2"></a>2 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#terms` | 续费订户 · 自动续费服务规则 | [`signContractAutoRenewal`](../delivery/release/openapi.json#/paths/~1auto-renewals/post) · `ev:sign-auto-renewal` |
+| <a id="journey-renew-membership-step-3"></a>3 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#enroll` | 续费订户 · 自动续费开通申请 | [`requestRequestAutoEnroll`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-enroll/post) · `ev:request-auto-enroll` |
+| <a id="journey-renew-membership-step-4"></a>4 | 会员自动续费 · [签署并开通自动续费](story.md#story-auto-renewal-enrollment) | `auto-renewal-enrollment#enabled` | 续费服务商 · 自动续费开通确认 | [`confirmConfirmationAutoEnroll`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-enroll~1confirmation/post) · `ev:confirm-auto-enroll` |
+| <a id="journey-renew-membership-step-5"></a>5 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#charge` | 会员服务商 · 充值申请 | [`requestRequestRecharge`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1recharges/post) · `ev:request-recharge` |
+| <a id="journey-renew-membership-step-6"></a>6 | 会员自动续费 · [首期自动扣款](story.md#story-first-auto-debit) | `activation-core/@debit-proof/first-auto-debit#debit` | 续费服务商 · 自动代扣申请 | [`requestRequestAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-debits/post) · `ev:request-auto-debit` |
+| <a id="journey-renew-membership-step-7"></a>7 | 会员自动续费 · [首期自动扣款](story.md#story-first-auto-debit) | `activation-core/@debit-proof/first-auto-debit#paid` | 支付通道 · 自动代扣确认 | [`confirmConfirmationAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-debit-requests~1%7BautoDebitRequestId%7D~1confirmation/post) · `ev:confirm-auto-debit` |
+| <a id="journey-renew-membership-step-8"></a>8 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#activate` | 个人会员 · 会员权益开通申请 | [`requestRequestActivation`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1activation/post) · `ev:request-activation` |
+| <a id="journey-renew-membership-step-9"></a>9 | 会员服务协议 · [会员首期充值和权益开通](story.md#story-activation-core) | `activation-core#activated` | 会员服务商 · 会员权益开通回执 | [`confirmConfirmationActivation`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1activation~1confirmation/post) · `ev:confirm-activation` |
+| <a id="journey-renew-membership-step-10"></a>10 | 会员服务协议 · [会员次期充值和续期](story.md#story-renewal-core) | `renewal-core#next-charge` | 会员服务商 · 充值申请 | [`requestRequestRecharge`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1recharges/post) · `ev:request-recharge` |
+| <a id="journey-renew-membership-step-11"></a>11 | 会员自动续费 · [次期自动扣款](story.md#story-next-auto-debit) | `renewal-core/@debit-proof/next-auto-debit#next-debit` | 续费服务商 · 自动代扣申请 | [`requestRequestAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-debits/post) · `ev:request-auto-debit` |
+| <a id="journey-renew-membership-step-12"></a>12 | 会员自动续费 · [次期自动扣款](story.md#story-next-auto-debit) | `renewal-core/@debit-proof/next-auto-debit#next-paid` | 支付通道 · 自动代扣确认 | [`confirmConfirmationAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-debit-requests~1%7BautoDebitRequestId%7D~1confirmation/post) · `ev:confirm-auto-debit` |
+| <a id="journey-renew-membership-step-13"></a>13 | 会员服务协议 · [会员次期充值和续期](story.md#story-renewal-core) | `renewal-core#renew` | 个人会员 · 会员续费申请 | [`requestRequestRenewal`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1renewals/post) · `ev:request-renewal` |
+| <a id="journey-renew-membership-step-14"></a>14 | 会员服务协议 · [会员次期充值和续期](story.md#story-renewal-core) | `renewal-core#renewed` | 会员服务商 · 会员续期回执 | [`confirmConfirmationRenewal`](../delivery/release/openapi.json#/paths/~1renewal-requests~1%7BrenewalRequestId%7D~1confirmation/post) · `ev:confirm-renewal` |
 
 #### 端到端分幕总览
 
@@ -635,7 +635,7 @@ flowchart TD
 
 2026年6月1日 08:00 UTC · 个人会员（订阅用户） → 会员服务商（视频服务商）
 
-[`signContractMembership`](../delivery/release/paths/memberships.json#/post) · `ev:sign-membership`
+[`signContractMembership`](../delivery/release/openapi.json#/paths/~1memberships/post) · `ev:sign-membership`
 
 个人会员（订阅用户）与会员服务商（视频服务商）签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。
 
@@ -657,7 +657,7 @@ flowchart TD
 
 2026年6月1日 08:05 UTC · 续费订户（订阅用户） → 续费服务商（视频服务商）
 
-[`signContractAutoRenewal`](../delivery/release/paths/auto-renewals.json#/post) · `ev:sign-auto-renewal`
+[`signContractAutoRenewal`](../delivery/release/openapi.json#/paths/~1auto-renewals/post) · `ev:sign-auto-renewal`
 
 - **承接第 1 幕第 1 步**：个人会员签署《视频会员订阅协议》
 
@@ -675,7 +675,7 @@ flowchart TD
 
 2026年6月1日 08:10 UTC · 续费订户（订阅用户） → 续费服务商（视频服务商）
 
-[`requestRequestAutoEnroll`](../delivery/release/paths/auto-renewals--contractId--auto-enroll.json#/post) · `ev:request-auto-enroll`
+[`requestRequestAutoEnroll`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-enroll/post) · `ev:request-auto-enroll`
 
 - **承接第 2 幕第 1 步**：续费订户签署《自动续费服务规则》
 
@@ -692,7 +692,7 @@ flowchart TD
 
 2026年6月1日 08:15 UTC · 续费服务商（视频服务商） → 续费订户（订阅用户）
 
-[`confirmConfirmationAutoEnroll`](../delivery/release/paths/auto-renewals--contractId--auto-enroll--confirmation.json#/post) · `ev:confirm-auto-enroll`
+[`confirmConfirmationAutoEnroll`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-enroll~1confirmation/post) · `ev:confirm-auto-enroll`
 
 - **承接第 2 幕第 2 步**：续费订户提交《自动续费开通申请》
 
@@ -713,7 +713,7 @@ flowchart TD
 
 2026年6月1日 08:45 UTC · 会员服务商（视频服务商） → 个人会员（订阅用户）
 
-[`requestRequestRecharge`](../delivery/release/paths/memberships--contractId--recharges.json#/post) · `ev:request-recharge`
+[`requestRequestRecharge`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1recharges/post) · `ev:request-recharge`
 
 - **承接第 1 幕第 1 步**：个人会员签署《视频会员订阅协议》
 
@@ -730,7 +730,7 @@ flowchart TD
 
 2026年6月1日 10:00 UTC · 个人会员（订阅用户） → 会员服务商（视频服务商）
 
-[`requestRequestActivation`](../delivery/release/paths/memberships--contractId--activation.json#/post) · `ev:request-activation`
+[`requestRequestActivation`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1activation/post) · `ev:request-activation`
 
 - **承接第 4 幕第 2 步**：支付通道出具《自动代扣确认》
 
@@ -748,7 +748,7 @@ flowchart TD
 
 2026年6月1日 10:00 UTC · 会员服务商（视频服务商） → 个人会员（订阅用户）
 
-[`confirmConfirmationActivation`](../delivery/release/paths/memberships--contractId--activation--confirmation.json#/post) · `ev:confirm-activation`
+[`confirmConfirmationActivation`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1activation~1confirmation/post) · `ev:confirm-activation`
 
 - **承接第 3 幕第 2 步**：个人会员提交《会员权益开通申请》
 
@@ -771,7 +771,7 @@ flowchart TD
 
 2026年6月1日 08:50 UTC · 续费服务商（视频服务商） → 续费订户（订阅用户）
 
-[`requestRequestAutoDebit`](../delivery/release/paths/auto-renewals--contractId--auto-debits.json#/post) · `ev:request-auto-debit`
+[`requestRequestAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-debits/post) · `ev:request-auto-debit`
 
 - **承接第 2 幕第 3 步**：续费服务商出具《自动续费开通确认》
 - **承接第 3 幕第 1 步**：会员服务商发出《充值申请》
@@ -793,7 +793,7 @@ flowchart TD
 
 2026年6月1日 09:00 UTC · 支付通道 → 续费服务商（视频服务商）
 
-[`confirmConfirmationAutoDebit`](../delivery/release/paths/auto-debit-requests--autoDebitRequestId--confirmation.json#/post) · `ev:confirm-auto-debit`
+[`confirmConfirmationAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-debit-requests~1%7BautoDebitRequestId%7D~1confirmation/post) · `ev:confirm-auto-debit`
 
 - **承接第 4 幕第 1 步**：续费服务商提交《自动代扣申请》
 
@@ -817,7 +817,7 @@ flowchart TD
 
 2026年6月30日 08:45 UTC · 会员服务商（视频服务商） → 个人会员（订阅用户）
 
-[`requestRequestRecharge`](../delivery/release/paths/memberships--contractId--recharges.json#/post) · `ev:request-recharge`
+[`requestRequestRecharge`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1recharges/post) · `ev:request-recharge`
 
 - **承接第 1 幕第 1 步**：个人会员签署《视频会员订阅协议》
 
@@ -834,7 +834,7 @@ flowchart TD
 
 2026年6月30日 10:00 UTC · 个人会员（订阅用户） → 会员服务商（视频服务商）
 
-[`requestRequestRenewal`](../delivery/release/paths/memberships--contractId--renewals.json#/post) · `ev:request-renewal`
+[`requestRequestRenewal`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1renewals/post) · `ev:request-renewal`
 
 - **承接第 3 幕第 3 步**：会员服务商出具《会员权益开通回执》
 - **承接第 6 幕第 2 步**：支付通道出具《自动代扣确认》
@@ -854,7 +854,7 @@ flowchart TD
 
 2026年6月30日 10:00 UTC · 会员服务商（视频服务商） → 个人会员（订阅用户）
 
-[`confirmConfirmationRenewal`](../delivery/release/paths/renewal-requests--renewalRequestId--confirmation.json#/post) · `ev:confirm-renewal`
+[`confirmConfirmationRenewal`](../delivery/release/openapi.json#/paths/~1renewal-requests~1%7BrenewalRequestId%7D~1confirmation/post) · `ev:confirm-renewal`
 
 - **承接第 5 幕第 2 步**：个人会员提交《会员续费申请》
 
@@ -876,7 +876,7 @@ flowchart TD
 
 2026年6月30日 08:50 UTC · 续费服务商（视频服务商） → 续费订户（订阅用户）
 
-[`requestRequestAutoDebit`](../delivery/release/paths/auto-renewals--contractId--auto-debits.json#/post) · `ev:request-auto-debit`
+[`requestRequestAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-debits/post) · `ev:request-auto-debit`
 
 - **承接第 2 幕第 3 步**：续费服务商出具《自动续费开通确认》
 - **承接第 5 幕第 1 步**：会员服务商发出《充值申请》
@@ -898,7 +898,7 @@ flowchart TD
 
 2026年6月30日 09:00 UTC · 支付通道 → 续费服务商（视频服务商）
 
-[`confirmConfirmationAutoDebit`](../delivery/release/paths/auto-debit-requests--autoDebitRequestId--confirmation.json#/post) · `ev:confirm-auto-debit`
+[`confirmConfirmationAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-debit-requests~1%7BautoDebitRequestId%7D~1confirmation/post) · `ev:confirm-auto-debit`
 
 - **承接第 6 幕第 1 步**：续费服务商提交《自动代扣申请》
 

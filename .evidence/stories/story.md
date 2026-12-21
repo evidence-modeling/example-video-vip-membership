@@ -29,7 +29,7 @@
 
 2026年6月1日 08:45 UTC · 会员服务商（视频服务商） → 个人会员（订阅用户）
 
-[`requestRequestRecharge`](../delivery/release/paths/memberships--contractId--recharges.json#/post) · `ev:request-recharge`
+[`requestRequestRecharge`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1recharges/post) · `ev:request-recharge`
 
 
 会员服务商依《视频会员订阅协议》向个人会员发出《充值申请》，请付首期会员费30元，并以《充值确认》为付款凭据。申请有效至6月2日 08:45（UTC）。
@@ -45,7 +45,7 @@
 
 2026年6月1日 09:00 UTC · 续费服务商（视频服务商）
 
-旅程提供方 [`confirmConfirmationAutoDebit`](../delivery/release/paths/auto-debit-requests--autoDebitRequestId--confirmation.json#/post) · `ev:confirm-auto-debit`
+旅程提供方 [`confirmConfirmationAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-debit-requests~1%7BautoDebitRequestId%7D~1confirmation/post) · `ev:confirm-auto-debit`
 
 - **承接第 1 步**：会员服务商发出《充值申请》
 
@@ -61,7 +61,7 @@
 
 2026年6月1日 10:00 UTC · 个人会员（订阅用户） → 会员服务商（视频服务商）
 
-[`requestRequestActivation`](../delivery/release/paths/memberships--contractId--activation.json#/post) · `ev:request-activation`
+[`requestRequestActivation`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1activation/post) · `ev:request-activation`
 
 - **承接第 2 步**：续费服务商取得《充值确认》
 
@@ -79,7 +79,7 @@
 
 2026年6月1日 10:00 UTC · 会员服务商（视频服务商） → 个人会员（订阅用户）
 
-[`confirmConfirmationActivation`](../delivery/release/paths/memberships--contractId--activation--confirmation.json#/post) · `ev:confirm-activation`
+[`confirmConfirmationActivation`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1activation~1confirmation/post) · `ev:confirm-activation`
 
 - **承接第 3 步**：个人会员提交《会员权益开通申请》
 
@@ -103,7 +103,7 @@
 
 2026年6月3日 09:00 UTC · 个人会员（订阅用户） → 会员服务商（视频服务商）
 
-[`requestRequestRefund`](../delivery/release/paths/memberships--contractId--refund.json#/post) · `ev:request-refund`
+[`requestRequestRefund`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1refund/post) · `ev:request-refund`
 
 
 个人会员凭首期权益开通回执和续费关闭确认，向会员服务商提交《会员退订退款申请》，请求退回首期充值的30元。申请有效至6月8日 09:00（UTC）。
@@ -120,7 +120,7 @@
 
 2026年6月3日 10:00 UTC · 会员服务商（视频服务商） → 个人会员（订阅用户）
 
-[`confirmConfirmationRefund`](../delivery/release/paths/memberships--contractId--refund--confirmation.json#/post) · `ev:confirm-refund`
+[`confirmConfirmationRefund`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1refund~1confirmation/post) · `ev:confirm-refund`
 
 - **承接第 1 步**：个人会员提交《会员退订退款申请》
 
@@ -142,7 +142,7 @@
 
 2026年6月1日 08:00 UTC · 个人会员（订阅用户） → 会员服务商（视频服务商）
 
-[`signContractMembership`](../delivery/release/paths/memberships.json#/post) · `ev:sign-membership`
+[`signContractMembership`](../delivery/release/openapi.json#/paths/~1memberships/post) · `ev:sign-membership`
 
 个人会员（订阅用户）与会员服务商（视频服务商）签署《视频会员订阅协议》，选定月度套餐。本期费用为30元，服务期为30天。
 
@@ -165,7 +165,7 @@
 
 2026年6月30日 08:45 UTC · 会员服务商（视频服务商） → 个人会员（订阅用户）
 
-[`requestRequestRecharge`](../delivery/release/paths/memberships--contractId--recharges.json#/post) · `ev:request-recharge`
+[`requestRequestRecharge`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1recharges/post) · `ev:request-recharge`
 
 
 会员服务商依《视频会员订阅协议》向个人会员发出《充值申请》，请付第二期会员费30元，并以《充值确认》为付款凭据。申请有效至7月1日 08:45（UTC）。
@@ -181,7 +181,7 @@
 
 2026年6月30日 09:00 UTC · 续费服务商（视频服务商）
 
-旅程提供方 [`confirmConfirmationAutoDebit`](../delivery/release/paths/auto-debit-requests--autoDebitRequestId--confirmation.json#/post) · `ev:confirm-auto-debit`
+旅程提供方 [`confirmConfirmationAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-debit-requests~1%7BautoDebitRequestId%7D~1confirmation/post) · `ev:confirm-auto-debit`
 
 - **承接第 1 步**：会员服务商发出《充值申请》
 
@@ -197,7 +197,7 @@
 
 2026年6月30日 10:00 UTC · 个人会员（订阅用户） → 会员服务商（视频服务商）
 
-[`requestRequestRenewal`](../delivery/release/paths/memberships--contractId--renewals.json#/post) · `ev:request-renewal`
+[`requestRequestRenewal`](../delivery/release/openapi.json#/paths/~1memberships~1%7BcontractId%7D~1renewals/post) · `ev:request-renewal`
 
 - **承接第 2 步**：续费服务商取得《充值确认》
 
@@ -216,7 +216,7 @@
 
 2026年6月30日 10:00 UTC · 会员服务商（视频服务商） → 个人会员（订阅用户）
 
-[`confirmConfirmationRenewal`](../delivery/release/paths/renewal-requests--renewalRequestId--confirmation.json#/post) · `ev:confirm-renewal`
+[`confirmConfirmationRenewal`](../delivery/release/openapi.json#/paths/~1renewal-requests~1%7BrenewalRequestId%7D~1confirmation/post) · `ev:confirm-renewal`
 
 - **承接第 3 步**：个人会员提交《会员续费申请》
 
@@ -241,7 +241,7 @@
 
 2026年6月1日 08:05 UTC · 续费订户（订阅用户） → 续费服务商（视频服务商）
 
-[`signContractAutoRenewal`](../delivery/release/paths/auto-renewals.json#/post) · `ev:sign-auto-renewal`
+[`signContractAutoRenewal`](../delivery/release/openapi.json#/paths/~1auto-renewals/post) · `ev:sign-auto-renewal`
 
 
 续费订户（订阅用户）与续费服务商（视频服务商）签署《自动续费服务规则》。规则关联同一份《视频会员订阅协议》，适用于其中的月度套餐。
@@ -258,7 +258,7 @@
 
 2026年6月1日 08:10 UTC · 续费订户（订阅用户） → 续费服务商（视频服务商）
 
-[`requestRequestAutoEnroll`](../delivery/release/paths/auto-renewals--contractId--auto-enroll.json#/post) · `ev:request-auto-enroll`
+[`requestRequestAutoEnroll`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-enroll/post) · `ev:request-auto-enroll`
 
 - **承接第 1 步**：续费订户签署《自动续费服务规则》
 
@@ -275,7 +275,7 @@
 
 2026年6月1日 08:15 UTC · 续费服务商（视频服务商） → 续费订户（订阅用户）
 
-[`confirmConfirmationAutoEnroll`](../delivery/release/paths/auto-renewals--contractId--auto-enroll--confirmation.json#/post) · `ev:confirm-auto-enroll`
+[`confirmConfirmationAutoEnroll`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-enroll~1confirmation/post) · `ev:confirm-auto-enroll`
 
 - **承接第 2 步**：续费订户提交《自动续费开通申请》
 
@@ -297,7 +297,7 @@
 
 2026年6月1日 08:50 UTC · 续费服务商（视频服务商） → 续费订户（订阅用户）
 
-[`requestRequestAutoDebit`](../delivery/release/paths/auto-renewals--contractId--auto-debits.json#/post) · `ev:request-auto-debit`
+[`requestRequestAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-debits/post) · `ev:request-auto-debit`
 
 2026年6月1日 08:50 UTC，续费服务商向续费订户提交《自动代扣申请》。
 
@@ -313,7 +313,7 @@
 
 2026年6月1日 09:00 UTC · 支付通道 → 续费服务商（视频服务商）
 
-[`confirmConfirmationAutoDebit`](../delivery/release/paths/auto-debit-requests--autoDebitRequestId--confirmation.json#/post) · `ev:confirm-auto-debit`
+[`confirmConfirmationAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-debit-requests~1%7BautoDebitRequestId%7D~1confirmation/post) · `ev:confirm-auto-debit`
 
 - **承接第 1 步**：续费服务商提交《自动代扣申请》
 
@@ -338,7 +338,7 @@
 
 2026年6月30日 08:50 UTC · 续费服务商（视频服务商） → 续费订户（订阅用户）
 
-[`requestRequestAutoDebit`](../delivery/release/paths/auto-renewals--contractId--auto-debits.json#/post) · `ev:request-auto-debit`
+[`requestRequestAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1auto-debits/post) · `ev:request-auto-debit`
 
 2026年6月30日 08:50 UTC，续费服务商向续费订户提交《自动代扣申请》。
 
@@ -354,7 +354,7 @@
 
 2026年6月30日 09:00 UTC · 支付通道 → 续费服务商（视频服务商）
 
-[`confirmConfirmationAutoDebit`](../delivery/release/paths/auto-debit-requests--autoDebitRequestId--confirmation.json#/post) · `ev:confirm-auto-debit`
+[`confirmConfirmationAutoDebit`](../delivery/release/openapi.json#/paths/~1auto-debit-requests~1%7BautoDebitRequestId%7D~1confirmation/post) · `ev:confirm-auto-debit`
 
 - **承接第 1 步**：续费服务商提交《自动代扣申请》
 
@@ -379,7 +379,7 @@
 
 2026年6月3日 08:00 UTC · 续费订户（订阅用户） → 续费服务商（视频服务商）
 
-[`requestRequestStopRenewal`](../delivery/release/paths/auto-renewals--contractId--stop-renewal.json#/post) · `ev:request-stop-renewal`
+[`requestRequestStopRenewal`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1stop-renewal/post) · `ev:request-stop-renewal`
 
 
 续费订户（订阅用户）就《自动续费开通确认》中的授权，向续费服务商（视频服务商）提交《自动续费退订申请》。本次申请要求关闭后续续费，有效至6月4日 08:00（UTC）。
@@ -395,7 +395,7 @@
 
 2026年6月3日 08:05 UTC · 续费服务商（视频服务商） → 续费订户（订阅用户）
 
-[`confirmConfirmationStopRenewal`](../delivery/release/paths/auto-renewals--contractId--stop-renewal--confirmation.json#/post) · `ev:confirm-stop-renewal`
+[`confirmConfirmationStopRenewal`](../delivery/release/openapi.json#/paths/~1auto-renewals~1%7BcontractId%7D~1stop-renewal~1confirmation/post) · `ev:confirm-stop-renewal`
 
 - **承接第 1 步**：续费订户提交《自动续费退订申请》
 
