@@ -1,0 +1,1607 @@
+{
+  "data": {
+    "bindings": [
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-4cc402ae7ff02900c5ee6e57a19221c34a83bfe85deee9b27aff32fc316b1fbf"
+        ],
+        "flowId": "cooling-off-refund",
+        "implementationTaskRef": "implementation-task-0862b5599906be5d9f857b3ae51d6e2de40bb865b4beb46dd526af14bbbba126",
+        "inputs": [],
+        "interactionId": "interaction-4dd468ca2875e39e0379d40723b42d82688e2349bcd8351dac6f8157cc1eee47",
+        "observations": [],
+        "occurrenceId": "stop-auto-renewal#stopped"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-144805760a67c67539e8fdd51b2548a4aa50d3d65142f74c884899eef9a8abf7"
+        ],
+        "flowId": "read.context-auto-renewal-592a5a69802d",
+        "implementationTaskRef": "implementation-task-0862b5599906be5d9f857b3ae51d6e2de40bb865b4beb46dd526af14bbbba126",
+        "inputs": [],
+        "interactionId": "interaction-4dd468ca2875e39e0379d40723b42d82688e2349bcd8351dac6f8157cc1eee47",
+        "observations": [],
+        "occurrenceId": "stop-auto-renewal#stopped"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-db0f1a96bb213a9c962658bc2bcbf21d263c4084847f3de43c0e063d4872d841"
+        ],
+        "flowId": "read.context-membership-service-592a5a69802d",
+        "implementationTaskRef": "implementation-task-0862b5599906be5d9f857b3ae51d6e2de40bb865b4beb46dd526af14bbbba126",
+        "inputs": [],
+        "interactionId": "interaction-4dd468ca2875e39e0379d40723b42d82688e2349bcd8351dac6f8157cc1eee47",
+        "observations": [],
+        "occurrenceId": "stop-auto-renewal#stopped"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-6a4937dad6d5ea617dbef72c13f80a7393f83985ed17232d49d23766ef53a5f4"
+        ],
+        "flowId": "read.context-membership-service-6a4b0119a48d",
+        "implementationTaskRef": "implementation-task-b970b3ff2518295bc61a048cf33641517825c5200a9e1c094ee147ca55425549",
+        "inputs": [],
+        "interactionId": "interaction-2d3f5987a80a3e7260ff1fb77e7b25417806d43b2cd28f822904daa107df0644",
+        "observations": [],
+        "occurrenceId": "renewal-core#renewed"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-8b57da7a273b9363211c27721ec2335a6fec42a204ce3ac37a69c3219866ba7b"
+        ],
+        "flowId": "renew-membership",
+        "implementationTaskRef": "implementation-task-b970b3ff2518295bc61a048cf33641517825c5200a9e1c094ee147ca55425549",
+        "inputs": [],
+        "interactionId": "interaction-2d3f5987a80a3e7260ff1fb77e7b25417806d43b2cd28f822904daa107df0644",
+        "observations": [],
+        "occurrenceId": "renewal-core#renewed"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-8431a6e2c5a015a6e02766ba97cec084f19486464e281806ddadc6518a4d94d9"
+        ],
+        "flowId": "cooling-off-refund",
+        "implementationTaskRef": "implementation-task-37c340ade3639b9f9c1b53a5914d2da47c62e51c9cb5367c2ca0148fe71e8156",
+        "inputs": [],
+        "interactionId": "interaction-5bc3bfe69ede610b241fde6a3e9fc62ddb35f2cb193720addbb7899c197379f2",
+        "observations": [],
+        "occurrenceId": "cooling-off-refund-core#refund"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-fa073672b481f983bdf94a02bbb5fe63586c8a574d0883db1304e2cc096a43e9"
+        ],
+        "flowId": "read.context-auto-renewal-592a5a69802d",
+        "implementationTaskRef": "implementation-task-37c340ade3639b9f9c1b53a5914d2da47c62e51c9cb5367c2ca0148fe71e8156",
+        "inputs": [],
+        "interactionId": "interaction-5bc3bfe69ede610b241fde6a3e9fc62ddb35f2cb193720addbb7899c197379f2",
+        "observations": [],
+        "occurrenceId": "cooling-off-refund-core#refund"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-bd7cad7a43abfabd4e134dd8327721e35b14390e9281b474a2482cff5f2e965f"
+        ],
+        "flowId": "read.context-membership-service-592a5a69802d",
+        "implementationTaskRef": "implementation-task-37c340ade3639b9f9c1b53a5914d2da47c62e51c9cb5367c2ca0148fe71e8156",
+        "inputs": [],
+        "interactionId": "interaction-5bc3bfe69ede610b241fde6a3e9fc62ddb35f2cb193720addbb7899c197379f2",
+        "observations": [],
+        "occurrenceId": "cooling-off-refund-core#refund"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-e2c3257ef51f265729033743758e6a4478cf9fe2a3cbac1c328e833fd215401d"
+        ],
+        "flowId": "read.context-membership-service-6a4b0119a48d",
+        "implementationTaskRef": "implementation-task-1882a94cf5c95a217196bf669c16ca72d8d163d3bc42a68ecf35372a1bead894",
+        "inputs": [],
+        "interactionId": "interaction-0f43b79b61734f1cb0b88177c17770eded1f9c5e198c7e4bb3a5877b8ce04acf",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-a889c93f1b1ee6d1d6f8c70f49a80d381a84668313e14bb4b5dda34fe23d4bbd"
+        ],
+        "flowId": "renew-membership",
+        "implementationTaskRef": "implementation-task-1882a94cf5c95a217196bf669c16ca72d8d163d3bc42a68ecf35372a1bead894",
+        "inputs": [],
+        "interactionId": "interaction-0f43b79b61734f1cb0b88177c17770eded1f9c5e198c7e4bb3a5877b8ce04acf",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-d1ab3f0eedf3159263b07e0843137566c42d90da5d2f567a61d7aeffcdab68e4"
+        ],
+        "flowId": "read.context-membership-service-6a4b0119a48d",
+        "implementationTaskRef": "implementation-task-1882a94cf5c95a217196bf669c16ca72d8d163d3bc42a68ecf35372a1bead894",
+        "inputs": [],
+        "interactionId": "interaction-29397edaffe737a8872124459accb9811377dee741a505d49c885eb5bc81df71",
+        "observations": [],
+        "occurrenceId": "renewal-core/@debit-proof/next-auto-debit#next-paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-36862fbe0ebd4da6eed0739a888e657c176532bd2bff2f9a744996c5cf975897"
+        ],
+        "flowId": "renew-membership",
+        "implementationTaskRef": "implementation-task-1882a94cf5c95a217196bf669c16ca72d8d163d3bc42a68ecf35372a1bead894",
+        "inputs": [],
+        "interactionId": "interaction-29397edaffe737a8872124459accb9811377dee741a505d49c885eb5bc81df71",
+        "observations": [],
+        "occurrenceId": "renewal-core/@debit-proof/next-auto-debit#next-paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-2785183acb78b34f248ba779748af1460a5f30f29422772dfa83bc256779656c"
+        ],
+        "flowId": "purchase-and-activate",
+        "implementationTaskRef": "implementation-task-1882a94cf5c95a217196bf669c16ca72d8d163d3bc42a68ecf35372a1bead894",
+        "inputs": [],
+        "interactionId": "interaction-307e974cb89003cf023edee4447172be2b16e1cbffb8029e5297df3665d9b247",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-a8df6f66b52bdc72563a2823d5b63a443e2c52a4c2fd2c097fc36e7f7c01ffbd"
+        ],
+        "flowId": "read.context-auto-renewal-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-1882a94cf5c95a217196bf669c16ca72d8d163d3bc42a68ecf35372a1bead894",
+        "inputs": [],
+        "interactionId": "interaction-307e974cb89003cf023edee4447172be2b16e1cbffb8029e5297df3665d9b247",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-fc34c78041e7f662661095d0f70c4cdd4e5a72915a0b3d5701a0c40b0d4129c0"
+        ],
+        "flowId": "read.context-membership-service-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-1882a94cf5c95a217196bf669c16ca72d8d163d3bc42a68ecf35372a1bead894",
+        "inputs": [],
+        "interactionId": "interaction-307e974cb89003cf023edee4447172be2b16e1cbffb8029e5297df3665d9b247",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-24f517393b78a7595f023ef8a60028ea6b28cbded0463df6021cad8680f14dc7"
+        ],
+        "flowId": "cooling-off-refund",
+        "implementationTaskRef": "implementation-task-1882a94cf5c95a217196bf669c16ca72d8d163d3bc42a68ecf35372a1bead894",
+        "inputs": [],
+        "interactionId": "interaction-ea1958c176167c41d980b6311beca0f426227de094b0c99f428b3517aab417a9",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-3f03c4884b55d7979a62abc28521c0d652f23be81b1eeedd822e13d531f98d0f"
+        ],
+        "flowId": "read.context-auto-renewal-592a5a69802d",
+        "implementationTaskRef": "implementation-task-1882a94cf5c95a217196bf669c16ca72d8d163d3bc42a68ecf35372a1bead894",
+        "inputs": [],
+        "interactionId": "interaction-ea1958c176167c41d980b6311beca0f426227de094b0c99f428b3517aab417a9",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-61937434805cb974d25ee0ff3477db3daaf5934300780a8d17fcbbb2195076c1"
+        ],
+        "flowId": "read.context-membership-service-592a5a69802d",
+        "implementationTaskRef": "implementation-task-1882a94cf5c95a217196bf669c16ca72d8d163d3bc42a68ecf35372a1bead894",
+        "inputs": [],
+        "interactionId": "interaction-ea1958c176167c41d980b6311beca0f426227de094b0c99f428b3517aab417a9",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-e43918a38b54de90d071b9515c2b271cc06392d3deecf80f7ca175b6888f19c4"
+        ],
+        "flowId": "auto-renewal-enrollment",
+        "implementationTaskRef": "implementation-task-687a3045ad51334a495683084f0b59fc3d87ce4e09259572cf3c15badd39befe",
+        "inputs": [],
+        "interactionId": "interaction-278124a4144a32d4fcfcb710fdb2e2b4d9b7a4d7c51b317f5b94b1976be95a71",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enabled"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-efd25988ac8b9e7d77b4786d996cb1ea12e8d5bc394c8d306e06edb6a318d3ac"
+        ],
+        "flowId": "read.context-auto-renewal-858ad8d901eb",
+        "implementationTaskRef": "implementation-task-687a3045ad51334a495683084f0b59fc3d87ce4e09259572cf3c15badd39befe",
+        "inputs": [],
+        "interactionId": "interaction-278124a4144a32d4fcfcb710fdb2e2b4d9b7a4d7c51b317f5b94b1976be95a71",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enabled"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-47d096fb60c1dd467a31ab374e3255eb0c46fa362390738f7f5bbe6a085257ab"
+        ],
+        "flowId": "purchase-and-activate",
+        "implementationTaskRef": "implementation-task-687a3045ad51334a495683084f0b59fc3d87ce4e09259572cf3c15badd39befe",
+        "inputs": [],
+        "interactionId": "interaction-2b01191e79bd1485486e0f5f0b8f7bd37b38fe027bdb715a563aff4ef75b675c",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enabled"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-dddc82f5d9ed00bf18f0d023de497cc2b7ef3b7d4f0e52e81bc5aace65efb605"
+        ],
+        "flowId": "read.context-auto-renewal-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-687a3045ad51334a495683084f0b59fc3d87ce4e09259572cf3c15badd39befe",
+        "inputs": [],
+        "interactionId": "interaction-2b01191e79bd1485486e0f5f0b8f7bd37b38fe027bdb715a563aff4ef75b675c",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enabled"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-03732e045c1beabdc6aa86a429bbc98b2d56b78629979a6bd8b6f011cd2584a1"
+        ],
+        "flowId": "read.context-membership-service-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-687a3045ad51334a495683084f0b59fc3d87ce4e09259572cf3c15badd39befe",
+        "inputs": [],
+        "interactionId": "interaction-2b01191e79bd1485486e0f5f0b8f7bd37b38fe027bdb715a563aff4ef75b675c",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enabled"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-a4ce56c81c257cb0017c935fbdbde6f9c8e3b4d445c6088b25d55043b7e85039"
+        ],
+        "flowId": "cooling-off-refund",
+        "implementationTaskRef": "implementation-task-687a3045ad51334a495683084f0b59fc3d87ce4e09259572cf3c15badd39befe",
+        "inputs": [],
+        "interactionId": "interaction-3134aea202b6a8710f0711cabf00b289e7ef9ec5deaa67aacc95ea06ea2f841e",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enabled"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-f3316c50a1138f194377f9d6c97bad5593570392545da241501872d0273be140"
+        ],
+        "flowId": "read.context-auto-renewal-592a5a69802d",
+        "implementationTaskRef": "implementation-task-687a3045ad51334a495683084f0b59fc3d87ce4e09259572cf3c15badd39befe",
+        "inputs": [],
+        "interactionId": "interaction-3134aea202b6a8710f0711cabf00b289e7ef9ec5deaa67aacc95ea06ea2f841e",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enabled"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-da921fcf6c1c1ce8e87cf96958aeaf1be4c00d497a85f94573849234c9db2676"
+        ],
+        "flowId": "read.context-membership-service-592a5a69802d",
+        "implementationTaskRef": "implementation-task-687a3045ad51334a495683084f0b59fc3d87ce4e09259572cf3c15badd39befe",
+        "inputs": [],
+        "interactionId": "interaction-3134aea202b6a8710f0711cabf00b289e7ef9ec5deaa67aacc95ea06ea2f841e",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enabled"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-953351fd964a08115ec6d07f3a1e5361a8d7cb3aa2bdb07e60a62b3509e257a4"
+        ],
+        "flowId": "read.context-membership-service-6a4b0119a48d",
+        "implementationTaskRef": "implementation-task-687a3045ad51334a495683084f0b59fc3d87ce4e09259572cf3c15badd39befe",
+        "inputs": [],
+        "interactionId": "interaction-c856d6a591cf54f9ee53a29dbd8b274b496ad0abfc574d7a850749c421ceef54",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enabled"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-6d283f26b026cbf356ae1413cefe0b87e2a1bfd3961b8cecffe0b55929817841"
+        ],
+        "flowId": "renew-membership",
+        "implementationTaskRef": "implementation-task-687a3045ad51334a495683084f0b59fc3d87ce4e09259572cf3c15badd39befe",
+        "inputs": [],
+        "interactionId": "interaction-c856d6a591cf54f9ee53a29dbd8b274b496ad0abfc574d7a850749c421ceef54",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enabled"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-e948be2df71c564fcc53796289186409c3ab476667ea9af09874f7c89e940cd0"
+        ],
+        "flowId": "cooling-off-refund",
+        "implementationTaskRef": "implementation-task-2a26bc5f17888413fd8bbbe892ec9b4bad43dfb8d08217cb967876040fe6a59f",
+        "inputs": [],
+        "interactionId": "interaction-1962fc261f9e092ddabe5ee4422bfc748882be96cf80d2f9974a00a6a55cf23f",
+        "observations": [],
+        "occurrenceId": "activation-core#activated"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-c888e14dd74b8734ef9e35da8a31a39fab5ac167ebcd1b95e69a53430701af09"
+        ],
+        "flowId": "read.context-auto-renewal-592a5a69802d",
+        "implementationTaskRef": "implementation-task-2a26bc5f17888413fd8bbbe892ec9b4bad43dfb8d08217cb967876040fe6a59f",
+        "inputs": [],
+        "interactionId": "interaction-1962fc261f9e092ddabe5ee4422bfc748882be96cf80d2f9974a00a6a55cf23f",
+        "observations": [],
+        "occurrenceId": "activation-core#activated"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-0dbbed8d8e403e9a5277fdde4ef4acd8dba78cfcb8ab57a9ff95cb469a7a3547"
+        ],
+        "flowId": "read.context-membership-service-592a5a69802d",
+        "implementationTaskRef": "implementation-task-2a26bc5f17888413fd8bbbe892ec9b4bad43dfb8d08217cb967876040fe6a59f",
+        "inputs": [],
+        "interactionId": "interaction-1962fc261f9e092ddabe5ee4422bfc748882be96cf80d2f9974a00a6a55cf23f",
+        "observations": [],
+        "occurrenceId": "activation-core#activated"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-ee26b3130cf6b9b1c4c23015f825dbd5b89374ed779c0fc32b437ccfa8cd469f"
+        ],
+        "flowId": "purchase-and-activate",
+        "implementationTaskRef": "implementation-task-2a26bc5f17888413fd8bbbe892ec9b4bad43dfb8d08217cb967876040fe6a59f",
+        "inputs": [],
+        "interactionId": "interaction-99e71fc55db5320da3007096a2e7c9532536c72868d6bf7abd8427088a703e8e",
+        "observations": [],
+        "occurrenceId": "activation-core#activated"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-8ac26e88888fbca09fbd85fe88cbdb76e0fc31f2dcb6691d927c1b13a0e67eb2"
+        ],
+        "flowId": "read.context-auto-renewal-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-2a26bc5f17888413fd8bbbe892ec9b4bad43dfb8d08217cb967876040fe6a59f",
+        "inputs": [],
+        "interactionId": "interaction-99e71fc55db5320da3007096a2e7c9532536c72868d6bf7abd8427088a703e8e",
+        "observations": [],
+        "occurrenceId": "activation-core#activated"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-0bab466394b8fedbea33a2057a29519adb963ae1e1b0ac0d2ffc69d497fdfd1d"
+        ],
+        "flowId": "read.context-membership-service-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-2a26bc5f17888413fd8bbbe892ec9b4bad43dfb8d08217cb967876040fe6a59f",
+        "inputs": [],
+        "interactionId": "interaction-99e71fc55db5320da3007096a2e7c9532536c72868d6bf7abd8427088a703e8e",
+        "observations": [],
+        "occurrenceId": "activation-core#activated"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-023690ca33b28db07f171c700350667403f35deb8ab34ae41eb32f73d58b3253"
+        ],
+        "flowId": "read.context-membership-service-6a4b0119a48d",
+        "implementationTaskRef": "implementation-task-2a26bc5f17888413fd8bbbe892ec9b4bad43dfb8d08217cb967876040fe6a59f",
+        "inputs": [],
+        "interactionId": "interaction-cef44c9ad3d1c8202ecacc3fa502423cd47845daac87cd4afc2ade73f25906c4",
+        "observations": [],
+        "occurrenceId": "activation-core#activated"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-179adc06378d09de375ee023fa7107013cf7e06ff445c5c3945318ed307dad6f"
+        ],
+        "flowId": "renew-membership",
+        "implementationTaskRef": "implementation-task-2a26bc5f17888413fd8bbbe892ec9b4bad43dfb8d08217cb967876040fe6a59f",
+        "inputs": [],
+        "interactionId": "interaction-cef44c9ad3d1c8202ecacc3fa502423cd47845daac87cd4afc2ade73f25906c4",
+        "observations": [],
+        "occurrenceId": "activation-core#activated"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-30b854b5d7dd8444e84da5073556265b3fb3e5319988df22b1e60a0fff8f53dd"
+        ],
+        "flowId": "read.context-membership-service-6a4b0119a48d",
+        "implementationTaskRef": "implementation-task-46bb877e37408e3190646b5522781bdc1fd9218ef565d27476e63de3db3b401d",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/period_number"
+          },
+          {
+            "locator": null,
+            "pointer": "/recharge_id"
+          }
+        ],
+        "interactionId": "interaction-55dd2642a0bf7a22c597c75ba511abe8ddcd0d6fc95aaf0da8a896f78446dea7",
+        "observations": [],
+        "occurrenceId": "renewal-core#renew"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-d1febf3b4b0f001c092d0625adf4176126be8071ca4b1abf1fc650e6e311e07a"
+        ],
+        "flowId": "renew-membership",
+        "implementationTaskRef": "implementation-task-46bb877e37408e3190646b5522781bdc1fd9218ef565d27476e63de3db3b401d",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/period_number"
+          },
+          {
+            "locator": null,
+            "pointer": "/recharge_id"
+          }
+        ],
+        "interactionId": "interaction-55dd2642a0bf7a22c597c75ba511abe8ddcd0d6fc95aaf0da8a896f78446dea7",
+        "observations": [],
+        "occurrenceId": "renewal-core#renew"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-cb5e0ed61c8a8b6ec6e7618db73ebd5644b1cc8deadd3af41105dd0942a09c43"
+        ],
+        "flowId": "read.context-membership-service-6a4b0119a48d",
+        "implementationTaskRef": "implementation-task-41c631e5bc543c52b71c098b06467206836827984b255866dba79e2af4c900eb",
+        "inputs": [],
+        "interactionId": "interaction-0175acdc472450ecbf2baa603f83e24b04c29eee7de8f414256a792f01547a74",
+        "observations": [],
+        "occurrenceId": "activation-core#activate"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-3b3e38880734c73bb3bcc860867b111a84986cfa6c3850455c691d34949f20d4"
+        ],
+        "flowId": "renew-membership",
+        "implementationTaskRef": "implementation-task-41c631e5bc543c52b71c098b06467206836827984b255866dba79e2af4c900eb",
+        "inputs": [],
+        "interactionId": "interaction-0175acdc472450ecbf2baa603f83e24b04c29eee7de8f414256a792f01547a74",
+        "observations": [],
+        "occurrenceId": "activation-core#activate"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-079c473e365814c7282564743822262f16ee68b636637973f8e6559a8e9d8465"
+        ],
+        "flowId": "cooling-off-refund",
+        "implementationTaskRef": "implementation-task-41c631e5bc543c52b71c098b06467206836827984b255866dba79e2af4c900eb",
+        "inputs": [],
+        "interactionId": "interaction-5ba799d1fe2917bc76b1ea03399296b77a67e5c5d0bbbafe7ca670328aee7c3d",
+        "observations": [],
+        "occurrenceId": "activation-core#activate"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b68ec7b5cfeac96eff84e610bd4f0054705219801169e91dca32df2b2ca682c8"
+        ],
+        "flowId": "read.context-auto-renewal-592a5a69802d",
+        "implementationTaskRef": "implementation-task-41c631e5bc543c52b71c098b06467206836827984b255866dba79e2af4c900eb",
+        "inputs": [],
+        "interactionId": "interaction-5ba799d1fe2917bc76b1ea03399296b77a67e5c5d0bbbafe7ca670328aee7c3d",
+        "observations": [],
+        "occurrenceId": "activation-core#activate"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-6709c7e3cc30dbceca8eb7944397ade279f0b960461f6e28960815307dcb6aa7"
+        ],
+        "flowId": "read.context-membership-service-592a5a69802d",
+        "implementationTaskRef": "implementation-task-41c631e5bc543c52b71c098b06467206836827984b255866dba79e2af4c900eb",
+        "inputs": [],
+        "interactionId": "interaction-5ba799d1fe2917bc76b1ea03399296b77a67e5c5d0bbbafe7ca670328aee7c3d",
+        "observations": [],
+        "occurrenceId": "activation-core#activate"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-df2d1aabc8799eab0e997cc03f06764da7792404be6e89928a3e9072b881e236"
+        ],
+        "flowId": "purchase-and-activate",
+        "implementationTaskRef": "implementation-task-41c631e5bc543c52b71c098b06467206836827984b255866dba79e2af4c900eb",
+        "inputs": [],
+        "interactionId": "interaction-c61e025aeb24b065ea9cf5c38bd229fd938bf3fa6f8599ef7050c06e0dbfa0b1",
+        "observations": [],
+        "occurrenceId": "activation-core#activate"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-8cf8165fec7c4c1bae5520c57539fc2b432791788615f3faa874119d23baa298"
+        ],
+        "flowId": "read.context-auto-renewal-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-41c631e5bc543c52b71c098b06467206836827984b255866dba79e2af4c900eb",
+        "inputs": [],
+        "interactionId": "interaction-c61e025aeb24b065ea9cf5c38bd229fd938bf3fa6f8599ef7050c06e0dbfa0b1",
+        "observations": [],
+        "occurrenceId": "activation-core#activate"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-0279b7e26a4dcce41d56e87e370b6957a9ce8ec5d40fe39815f5398635097ae7"
+        ],
+        "flowId": "read.context-membership-service-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-41c631e5bc543c52b71c098b06467206836827984b255866dba79e2af4c900eb",
+        "inputs": [],
+        "interactionId": "interaction-c61e025aeb24b065ea9cf5c38bd229fd938bf3fa6f8599ef7050c06e0dbfa0b1",
+        "observations": [],
+        "occurrenceId": "activation-core#activate"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-3bfe8b8bdbca844ffb08f65a8f82027a8fd93ee6cc94a83182838008c88583bd"
+        ],
+        "flowId": "cooling-off-refund",
+        "implementationTaskRef": "implementation-task-d021bf7017b1df8eb89e0e7c703668920c4aeac1e4a74d2943f9300528d6ed2e",
+        "inputs": [],
+        "interactionId": "interaction-5a76941a959dfe4d16fbc545465b94d476b84c2b27839116903b012ab5c131c4",
+        "observations": [],
+        "occurrenceId": "stop-auto-renewal#stop"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-fb689c59d976d5c7babde105075037024339190ebd3cbe28e366a391feec81e8"
+        ],
+        "flowId": "read.context-auto-renewal-592a5a69802d",
+        "implementationTaskRef": "implementation-task-d021bf7017b1df8eb89e0e7c703668920c4aeac1e4a74d2943f9300528d6ed2e",
+        "inputs": [],
+        "interactionId": "interaction-5a76941a959dfe4d16fbc545465b94d476b84c2b27839116903b012ab5c131c4",
+        "observations": [],
+        "occurrenceId": "stop-auto-renewal#stop"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-145f43a024c41d3b8c34a6619c64a9b2ea860e8ade06072c8eeee52f322024aa"
+        ],
+        "flowId": "read.context-membership-service-592a5a69802d",
+        "implementationTaskRef": "implementation-task-d021bf7017b1df8eb89e0e7c703668920c4aeac1e4a74d2943f9300528d6ed2e",
+        "inputs": [],
+        "interactionId": "interaction-5a76941a959dfe4d16fbc545465b94d476b84c2b27839116903b012ab5c131c4",
+        "observations": [],
+        "occurrenceId": "stop-auto-renewal#stop"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-f50d131fa6cf1cf65b793e42a7420c29f37adf18bcfdf8dc76eb953b513657f3"
+        ],
+        "flowId": "purchase-and-activate",
+        "implementationTaskRef": "implementation-task-808f6dedcdeddd9737baf34b8883b3b5034f63cf60e33b3a3398890cc7aa3a40",
+        "inputs": [],
+        "interactionId": "interaction-5328ab641df02f8816f4bd8935e81eb80c40686b1a93c3ac7de5f869b3a88d7c",
+        "observations": [],
+        "occurrenceId": "activation-core#charge"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-94b119a53706741acc8f4174abaece1bbd0415b657f2ef8725b72538894e20e8"
+        ],
+        "flowId": "read.context-auto-renewal-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-808f6dedcdeddd9737baf34b8883b3b5034f63cf60e33b3a3398890cc7aa3a40",
+        "inputs": [],
+        "interactionId": "interaction-5328ab641df02f8816f4bd8935e81eb80c40686b1a93c3ac7de5f869b3a88d7c",
+        "observations": [],
+        "occurrenceId": "activation-core#charge"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-e22cc145817ddf24029c75b919f04abb2f8c98bc94de1955f7001e2571821167"
+        ],
+        "flowId": "read.context-membership-service-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-808f6dedcdeddd9737baf34b8883b3b5034f63cf60e33b3a3398890cc7aa3a40",
+        "inputs": [],
+        "interactionId": "interaction-5328ab641df02f8816f4bd8935e81eb80c40686b1a93c3ac7de5f869b3a88d7c",
+        "observations": [],
+        "occurrenceId": "activation-core#charge"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-1941e741590ad3d9fa789865a5ce71d9e2928df1f554e6d95050383572372db0"
+        ],
+        "flowId": "read.context-membership-service-6a4b0119a48d",
+        "implementationTaskRef": "implementation-task-808f6dedcdeddd9737baf34b8883b3b5034f63cf60e33b3a3398890cc7aa3a40",
+        "inputs": [],
+        "interactionId": "interaction-9fa8089c2a351df46afa1e2270198b7090ac5cf8978d0f03503297b3578da52e",
+        "observations": [],
+        "occurrenceId": "activation-core#charge"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-a70d388120fa54af28e03d0fcdccd9334b28a931685d57fe4d78eee6d8acc58b"
+        ],
+        "flowId": "renew-membership",
+        "implementationTaskRef": "implementation-task-808f6dedcdeddd9737baf34b8883b3b5034f63cf60e33b3a3398890cc7aa3a40",
+        "inputs": [],
+        "interactionId": "interaction-9fa8089c2a351df46afa1e2270198b7090ac5cf8978d0f03503297b3578da52e",
+        "observations": [],
+        "occurrenceId": "activation-core#charge"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-4f4b18e5d92ec0a7feb6c67a6d16fe0fd9fa0b05a09416c2ef399a002750e0d6"
+        ],
+        "flowId": "read.context-membership-service-6a4b0119a48d",
+        "implementationTaskRef": "implementation-task-808f6dedcdeddd9737baf34b8883b3b5034f63cf60e33b3a3398890cc7aa3a40",
+        "inputs": [],
+        "interactionId": "interaction-acee826cfe0f2eaee5429f888d8ac11e7419f2001d2967f0d5ee3d4ad25147d7",
+        "observations": [],
+        "occurrenceId": "renewal-core#next-charge"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b3e57969f721fd5315ea234c743227457c12d7dc7c6a64d1951c884e5a6e2a61"
+        ],
+        "flowId": "renew-membership",
+        "implementationTaskRef": "implementation-task-808f6dedcdeddd9737baf34b8883b3b5034f63cf60e33b3a3398890cc7aa3a40",
+        "inputs": [],
+        "interactionId": "interaction-acee826cfe0f2eaee5429f888d8ac11e7419f2001d2967f0d5ee3d4ad25147d7",
+        "observations": [],
+        "occurrenceId": "renewal-core#next-charge"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b1fb4b72c191fa91515cf941d2818d4620021ed9ca1875869e61c255c5d24511"
+        ],
+        "flowId": "cooling-off-refund",
+        "implementationTaskRef": "implementation-task-808f6dedcdeddd9737baf34b8883b3b5034f63cf60e33b3a3398890cc7aa3a40",
+        "inputs": [],
+        "interactionId": "interaction-dd4a9e1e96fd291d265a6e79d8fa70ea9f6d25368569a5fe984afbe61d79ebf2",
+        "observations": [],
+        "occurrenceId": "activation-core#charge"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-70aa3dcce666ee44163f1d3fb7b3671432281fcc0899e95c19a8dff2240e0415"
+        ],
+        "flowId": "read.context-auto-renewal-592a5a69802d",
+        "implementationTaskRef": "implementation-task-808f6dedcdeddd9737baf34b8883b3b5034f63cf60e33b3a3398890cc7aa3a40",
+        "inputs": [],
+        "interactionId": "interaction-dd4a9e1e96fd291d265a6e79d8fa70ea9f6d25368569a5fe984afbe61d79ebf2",
+        "observations": [],
+        "occurrenceId": "activation-core#charge"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-84273051476d209b0f86bee1521204658fa332b7218b0de4e0e45c6fe6fa52b9"
+        ],
+        "flowId": "read.context-membership-service-592a5a69802d",
+        "implementationTaskRef": "implementation-task-808f6dedcdeddd9737baf34b8883b3b5034f63cf60e33b3a3398890cc7aa3a40",
+        "inputs": [],
+        "interactionId": "interaction-dd4a9e1e96fd291d265a6e79d8fa70ea9f6d25368569a5fe984afbe61d79ebf2",
+        "observations": [],
+        "occurrenceId": "activation-core#charge"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-4f4b31fdb1ac5f0b1757d20aea55b541abb0d791a3589d64c6b63f0409664214"
+        ],
+        "flowId": "purchase-and-activate",
+        "implementationTaskRef": "implementation-task-51a8c30f76d472b2937477b2c57408cbf741950c1c1e9cf203e4d72a217de1b8",
+        "inputs": [],
+        "interactionId": "interaction-4de7d834d06df877735c7023bddfb8d9694cfdb1d2548d5cf04c46adffe5a719",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enroll"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-94249ea6bb186c3050f68e84dff72100c38c687ea3b564f405991fbd277925af"
+        ],
+        "flowId": "read.context-auto-renewal-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-51a8c30f76d472b2937477b2c57408cbf741950c1c1e9cf203e4d72a217de1b8",
+        "inputs": [],
+        "interactionId": "interaction-4de7d834d06df877735c7023bddfb8d9694cfdb1d2548d5cf04c46adffe5a719",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enroll"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-ee639c0080126612af211c6cfa530a6fc296cc794facf19f137a859f40b791ca"
+        ],
+        "flowId": "read.context-membership-service-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-51a8c30f76d472b2937477b2c57408cbf741950c1c1e9cf203e4d72a217de1b8",
+        "inputs": [],
+        "interactionId": "interaction-4de7d834d06df877735c7023bddfb8d9694cfdb1d2548d5cf04c46adffe5a719",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enroll"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-563168e37a921b7da2ef64705a514da8e25be4739451b013b9875f52ff32b66c"
+        ],
+        "flowId": "auto-renewal-enrollment",
+        "implementationTaskRef": "implementation-task-51a8c30f76d472b2937477b2c57408cbf741950c1c1e9cf203e4d72a217de1b8",
+        "inputs": [],
+        "interactionId": "interaction-80b4789119df8b4b4fde78eafc5334e5f4ab0d61e647b85355906838f55728ce",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enroll"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-4e6c8ed29b6fc0ce7b24dce8143ac016d2ce819e253ec452e9c273123fc2126b"
+        ],
+        "flowId": "read.context-auto-renewal-858ad8d901eb",
+        "implementationTaskRef": "implementation-task-51a8c30f76d472b2937477b2c57408cbf741950c1c1e9cf203e4d72a217de1b8",
+        "inputs": [],
+        "interactionId": "interaction-80b4789119df8b4b4fde78eafc5334e5f4ab0d61e647b85355906838f55728ce",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enroll"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-5dbf453424f0e49498bba3e0bcacf48d71e37b12de120e15509f4c4f1b4d539f"
+        ],
+        "flowId": "cooling-off-refund",
+        "implementationTaskRef": "implementation-task-51a8c30f76d472b2937477b2c57408cbf741950c1c1e9cf203e4d72a217de1b8",
+        "inputs": [],
+        "interactionId": "interaction-bf37570b04709d29626f72fae034820eff9d773616eafc41baf16d51b5e782e8",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enroll"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-7d77069b8bb07d705575d82e3f533fe7586749328f2da4963d35c910ab9f2ee9"
+        ],
+        "flowId": "read.context-auto-renewal-592a5a69802d",
+        "implementationTaskRef": "implementation-task-51a8c30f76d472b2937477b2c57408cbf741950c1c1e9cf203e4d72a217de1b8",
+        "inputs": [],
+        "interactionId": "interaction-bf37570b04709d29626f72fae034820eff9d773616eafc41baf16d51b5e782e8",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enroll"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-8632648648c3466756c10f0c87039cd586a0a0310b1f3973529f57301fbcd628"
+        ],
+        "flowId": "read.context-membership-service-592a5a69802d",
+        "implementationTaskRef": "implementation-task-51a8c30f76d472b2937477b2c57408cbf741950c1c1e9cf203e4d72a217de1b8",
+        "inputs": [],
+        "interactionId": "interaction-bf37570b04709d29626f72fae034820eff9d773616eafc41baf16d51b5e782e8",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enroll"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-bfeca857ecaf3ead15fc21a067314471b7c81dc180cab9ece488f4139e249604"
+        ],
+        "flowId": "read.context-membership-service-6a4b0119a48d",
+        "implementationTaskRef": "implementation-task-51a8c30f76d472b2937477b2c57408cbf741950c1c1e9cf203e4d72a217de1b8",
+        "inputs": [],
+        "interactionId": "interaction-cfef82196e33b89b360a2b2e3be83235809bac550207cb07b75ba2b6da213c04",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enroll"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-fd541fc6743a44b71189a5d26a3d4f5e55896e95a3aa021ab6748c06007a8377"
+        ],
+        "flowId": "renew-membership",
+        "implementationTaskRef": "implementation-task-51a8c30f76d472b2937477b2c57408cbf741950c1c1e9cf203e4d72a217de1b8",
+        "inputs": [],
+        "interactionId": "interaction-cfef82196e33b89b360a2b2e3be83235809bac550207cb07b75ba2b6da213c04",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#enroll"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-843aea6469721b65fd38b937f35f5351210b47f94a42bb00efa48ef3e91f4d00"
+        ],
+        "flowId": "cooling-off-refund",
+        "implementationTaskRef": "implementation-task-68389685107e8a3ff30b65b67c3490d09f0725ea6ce2a899d158a3750010020d",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/recharge_id"
+          },
+          {
+            "locator": null,
+            "pointer": "/requested_minor"
+          }
+        ],
+        "interactionId": "interaction-f3f95f26591e1a90a168ba345d437ddc6a269ecb34872e67d2bd63256ed6025e",
+        "observations": [],
+        "occurrenceId": "cooling-off-refund-core#cancel"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-38dc485c52236b2cd8d2f824b73660d8f34f0693a7efde796a00b6e8aa4158f5"
+        ],
+        "flowId": "read.context-auto-renewal-592a5a69802d",
+        "implementationTaskRef": "implementation-task-68389685107e8a3ff30b65b67c3490d09f0725ea6ce2a899d158a3750010020d",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/recharge_id"
+          },
+          {
+            "locator": null,
+            "pointer": "/requested_minor"
+          }
+        ],
+        "interactionId": "interaction-f3f95f26591e1a90a168ba345d437ddc6a269ecb34872e67d2bd63256ed6025e",
+        "observations": [],
+        "occurrenceId": "cooling-off-refund-core#cancel"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-ab7893bbadf1dc8b2f0ff1e1177193b2615e0b042464615c11474fd2602af8be"
+        ],
+        "flowId": "read.context-membership-service-592a5a69802d",
+        "implementationTaskRef": "implementation-task-68389685107e8a3ff30b65b67c3490d09f0725ea6ce2a899d158a3750010020d",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/recharge_id"
+          },
+          {
+            "locator": null,
+            "pointer": "/requested_minor"
+          }
+        ],
+        "interactionId": "interaction-f3f95f26591e1a90a168ba345d437ddc6a269ecb34872e67d2bd63256ed6025e",
+        "observations": [],
+        "occurrenceId": "cooling-off-refund-core#cancel"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-c5ea66c146b2c2937acb32336a11168f72c667332d98a5c76bc8b93def130aa0"
+        ],
+        "flowId": "purchase-and-activate",
+        "implementationTaskRef": "implementation-task-6a93a817f0491253494eff858647a2eae0e203d1d95c7013502ca17229f056b2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/recharge_id"
+          }
+        ],
+        "interactionId": "interaction-15cb6127a16ebf809f03a04a2d95d114fe77c0f8c3b2a9f20a4c888bf8bc8604",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#debit"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-24e081409ee8ed8158dd9e80f6ce9c53b517c28e9c597db73025ae34f5d50c84"
+        ],
+        "flowId": "read.context-auto-renewal-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-6a93a817f0491253494eff858647a2eae0e203d1d95c7013502ca17229f056b2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/recharge_id"
+          }
+        ],
+        "interactionId": "interaction-15cb6127a16ebf809f03a04a2d95d114fe77c0f8c3b2a9f20a4c888bf8bc8604",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#debit"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-594f6d346c61c6005b8309b364e3199c13f51f347d4b3ba57ba14bcb5fdce959"
+        ],
+        "flowId": "read.context-membership-service-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-6a93a817f0491253494eff858647a2eae0e203d1d95c7013502ca17229f056b2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/recharge_id"
+          }
+        ],
+        "interactionId": "interaction-15cb6127a16ebf809f03a04a2d95d114fe77c0f8c3b2a9f20a4c888bf8bc8604",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#debit"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b597cf9d06bb105bafd2cf68c619a277c98acf10b82c39695fccfdf15713f499"
+        ],
+        "flowId": "read.context-membership-service-6a4b0119a48d",
+        "implementationTaskRef": "implementation-task-6a93a817f0491253494eff858647a2eae0e203d1d95c7013502ca17229f056b2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/recharge_id"
+          }
+        ],
+        "interactionId": "interaction-4b14ae4b8b1c9740fa7fe606c56bd1e652d52f17afe1ea6de62af314eb810bec",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#debit"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-f1e1fcadf97fa3de269087f4a583867e17b46503ff0d0223b5de9a978ca91080"
+        ],
+        "flowId": "renew-membership",
+        "implementationTaskRef": "implementation-task-6a93a817f0491253494eff858647a2eae0e203d1d95c7013502ca17229f056b2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/recharge_id"
+          }
+        ],
+        "interactionId": "interaction-4b14ae4b8b1c9740fa7fe606c56bd1e652d52f17afe1ea6de62af314eb810bec",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#debit"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b4c8c8e9bcf6fffd91252a2ad707967c227831c182b183ad7c5e51e4de52f276"
+        ],
+        "flowId": "read.context-membership-service-6a4b0119a48d",
+        "implementationTaskRef": "implementation-task-6a93a817f0491253494eff858647a2eae0e203d1d95c7013502ca17229f056b2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/recharge_id"
+          }
+        ],
+        "interactionId": "interaction-688764709b1403062a45674983669d89e80904405694122a356a21b1061ba30f",
+        "observations": [],
+        "occurrenceId": "renewal-core/@debit-proof/next-auto-debit#next-debit"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-3703fd783ef7bdc76719ee6ea2f137065879817d1bfabfe11f038923825c1456"
+        ],
+        "flowId": "renew-membership",
+        "implementationTaskRef": "implementation-task-6a93a817f0491253494eff858647a2eae0e203d1d95c7013502ca17229f056b2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/recharge_id"
+          }
+        ],
+        "interactionId": "interaction-688764709b1403062a45674983669d89e80904405694122a356a21b1061ba30f",
+        "observations": [],
+        "occurrenceId": "renewal-core/@debit-proof/next-auto-debit#next-debit"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-6a044db642ccc4ab1ec4a28e3b7314b7ea33820b299aff2371a77c1f84c9b6a4"
+        ],
+        "flowId": "cooling-off-refund",
+        "implementationTaskRef": "implementation-task-6a93a817f0491253494eff858647a2eae0e203d1d95c7013502ca17229f056b2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/recharge_id"
+          }
+        ],
+        "interactionId": "interaction-96a5b580381454979289931f4b1a25a297a71d6e177751ade016f6a2dfade5b1",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#debit"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-3c9796c2019371f90c7738e45f193a8d9c8c0fcd65b0ffc410081ae11ba281e4"
+        ],
+        "flowId": "read.context-auto-renewal-592a5a69802d",
+        "implementationTaskRef": "implementation-task-6a93a817f0491253494eff858647a2eae0e203d1d95c7013502ca17229f056b2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/recharge_id"
+          }
+        ],
+        "interactionId": "interaction-96a5b580381454979289931f4b1a25a297a71d6e177751ade016f6a2dfade5b1",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#debit"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-4f18e89b19544f885279326eb7491b20435e6d1b08bc68ec72fb0fd8d906a09b"
+        ],
+        "flowId": "read.context-membership-service-592a5a69802d",
+        "implementationTaskRef": "implementation-task-6a93a817f0491253494eff858647a2eae0e203d1d95c7013502ca17229f056b2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/recharge_id"
+          }
+        ],
+        "interactionId": "interaction-96a5b580381454979289931f4b1a25a297a71d6e177751ade016f6a2dfade5b1",
+        "observations": [],
+        "occurrenceId": "activation-core/@debit-proof/first-auto-debit#debit"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-4d0912e80f0e08bcdb98464174ffc8c34dca47374a136b9578f80d65b83c276e"
+        ],
+        "flowId": "cooling-off-refund",
+        "implementationTaskRef": "implementation-task-aba44aa29adf58e4b1f08b9ef7b5cb816c6775c88b9ed8284475b666fddca146",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/membership_id"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          }
+        ],
+        "interactionId": "interaction-cc5e128b0c8b1ede6bd9e0668ed1a3418a5a5873bb753e50c6ab131dffd6e6db",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#terms"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-0d5bbd7b487e6d2e63996e985c9fb509a8f763df5a7abcc08b3b007de3cc41d4"
+        ],
+        "flowId": "read.context-auto-renewal-592a5a69802d",
+        "implementationTaskRef": "implementation-task-aba44aa29adf58e4b1f08b9ef7b5cb816c6775c88b9ed8284475b666fddca146",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/membership_id"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          }
+        ],
+        "interactionId": "interaction-cc5e128b0c8b1ede6bd9e0668ed1a3418a5a5873bb753e50c6ab131dffd6e6db",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#terms"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-cd8c92ea6022d69fdbd4459dfd8dd22b5300e2cd15a72c2389d2c7b007350ca1"
+        ],
+        "flowId": "read.context-membership-service-592a5a69802d",
+        "implementationTaskRef": "implementation-task-aba44aa29adf58e4b1f08b9ef7b5cb816c6775c88b9ed8284475b666fddca146",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/membership_id"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          }
+        ],
+        "interactionId": "interaction-cc5e128b0c8b1ede6bd9e0668ed1a3418a5a5873bb753e50c6ab131dffd6e6db",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#terms"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-6d6e6717b4ae3477015661663c3ba65342f46d6bbbd705ba8fb4db44fead8854"
+        ],
+        "flowId": "read.context-membership-service-6a4b0119a48d",
+        "implementationTaskRef": "implementation-task-aba44aa29adf58e4b1f08b9ef7b5cb816c6775c88b9ed8284475b666fddca146",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/membership_id"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          }
+        ],
+        "interactionId": "interaction-cfcdc6fa773b8ee251c6da2f2d0c0e7524e4d1782a3f6484a41bf088abe6db86",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#terms"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-41fd074be2e86695436c002c87c788142f1cfbac8971d96c9b0648a738c1c529"
+        ],
+        "flowId": "renew-membership",
+        "implementationTaskRef": "implementation-task-aba44aa29adf58e4b1f08b9ef7b5cb816c6775c88b9ed8284475b666fddca146",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/membership_id"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          }
+        ],
+        "interactionId": "interaction-cfcdc6fa773b8ee251c6da2f2d0c0e7524e4d1782a3f6484a41bf088abe6db86",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#terms"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-4b40bca8b28e6475e0ab174f594520b37458e2a3e5d5f79d743c71ae535cb544"
+        ],
+        "flowId": "purchase-and-activate",
+        "implementationTaskRef": "implementation-task-aba44aa29adf58e4b1f08b9ef7b5cb816c6775c88b9ed8284475b666fddca146",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/membership_id"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          }
+        ],
+        "interactionId": "interaction-d9b994e55c63cdbd4baa10f2b7a2950bb717a164eefe28a8527336883edfc669",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#terms"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b2ab53f2d75af6fe2460fa883e12b55125e8e1f8fb993429b77331855a5692e6"
+        ],
+        "flowId": "read.context-auto-renewal-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-aba44aa29adf58e4b1f08b9ef7b5cb816c6775c88b9ed8284475b666fddca146",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/membership_id"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          }
+        ],
+        "interactionId": "interaction-d9b994e55c63cdbd4baa10f2b7a2950bb717a164eefe28a8527336883edfc669",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#terms"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-50cf273aad49d05815436dc54b9a672d46e9639e57d70efdb6b6a51b2f7b6566"
+        ],
+        "flowId": "read.context-membership-service-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-aba44aa29adf58e4b1f08b9ef7b5cb816c6775c88b9ed8284475b666fddca146",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/membership_id"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          }
+        ],
+        "interactionId": "interaction-d9b994e55c63cdbd4baa10f2b7a2950bb717a164eefe28a8527336883edfc669",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#terms"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-01bbe7973e0a49b00961bd3d6af138cf5057ef900476ae47b6c13f75cb7fae96"
+        ],
+        "flowId": "auto-renewal-enrollment",
+        "implementationTaskRef": "implementation-task-aba44aa29adf58e4b1f08b9ef7b5cb816c6775c88b9ed8284475b666fddca146",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/membership_id"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          }
+        ],
+        "interactionId": "interaction-ee54f082b7363d1208b76f46db0fd0a5c50e987eed8a0d936a5bd3d664e3c566",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#terms"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b7a17a727f00cf2cd54b534128737659ce1171d59050c1d3fbd95dcb6c380874"
+        ],
+        "flowId": "read.context-auto-renewal-858ad8d901eb",
+        "implementationTaskRef": "implementation-task-aba44aa29adf58e4b1f08b9ef7b5cb816c6775c88b9ed8284475b666fddca146",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/membership_id"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          }
+        ],
+        "interactionId": "interaction-ee54f082b7363d1208b76f46db0fd0a5c50e987eed8a0d936a5bd3d664e3c566",
+        "observations": [],
+        "occurrenceId": "auto-renewal-enrollment#terms"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-a04a7bbaf9ff99c1a6fca7bd86806f1e9fcfd7e1fcb1b402cbc671f7588418a2"
+        ],
+        "flowId": "auto-renewal-enrollment",
+        "implementationTaskRef": "implementation-task-dbf39cabc4c971bf9c9c4bfbb9ec008ea210bee5e8eaadce29405f44cdb57155",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/fee_minor"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_days"
+          }
+        ],
+        "interactionId": "interaction-213ce5153c0e94916d2faf725e892b4596112cba9b54461d3d3ff7325cb7b4bf",
+        "observations": [],
+        "occurrenceId": "membership-agreement#join"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-ae59b4875c0b664f673ef3268cc2114130a1f47ec1967e73f4671c8e9de3cb07"
+        ],
+        "flowId": "read.context-auto-renewal-858ad8d901eb",
+        "implementationTaskRef": "implementation-task-dbf39cabc4c971bf9c9c4bfbb9ec008ea210bee5e8eaadce29405f44cdb57155",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/fee_minor"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_days"
+          }
+        ],
+        "interactionId": "interaction-213ce5153c0e94916d2faf725e892b4596112cba9b54461d3d3ff7325cb7b4bf",
+        "observations": [],
+        "occurrenceId": "membership-agreement#join"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-3ecbf3838847e9382bffa99c78d14e378872ffae2adec5a3664c0a2c4c95c3b8"
+        ],
+        "flowId": "membership-agreement",
+        "implementationTaskRef": "implementation-task-dbf39cabc4c971bf9c9c4bfbb9ec008ea210bee5e8eaadce29405f44cdb57155",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/fee_minor"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_days"
+          }
+        ],
+        "interactionId": "interaction-4d4135553859afab9484248dcf3ad44fc0d93dfa577879fab8f40e749ff86b94",
+        "observations": [],
+        "occurrenceId": "membership-agreement#join"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-bdf2705ce224da2c09a362013301d5402b86babe55d1cd4e2e667594116d41b7"
+        ],
+        "flowId": "read.context-membership-service-227907902490",
+        "implementationTaskRef": "implementation-task-dbf39cabc4c971bf9c9c4bfbb9ec008ea210bee5e8eaadce29405f44cdb57155",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/fee_minor"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_days"
+          }
+        ],
+        "interactionId": "interaction-4d4135553859afab9484248dcf3ad44fc0d93dfa577879fab8f40e749ff86b94",
+        "observations": [],
+        "occurrenceId": "membership-agreement#join"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-ac4cbce7cf33ac60f39c9c568f225da15117ed989a675ea8e6dfcb2ef5a27093"
+        ],
+        "flowId": "cooling-off-refund",
+        "implementationTaskRef": "implementation-task-dbf39cabc4c971bf9c9c4bfbb9ec008ea210bee5e8eaadce29405f44cdb57155",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/fee_minor"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_days"
+          }
+        ],
+        "interactionId": "interaction-729e5a0a0c414622b99809620470b75e3db7a8aee7d1007cd8c3302c6d4f4b62",
+        "observations": [],
+        "occurrenceId": "membership-agreement#join"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-8d9e1d4027171b9f1beadf2b58a7e1a4638d40581601690846217430afd49e34"
+        ],
+        "flowId": "read.context-auto-renewal-592a5a69802d",
+        "implementationTaskRef": "implementation-task-dbf39cabc4c971bf9c9c4bfbb9ec008ea210bee5e8eaadce29405f44cdb57155",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/fee_minor"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_days"
+          }
+        ],
+        "interactionId": "interaction-729e5a0a0c414622b99809620470b75e3db7a8aee7d1007cd8c3302c6d4f4b62",
+        "observations": [],
+        "occurrenceId": "membership-agreement#join"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-2f2e2aee1bc0a21f7e93806e721293b6e064c292a6fa3d8dcd89aa6a70a70d85"
+        ],
+        "flowId": "read.context-membership-service-592a5a69802d",
+        "implementationTaskRef": "implementation-task-dbf39cabc4c971bf9c9c4bfbb9ec008ea210bee5e8eaadce29405f44cdb57155",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/fee_minor"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_days"
+          }
+        ],
+        "interactionId": "interaction-729e5a0a0c414622b99809620470b75e3db7a8aee7d1007cd8c3302c6d4f4b62",
+        "observations": [],
+        "occurrenceId": "membership-agreement#join"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b821c8ee72fc6354e3703c0148c5f17b9381b8af9b030e365ed1818d27f48f7c"
+        ],
+        "flowId": "read.context-membership-service-6a4b0119a48d",
+        "implementationTaskRef": "implementation-task-dbf39cabc4c971bf9c9c4bfbb9ec008ea210bee5e8eaadce29405f44cdb57155",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/fee_minor"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_days"
+          }
+        ],
+        "interactionId": "interaction-b1c85a51584f90c4e7a1fd36ba4af81dbf0e8834990bb90435805d45920369a5",
+        "observations": [],
+        "occurrenceId": "membership-agreement#join"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-e1d7b44a770acea5a23ddf05fe055e8cdb5ff7d3cc3d375bbb02e7c698ebe550"
+        ],
+        "flowId": "renew-membership",
+        "implementationTaskRef": "implementation-task-dbf39cabc4c971bf9c9c4bfbb9ec008ea210bee5e8eaadce29405f44cdb57155",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/fee_minor"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_days"
+          }
+        ],
+        "interactionId": "interaction-b1c85a51584f90c4e7a1fd36ba4af81dbf0e8834990bb90435805d45920369a5",
+        "observations": [],
+        "occurrenceId": "membership-agreement#join"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-6f8954c2b6c9ca860660c99c92668ff66e1b1c164c9f1e7e772939fe37d61b17"
+        ],
+        "flowId": "purchase-and-activate",
+        "implementationTaskRef": "implementation-task-dbf39cabc4c971bf9c9c4bfbb9ec008ea210bee5e8eaadce29405f44cdb57155",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/fee_minor"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_days"
+          }
+        ],
+        "interactionId": "interaction-d5370504dab62bb2c1b3012576f711692fd47f86ec7d83037710cecc41262486",
+        "observations": [],
+        "occurrenceId": "membership-agreement#join"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-c7677ebafb915fc232f0703f7163ec6311f849b4e618ffbc91221d5b4fd65809"
+        ],
+        "flowId": "read.context-auto-renewal-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-dbf39cabc4c971bf9c9c4bfbb9ec008ea210bee5e8eaadce29405f44cdb57155",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/fee_minor"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_days"
+          }
+        ],
+        "interactionId": "interaction-d5370504dab62bb2c1b3012576f711692fd47f86ec7d83037710cecc41262486",
+        "observations": [],
+        "occurrenceId": "membership-agreement#join"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-8e21cf37c4e4b62b5df15f71f152d2696f812725f2a4da4a580a451b4b5daee8"
+        ],
+        "flowId": "read.context-membership-service-fdf93bfb852e",
+        "implementationTaskRef": "implementation-task-dbf39cabc4c971bf9c9c4bfbb9ec008ea210bee5e8eaadce29405f44cdb57155",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/fee_minor"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_code"
+          },
+          {
+            "locator": null,
+            "pointer": "/plan_days"
+          }
+        ],
+        "interactionId": "interaction-d5370504dab62bb2c1b3012576f711692fd47f86ec7d83037710cecc41262486",
+        "observations": [],
+        "occurrenceId": "membership-agreement#join"
+      }
+    ],
+    "build": null,
+    "identity": null,
+    "platform": null,
+    "ready": null,
+    "specificationDigest": "sha256:24736937f6fd33315b6cba841ef356b09f45a9b9370255aae28770200f1f7c0a"
+  },
+  "kind": "ClientBindingTemplate",
+  "source": {
+    "kind": "workspace",
+    "modelDigest": "sha256:ed48a262ca2a7b8f5fa09690f8af20dd5f7b63ecb43c250030d1a96570fd72b0",
+    "modelId": "video-vip-membership",
+    "policyDigest": "sha256:69a5b2235e1bfdaa9bd1190afe7930de858591e82e4ae59629ca50e61c42c661"
+  }
+}

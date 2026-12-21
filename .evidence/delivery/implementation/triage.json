@@ -5,54 +5,53 @@
         "cause": "An earlier response omitted a link, returned an ID inconsistent with Location/self, or earlier prefix steps were skipped.",
         "fix": "Check the source operation’s navigation and response identity, then run the full ordered prefix from the card.",
         "id": "pre-request-missing-target",
-        "retest": "Resolve the obligation ID in the manifest and use its occurrence on the card. Select the matching Bruno prefix or formal acceptance.",
+        "retest": "Resolve the obligation ID in the manifest and use its occurrence on the card. Run the selected prefix or formal acceptance.",
         "symptom": "Missing ev:... target / Unbound URI variable"
       },
       {
         "cause": "Body validation ran before role authorization.",
         "fix": "Follow the protocol’s pipeline order. Authorize the caller role before schema validation.",
         "id": "auth-after-validation",
-        "retest": "Resolve the obligation ID in the manifest and use its occurrence on the card. Select the matching Bruno prefix or formal acceptance.",
+        "retest": "Resolve the obligation ID in the manifest and use its occurrence on the card. Run the selected prefix or formal acceptance.",
         "symptom": "Expected 403 role.forbidden got 422"
       },
       {
         "cause": "Server-owned fields were ignored or additionalProperties: false was not enforced.",
         "fix": "Reject the operation’s forbiddenFields with HTTP 422, code input.forbiddenField and a JSON Pointer in errors[0].pointer.",
         "id": "forbidden-field-accepted",
-        "retest": "Resolve the obligation ID in the manifest and use its occurrence on the card. Select the matching Bruno prefix or formal acceptance.",
+        "retest": "Resolve the obligation ID in the manifest and use its occurrence on the card. Run the selected prefix or formal acceptance.",
         "symptom": "Expected 422 input.forbiddenField got 201"
       },
       {
         "cause": "Persistence leaked across flows sharing seeds or singleton slots.",
         "fix": "Reset or isolate the test ledger and reload fixtures before each independent flow.",
         "id": "cross-flow-state-conflict",
-        "retest": "Resolve the obligation ID in the manifest and use its occurrence on the card. Select the matching Bruno prefix or formal acceptance.",
+        "retest": "Resolve the obligation ID in the manifest and use its occurrence on the card. Run the selected prefix or formal acceptance.",
         "symptom": "Unexpected 409 state.conflict across separate flows"
       },
       {
         "cause": "The response does not follow the GET operation’s OpenAPI headers and may be reused in the wrong caller or representation context.",
         "fix": "Send the Cache-Control policy and Vary fields declared on the GET operation. Where supported, return ETag and honor If-None-Match after authorization.",
         "id": "unsafe-get-cache",
-        "retest": "Resolve the obligation ID in the manifest and use its occurrence on the card. Select the matching Bruno prefix or formal acceptance.",
+        "retest": "Resolve the obligation ID in the manifest and use its occurrence on the card. Run the selected prefix or formal acceptance.",
         "symptom": "Cache-Control header violation on GET, missing Vary field or missing ETag"
       },
       {
         "cause": "A tier was run without -r, or the command ran outside the Bruno collection root.",
-        "fix": "Run the gate command from the manifest or an available prefix from the affected slice, from the project root.",
+        "fix": "From the project root, use data.gates or the selected data.bySlice prefix in .evidence/acceptance/bruno-tool-binding.json.",
         "id": "zero-requests-executed",
-        "retest": "Resolve the obligation ID in the manifest and use its occurrence on the card. Select the matching Bruno prefix or formal acceptance.",
+        "retest": "Resolve the obligation ID in the manifest and use its occurrence on the card. Run the selected prefix or formal acceptance.",
         "symptom": "Bruno reports 0 requests executed"
       }
     ],
     "lookup": "manifest.json"
   },
   "kind": "ImplementationTriage",
-  "schemaVersion": 1,
   "source": {
     "kind": "publication",
     "modelDigest": "sha256:ed48a262ca2a7b8f5fa09690f8af20dd5f7b63ecb43c250030d1a96570fd72b0",
     "modelId": "video-vip-membership",
-    "planDigest": "sha256:fd537e374153ba31fa97584b5d4dbc14ae2ec3645268c9ae2ce5e78504e2f710",
+    "planDigest": "sha256:2a1712f881fbe2414404204735f0ea1d19cf0095bb5b2d6ca7518663cf7b0b42",
     "policyDigest": "sha256:69a5b2235e1bfdaa9bd1190afe7930de858591e82e4ae59629ca50e61c42c661"
   }
 }

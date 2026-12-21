@@ -118,12 +118,11 @@
     }
   },
   "kind": "ImplementationProtocol",
-  "schemaVersion": 1,
   "source": {
     "kind": "publication",
     "modelDigest": "sha256:ed48a262ca2a7b8f5fa09690f8af20dd5f7b63ecb43c250030d1a96570fd72b0",
     "modelId": "video-vip-membership",
-    "planDigest": "sha256:fd537e374153ba31fa97584b5d4dbc14ae2ec3645268c9ae2ce5e78504e2f710",
+    "planDigest": "sha256:2a1712f881fbe2414404204735f0ea1d19cf0095bb5b2d6ca7518663cf7b0b42",
     "policyDigest": "sha256:69a5b2235e1bfdaa9bd1190afe7930de858591e82e4ae59629ca50e61c42c661"
   }
 }
