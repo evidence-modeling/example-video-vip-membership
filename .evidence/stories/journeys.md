@@ -10,7 +10,7 @@
 
 起点故事 [`cooling-off-refund-core`](story.md#story-cooling-off-refund-core)
 
-- 角色绑定 `activation-core#debit-proof` → [`first-auto-debit#paid`](story.md#story-first-auto-debit) · `recharge` ← `charge` · `authorization` ← `auto-renewal-enrollment#enabled`
+- 角色绑定 `activation-core#debit-proof` → [`first-auto-debit#paid`](story.md#story-first-auto-debit) · `authorization` ← `auto-renewal-enrollment#enabled` · `recharge` ← `charge`
 
 ```mermaid
 flowchart TD
@@ -336,7 +336,7 @@ flowchart TD
 
 起点故事 [`activation-core`](story.md#story-activation-core)
 
-- 角色绑定 `activation-core#debit-proof` → [`first-auto-debit#paid`](story.md#story-first-auto-debit) · `recharge` ← `charge` · `authorization` ← `auto-renewal-enrollment#enabled`
+- 角色绑定 `activation-core#debit-proof` → [`first-auto-debit#paid`](story.md#story-first-auto-debit) · `authorization` ← `auto-renewal-enrollment#enabled` · `recharge` ← `charge`
 
 ```mermaid
 flowchart TD
@@ -566,8 +566,8 @@ flowchart TD
 
 起点故事 [`renewal-core`](story.md#story-renewal-core)
 
-- 角色绑定 `activation-core#debit-proof` → [`first-auto-debit#paid`](story.md#story-first-auto-debit) · `recharge` ← `charge` · `authorization` ← `auto-renewal-enrollment#enabled`
-- 角色绑定 `renewal-core#debit-proof` → [`next-auto-debit#next-paid`](story.md#story-next-auto-debit) · `recharge` ← `next-charge` · `authorization` ← `auto-renewal-enrollment#enabled`
+- 角色绑定 `activation-core#debit-proof` → [`first-auto-debit#paid`](story.md#story-first-auto-debit) · `authorization` ← `auto-renewal-enrollment#enabled` · `recharge` ← `charge`
+- 角色绑定 `renewal-core#debit-proof` → [`next-auto-debit#next-paid`](story.md#story-next-auto-debit) · `authorization` ← `auto-renewal-enrollment#enabled` · `recharge` ← `next-charge`
 
 ```mermaid
 flowchart TD
