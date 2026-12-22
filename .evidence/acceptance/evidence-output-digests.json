@@ -1524,10 +1524,10 @@
   "30-derived-neg/renew-membership__neg__renewal-core%2523renewed__state-duplicate-singleton/021-renewed.bru": "b09d55ca13d7f099a387130a76b0d3c666d67a03f6c442842c406dd0be874237",
   "30-derived-neg/renew-membership__neg__renewal-core%2523renewed__state-duplicate-singleton/022-reject.bru": "e77cf631671c96f7202ded7ff4c16779fb2ec35d4df261f22917369b8865542f",
   "30-derived-neg/renew-membership__neg__renewal-core%2523renewed__state-duplicate-singleton/folder.bru": "37cc1ce975138c1af3a243510e9334e5d31c293887da4437e9ba978ff35d11e2",
-  "README.md": "cf7f11d60daeb653aef67fa8a57c1cdcd7c4c1152308d8145bbe6a4fa68f1f87",
-  "bruno-tool-binding.json": "32e96ff75900c1ec54d4590f5aada1e5577657788cfcb8e179c9122d80faef06",
+  "README.md": "06314a55f6b960ea450c8a80e3ae1c6bf17b67ac26f9cad1c5b8766582a10d15",
+  "bruno-tool-binding.json": "0583df1afdc0f747a3f9eb1a54fc06a49639ecae17d311229d6a6420009aa530",
   "bruno.json": "675309dabc0f399a04406ba6c18aeafadd3cc5b094a7cb014c3592b15d6d1b8f",
-  "collection.bru": "2cc31a2a12029acb5c4e97a9f849fd13f44e4eecee4dcdd345fa78963068e81b",
+  "collection.bru": "cc4ed3a7396df367068387aac327b003241f090c3d9ad7c6bd44cbb963fc0f9c",
   "environments/test.bru": "d911f98d4ab7945bee69a1306f1287e5670b321c878434f7a34518cd01399726",
-  "evidence-acceptance.json": "2a1712f881fbe2414404204735f0ea1d19cf0095bb5b2d6ca7518663cf7b0b42"
+  "evidence-acceptance.json": "dd2c6ca773ca79a913f3c0ab54ec658d3e8e696e289b17e5f71e9d3e3c6075ca"
 }

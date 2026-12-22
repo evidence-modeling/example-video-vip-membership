@@ -1,6 +1,6 @@
 {
   "documentation": {
-    "index.html": "83587afef44f9cb0a54d05e4769c6c3d3bbcccd5c469c5e280518e7477dce3ce",
+    "index.html": "2f9e5ee2306b2506ec607c2f2a31994d69b8aa4afb11b651c3d930e5fdd8b8f0",
     "reference.js": "9be3e3bdfddd8ea54673a6c81ec60d617f85e11244fcea5b9e4a53725884ef3c",
     "scalar.LICENSE.txt": "380cd0a6ad700e1f821f2a509f0dd9ff835041cee2d43daf5dedc1adb2bcc620",
     "scalar.js": "022dce79c4b43771ac3cc1e2e258c6c6267eab683aaa00369e9a358aa7ba1ecd"
@@ -83,7 +83,7 @@
   "modelId": "video-vip-membership",
   "outputs": {
     "interaction-map.json": "088fcba2c2960ab85a2ce285c22548c640d132b245dff653914fc8e40bb52d6a",
-    "openapi.json": "9eba4e7a26a6c5cf66a2e4f58fcd89bcbf649ac393ab90b18ff26d07a21d35fc",
+    "openapi.json": "3f3abc4d1d38778d9248cb55bc9d041e1966b4876eb2bd3ee597367b8a557d15",
     "topology.json": "c3e34c4b9686e364c69f277f9f3ee95446d12b4de7996404f12b22118070e1ab"
   },
   "pendingAssumptions": [],
