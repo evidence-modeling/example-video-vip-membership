@@ -1,5 +1,15 @@
 # 在线视频会员订阅与自动续费
 
+在 Evidence 桌面端打开本仓库根目录。已安装 Evidence CLI 时，可以在这里运行 `evidence inspect --workspace .`。
+
+下文的 `pnpm` 命令和参考服务使用 [Evidence 主仓库](https://github.com/evidence-modeling/Evidence) 的工具链。在主仓库根目录运行以下命令，后续命令也从该目录执行。
+
+```sh
+pnpm install
+pnpm examples:fetch video-vip-membership
+pnpm nx build cli
+```
+
 ## 业务背景
 
 会员服务协议管理充值、观看权益和退款，自动续费服务规则记录会员授权、逐期扣款和关闭授权。两份协议都指向同一视频会员套餐。首期和次期各有独立的充值申请，可按申请编号查到对应的支付流水。
